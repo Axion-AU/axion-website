@@ -1,0 +1,149 @@
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import {
+  FileSearch,
+  Route,
+  ListChecks,
+  Smartphone,
+  FileText,
+  ShieldAlert,
+  ArrowRight,
+} from 'lucide-react';
+import Link from 'next/link';
+
+export const metadata = {
+  title: 'Platform Discovery & Assessment | Axion Ventures',
+  description:
+    "Know what you actually have before you commit to rebuilding or refactoring it. A fixed-fee, two-week assessment that tells you in plain English which way to spend your next budget line.",
+};
+
+const outputs = [
+  {
+    icon: FileSearch,
+    title: 'A plain-English picture of the platform',
+    body: 'What exists, what is duplicated, what is unused, where the sign-in actually lives.',
+  },
+  {
+    icon: Route,
+    title: 'A recommended route',
+    body: 'Repair what is sound, or consolidate what has drifted apart — with the reasoning in words, not architecture.',
+  },
+  {
+    icon: ListChecks,
+    title: 'A prioritised issue list',
+    body: 'What must be fixed before anything ships, in order, with a rough sense of effort.',
+  },
+  {
+    icon: Smartphone,
+    title: 'A recommendation on what to fund first',
+    body: 'What the first version should be, and who it serves — so the decision is a choice, not a gamble.',
+  },
+  {
+    icon: FileText,
+    title: 'A costed brief for a build partner',
+    body: 'Scope, assumptions, risks and the questions any serious bidder will ask.',
+  },
+];
+
+export default function AssessPage() {
+  return (
+    <div className="container mx-auto max-w-screen-xl px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-3xl text-center mb-16">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline mb-6">
+          Before you rebuild it, know what you&apos;re dealing with
+        </h1>
+        <p className="text-lg text-muted-foreground">
+          A fixed-fee, two-week assessment that tells you, in plain English, whether to
+          repair your platform, consolidate it, or step back — before you spend hundreds
+          of thousands finding out the hard way.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-6 mb-20">
+        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
+          <CardHeader className="pb-2">
+            <CardTitle className="font-headline text-3xl">2 weeks</CardTitle>
+          </CardHeader>
+          <CardDescription>from access being granted</CardDescription>
+        </Card>
+        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
+          <CardHeader className="pb-2">
+            <CardTitle className="font-headline text-3xl">Fixed fee</CardTitle>
+          </CardHeader>
+          <CardDescription>agreed up front, no hourly surprises</CardDescription>
+        </Card>
+        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
+          <CardHeader className="pb-2">
+            <CardTitle className="font-headline text-3xl">Yours to keep</CardTitle>
+          </CardHeader>
+          <CardDescription>the findings belong to you, whoever you build it with</CardDescription>
+        </Card>
+      </div>
+
+      <div className="mb-16">
+        <h2 className="text-3xl font-bold font-headline text-center mb-4">
+          What you get out of it
+        </h2>
+        <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-8">
+          Every deliverable is written for a non-technical reader — your board, your
+          funder, or yourself. The point is that you can act on it.
+        </p>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {outputs.map((o) => (
+            <Card key={o.title} className="bg-card/50 border-border/50">
+              <CardHeader>
+                <o.icon className="h-8 w-8 text-accent mb-2" />
+                <CardTitle className="text-lg font-headline">{o.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground text-sm">{o.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+          <Card className="bg-card/50 border-border/50 flex flex-col">
+            <CardHeader className="flex-1">
+              <ShieldAlert className="h-8 w-8 text-accent mb-2" />
+              <CardTitle className="text-lg font-headline">Honest about scope</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground text-sm">
+                We don&apos;t certify a platform as safe for live use, and we won&apos;t pretend
+                one is. If safeguarding matters, we say plainly what still needs to happen.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-3xl rounded-xl border border-border/50 bg-muted/40 p-8 md:p-12 text-center">
+        <h2 className="text-2xl font-bold font-headline mb-3">
+          Why it often costs more to guess
+        </h2>
+        <p className="text-muted-foreground mb-2">
+          Platforms built quickly with AI tools tend to look smaller than they are.
+          Beneath the surface there are usually duplicate systems, half-integrated
+          backends and a sign-in path no one can fully explain.
+        </p>
+        <p className="text-muted-foreground mb-6">
+          A two-week assessment at a fraction of the smallest build cost exists to make
+          sure the next budget line goes the right way.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+        >
+          Talk to us about your platform <ArrowRight className="h-4 w-4" />
+        </Link>
+        <p className="text-muted-foreground text-xs mt-4">
+          We&apos;re a small studio. The assessment stands on its own — no obligation to
+          build with us afterwards.
+        </p>
+      </div>
+    </div>
+  );
+}
