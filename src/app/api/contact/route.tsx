@@ -1,66 +1,43 @@
-
 import { NextResponse } from 'next/server';
-
-export const runtime = 'edge';
-
-const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const TO_EMAIL = process.env.FORM_SUBMISSION_EMAIL;
-const FROM_EMAIL = 'onboarding@resend.dev';
+import { contactSchema, topics } from '@/lib/contact';
 
 export async function POST(request: Request) {
+  const payload: unknown = await request.json().catch(() => null);
+  const result = contactSchema.safeParse(payload);
+  if (!result.success) {
+    return NextResponse.json({ error: 'Check the contact fields and try again.' }, { status: 400 });
+  }
+
+  const key = process.env.RESEND_API_KEY;
+  const recipient = process.env.FORM_SUBMISSION_EMAIL;
+  const sender = process.env.FORM_FROM_EMAIL || 'onboarding@resend.dev';
+  if (!key || !recipient) {
+    return NextResponse.json({ error: 'Contact delivery is currently unavailable.' }, { status: 503 });
+  }
+
+  const { name, email, message, topic } = result.data;
+  const subject = topics.find(([value]) => value === topic)?.[1];
   try {
-    const { name, email, message } = await request.json();
-
-    if (!TO_EMAIL) {
-      console.error('FORM_SUBMISSION_EMAIL environment variable is not set.');
-      return NextResponse.json(
-        { error: 'Server configuration error.' },
-        { status: 500 }
-      );
-    }
-
-    if (!RESEND_API_KEY) {
-      console.error('RESEND_API_KEY environment variable is not set.');
-      return NextResponse.json(
-        { error: 'Server configuration error.' },
-        { status: 500 }
-      );
-    }
-
-    const emailBody = `
-      New message from your Axion Ventures contact form\n\n
-      From: ${name}\n
-      Email: ${email}\n\n
-      Message:\n
-      ${message}
-    `;
-
-    const res = await fetch('https://api.resend.com/emails', {
+    const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${RESEND_API_KEY}`,
+        Authorization: `Bearer ${key}`,
       },
       body: JSON.stringify({
-        from: `Contact Form <${FROM_EMAIL}>`,
-        to: [TO_EMAIL],
-        subject: `New Message from ${name} via Axion Ventures`,
-        text: emailBody,
+        from: `Axion Ventures contact form <${sender}>`,
+        to: [recipient],
+        subject: `Axion Ventures enquiry · ${subject}`,
+        text: `From: ${name}\nEmail: ${email}\n\n${message}`,
         reply_to: email,
       }),
+      signal: AbortSignal.timeout(10000),
     });
-
-    if (res.ok) {
-        const data = await res.json();
-        return NextResponse.json(data);
-    } else {
-        const error = await res.json();
-        console.error('Resend API Error:', error);
-        return NextResponse.json({ error: 'Failed to send email.' }, { status: 500 });
-    }
-
-  } catch (e: any) {
-    console.error('Error in /api/contact:', e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    if (response.ok) return NextResponse.json({ sent: true });
+    console.error('Contact delivery rejected by provider', response.status);
+  } catch {
+    console.error('Contact delivery request failed');
   }
+
+  return NextResponse.json({ error: 'Contact delivery is currently unavailable.' }, { status: 502 });
 }

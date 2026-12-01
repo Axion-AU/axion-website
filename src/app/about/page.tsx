@@ -1,105 +1,34 @@
-const monoStyle = { fontFamily: '"DM Mono", monospace' };
-const serifStyle = { fontFamily: '"Instrument Serif", Georgia, serif' };
-const sansLightStyle = { fontFamily: '"DM Sans", system-ui, sans-serif', fontWeight: 300 };
+import Link from 'next/link';
+import { EditorialSection, PageIntro } from '@/components/editorial';
+import { pageMetadata } from '@/lib/site';
 
-const pillars = [
-  {
-    label: 'The Mission',
-    text: 'Build products that ship, scale, and actually solve the problem they claim to. 45 years of combined software experience, one methodology, one venture at a time.',
-  },
-  {
-    label: 'The Studio',
-    text: "Axion Ventures is a founder-led venture studio with 45 years of combined engineering experience behind it, powered by SPARC. The studio model exists because good ideas don't need large teams to prove themselves — they need the right tools and people who can think, build, and ship.",
-  },
-  {
-    label: 'The Ventures',
-    text: 'Nexus is rebuilding how couples manage money. Zetto is rebuilding how people learn Japanese. The common thread: products that respect the people who use them.',
-  },
-];
+export const metadata = pageMetadata('/about', 'Our purpose', 'Why Axion builds for-profit ventures, how we use the returns and the principles that guide our decisions.');
 
-export default function AboutPage() {
+export default function About() {
   return (
-    <div className="container mx-auto max-w-screen-xl px-4 py-16 md:py-24">
-
-      {/* Page header */}
-      <div className="mb-16 max-w-2xl">
-        <p
-          className="text-[10px] uppercase tracking-[0.12em] text-[#78716C] mb-4"
-          style={monoStyle}
-        >
-          About
-        </p>
-        <h1
-          className="text-[clamp(2rem,5vw,3rem)] leading-tight text-[#1C1917] mb-5"
-          style={serifStyle}
-        >
-          About Axion
-        </h1>
-        <p
-          className="text-base text-[#44403C] leading-relaxed"
-          style={sansLightStyle}
-        >
-          Every venture starts with something broken. Usually a product that patronises its
-          users. Sometimes a whole industry that decided complexity is a feature. Axion builds
-          the fix — or at least a version that doesn&apos;t insult the people using it.
-        </p>
-      </div>
-
-      {/* Three pillars — text columns, no icon cards */}
-      <div
-        className="grid md:grid-cols-3 gap-8 pb-16 mb-16"
-        style={{ borderBottom: '1px solid rgba(28,25,23,0.08)' }}
-      >
-        {pillars.map(({ label, text }) => (
-          <div key={label} className="flex flex-col gap-3">
-            <p
-              className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]"
-              style={monoStyle}
-            >
-              {label}
-            </p>
-            <p
-              className="text-sm text-[#44403C] leading-relaxed"
-              style={sansLightStyle}
-            >
-              {text}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* The Founder */}
-      <div className="max-w-2xl">
-        <p
-          className="text-[10px] uppercase tracking-[0.12em] text-[#78716C] mb-5"
-          style={monoStyle}
-        >
-          The Founder
-        </p>
-        <h2
-          className="text-[1.75rem] leading-tight text-[#1C1917] mb-6"
-          style={serifStyle}
-        >
-          I&apos;m Ethan.
-        </h2>
-        <div
-          className="space-y-4 text-[#44403C] leading-relaxed"
-          style={sansLightStyle}
-        >
-          <p>
-            13 years building systems — managing 40-person retail shifts at 2am, wiring AI
-            pipelines, running data infrastructure for a political campaign that ultimately lost.
-          </p>
-          <p>
-            I created SPARC because I kept hiring people and then waiting for them to get up
-            to speed. SPARC made me faster than a team of three. Messier, sometimes, but faster.
-          </p>
-          <p>
-            The ventures are the point.
-          </p>
-        </div>
-      </div>
-
-    </div>
+    <>
+      <PageIntro label="Our purpose" title="Build what would make life better.">
+        <p>Axion Ventures is an independent, for-profit venture studio founded by Ethan Cornwill in Melbourne. We build software, services and businesses to improve everyday life.</p>
+      </PageIntro>
+      <EditorialSection title="What we want to achieve">
+        <p>We look for problems people have learnt to put up with. A product may be difficult to use, or a business may earn more when its customers stay stuck. We ask what a better alternative would look like, who would benefit and whether we could sustain it commercially.</p>
+        <p>We pursue meaningful returns because they buy time and independence, sustain livelihoods and fund better products and more ambitious work. We judge commercial success in part by what it lets us build and whose lives improve as a result.</p>
+      </EditorialSection>
+      <EditorialSection title="The principles we work by">
+        <h3>Equity of Humanity</h3>
+        <p>Everyone deserves dignity, fairness and meaningful opportunity. We look at who benefits, who bears the cost and whether a business improves material conditions for the people it depends on.</p>
+        <h3>Personal Liberty</h3>
+        <p>People should control their decisions, information and resources. We favour clear terms, usable exports and designs that let people leave or change their minds.</p>
+        <h3>Evidentiary Allegiance</h3>
+        <p>We test assumptions, distinguish evidence from intent and correct mistakes. We change course or stop when the evidence calls for it.</p>
+        <h3>Calibrated Effort</h3>
+        <p>We match the effort to the problem. We reuse what works, start with the simplest useful test and build what is genuinely missing.</p>
+      </EditorialSection>
+      <EditorialSection title="How we work">
+        <p>We develop ventures ourselves and collaborate where a partner brings knowledge or capability the venture needs. We use free and open-source software where practical and use AI where it helps us work effectively, with people accountable for the results.</p>
+        <p>Ethan brings 13 years of experience in open-source software. His father, an occasional collaborator, brings 32 years in enterprise software environments. Other people in Ethan’s professional network have also contributed to Axion projects. We confirm who will do the work and what we can responsibly take on before agreeing to an engagement.</p>
+        <p><Link href="/policies">Read our public commitments</Link></p>
+      </EditorialSection>
+    </>
   );
 }

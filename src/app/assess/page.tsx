@@ -1,197 +1,46 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
-import {
-  FileSearch,
-  Route,
-  ListChecks,
-  Smartphone,
-  FileText,
-  ShieldAlert,
-  ArrowRight,
-} from 'lucide-react';
-import Link from 'next/link';
+import { Action, EditorialSection, PageIntro } from '@/components/editorial';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata = {
-  title: 'Platform Discovery & Assessment | Axion Ventures',
-  description:
-    "Know what you actually have before you commit to rebuilding or refactoring it. A fixed-fee, two-week assessment that tells you in plain English which way to spend your next budget line.",
-};
+export const metadata = pageMetadata('/assess', 'Platform discovery and assessment',
+  'A$490 second opinion or A$9,900 platform discovery. Understand what you have and decide what to repair, consolidate or fund next.');
 
-const outputs = [
-  {
-    icon: FileSearch,
-    title: 'A plain-English picture of the platform',
-    body: 'What exists, what is duplicated, what is unused, where the sign-in actually lives.',
-  },
-  {
-    icon: Route,
-    title: 'A recommended route',
-    body: 'Repair what is sound, or consolidate what has drifted apart — with the reasoning in words, not architecture.',
-  },
-  {
-    icon: ListChecks,
-    title: 'A prioritised issue list',
-    body: 'What must be fixed before anything ships, in order, with a rough sense of effort.',
-  },
-  {
-    icon: Smartphone,
-    title: 'A recommendation on what to fund first',
-    body: 'What the first version should be, and who it serves — so the decision is a choice, not a gamble.',
-  },
-  {
-    icon: FileText,
-    title: 'A costed brief for a build partner',
-    body: 'Scope, assumptions, risks and the questions any serious bidder will ask.',
-  },
+const tiers = [
+  { topic: 'second-opinion', title: 'Second opinion', price: 'A$490', duration: 'Fixed fee · Three working days from access',
+    description: 'A one-page written engineering assessment of a specific decision. Share read-only repository access and a short description of what you’re deciding. We send the findings by email.' },
+  { topic: 'discovery', title: 'Platform discovery', price: 'A$9,900', duration: 'Fixed fee · Two weeks from access',
+    description: 'A full assessment with a written update in week one, a closing walkthrough and one round of revisions. You leave with findings you can act on or take to another build partner.' },
 ];
 
-export default function AssessPage() {
+export default function Assess() {
   return (
-    <div className="container mx-auto max-w-screen-xl px-4 py-16 md:py-24">
-      <div className="mx-auto max-w-3xl text-center mb-16">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline mb-6">
-          Before you rebuild it, know what you&apos;re dealing with
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          A fixed-fee, two-week assessment that tells you, in plain English, whether to
-          repair your platform, consolidate it, or step back — before you spend hundreds
-          of thousands finding out the hard way.
-        </p>
-      </div>
-
-      <div className="flex flex-wrap justify-center gap-6 mb-20">
-        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
-          <CardHeader className="pb-2">
-            <CardTitle className="font-headline text-3xl">2 weeks</CardTitle>
-          </CardHeader>
-          <CardDescription>from access being granted</CardDescription>
-        </Card>
-        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
-          <CardHeader className="pb-2">
-            <CardTitle className="font-headline text-3xl">Fixed fee</CardTitle>
-          </CardHeader>
-          <CardDescription>agreed up front, no hourly surprises</CardDescription>
-        </Card>
-        <Card className="max-w-[220px] bg-card/50 border-border/50 text-center">
-          <CardHeader className="pb-2">
-            <CardTitle className="font-headline text-3xl">Yours to keep</CardTitle>
-          </CardHeader>
-          <CardDescription>the findings belong to you, whoever you build it with</CardDescription>
-        </Card>
-      </div>
-
-      <div className="mb-16">
-        <h2 className="text-3xl font-bold font-headline text-center mb-4">
-          What you get out of it
-        </h2>
-        <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-8">
-          Every deliverable is written for a non-technical reader — your board, your
-          funder, or yourself. The point is that you can act on it.
-        </p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {outputs.map((o) => (
-            <Card key={o.title} className="bg-card/50 border-border/50">
-              <CardHeader>
-                <o.icon className="h-8 w-8 text-accent mb-2" />
-                <CardTitle className="text-lg font-headline">{o.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground text-sm">{o.body}</p>
-              </CardContent>
-            </Card>
+    <>
+      <PageIntro label="Platform assessment" title="Know what you have before you rebuild.">
+        <p>Get an engineering assessment in plain English before you commit to a rebuild, a repair or a new round of investment.</p>
+      </PageIntro>
+      <div className="frame">
+        <div className="assessment-grid">
+          {tiers.map(tier => (
+            <section className="assessment-tier prose-flow" key={tier.topic}>
+              <h2>{tier.title}</h2>
+              <p className="price">{tier.price}</p>
+              <p className="state">{tier.duration}</p>
+              <p>{tier.description}</p>
+              <Action href={`/contact?topic=${tier.topic}`}>Enquire about {tier.title.toLowerCase()}</Action>
+            </section>
           ))}
-          <Card className="bg-card/50 border-border/50 flex flex-col">
-            <CardHeader className="flex-1">
-              <ShieldAlert className="h-8 w-8 text-accent mb-2" />
-              <CardTitle className="text-lg font-headline">Honest about scope</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">
-                We don&apos;t certify a platform as safe for live use, and we won&apos;t pretend
-                one is. If safeguarding matters, we say plainly what still needs to happen.
-              </p>
-            </CardContent>
-          </Card>
         </div>
+        <p className="section-end">Fees in Australian dollars, excluding GST. We confirm the scope and fee in writing before starting or changing the work.</p>
       </div>
-
-      <div className="mb-16">
-        <h2 className="text-3xl font-bold font-headline text-center mb-4">
-          Two ways to start
-        </h2>
-        <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-8">
-          Not everyone needs two weeks. If you only want a second opinion before a
-          decision, start with the smaller one.
-        </p>
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <Card className="bg-card/50 border-border/50 flex flex-col">
-            <CardHeader>
-              <CardDescription>Second opinion</CardDescription>
-              <CardTitle className="font-headline text-3xl">A$490</CardTitle>
-              <CardDescription>fixed fee, three working days</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-1">
-              <p className="text-muted-foreground text-sm mb-4">
-                A one-page written read of your codebase and where the risk actually
-                sits. No workshops, no call required. Useful when you have a specific
-                decision in front of you and want an engineer&apos;s view of it.
-              </p>
-              <p className="text-muted-foreground text-sm">
-                Send us read-only repository access and one paragraph on what you are
-                deciding. You get the page back by email.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/50 border-border/50 flex flex-col">
-            <CardHeader>
-              <CardDescription>Platform discovery</CardDescription>
-              <CardTitle className="font-headline text-3xl">A$9,900</CardTitle>
-              <CardDescription>fixed fee, two weeks from access</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-1">
-              <p className="text-muted-foreground text-sm mb-4">
-                The full assessment: the five outputs above, a week-one written update,
-                a closing walkthrough and one round of revisions.
-              </p>
-              <p className="text-muted-foreground text-sm">
-                Fees are in Australian dollars and exclude GST. If the scope turns out
-                to be larger than described, we stop and agree a revised fee before
-                continuing.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-3xl rounded-xl border border-border/50 bg-muted/40 p-8 md:p-12 text-center">
-        <h2 className="text-2xl font-bold font-headline mb-3">
-          Why it often costs more to guess
-        </h2>
-        <p className="text-muted-foreground mb-2">
-          Platforms built quickly with AI tools tend to look smaller than they are.
-          Beneath the surface there are usually duplicate systems, half-integrated
-          backends and a sign-in path no one can fully explain.
-        </p>
-        <p className="text-muted-foreground mb-6">
-          A two-week assessment at a fraction of the smallest build cost exists to make
-          sure the next budget line goes the right way.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
-        >
-          Talk to us about your platform <ArrowRight className="h-4 w-4" />
-        </Link>
-        <p className="text-muted-foreground text-xs mt-4">
-          We&apos;re a small studio with 45 years of combined engineering experience behind
-          us. The assessment stands on its own — no obligation to build with us afterwards.
-        </p>
-      </div>
-    </div>
+      <EditorialSection title="What platform discovery delivers">
+        <ul>
+          <li>A plain-English inventory of what exists, what is duplicated and how access works.</li>
+          <li>A recommended course of action and the reasoning behind it.</li>
+          <li>A prioritised list of issues, with an indication of effort.</li>
+          <li>A recommendation on what to fund first and whom it should serve.</li>
+          <li>A costed brief with scope, assumptions and risks for a build partner.</li>
+        </ul>
+        <p>The assessment identifies issues that need further assurance. It provides no certification that a platform is safe for live use.</p>
+      </EditorialSection>
+    </>
   );
 }

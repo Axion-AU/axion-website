@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -195,3 +196,5 @@ export default function TieVenturePage() {
     </div>
   );
 }
+
+export const metadata = pageMetadata('/ventures/tie', 'Transport Inequality Engine', 'Explore the methodology and public transport accessibility tooling developed for Melbourne.');

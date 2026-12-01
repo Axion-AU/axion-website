@@ -7,14 +7,8 @@ const nextConfig: NextConfig = {
       { source: '/approach', destination: '/about', permanent: true },
       { source: '/culture', destination: '/about', permanent: true },
       { source: '/team', destination: '/about', permanent: true },
-      { source: '/collaborate', destination: '/contact', permanent: true },
+      { source: "/collaborate", destination: "/contact?topic=partnership", permanent: true },
     ];
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   images: {
     remotePatterns: [
