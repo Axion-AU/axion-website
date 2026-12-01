@@ -5,11 +5,11 @@ const sansLightStyle = { fontFamily: '"DM Sans", system-ui, sans-serif', fontWei
 const pillars = [
   {
     label: 'The Mission',
-    text: 'Build products that ship, scale, and actually solve the problem they claim to. One founder, one methodology, one venture at a time.',
+    text: 'Build products that ship, scale, and actually solve the problem they claim to. 45 years of combined software experience, one methodology, one venture at a time.',
   },
   {
     label: 'The Studio',
-    text: "Axion Ventures is a solo-founder venture studio powered by SPARC. The studio model exists because good ideas don't need large teams to prove themselves — they need the right tools and one person who can think, build, and ship.",
+    text: "Axion Ventures is a founder-led venture studio with 45 years of combined engineering experience behind it, powered by SPARC. The studio model exists because good ideas don't need large teams to prove themselves — they need the right tools and people who can think, build, and ship.",
   },
   {
     label: 'The Ventures',

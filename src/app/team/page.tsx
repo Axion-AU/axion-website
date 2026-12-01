@@ -16,7 +16,8 @@ export default function TeamPage() {
           The Team
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          One founder. Looking for the right people.
+          One founder, one long-standing engineer, and 45 years of software between us.
+          Looking for the right people to add.
         </p>
       </div>
 
