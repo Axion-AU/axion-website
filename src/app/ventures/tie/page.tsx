@@ -58,7 +58,7 @@ const engineering = [
     icon: ShieldCheck,
     title: 'Privacy Architecture',
     description:
-      'Address lookups happen entirely in the browser via OpenStreetMap Nominatim. No address is ever transmitted to or stored on a server. The backend only sees an aggregate count of lookups per suburb.',
+      'The browser sends address lookups to OpenStreetMap Nominatim. Fusion Transport Score says it does not store addresses and counts lookups per suburb.',
   },
   {
     icon: RefreshCw,
@@ -140,7 +140,7 @@ export default function TieVenturePage() {
             >
               published methodology
             </a>{' '}
-            and client-side geocoding, so no address ever touches a server.
+            and address search through OpenStreetMap Nominatim.
           </p>
         </section>
 
