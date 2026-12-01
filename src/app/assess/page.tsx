@@ -120,6 +120,54 @@ export default function AssessPage() {
         </div>
       </div>
 
+      <div className="mb-16">
+        <h2 className="text-3xl font-bold font-headline text-center mb-4">
+          Two ways to start
+        </h2>
+        <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-8">
+          Not everyone needs two weeks. If you only want a second opinion before a
+          decision, start with the smaller one.
+        </p>
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <Card className="bg-card/50 border-border/50 flex flex-col">
+            <CardHeader>
+              <CardDescription>Second opinion</CardDescription>
+              <CardTitle className="font-headline text-3xl">A$490</CardTitle>
+              <CardDescription>fixed fee, three working days</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1">
+              <p className="text-muted-foreground text-sm mb-4">
+                A one-page written read of your codebase and where the risk actually
+                sits. No workshops, no call required. Useful when you have a specific
+                decision in front of you and want an engineer&apos;s view of it.
+              </p>
+              <p className="text-muted-foreground text-sm">
+                Send us read-only repository access and one paragraph on what you are
+                deciding. You get the page back by email.
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="bg-card/50 border-border/50 flex flex-col">
+            <CardHeader>
+              <CardDescription>Platform discovery</CardDescription>
+              <CardTitle className="font-headline text-3xl">A$9,900</CardTitle>
+              <CardDescription>fixed fee, two weeks from access</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1">
+              <p className="text-muted-foreground text-sm mb-4">
+                The full assessment: the five outputs above, a week-one written update,
+                a closing walkthrough and one round of revisions.
+              </p>
+              <p className="text-muted-foreground text-sm">
+                Fees are in Australian dollars and exclude GST. If the scope turns out
+                to be larger than described, we stop and agree a revised fee before
+                continuing.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
       <div className="mx-auto max-w-3xl rounded-xl border border-border/50 bg-muted/40 p-8 md:p-12 text-center">
         <h2 className="text-2xl font-bold font-headline mb-3">
           Why it often costs more to guess
