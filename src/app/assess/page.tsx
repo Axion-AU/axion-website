@@ -188,8 +188,8 @@ export default function AssessPage() {
           Talk to us about your platform <ArrowRight className="h-4 w-4" />
         </Link>
         <p className="text-muted-foreground text-xs mt-4">
-          We&apos;re a small studio. The assessment stands on its own — no obligation to
-          build with us afterwards.
+          We&apos;re a small studio with 45 years of combined engineering experience behind
+          us. The assessment stands on its own — no obligation to build with us afterwards.
         </p>
       </div>
     </div>
