@@ -4,6 +4,7 @@ import { Logo } from '@/components/logo';
 const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/assess', label: 'Assess' },
+  { href: '/after-the-cut', label: 'After the Cut' },
   { href: '/ventures', label: 'Ventures' },
   { href: '/contact', label: 'Contact' },
 ];
