@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -155,10 +156,12 @@ export default function MerryBerryAcaiPage() {
 
         <div className="text-center pt-8">
           <Button asChild size="lg">
-            <Link href="/approach">Explore Our Approach</Link>
+            <Link href="/about">Explore Our Approach</Link>
           </Button>
         </div>
       </div>
     </div>
   );
 }
+
+export const metadata = pageMetadata('/ventures/merry-berry-acai', 'Merry Berry Açaí', 'A past student project and case study in remote collaboration.');

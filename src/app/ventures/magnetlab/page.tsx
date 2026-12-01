@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -63,7 +64,7 @@ export default function MagnetLabVenturePage() {
                 <CardTitle className="flex items-center gap-3"><GitBranch className="text-accent"/>Technology &amp; Strategy</CardTitle>
               </CardHeader>
               <CardContent className="text-muted-foreground">
-                <p>As Co-Founder & Lead Engineer, Ethan architected the company's core proprietary asset: the SPARC development engine. The business strategy was to use SPARC as an internal tool to rapidly build software products for clients.</p>
+                <p>As Co-Founder & Lead Engineer, Ethan architected the company&apos;s core proprietary asset: the SPARC development engine. The business strategy was to use SPARC as an internal tool to rapidly build software products for clients.</p>
               </CardContent>
             </Card>
           </div>
@@ -96,10 +97,12 @@ export default function MagnetLabVenturePage() {
 
         <div className="text-center pt-8">
           <Button asChild size="lg">
-            <Link href="/approach">Explore Our Approach</Link>
+            <Link href="/about">Explore Our Approach</Link>
           </Button>
         </div>
       </div>
     </div>
   );
 }
+
+export const metadata = pageMetadata('/ventures/magnetlab', 'MagnetLab', 'A past software venture and an early setting for the development of SPARC.');
