@@ -6,7 +6,7 @@ The public site for Axion Ventures, an independent venture studio based in Melbo
 
 Use Node 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run lint`, `npm run build`, and `npm run typecheck` before shipping. The build generates route types used by TypeScript.
 
-`npm run preview` builds and runs the OpenNext worker locally. Use the existing Cloudflare deployment workflow for the production domain.
+`npm run preview` builds and runs the OpenNext worker locally. Use the existing OpenNext deploy command for the production domain. Prerendered content uses the Cloudflare Static Assets cache, which OpenNext populates during preview and deploy.
 
 ## Content and routes
 
