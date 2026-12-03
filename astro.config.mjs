@@ -25,6 +25,13 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    environments: {
+      ssr: {
+        optimizeDeps: {
+          include: ['@astrojs/internal-helpers > picomatch'],
+        },
+      },
+    },
   },
   redirects: {
     '/approach': { destination: '/about', status: 301 },
