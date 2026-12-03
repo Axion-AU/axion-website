@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T15:46:04Z",
+  "title": "Design System: Axion Ventures",
+  "extensions": {
+    "colorMeta": {
+      "orange": {
+        "role": "primary",
+        "displayName": "International Orange",
+        "canonical": "#ff4518",
+        "tonalRamp": [
+          "oklch(22% 0.08 32)",
+          "oklch(34% 0.12 32)",
+          "oklch(46% 0.17 32)",
+          "oklch(58% 0.21 32)",
+          "oklch(65% 0.23 32)",
+          "oklch(75% 0.17 32)",
+          "oklch(86% 0.10 32)",
+          "oklch(94% 0.04 32)"
+        ]
+      },
+      "orange-ink": {
+        "role": "primary",
+        "displayName": "Deep Signal Orange",
+        "canonical": "#b82807",
+        "tonalRamp": [
+          "oklch(20% 0.07 32)",
+          "oklch(30% 0.11 32)",
+          "oklch(40% 0.15 32)",
+          "oklch(49% 0.18 32)",
+          "oklch(59% 0.18 32)",
+          "oklch(70% 0.14 32)",
+          "oklch(82% 0.09 32)",
+          "oklch(93% 0.04 32)"
+        ]
+      },
+      "orange-wash": {
+        "role": "primary",
+        "displayName": "Orange Signal Wash",
+        "canonical": "rgba(255, 69, 24, 0.1)",
+        "tonalRamp": [
+          "oklch(22% 0.05 32)",
+          "oklch(33% 0.06 32)",
+          "oklch(45% 0.07 32)",
+          "oklch(57% 0.08 32)",
+          "oklch(68% 0.07 32)",
+          "oklch(80% 0.05 32)",
+          "oklch(90% 0.03 32)",
+          "oklch(96% 0.02 32)"
+        ]
+      },
+      "cobalt": {
+        "role": "secondary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "#1a4bff",
+        "tonalRamp": [
+          "oklch(20% 0.10 264)",
+          "oklch(31% 0.16 264)",
+          "oklch(42% 0.22 264)",
+          "oklch(52% 0.25 264)",
+          "oklch(62% 0.21 264)",
+          "oklch(73% 0.15 264)",
+          "oklch(85% 0.08 264)",
+          "oklch(94% 0.03 264)"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "secondary",
+        "displayName": "Deep Blueprint Cobalt",
+        "canonical": "#0f32b8",
+        "tonalRamp": [
+          "oklch(18% 0.09 264)",
+          "oklch(28% 0.14 264)",
+          "oklch(38% 0.19 264)",
+          "oklch(48% 0.20 264)",
+          "oklch(59% 0.17 264)",
+          "oklch(71% 0.12 264)",
+          "oklch(83% 0.07 264)",
+          "oklch(93% 0.03 264)"
+        ]
+      },
+      "cobalt-glow": {
+        "role": "secondary",
+        "displayName": "Cyan Signal LED",
+        "canonical": "#38e8ff",
+        "tonalRamp": [
+          "oklch(22% 0.05 206)",
+          "oklch(34% 0.08 206)",
+          "oklch(48% 0.11 206)",
+          "oklch(62% 0.13 206)",
+          "oklch(75% 0.14 206)",
+          "oklch(85% 0.13 206)",
+          "oklch(91% 0.09 206)",
+          "oklch(96% 0.04 206)"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk Bone",
+        "canonical": "#f4f4f0",
+        "tonalRamp": [
+          "oklch(18% 0.006 105)",
+          "oklch(30% 0.006 105)",
+          "oklch(43% 0.006 105)",
+          "oklch(56% 0.006 105)",
+          "oklch(70% 0.006 105)",
+          "oklch(82% 0.006 105)",
+          "oklch(91% 0.006 105)",
+          "oklch(96% 0.006 105)"
+        ]
+      },
+      "chalk-raised": {
+        "role": "neutral",
+        "displayName": "Pure Signal White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(44% 0 0)",
+          "oklch(58% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(93% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "chalk-ash": {
+        "role": "neutral",
+        "displayName": "Chalk Ash",
+        "canonical": "#e8e8e2",
+        "tonalRamp": [
+          "oklch(18% 0.008 105)",
+          "oklch(30% 0.008 105)",
+          "oklch(42% 0.008 105)",
+          "oklch(55% 0.008 105)",
+          "oklch(68% 0.008 105)",
+          "oklch(80% 0.008 105)",
+          "oklch(90% 0.008 105)",
+          "oklch(93% 0.008 105)"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian Ink",
+        "canonical": "#111315",
+        "tonalRamp": [
+          "oklch(18% 0.005 245)",
+          "oklch(28% 0.005 245)",
+          "oklch(40% 0.005 245)",
+          "oklch(52% 0.005 245)",
+          "oklch(65% 0.005 245)",
+          "oklch(77% 0.005 245)",
+          "oklch(88% 0.005 245)",
+          "oklch(95% 0.003 245)"
+        ]
+      },
+      "ink-mid": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#2e333b",
+        "tonalRamp": [
+          "oklch(18% 0.014 255)",
+          "oklch(32% 0.014 255)",
+          "oklch(43% 0.014 255)",
+          "oklch(55% 0.014 255)",
+          "oklch(67% 0.012 255)",
+          "oklch(79% 0.010 255)",
+          "oklch(89% 0.007 255)",
+          "oklch(95% 0.004 255)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Muted Technical Ink",
+        "canonical": "#525862",
+        "tonalRamp": [
+          "oklch(18% 0.015 255)",
+          "oklch(30% 0.015 255)",
+          "oklch(45% 0.015 255)",
+          "oklch(57% 0.015 255)",
+          "oklch(69% 0.012 255)",
+          "oklch(80% 0.009 255)",
+          "oklch(89% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Graphite",
+        "canonical": "#676e7a",
+        "tonalRamp": [
+          "oklch(18% 0.016 255)",
+          "oklch(30% 0.016 255)",
+          "oklch(43% 0.016 255)",
+          "oklch(54% 0.016 255)",
+          "oklch(67% 0.013 255)",
+          "oklch(78% 0.010 255)",
+          "oklch(88% 0.007 255)",
+          "oklch(95% 0.004 255)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "rgba(17, 19, 21, 0.14)",
+        "tonalRamp": [
+          "oklch(20% 0.004 245)",
+          "oklch(32% 0.004 245)",
+          "oklch(45% 0.004 245)",
+          "oklch(58% 0.004 245)",
+          "oklch(70% 0.004 245)",
+          "oklch(81% 0.004 245)",
+          "oklch(89% 0.004 245)",
+          "oklch(95% 0.002 245)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline Rule",
+        "canonical": "rgba(17, 19, 21, 0.34)",
+        "tonalRamp": [
+          "oklch(19% 0.005 245)",
+          "oklch(31% 0.005 245)",
+          "oklch(44% 0.005 245)",
+          "oklch(57% 0.005 245)",
+          "oklch(69% 0.005 245)",
+          "oklch(80% 0.004 245)",
+          "oklch(89% 0.003 245)",
+          "oklch(95% 0.002 245)"
+        ]
+      },
+      "input-border": {
+        "role": "neutral",
+        "displayName": "Input Border",
+        "canonical": "rgba(17, 19, 21, 0.28)",
+        "tonalRamp": [
+          "oklch(19% 0.005 245)",
+          "oklch(31% 0.005 245)",
+          "oklch(44% 0.005 245)",
+          "oklch(57% 0.005 245)",
+          "oklch(69% 0.005 245)",
+          "oklch(80% 0.004 245)",
+          "oklch(89% 0.003 245)",
+          "oklch(95% 0.002 245)"
+        ]
+      },
+      "swiss-grid-line": {
+        "role": "neutral",
+        "displayName": "Swiss Grid Hairline",
+        "canonical": "rgba(17, 19, 21, 0.055)",
+        "tonalRamp": [
+          "oklch(22% 0.003 245)",
+          "oklch(35% 0.003 245)",
+          "oklch(48% 0.003 245)",
+          "oklch(60% 0.003 245)",
+          "oklch(72% 0.003 245)",
+          "oklch(83% 0.003 245)",
+          "oklch(91% 0.002 245)",
+          "oklch(96% 0.002 245)"
+        ]
+      },
+      "blueprint-grid-line": {
+        "role": "neutral",
+        "displayName": "Blueprint Grid Hairline",
+        "canonical": "rgba(255, 255, 255, 0.12)",
+        "tonalRamp": [
+          "oklch(20% 0.02 264)",
+          "oklch(32% 0.03 264)",
+          "oklch(45% 0.04 264)",
+          "oklch(58% 0.04 264)",
+          "oklch(70% 0.03 264)",
+          "oklch(81% 0.02 264)",
+          "oklch(90% 0.01 264)",
+          "oklch(97% 0.005 264)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Hero",
+        "purpose": "Homepage first-viewport h1 headline (.display-hero)."
+      },
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Inner PageHeader h1 headline (.display-xl)."
+      },
+      "headline": {
+        "displayName": "Display Large",
+        "purpose": "Major closing section statements (.display-lg)."
+      },
+      "title": {
+        "displayName": "Display Medium",
+        "purpose": "SectionHeader headings, case-study titles, venture card titles, and service rows (.display-md)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Introductory summary paragraphs in PageHeader and sections (.lede)."
+      },
+      "body": {
+        "displayName": "Body Copy",
+        "purpose": "Primary reading prose in Slate Ink with text-wrap: pretty (.body-copy / .article)."
+      },
+      "label": {
+        "displayName": "Label Mono",
+        "purpose": "Sentence-case tabular monospace technical labels, indices, status pills, and link-arrow actions (.label-mono)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "settle-in-duration",
+        "value": "520ms",
+        "purpose": "Entrance duration for .reveal sections (opacity 0.92 to 1, translateY 8px to 0)."
+      },
+      {
+        "name": "settle-in-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Deceleration curve for settle-in entrance animation."
+      },
+      {
+        "name": "settle-stagger-1",
+        "value": "50ms",
+        "purpose": "First stagger delay (.reveal-1) for hero sub-headline."
+      },
+      {
+        "name": "settle-stagger-2",
+        "value": "110ms",
+        "purpose": "Second stagger delay (.reveal-2) for hero interactive instruments."
+      },
+      {
+        "name": "settle-stagger-3",
+        "value": "170ms",
+        "purpose": "Third stagger delay (.reveal-3) for secondary reveal items."
+      },
+      {
+        "name": "control-transition",
+        "value": "150ms ease",
+        "purpose": "Color and border state feedback on buttons, nav links, and interactive cards."
+      },
+      {
+        "name": "arrow-nudge-ease",
+        "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "3px rightward arrow translation on .link-arrow hover."
+      },
+      {
+        "name": "switch-thumb-duration",
+        "value": "200ms",
+        "purpose": "20px toggle thumb translation inside HeroAssessmentBay tier switch."
+      },
+      {
+        "name": "reduced-motion-clamp",
+        "value": "0.01ms",
+        "purpose": "Clamps all animations, transitions, and smooth scrolling under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "30rem" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" },
+      { "name": "container-max", "value": "90rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Obsidian)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default primary CTA button on Chalk and Orange surfaces; shifts to Blueprint Cobalt on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>Book assessment</span><svg viewBox=\"0 0 16 16\" fill=\"none\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 10px 20px; border: none; border-radius: 4px; background: var(--color-obsidian, #111315); color: var(--color-chalk, #f4f4f0); font-family: var(--font-sans, 'Archivo Variable', system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-primary:hover { background: var(--color-cobalt, #1a4bff); color: var(--color-chalk-raised, #ffffff); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-cobalt, #1a4bff); outline-offset: 3px; } .ds-btn-primary:active { opacity: 0.92; } .ds-btn-primary .ds-arrow { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Signal Action Button (International Orange)",
+      "kind": "button",
+      "refersTo": "button-orange",
+      "description": "High-visibility fixed-fee CTA paired strictly with Obsidian ink.",
+      "html": "<a href=\"#assess\" class=\"ds-btn-orange\"><span>Book A$490 second opinion</span><svg viewBox=\"0 0 16 16\" fill=\"none\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-orange { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 10px 20px; border-radius: 4px; background: var(--color-orange, #ff4518); color: var(--color-obsidian, #111315); font-family: var(--font-sans, 'Archivo Variable', system-ui, sans-serif); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-orange:hover { background: var(--color-obsidian, #111315); color: var(--color-chalk-raised, #ffffff); } .ds-btn-orange:focus-visible { outline: 2px solid var(--color-cobalt, #1a4bff); outline-offset: 3px; } .ds-btn-orange:active { opacity: 0.92; } .ds-btn-orange .ds-arrow { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button framed by a crisp 1px obsidian border.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\"><span>Inspect case study</span><svg viewBox=\"0 0 16 16\" fill=\"none\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 10px 20px; border: 1px solid var(--color-obsidian, #111315); border-radius: 4px; background: var(--color-chalk-raised, #ffffff); color: var(--color-obsidian, #111315); font-family: var(--font-sans, 'Archivo Variable', system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-outline:hover { background: var(--color-obsidian, #111315); color: var(--color-chalk-raised, #ffffff); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-cobalt, #1a4bff); outline-offset: 3px; } .ds-btn-outline:active { opacity: 0.92; } .ds-btn-outline .ds-arrow { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Status Indicator",
+      "kind": "chip",
+      "refersTo": "status-active",
+      "description": "Honest status pill distinguishing live production builds (cobalt + cyan LED) from paused concepts (ash + dashed border).",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-status ds-status-active\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span>Production</span><span class=\"ds-status ds-status-hold\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span>On hold</span></div>",
+      "css": ".ds-status-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 2px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-status-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; } .ds-status-active { border: 1px solid var(--color-obsidian, #111315); background: var(--color-cobalt, #1a4bff); color: var(--color-chalk-raised, #ffffff); } .ds-status-active .ds-status-dot { background: var(--color-cobalt-glow, #38e8ff); } .ds-status-hold { border: 1px dashed var(--color-rule-strong, rgba(17, 19, 21, 0.34)); background: var(--color-chalk-ash, #e8e8e2); color: var(--color-ink-mid, #2e333b); } .ds-status-hold .ds-status-dot { background: var(--color-orange, #ff4518); }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "48px rectilinear form input shifting to Blueprint Cobalt on focus and Deep Signal Orange on validation error.",
+      "html": "<input type=\"email\" class=\"ds-input\" placeholder=\"you@organisation.com.au\" aria-label=\"Work email\" />",
+      "css": ".ds-input { display: flex; width: 100%; height: 48px; padding: 10px 14px; border: 1px solid var(--color-rule-strong, rgba(17, 19, 21, 0.34)); border-radius: 4px; background: var(--color-chalk-raised, #ffffff); color: var(--color-obsidian, #111315); caret-color: var(--color-orange, #ff4518); font-family: var(--font-sans, 'Archivo Variable', system-ui, sans-serif); font-size: 16px; transition: border-color 150ms ease; } .ds-input::placeholder { color: rgba(82, 88, 98, 0.7); } .ds-input:focus-visible { border-color: var(--color-cobalt, #1a4bff); outline: none; } .ds-input[aria-invalid='true'] { border-color: var(--color-orange-ink, #b82807); } .ds-input:disabled { cursor: not-allowed; opacity: 0.5; }"
+    },
+    {
+      "name": "Sticky Header Navigation",
+      "kind": "nav",
+      "refersTo": "header-nav",
+      "description": "Translucent chalk-bone top bar housing the geometric Axion mark, active orange-underlined navigation, fee shortcut, and obsidian CTA.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-brand\"><svg viewBox=\"0 0 36 36\" class=\"ds-logo\" role=\"img\" aria-label=\"Axion Ventures\" fill=\"none\"><rect x=\"1.5\" y=\"1.5\" width=\"33\" height=\"33\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M1.5 1.5H16V16H1.5V1.5Z\" fill=\"currentColor\"/><path d=\"M20 20H34.5V34.5H20V20Z\" fill=\"currentColor\"/><path d=\"M16 1.5L34.5 20\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M1.5 16L20 34.5\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"13\" y=\"13\" width=\"10\" height=\"10\" fill=\"#ff4518\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg><span class=\"ds-brand-text\"><strong>Axion</strong><span>Ventures</span></span></div><nav class=\"ds-nav-links\" aria-label=\"Primary\"><a href=\"#services\" class=\"ds-nav-link is-active\" aria-current=\"page\">Services</a><a href=\"#work\" class=\"ds-nav-link\">Work</a><a href=\"#ventures\" class=\"ds-nav-link\">Ventures</a></nav><a href=\"#contact\" class=\"ds-nav-cta\">Contact</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 20px; border-bottom: 1px solid var(--color-rule-strong, rgba(17, 19, 21, 0.34)); background: rgba(244, 244, 240, 0.95); backdrop-filter: blur(4px); color: var(--color-obsidian, #111315); } .ds-nav-brand { display: flex; align-items: center; gap: 12px; } .ds-logo { width: 32px; height: 32px; color: var(--color-obsidian, #111315); } .ds-brand-text { display: flex; flex-direction: column; line-height: 1; text-transform: uppercase; } .ds-brand-text strong { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; } .ds-brand-text span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--color-ink-soft, #525862); } .ds-nav-links { display: flex; align-items: center; gap: 28px; } .ds-nav-link { position: relative; padding: 8px 0; font-size: 14px; font-weight: 500; color: var(--color-ink-mid, #2e333b); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover { color: var(--color-cobalt, #1a4bff); } .ds-nav-link.is-active { color: var(--color-obsidian, #111315); } .ds-nav-link.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-orange, #ff4518); } .ds-nav-link:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid var(--color-cobalt, #1a4bff); outline-offset: 3px; } .ds-nav-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 4px; background: var(--color-obsidian, #111315); color: var(--color-chalk, #f4f4f0); font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-cta:hover { background: var(--color-cobalt, #1a4bff); color: var(--color-chalk-raised, #ffffff); }"
+    },
+    {
+      "name": "Venture / Principle Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat 1px obsidian-bordered white card containing an honest dashed availability disclosure box.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-card-num\">Venture 01</span><span class=\"ds-card-pill\">On hold</span></div><h3 class=\"ds-card-title\">Nexus Mutual</h3><p class=\"ds-card-copy\">Shared household savings workspace designed so members retain control of capital.</p><p class=\"ds-card-note\">Concept only — on hold pending capital and regulatory licensing.</p></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--color-obsidian, #111315); border-radius: 4px; background: var(--color-chalk-raised, #ffffff); color: var(--color-obsidian, #111315); } .ds-card-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--color-rule, rgba(17, 19, 21, 0.14)); } .ds-card-num { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; color: var(--color-orange-ink, #b82807); font-variant-numeric: tabular-nums; } .ds-card-pill { padding: 3px 8px; border: 1px dashed var(--color-rule-strong, rgba(17, 19, 21, 0.34)); border-radius: 2px; background: var(--color-chalk-ash, #e8e8e2); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-mid, #2e333b); } .ds-card-title { margin: 0; font-family: var(--font-display, 'Archivo Variable', system-ui, sans-serif); font-size: 26px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; } .ds-card-copy { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-ink-mid, #2e333b); } .ds-card-note { margin: 0; padding: 12px 14px; border: 1px dashed var(--color-rule-strong, rgba(17, 19, 21, 0.34)); border-radius: 4px; background: var(--color-chalk, #f4f4f0); font-size: 13px; line-height: 1.5; color: var(--color-ink-mid, #2e333b); }"
+    },
+    {
+      "name": "Orange Assessment Control Bay",
+      "kind": "custom",
+      "refersTo": "bay-orange",
+      "description": "Signature International Orange fixed-fee tier selector pairing pure white control plates and obsidian ink.",
+      "html": "<div class=\"ds-bay\"><div class=\"ds-bay-top\"><span class=\"ds-bay-label\">Fixed-fee technical discovery</span><span class=\"ds-bay-link\">Compare scope</span></div><div class=\"ds-bay-grid\"><button type=\"button\" class=\"ds-tier is-selected\" aria-pressed=\"true\"><span class=\"ds-tier-price\">A$490</span><span class=\"ds-tier-name\">Second Opinion</span><span class=\"ds-tier-meta\">3 working days</span></button><button type=\"button\" class=\"ds-tier\" aria-pressed=\"false\"><span class=\"ds-tier-price\">A$9,900</span><span class=\"ds-tier-name\">Platform Discovery</span><span class=\"ds-tier-meta\">2 weeks</span></button><a href=\"#contact\" class=\"ds-bay-cta\"><span>Book assessment</span><svg viewBox=\"0 0 16 16\" fill=\"none\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a></div></div>",
+      "css": ".ds-bay { border: 1px solid var(--color-obsidian, #111315); border-radius: 4px; background: var(--color-orange, #ff4518); padding: 18px; color: var(--color-obsidian, #111315); } .ds-bay-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; } .ds-bay-label { font-weight: 600; } .ds-bay-link { text-decoration: underline; text-underline-offset: 4px; } .ds-bay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .ds-tier { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border: 1px solid rgba(17, 19, 21, 0.45); border-radius: 4px; background: var(--color-chalk-raised, #ffffff); color: var(--color-obsidian, #111315); text-align: left; cursor: pointer; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-tier:hover { border-color: var(--color-obsidian, #111315); } .ds-tier.is-selected { border-color: var(--color-obsidian, #111315); box-shadow: 0 6px 18px rgba(17, 19, 21, 0.16), 0 0 0 1px var(--color-obsidian, #111315); } .ds-tier:focus-visible { outline: 2px solid var(--color-chalk-raised, #ffffff); outline-offset: 2px; } .ds-tier-price { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-tier-name { font-size: 13px; font-weight: 600; } .ds-tier-meta { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 10px; color: var(--color-ink-soft, #525862); font-variant-numeric: tabular-nums; } .ds-bay-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 16px; border-radius: 4px; background: var(--color-obsidian, #111315); color: var(--color-chalk-raised, #ffffff); font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease; } .ds-bay-cta:hover { background: var(--color-cobalt, #1a4bff); } .ds-bay-cta:focus-visible { outline: 2px solid var(--color-chalk-raised, #ffffff); outline-offset: 2px; } .ds-bay-cta .ds-arrow { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Blueprint Cobalt System Schematic",
+      "kind": "custom",
+      "refersTo": "schematic-cobalt",
+      "description": "40px blueprint-grid technical schematic routing live production builds (solid + cyan LED) and paused concepts (dashed + hollow ring).",
+      "html": "<div class=\"ds-schematic\"><div class=\"ds-schematic-head\"><span>Studio System Schematic</span><span class=\"ds-schematic-hint\"><span class=\"ds-led\" aria-hidden=\"true\"></span>Select node</span></div><div class=\"ds-node-list\"><button type=\"button\" class=\"ds-node ds-node-live is-selected\" aria-pressed=\"true\"><span>Fusion Engage — Production</span><span class=\"ds-led\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"ds-node ds-node-hold\" aria-pressed=\"false\"><span>Nexus Mutual — On hold</span><span class=\"ds-ring-hollow\" aria-hidden=\"true\"></span></button></div><div class=\"ds-readout\"><span class=\"ds-readout-stack\">Astro 7 · TypeScript · MongoDB</span><p class=\"ds-readout-copy\">Versioned proposals &amp; ratified policy workflow in production.</p></div></div>",
+      "css": ".ds-schematic { display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--color-obsidian, #111315); border-radius: 4px; background-color: var(--color-cobalt, #1a4bff); background-image: linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px); background-size: 40px 40px; color: var(--color-chalk-raised, #ffffff); } .ds-schematic-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.25); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; } .ds-schematic-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; } .ds-node-list { display: flex; flex-direction: column; gap: 10px; } .ds-node { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border-radius: 4px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-weight: 500; color: var(--color-chalk-raised, #ffffff); text-align: left; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; } .ds-node-live { border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(15, 50, 184, 0.4); } .ds-node-live.is-selected { border-color: #ffffff; background: rgba(15, 50, 184, 0.9); box-shadow: 0 6px 18px rgba(15, 50, 184, 0.35); } .ds-node-hold { border: 1px dashed rgba(255, 255, 255, 0.45); background: transparent; } .ds-node-hold:hover { border-color: rgba(255, 255, 255, 0.75); } .ds-node:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; } .ds-led { width: 10px; height: 10px; border-radius: 9999px; background: var(--color-cobalt-glow, #38e8ff); box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.22); flex-shrink: 0; } .ds-ring-hollow { width: 10px; height: 10px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.75); flex-shrink: 0; } .ds-readout { padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; background: rgba(15, 50, 184, 0.75); } .ds-readout-stack { display: block; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-cobalt-glow, #38e8ff); } .ds-readout-copy { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, 0.9); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Swiss Kinetic Spec & Signal Grid",
+    "overview": "Axion Ventures operates like an engineering specification sheet turned live control panel: warm drafting-paper chalk ground (`#f4f4f0`) over an exposed 12-column hairline grid, disciplined obsidian typography (`#111315`), and two purposeful signal instruments—an International Orange (`#ff4518`) fixed-scope pricing bay and a Blueprint Cobalt (`#1a4bff`) interactive system schematic. Rather than hiding pricing, technical state, or paused venture status behind soft gradients and marketing fluff, every surface makes architecture, scope, and accountability inspectable at a glance.\n\nThe system balances crisp Swiss editorial grid rigor with kinetic clarity. Surfaces sit flat against 1px structural rules and crisp 2px–4px corners, using motion only for gentle `settle-in` entrance (starting at `0.92` opacity so above-the-fold prose never vanishes) and crisp `150ms`–`200ms` state feedback on interactive toggles, arrows, and schematic traces. Browser-surface theming enforces light mode throughout (`color-scheme: light`, `<meta name=\"theme-color\" content=\"#f4f4f0\">`), paired with an obsidian custom scrollbar (`#111315` thumb on `#e8e8e2` track turning `#1a4bff` on hover), International Orange text selection (`#ff4518` background with `#111315` ink), and orange input carets.\n\nVisual rejections confirmed in the build include tracking cookies or deceptive UI patterns, decorative glassmorphism blurs over content cards, inflated SaaS gradients, uninlined icon fonts, and white text on International Orange fills.",
+    "keyCharacteristics": [
+      "Drafting-paper neutral ground (`#f4f4f0`) alternating with Chalk Ash (`#e8e8e2`), Signal White (`#ffffff`), and an Obsidian (`#111315`) footer anchor",
+      "Exposed 12-column hairline grid (`rgba(17, 19, 21, 0.055)`) on hero and page headers, paired with a 40px × 40px Blueprint Cobalt grid (`rgba(255, 255, 255, 0.12)`) on live technical schematics",
+      "Two calibrated signal accents: International Orange (`#ff4518`, paired exclusively with Obsidian ink `#111315`) and Blueprint Cobalt (`#1a4bff`, paired with Pure Signal White `#ffffff` and Cyan Signal LEDs `#38e8ff`)",
+      "Self-hosted `Archivo Variable` (weights 400–800) paired with tabular `JetBrains Mono` (weights 400–600) for technical indices, durations, and gate diagnostics",
+      "Progressive-enhancement static-first Astro architecture with hydrated React interactive islands (`HeroAssessmentBay`, `HeroBlueprintSchematic`, `EngageExplorer`, `SignalExplorer`, `AssessmentAdvisor`, `VentureModelToggle`, `ContactForm`)"
+    ],
+    "rules": [
+      {
+        "name": "The Obsidian-on-Orange Rule",
+        "body": "Never place white (`#ffffff`) or chalk (`#f4f4f0`) text over International Orange (`#ff4518`); always pair `#ff4518` fills with Obsidian Ink (`#111315`) to maintain WCAG AA >=4.5:1 contrast, and use Deep Signal Orange (`#b82807`) whenever orange accents appear as small text or numerals on light chalk/white grounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Focus-Ring Contrast Rule",
+        "body": "Global `:focus-visible` uses a `2px solid #1a4bff` outline with `3px` offset; when an interactive control sits on an International Orange (`#ff4518`) surface (such as the tier switch), override `:focus-visible` to `#ffffff` (`outline-offset: 2px`) so focus remains crisp against warm saturation.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Monospace Rule",
+        "body": "Every numeric index, fee (`A$490`, `A$9,900`), year, turnaround duration, table cell, and `JetBrains Mono` label enforces `font-variant-numeric: tabular-nums` so columns and interactive switches never jitter horizontally when toggled.",
+        "section": "typography"
+      },
+      {
+        "name": "The Exposed Structural Grid Rule",
+        "body": "Grid columns are not invisible scaffolds; hero and header sections render `.swiss-grid-bg` vertical hairlines (`rgba(17, 19, 21, 0.055)`), and technical schematics render `.blueprint-grid-bg` `40px × 40px` orthogonal lines (`rgba(255, 255, 255, 0.12)`), tying typography, buttons, and cards directly to visible engineering coordinates.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards, buttons, panels, and mobile drawers carry zero wide elevation shadows; depth is communicated by 1px to 2px obsidian borders and surface contrast.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed-Means-Paused Rule",
+        "body": "Paused or on-hold concepts (`Nexus Mutual`, `MunchRun`) and `hold` status badges must render with `1px dashed` borders and open ring indicators rather than solid borders or glowing LEDs, visually distinguishing unlaunched concepts from live production systems.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** pair International Orange (`#ff4518`) backgrounds strictly with Obsidian Ink (`#111315`) text and Deep Signal Orange (`#b82807`) for small orange labels or indices on Chalk Bone (`#f4f4f0`) and Pure Signal White (`#ffffff`).",
+      "**Do** use solid `1px` borders and glowing Cyan Signal LEDs (`#38e8ff`) for live production systems, and `1px dashed` borders with hollow rings for paused or on-hold concepts (`Nexus Mutual`, `MunchRun`).",
+      "**Do** keep `font-variant-numeric: tabular-nums` (`tabular`) active on all `JetBrains Mono` labels, indices, pricing numerals, turnaround times, and data tables.",
+      "**Do** enforce `min-h-11` (`44px`) minimum touch targets on buttons, navigation links, and schematic node triggers, and clamp all motion under `prefers-reduced-motion: reduce`.",
+      "**Do** inline all geometric SVG icons (`1.5px` square-cap strokes) and keep `settle-in` entrance animations starting at `opacity: 0.92` so first-viewport content is immediately readable."
+    ],
+    "donts": [
+      "**Don't** put white (`#ffffff`) or Chalk Bone (`#f4f4f0`) body/UI text on International Orange (`#ff4518`) surfaces.",
+      "**Don't** use drop shadows on resting cards or containers; reserve shadows exclusively for active selection states in `HeroAssessmentBay` / `HeroBlueprintSchematic`, LED halos, and the mobile nav drawer.",
+      "**Don't** introduce circular pills (`rounded-full`) on buttons, cards, or status tags; reserve `9999px` strictly for the `HeroAssessmentBay` switch track/thumb and status indicator dots.",
+      "**Don't** import external icon-font packages (such as Lucide runtime glyphs) or uninlined icon sheets when extending components.",
+      "**Don't** start hero or section reveal animations from `opacity: 0` or add dark-mode overrides (`color-scheme` is intentionally locked to `light`)."
+    ]
+  }
+}

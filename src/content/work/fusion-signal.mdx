@@ -1,0 +1,112 @@
+---
+title: Fusion Signal
+client: Fusion
+year: '2026'
+status: Deployed / internal
+role: Systems architecture, engineering, operations
+summary: An editorial intelligence system that watches sources, drafts and verifies content, and publishes only through recorded approval. Built for Fusion Party Australia.
+stack:
+  - Cloudflare Workers
+  - Hono
+  - D1
+  - KV
+  - Queues
+  - Browser Rendering
+order: 2
+diagram: signal
+disclosure: Fusion is a related party. This case study describes the engineering, not an independent commercial reference.
+seoTitle: Fusion Signal | editorial intelligence and publishing infrastructure
+seoDescription: How Axion built Fusion Signal, a Cloudflare-based system for source ingestion, AI-assisted drafting, independent verification and controlled publishing.
+---
+
+A language model can write a social post. Everything around it takes more engineering: deciding what is worth writing, proving where a claim came from, stopping bad output before publication, and tracking what actually went out.
+
+Fusion Signal is the internal content operating system for Fusion Party Australia. It watches a catalogue of sources, classifies what is relevant, drafts content, sends it through review and publishing, and records engagement outcomes. It runs as internal publishing infrastructure behind public accounts.
+
+## The constraint
+
+A political party publishes constantly, with a small volunteer team, across several accounts and
+platforms. Most social tools are built to maximise engagement. They offer a composer, a queue and a
+chart. They do not offer provenance, an approval record, or a way to stop a plausible-sounding
+sentence from being published as fact.
+
+Signal was built around that gap. Every generated item stays a draft until an approval is recorded. Every published item has an outcome, and every source carries an age, jurisdiction and durability judgement. Most of the engineering sits in those approval gates.
+
+## One Worker, several clocks
+
+The system runs as a single Cloudflare Worker. It owns the HTTP API, the cron dispatch and the queue
+consumer. Hono provides the API surface, Cloudflare Access authenticates operators, D1 is the
+delivery ledger and KV holds cursors and counters. There are 43 migrations, 36 application tables,
+102 route declarations and four cron schedules.
+
+At the last count, the source tree was about 27,000 lines of JavaScript across 124 files, with a test
+suite of 147 files and roughly 23,000 lines. That is a lot of test code for a content tool, which is
+the point: most of the risk lives in edge cases that are boring until they publish something wrong.
+
+## Fairness on a subrequest budget
+
+Polling every configured feed in one invocation would exhaust the platform's subrequest allowance.
+The watcher takes a bounded chunk, walks the catalogue with a stride that is coprime to its length,
+and rotates by clock slot. Every feed is visited once per cycle, and each tick samples across the
+catalogue rather than living at the top of it.
+
+Discovery is deliberately separate from generation. The poller fetches and enqueues; each story is
+processed in its own invocation, checkpointing its stage and requeuing stale work. A slow model call
+cannot hold an entire polling run open.
+
+That architecture came from watching the system fail. In one recorded month, the pipeline produced roughly 7,000 ground rows against about 430 that were posted. One source accounted for 29.5 per cent of intake, and the top three accounted for 55.5 per cent. Changing the prompt would not fix intake skew, so we added a per-feed daily share, shrank the generation buffer, and moved global intake counts to telemetry.
+
+## Durability without transactions
+
+Feed polling has a subtle failure mode. Conditional requests return 304, so a feed validator saved
+too early can hide the items that were never processed. Signal saves validators only after every
+fetched item has been consumed. If admission stops mid-feed, the validator is withheld, because a
+future 304 would make the unseen tail invisible forever.
+
+Deduplication combines seen identifiers with title similarity inside a deliberately short window, so
+a later development is not suppressed as a duplicate of the story it updates. Source age is triaged:
+recent items follow the ordinary path, very old items are passed over, and the band in between is
+classified for durability using defined rules.
+
+## The machine does not trust its own model
+
+Automatic approval is the part most people would build first and regret. Signal's design assumes the
+generator is an unreliable witness.
+
+A low-risk item can be auto-approved only when three independent signals agree: the generator's own
+risk report, a deterministic keyword backstop, and an independent verifier that is never shown the
+generator's verdict. The verifier sees the source, the retrieved policy evidence and the finished
+copy, and is asked to find reasons to escalate. Disagreement, malformed output or a verifier outage
+sends the item to a human. Auto-approval is off by default.
+
+Before any approval, a deterministic integrity gate inspects the persisted copy for assistant
+preambles, prompt leakage, placeholders, truncation, unbalanced delimiters, duplicated thread parts
+and platform limits. It does not call a model, rewrite the text or override the result. A failure
+returns the Take to review with diagnostics. The gate constrains the system; it does not prove the
+copy is true. That distinction is written down.
+
+## Publishing is reconciliation
+
+A scheduler selects approved rows, claims one account-and-network lane with a conditional update,
+reloads the row and rechecks live constraints before calling a platform adapter. Mastodon receives a
+stable idempotency key. Bluesky uses a stable key derived from the delivery. Facebook is the awkward
+case: a timeout leaves the remote outcome unknown, so the row is quarantined for an operator rather
+than retried blindly.
+
+D1 and external platforms cannot commit in one transaction. A crash can strand a scheduled row, and a Bluesky thread can partially publish. The documentation describes this as retry protection, avoiding false claims of exactly-once delivery, with reconciliation handling the recovery.
+
+## Cost and learning are part of the design
+
+Generation is bounded by inventory targets, per-feed daily shares and a cap on policy grinds per
+half-hour tick. Spend is recorded per call and per Take. There is a ledger and indirect budgets, not
+a dollar cap, which we document as an open gap.
+
+The learning loop tracks outcomes at one, six, twenty-four and seventy-two hours, rewards slots and
+content classes, and turns findings into proposals that a human must approve. Exploration is
+preserved with dropout and sampling, so the system does not collapse onto its current best guess.
+
+## What we are not claiming
+
+The repository documents source behaviour, leaving Cloudflare build settings, schema state and quotas outside version control. Auto-approval is off by default; automated mention polling has been retired; some dashboard metrics are aggregate and partial. The integrity and grounding gates run mechanical checks and leave factual accuracy to human reviewers.
+
+Signal shows what editorial AI needs in production: fair ingestion, durable state, independent verification, approval invariants, platform reconciliation, cost control and an audit trail. The model generates drafts, while the surrounding gates enforce trust.
