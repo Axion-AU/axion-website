@@ -1,0 +1,119 @@
+---
+title: Fusion Engage
+client: Fusion
+year: '2026'
+status: In production
+role: Architecture, engineering, deployment
+summary: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy. The wording, the vote and the published policy are kept as separate records.
+stack:
+  - Astro 7
+  - TypeScript
+  - MongoDB
+  - Better Auth
+  - Docker
+  - Coolify
+order: 1
+diagram: engage
+disclosure: Fusion is a related party. This case study describes the work, not an independent commercial reference.
+seoTitle: Fusion Engage | participation and policy platform
+seoDescription: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy.
+---
+
+Fusion Party Australia needed one system for participation. The public needed to read proposals and
+published policy, members needed to discuss and amend proposals and vote, and party officers needed
+to run ballots and publish the results. The system also had to be able to show, after the fact,
+exactly what was voted on.
+
+## What Engage does
+
+Engage is a public website with a member account area. Visitors can read proposals, published policy
+and branch information. Verified members can comment, take a position on a proposal, submit an
+amendment and vote when a ballot opens. Officers use an administrative workspace to manage the
+process and record the result.
+
+A vote is one part of a longer workflow. The system separates four things: discussion, a formal
+ballot, the decision recorded after the ballot, and the policy that is eventually published. Each is
+a different record with different permissions.
+
+## How a proposal becomes policy
+
+1. A verified member creates a proposal. Its wording is versioned from the start.
+2. Other members discuss it and can submit structured amendments.
+3. An accepted amendment produces a new version of the proposal.
+4. An officer opens a ballot. The ballot is tied to one exact version.
+5. Eligible members vote: approve, abstain or reject.
+6. The result is certified. Ratification and publication are separate steps.
+
+## Keeping the wording fixed
+
+Running a vote is straightforward. Proving later that the vote applied to the wording people saw is
+harder. Every version of a proposal is hashed, and each version records the version it came from. A
+hash is a short fingerprint of the content; if the content changes, the fingerprint changes. A
+ballot is bound to one hash. If the wording changes before anyone votes, the binding is cleared and
+remade. Once a vote exists, the system refuses substantive edits.
+
+Retries are idempotent: a repeated request cannot create a second binding. Votes recorded against
+other wording are not reassigned to the new version. Those rules are enforced in server-side code
+and covered by tests.
+
+## Amendments and conflicts
+
+Amendments are versioned objects with their own lifecycle. When one is submitted, the server records
+the base version, reconstructs the changes field by field and compares the base with the latest
+wording. If a field has moved, the amendment is marked as a conflict. If the base has been
+superseded, it is marked as stale.
+
+Block-level suggestions quote the exact paragraph and the paragraphs either side, so a rebase can
+place text between its anchors or refuse instead of guessing. Two amendments that touch the same block
+still need an officer to resolve precedence, because governance decisions belong to an officer and
+should stay explicit.
+
+## Who can vote
+
+Engage has several kinds of authority: public contributor, member, branch member, branch officer and
+national officer. One eligibility function drives proposal lists, digest emails, vote casting and
+notification audiences, so the rules do not drift between screens.
+
+National ballots are open to any verified member. Branch ballots require a recognised branch and
+active membership. Because following a branch differs from membership, a follower sees why they
+are ineligible before any vote screen opens.
+
+Eligibility is checked when a vote is cast. There is no snapshot of the electorate taken when a
+ballot opens, so the system cannot reconstruct a historical roll. For a party of this size that
+trade-off is acceptable, but it is a real limitation.
+
+## Notifications and permissions
+
+Governance changes commit first; notifications are written to an outbox afterwards. Each row has a
+deduplication key, a claim lease, bounded retries and a retention period. Eligibility is recalculated
+when the outbox is processed, so a suspended member is not emailed. A failed email cannot roll back a
+decision.
+
+Permissions are partly centralised. Ballot commands use a route-policy table that maps each command
+to a required permission, and a test fails if a governed route is not declared. Older administrative
+routes still use broader role checks. The repository's known-gaps register records the difference.
+
+## The technology
+
+Engage is a server-rendered Astro application with React islands, running as a Node server in Docker
+on Coolify. MongoDB is accessed directly through the Node driver. Better Auth provides email
+magic links, optional Google sign-in and passkeys. The interface follows Horizon, Fusion's shared
+design system.
+
+The repository contains about 425 source files and 126,000 lines of TypeScript and Astro, 54
+documented collections, 74 API route files and 109 handlers. The test suite has 108 files, and CI
+runs type checks, documentation link checks, a build, a MongoDB 8 replica set and five Playwright
+journeys. The public API serves published policy with ETags and an OpenAPI description.
+
+Those numbers indicate the size of the governance surface the system has to cover.
+
+## What is not finished
+
+The repository publishes a capability matrix and a known-gaps register. At the time of writing, the
+policy registry is empty on a fresh install; the 78 seeded records are proposals, not adopted policy.
+Role-based access control is partly enforced. The notification outbox is not yet driven by a
+production scheduler. There is no eligibility snapshot at ballot open. Vote secrecy depends on
+configuration. Accessibility is a written requirement, not an audited result.
+
+Engage handles governance, proposals and ballots, and relies on external systems for identity and
+membership records. It is in production at [engage.fusionparty.org.au](https://engage.fusionparty.org.au).

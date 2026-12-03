@@ -13,12 +13,11 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
-# production
+# astro / build outputs
+/.astro/
 /build
+/dist/
+/.wrangler/
 
 # misc
 .DS_Store
@@ -30,18 +29,14 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
-next-env.d.ts
-
-.genkit/*
 .env*
 
-# firebase
-firebase-debug.log
-firestore-debug.log
-
-.open-next
+# impeccable scratch & review captures (keep config.json, design.json, surfaces/)
+.impeccable/build/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/decision-*.json
+.impeccable/config.local.json

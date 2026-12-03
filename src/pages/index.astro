@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import Status from '@/components/Status.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import HeroAssessmentBay from '@/components/interactive/HeroAssessmentBay';
+import HeroBlueprintSchematic from '@/components/interactive/HeroBlueprintSchematic';
+import { services } from '@/data/services';
+import { ventures } from '@/data/ventures';
+import { policies } from '@/data/policies';
+import { principles, site } from '@/data/site';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featuredPolicies = policies.filter((item) =>
+  ['commercial', 'privacy', 'ai', 'venture-development'].includes(item.slug),
+);
+---
+
+<BaseLayout title={site.legalName} description={site.description}>
+  {/* First Viewport: Swiss Kinetic Spec and Signal Grid */}
+  <section class="swiss-grid-bg border-b border-obsidian bg-chalk">
+    <div class="container-page pb-10 pt-8 md:pb-14 md:pt-12">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+        <div class="flex flex-col justify-between gap-7 lg:col-span-7">
+          <div>
+            <h1 class="display-hero text-obsidian reveal">
+              Better businesses.<br />Better outcomes.
+            </h1>
+            <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-mid reveal reveal-1">
+              Axion Ventures is a Melbourne venture studio and software engineering practice. We run
+              fixed-fee technical assessments, build production software for organisations, and
+              develop shared-prosperity ventures.
+            </p>
+          </div>
+
+          <div class="reveal reveal-2">
+            <HeroAssessmentBay client:load />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal reveal-2">
+          <HeroBlueprintSchematic client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 01 / Client Work */}
+  <section class="container-page py-16 md:py-24" aria-labelledby="engineering-proof">
+    <SectionHeader number="01" label="Client systems" title="Production engineering proof.">
+      <a href="/work" class="link-arrow">
+        <span>View all work</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+    </SectionHeader>
+    <h2 id="engineering-proof" class="sr-only">Production engineering proof</h2>
+
+    <p class="mt-6 max-w-[60ch] border-b border-rule pb-6 text-[15px] leading-relaxed text-ink-mid">
+      These systems were built for Fusion Party Australia, a related party. Each case study states
+      what is deployed, how it works and what remains incomplete.
+    </p>
+
+    <div class="divide-y divide-rule border-b border-obsidian">
+      {
+        work.map((entry, idx) => (
+          <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-start md:gap-8">
+            <div class="md:col-span-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                  0{idx + 1}
+                </span>
+                <Status status={entry.data.status} tone="active" />
+              </div>
+              <p class="mt-4 font-mono text-[11px] text-ink-soft">
+                {entry.data.client} · {entry.data.role}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {entry.data.stack.slice(0, 4).map((tech) => (
+                  <span class="rounded-[2px] border border-rule bg-chalk-raised px-2 py-0.5 font-mono text-[11px] text-ink-mid">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="md:col-span-6">
+              <h3 class="display-md text-obsidian">
+                <a
+                  href={`/work/${entry.id}`}
+                  class="transition-colors group-hover:text-cobalt"
+                >
+                  {entry.data.title}
+                </a>
+              </h3>
+              <p class="body-copy mt-3 max-w-[58ch]">{entry.data.summary}</p>
+            </div>
+
+            <div class="flex md:col-span-3 md:justify-end">
+              <a
+                href={`/work/${entry.id}`}
+                class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk-raised px-4 font-mono text-[11px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+              >
+                <span>See how it was built</span>
+                <IconArrow />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* 02 / Ventures in Development */}
+  <section class="border-y border-obsidian bg-chalk-ash" aria-labelledby="ventures-section">
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader number="02" label="Studio concepts" title="Ventures in development.">
+        <a href="/ventures" class="link-arrow">
+          <span>Explore all ventures</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </SectionHeader>
+      <h2 id="ventures-section" class="sr-only">Ventures in development</h2>
+
+      <p class="mt-6 max-w-[60ch] text-[15px] leading-relaxed text-ink-mid">
+        In household finance and local delivery, we test whether a business can earn sustainable
+        margins when customers, workers and communities do better. Current status is stated plainly.
+      </p>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          ventures.map((venture) => (
+            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7 md:p-8">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
+                  <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                    Venture {venture.number}
+                  </span>
+                  <Status status={venture.status} tone={venture.statusTone} />
+                </div>
+                <h3 class="display-md mt-5 text-obsidian">{venture.name}</h3>
+                <p class="mt-2 max-w-[48ch] text-base font-medium text-ink-mid">
+                  {venture.tagline}
+                </p>
+                <p class="body-copy mt-4 max-w-[54ch]">{venture.description}</p>
+                <p class="mt-5 max-w-[54ch] border-t border-dashed border-rule-strong pt-4 text-sm leading-relaxed text-ink-mid">
+                  {venture.availability}
+                </p>
+              </div>
+              <div class="mt-6 border-t border-rule pt-5">
+                <a href={`/ventures/${venture.slug}`} class="link-arrow">
+                  <span>About {venture.name}</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 03 / Client Services */}
+  <section class="container-page py-16 md:py-24" aria-labelledby="services-section">
+    <SectionHeader number="03" label="Client work" title="How we work with clients.">
+      <a href="/services" class="link-arrow">
+        <span>See full services</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+    </SectionHeader>
+    <h2 id="services-section" class="sr-only">How we work with clients</h2>
+
+    <div class="mt-8 border-t border-rule">
+      {
+        services.map((service) => (
+          <a
+            href={`/services#${service.slug}`}
+            class="group grid gap-4 border-b border-rule py-7 transition-colors hover:bg-chalk-raised md:grid-cols-12 md:items-baseline md:px-4"
+          >
+            <span class="font-mono text-[11px] font-semibold text-orange-ink tabular md:col-span-1">
+              {service.number}
+            </span>
+            <h3 class="display-md text-obsidian transition-colors group-hover:text-cobalt md:col-span-4">
+              {service.title}
+            </h3>
+            <p class="max-w-[54ch] text-[15px] leading-relaxed text-ink-mid md:col-span-6">
+              {service.summary}
+            </p>
+            <span class="hidden justify-end text-obsidian transition-transform group-hover:translate-x-1 md:col-span-1 md:flex">
+              <IconArrow />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* 04 / Principles and Public Commitments */}
+  <section class="border-y border-obsidian bg-chalk-raised" aria-labelledby="policies-section">
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader number="04" label="Governance" title="Principles and public commitments.">
+        <a href="/about" class="link-arrow">
+          <span>Read our purpose and team</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </SectionHeader>
+      <h2 id="policies-section" class="sr-only">Principles and public commitments</h2>
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-12">
+        <div class="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+          {
+            principles.map((p) => (
+              <div class="border-t border-rule pt-4">
+                <h3 class="flex items-baseline gap-2.5 text-xl font-bold tracking-[-0.02em] text-obsidian">
+                  <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                    {p.number}
+                  </span>
+                  <span>{p.title}</span>
+                </h3>
+                <p class="mt-2.5 max-w-[44ch] text-sm leading-relaxed text-ink-mid">{p.body}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="border-t border-obsidian pt-4 lg:col-span-5">
+          <div class="flex items-center justify-between border-b border-rule pb-3">
+            <p class="font-mono text-[12px] font-semibold text-obsidian">
+              Core operating policies
+            </p>
+            <span class="font-mono text-[11px] text-ink-soft tabular">9 published</span>
+          </div>
+          <ul class="divide-y divide-rule">
+            {
+              featuredPolicies.map((policy) => (
+                <li>
+                  <a
+                    href={`/policies/${policy.slug}`}
+                    class="group flex items-center justify-between gap-4 py-3 text-sm font-medium text-obsidian transition-colors hover:text-cobalt"
+                  >
+                    <span>
+                      <span class="mr-2 font-mono text-[11px] text-ink-soft tabular">
+                        {policy.number}
+                      </span>
+                      {policy.title}
+                    </span>
+                    <IconArrow class="h-3 w-3 text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:text-cobalt" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a href="/policies" class="link-arrow mt-4">
+            <span>Read all 9 public policies</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 05 / Contact Close */}
+  <section class="swiss-grid-bg container-page py-16 md:py-24">
+    <div class="grid gap-8 border border-obsidian bg-chalk-raised p-8 md:grid-cols-12 md:items-end md:p-12">
+      <div class="md:col-span-7">
+        <h2 class="display-lg text-obsidian">
+          Ready to make a software decision or scope a build?
+        </h2>
+      </div>
+      <div class="md:col-span-5">
+        <p class="body-copy max-w-[46ch]">
+          Start with a fixed-fee A$490 second opinion, a A$9,900 platform discovery, or write to us
+          about what needs building.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <a
+            href="/assess"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+          >
+            <span>Compare assessments</span>
+            <IconArrow />
+          </a>
+          <a href="/contact" class="link-arrow">
+            <span>Or send a message</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

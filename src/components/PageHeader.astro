@@ -1,0 +1,29 @@
+---
+interface Props {
+  eyebrow: string;
+}
+
+const { eyebrow } = Astro.props;
+---
+
+<header class="swiss-grid-bg border-b border-obsidian bg-chalk">
+  <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
+    <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
+      <div class="md:col-span-7">
+        <h1 class="display-xl text-obsidian">
+          <slot name="title" />
+        </h1>
+      </div>
+      <div class="md:col-span-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3">
+          <span class="label-mono text-orange-ink">{eyebrow}</span>
+          <slot name="meta" />
+        </div>
+        <div class="lede">
+          <slot name="intro" />
+        </div>
+      </div>
+    </div>
+    <slot />
+  </div>
+</header>
