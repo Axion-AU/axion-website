@@ -26,7 +26,7 @@ function json(body: unknown, status = 200): Response {
 
 function html(message: string, status: number): Response {
   return new Response(
-    `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiry | Axion Ventures</title></head><body style="font-family:system-ui,sans-serif;background:#f4f4f0;color:#111315;max-width:38rem;margin:12vh auto;padding:0 1.5rem;line-height:1.6"><p style="font-family:monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b82807">Axion Ventures</p><h1 style="font-weight:700;letter-spacing:-0.02em">The message was not sent.</h1><p>${message}</p><p><a href="/contact" style="color:#1a4bff">Return to the contact page</a></p></body></html>`,
+    `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiry | Axion Ventures</title></head><body style="font-family:system-ui,sans-serif;background:#f8f6f3;color:#1c1917;max-width:38rem;margin:12vh auto;padding:0 1.5rem;line-height:1.6"><p style="font-family:monospace;font-size:12px;color:#2563eb">Axion Ventures</p><h1 style="font-weight:400;font-family:Georgia,serif">The message was not sent.</h1><p>${message}</p><p><a href="/contact" style="color:#2563eb">Return to the contact page</a></p></body></html>`,
     {
       status,
       headers: { 'Content-Type': 'text/html; charset=utf-8' },

@@ -1,53 +1,49 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import SectionHeader from '@/components/SectionHeader.astro';
-import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { ventures, pastVentures } from '@/data/ventures';
 ---
 
 <BaseLayout
   title="Ventures"
-  description="Explore Nexus Mutual, MunchRun and other work from the Axion Ventures studio."
+  description="Problems Axion Ventures is building towards across household finance, local delivery and civic software, with plain current status."
 >
   <PageHeader eyebrow="Ventures">
-    <span slot="meta" class="label-mono text-ink-soft">Shared prosperity concepts</span>
-    <span slot="title">Better alternatives for everyday life.</span>
+    <span slot="meta">· Independent studio concepts</span>
+    <span slot="title">Problems we are building towards.</span>
     <p slot="intro">
-      We look for problems worth solving and test whether a business can earn sustainable returns by
-      improving outcomes for the people it serves, while stating plainly when a concept is on hold.
+      Axion builds software products where existing options leave customers or workers worse off.
+      Current status is stated plainly so you know what exists today.
     </p>
   </PageHeader>
 
-  <section class="border-b border-obsidian bg-chalk-ash" aria-label="Venture concepts">
-    <div class="container-page py-16 md:py-24">
-      <SectionHeader number="01" label="Active hypotheses" title="Venture concepts.">
+  <section class="border-b border-rule bg-paper" aria-label="Venture concepts">
+    <div class="container-page py-14 md:py-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-5">
+        <h2 class="display-lg text-ink">Active concepts</h2>
         <a href="/policies/venture-development" class="link-arrow">
           <span>How we decide what to build</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
-      </SectionHeader>
+      </div>
 
       <div class="mt-10 grid gap-8 md:grid-cols-2">
         {
           ventures.map((venture) => (
-            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-8">
+            <article class="flex flex-col justify-between border border-rule-strong bg-surface p-7 md:p-8">
               <div>
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
-                  <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
-                    Venture {venture.number}
-                  </span>
-                  <Status status={venture.status} tone={venture.statusTone} />
+                <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
+                  <h3 class="display-md text-ink">{venture.name}</h3>
+                  <span class="font-mono text-[12px] text-ink-soft">{venture.status}</span>
                 </div>
-                <h3 class="display-md mt-6 text-obsidian">{venture.name}</h3>
-                <p class="mt-2 text-base font-medium text-ink-mid">{venture.tagline}</p>
-                <p class="body-copy mt-4 max-w-[54ch]">{venture.description}</p>
-                <p class="mt-5 max-w-[54ch] border-t border-dashed border-rule-strong pt-4 text-sm leading-relaxed text-ink-mid">
+                <p class="mt-4 text-base font-medium text-ink">{venture.tagline}</p>
+                <p class="body-copy mt-3 max-w-[48ch]">{venture.problem}</p>
+                <p class="mt-5 max-w-[48ch] border-t border-dashed border-rule-strong pt-4 text-sm leading-relaxed text-ink-mid">
                   {venture.availability}
                 </p>
               </div>
-              <div class="mt-8 border-t border-rule pt-5">
+              <div class="mt-6 border-t border-rule pt-5">
                 <a href={`/ventures/${venture.slug}`} class="link-arrow">
                   <span>About {venture.name}</span>
                   <IconArrow class="arrow h-3.5 w-3.5" />
@@ -60,51 +56,49 @@ import { ventures, pastVentures } from '@/data/ventures';
     </div>
   </section>
 
-  <section class="container-page py-16 md:py-24">
-    <div class="grid gap-10 md:grid-cols-12 md:gap-12">
-      <div class="md:col-span-5">
-        <SectionHeader number="02" label="Record" title="Other studio work.">
-          <a href="/work/archive" class="link-arrow">
-            <span>Work archive</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </SectionHeader>
-        <p class="body-copy mt-5 max-w-[44ch]">
-          Live civic tools, internal workflow systems and past ventures kept on record for the
-          engineering and operational lessons they produced.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-6">
-          <a href="/about" class="link-arrow">
-            <span>Studio philosophy</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/work" class="link-arrow">
-            <span>Client engineering work</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
+  <section class="bg-inset" aria-label="Other studio work">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <h2 class="display-md text-ink">Other studio work</h2>
+          <p class="body-copy mt-4 max-w-[40ch]">
+            Live civic tooling, internal engineering tools and past projects kept on record for
+            what they do and what we learnt.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-6">
+            <a href="/about" class="link-arrow">
+              <span>Why Axion builds ventures</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+            <a href="/work" class="link-arrow">
+              <span>Client engineering work</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="md:col-span-6 md:col-start-7">
-        <ul class="border-t border-obsidian">
-          {
-            pastVentures.map((item) => (
-              <li class="border-b border-rule py-5">
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <a
-                    href={`/ventures/${item.routeSlug}`}
-                    class="text-2xl font-bold tracking-[-0.02em] text-obsidian transition-colors hover:text-cobalt"
-                  >
-                    {item.name}
-                  </a>
-                  <span class="font-mono text-[11px] font-medium text-ink-soft">
-                    {item.status}
-                  </span>
-                </div>
-                <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">{item.summary}</p>
-              </li>
-            ))
-          }
-        </ul>
+
+        <div class="md:col-span-7">
+          <ul class="border-t border-rule">
+            {
+              pastVentures.map((item) => (
+                <li class="border-b border-rule py-5">
+                  <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <a
+                      href={`/ventures/${item.routeSlug}`}
+                      class="font-display text-2xl text-ink transition-colors hover:text-accent"
+                    >
+                      {item.name}
+                    </a>
+                    <span class="font-mono text-[12px] text-ink-soft">{item.status}</span>
+                  </div>
+                  <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">
+                    {item.summary}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>

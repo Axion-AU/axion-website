@@ -16,49 +16,46 @@ const { item } = Astro.props;
 
 <BaseLayout title={item.name} description={item.seoDescription}>
   <PageHeader eyebrow={item.label}>
-    <a slot="meta" href="/ventures" class="link-arrow">
-      <span>All ventures</span>
-      <IconArrow class="arrow h-3.5 w-3.5" />
-    </a>
+    <span slot="meta">· {item.year}</span>
     <span slot="title">{item.name}</span>
     <p slot="intro">{item.summary}</p>
   </PageHeader>
 
   <section class="container-page py-14 md:py-20">
     <div class="grid gap-12 md:grid-cols-12">
-      <aside class="md:col-span-3">
-        <dl class="border-t border-obsidian">
+      <aside class="md:col-span-4">
+        <dl class="border-t border-rule">
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Year</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian tabular">{item.year}</dd>
+            <dd class="mt-1.5 text-sm font-medium text-ink tabular">{item.year}</dd>
           </div>
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Status</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">{item.status}</dd>
+            <dd class="mt-1.5 text-sm font-medium text-ink">{item.status}</dd>
           </div>
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Evidence</dt>
-            <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
-              {item.evidence.map((tech) => <span class="block">{tech}</span>)}
+            <dd class="mt-1.5 font-mono text-[12px] leading-relaxed text-ink-soft">
+              {item.evidence.join(' · ')}
             </dd>
           </div>
         </dl>
       </aside>
 
-      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
+      <div class="article max-w-[60ch] md:col-span-8">
         {
           item.sections.map((section, idx) => (
             <div>
               <h2 class={idx === 0 ? '!mt-0' : ''}>{section.heading}</h2>
               {section.body.map((paragraph) => <p>{paragraph}</p>)}
               {section.links && (
-                <div class="mt-4 flex flex-wrap gap-4">
+                <div class="mt-4 flex flex-wrap gap-5">
                   {section.links.map((link) => (
                     <a
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
-                      class="link-arrow"
+                      class="link-arrow !no-underline"
                     >
                       <span>{link.label}</span>
                       <IconArrow
@@ -72,10 +69,10 @@ const { item } = Astro.props;
             </div>
           ))
         }
-        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+        <div class="mt-10 flex flex-wrap items-center gap-6 border-t border-rule pt-8">
           <a
             href="/contact"
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+            class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white no-underline transition-colors hover:bg-accent-hover"
           >
             <span>Get in touch</span>
             <IconArrow />
@@ -86,10 +83,6 @@ const { item } = Astro.props;
           </a>
           <a href="/work" class="link-arrow !no-underline">
             <span>Client work</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/about" class="link-arrow !no-underline">
-            <span>About Axion</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

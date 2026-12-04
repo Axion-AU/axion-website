@@ -1,57 +1,35 @@
 ---
-import Logo from '@/components/Logo.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site, navigation } from '@/data/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-obsidian bg-obsidian text-chalk">
-  <div class="container-page">
-    <div class="grid gap-12 py-16 md:grid-cols-12 md:py-20">
+<footer class="border-t border-rule bg-inset text-ink">
+  <div class="container-page py-14 md:py-20">
+    <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-6">
-        <a href="/" class="inline-flex items-center gap-3" aria-label="Axion Ventures, home">
-          <Logo class="h-8 w-8 text-chalk" />
-          <span class="font-mono text-[12px] font-semibold tracking-[0.02em] text-chalk">
-            {site.legalName}
-          </span>
-        </a>
-        <p class="mt-8 max-w-md text-3xl font-bold leading-[1.02] tracking-[-0.03em] text-chalk md:text-4xl">
-          Better businesses. Better outcomes.
+        <p class="font-mono text-[12px] font-medium text-ink">{site.legalName}</p>
+        <p class="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-ink-mid">
+          Melbourne venture studio building software where existing systems fail the people who rely
+          on them, and helping organisations improve what they already have.
         </p>
-        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-chalk/80">
-          Melbourne venture studio and software engineering practice. Fixed-fee assessments from
-          A$490 or scoped delivery you own in full.
+        <p class="mt-4 font-mono text-[12px] text-ink-soft">
+          <a href={`mailto:${site.email}`} class="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+            {site.email}
+          </a>
+          {' · '}
+          ABN {site.abn}
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a
-            href="/assess"
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-chalk"
-          >
-            <span>Choose an assessment</span>
-            <IconArrow />
-          </a>
-          <a
-            href="/contact"
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-chalk/30 px-5 text-[14px] font-semibold text-chalk transition-colors hover:border-chalk hover:bg-chalk/10"
-          >
-            <span>Contact Axion</span>
-          </a>
-        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-6">
+      <div class="grid grid-cols-2 gap-8 md:col-span-6">
         <div>
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-chalk/65">
-            Studio
-          </p>
-          <nav class="mt-4 flex flex-col gap-2.5" aria-label="Footer">
+          <p class="label-mono text-ink-soft">Pages</p>
+          <nav class="mt-4 flex flex-col gap-2.5" aria-label="Footer pages">
             {
               navigation.map((item) => (
-                <a
-                  href={item.href}
-                  class="text-sm text-chalk/85 transition-colors hover:text-orange"
-                >
+                <a href={item.href} class="text-sm text-ink-mid transition-colors hover:text-accent">
                   {item.label}
                 </a>
               ))
@@ -59,44 +37,20 @@ const year = new Date().getFullYear();
           </nav>
         </div>
 
-        <div class="col-span-2 sm:col-span-1">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-chalk/65">
-            Direct
-          </p>
-          <div class="mt-4 flex flex-col gap-2.5">
-            <a
-              href={`mailto:${site.email}`}
-              class="text-sm text-chalk/85 transition-colors hover:text-orange"
-            >
-              {site.email}
-            </a>
-            <p class="text-sm text-chalk/75">{site.location}</p>
-            <p class="font-mono text-[11px] text-chalk/65">ABN {site.abn}</p>
-          </div>
-        </div>
-
         <div>
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-chalk/65">
-            Commitments
-          </p>
+          <p class="label-mono text-ink-soft">Governance &amp; links</p>
           <div class="mt-4 flex flex-col gap-2.5">
-            <a
-              href="/policies"
-              class="text-sm text-chalk/85 transition-colors hover:text-orange"
-            >
+            <a href="/contact" class="text-sm text-ink-mid transition-colors hover:text-accent">
+              Contact
+            </a>
+            <a href="/policies" class="text-sm text-ink-mid transition-colors hover:text-accent">
               All 9 policies
             </a>
             <a
               href="/policies/privacy"
-              class="text-sm text-chalk/85 transition-colors hover:text-orange"
+              class="text-sm text-ink-mid transition-colors hover:text-accent"
             >
               Privacy policy
-            </a>
-            <a
-              href="/policies/ai"
-              class="text-sm text-chalk/85 transition-colors hover:text-orange"
-            >
-              AI disclosure
             </a>
             {
               site.socials.map((social) => (
@@ -104,7 +58,7 @@ const year = new Date().getFullYear();
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-sm text-chalk/85 transition-colors hover:text-orange"
+                  class="inline-flex items-center gap-1.5 text-sm text-ink-mid transition-colors hover:text-accent"
                 >
                   <span>{social.label}</span>
                   <IconArrow direction="up-right" class="h-3 w-3" />
@@ -116,13 +70,11 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="flex flex-col gap-3 border-t border-chalk/15 py-6 sm:flex-row sm:items-center sm:justify-between">
-      <p class="font-mono text-[11px] tracking-[0.02em] text-chalk/70">
-        © {year} {site.legalName} · Melbourne, Australia
+    <div class="mt-12 flex flex-col gap-2 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[11px] text-ink-soft">
+        © {year} {site.legalName} · {site.location}
       </p>
-      <p class="font-mono text-[11px] tracking-[0.02em] text-chalk/70">
-        No advertising or tracking cookies
-      </p>
+      <p class="font-mono text-[11px] text-ink-soft">No advertising or tracking cookies</p>
     </div>
   </div>
 </footer>

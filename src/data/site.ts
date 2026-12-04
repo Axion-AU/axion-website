@@ -3,7 +3,7 @@ export const site = {
   legalName: 'Axion Ventures',
   url: 'https://axionventures.com.au',
   description:
-    'Axion Ventures is an independent Australian venture studio and software engineering practice in Melbourne. We build profitable businesses and dependable software around shared prosperity.',
+    'Axion is a Melbourne venture studio that builds software where existing systems fail the people who rely on them, and helps organisations improve software they already have.',
   email: 'hello@axionventures.com.au',
   location: 'Melbourne, Australia',
   abn: '31 279 957 127',
@@ -14,10 +14,10 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { label: 'Assessments', href: '/assess' },
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work' },
   { label: 'Ventures', href: '/ventures' },
+  { label: 'Assessments', href: '/assess' },
   { label: 'About', href: '/about' },
 ] as const;
 

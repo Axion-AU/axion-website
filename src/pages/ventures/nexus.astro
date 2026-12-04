@@ -1,93 +1,67 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Status from '@/components/Status.astro';
+import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
 
 const nexus = ventures.find((item) => item.slug === 'nexus')!;
 ---
 
 <BaseLayout title={nexus.name} description={nexus.description}>
-  <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
-    <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
-      <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-12">
-        <div class="md:col-span-7">
-          <h1 class="display-xl text-obsidian">{nexus.name}</h1>
-          <p class="mt-4 text-xl font-medium text-ink-mid md:text-2xl">{nexus.tagline}</p>
-          <div class="mt-6 flex flex-wrap items-center gap-4">
-            <Status status={nexus.status} tone={nexus.statusTone} />
-            <a href="/ventures" class="link-arrow">
-              <span>All ventures</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-        <div class="md:col-span-5">
-          <p class="lede max-w-[46ch]">{nexus.description}</p>
-        </div>
-      </div>
-    </div>
-  </header>
+  <PageHeader eyebrow="Venture concept">
+    <span slot="meta">· {nexus.status}</span>
+    <span slot="title">{nexus.name}</span>
+    <p slot="intro">{nexus.description}</p>
+  </PageHeader>
 
   <div class="container-page py-14 md:py-20">
     <div class="grid gap-12 md:grid-cols-12 md:gap-10">
-      <aside class="md:col-span-3">
-        <dl class="border-t border-obsidian">
+      <aside class="md:col-span-4">
+        <dl class="border-t border-rule">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Status</dt>
+            <dd class="mt-1.5 text-sm font-medium text-ink">{nexus.status}</dd>
+          </div>
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Regulatory notice</dt>
-            <dd class="mt-2 text-sm text-obsidian">
+            <dd class="mt-1.5 text-sm leading-relaxed text-ink-mid">
               Concept only. No authorisation to take deposits; offers no financial products.
             </dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Model</dt>
-            <dd class="mt-2 text-sm text-obsidian">Aligned incentives, no advertising</dd>
+            <dt class="label-mono text-ink-soft">Target model</dt>
+            <dd class="mt-1.5 text-sm text-ink-mid">Aligned incentives, no advertising</dd>
           </div>
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Stack</dt>
-            <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
-              {nexus.stack.map((item) => <span class="block">{item}</span>)}
-            </dd>
+            <dd class="mt-1.5 font-mono text-[12px] text-ink-soft">{nexus.stack.join(' · ')}</dd>
           </div>
         </dl>
-        <div class="mt-6 flex flex-col gap-3">
-          <a href="/about" class="link-arrow">
-            <span>Studio philosophy</span>
+        <div class="mt-6 flex flex-wrap gap-5">
+          <a href="/ventures" class="link-arrow">
+            <span>All ventures</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
       </aside>
 
-      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
+      <div class="article max-w-[60ch] md:col-span-8">
         <h2 class="!mt-0">The problem</h2>
         <p>{nexus.problem}</p>
 
         <h2>What we would build</h2>
         <p>{nexus.proposal}</p>
 
-        <VentureModelToggle
-          client:visible
-          name={nexus.name}
-          rows={nexus.comparison}
-          statusNote={nexus.availability}
-        />
-
         <h2>How the business would work</h2>
         <p>{nexus.economics}</p>
 
-        <h2>Current status</h2>
+        <h2>What you can do today</h2>
         <p>{nexus.availability}</p>
 
-        <blockquote>
-          The test of a product is whether it creates enough real value that customers, workers and
-          the business all come out ahead.
-        </blockquote>
-
-        <div class="mt-8">
+        <div class="mt-8 border-t border-rule pt-6">
           <a
             href={`/contact?topic=${nexus.topic}`}
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian no-underline transition-colors hover:bg-obsidian hover:text-chalk-raised"
+            class="inline-flex h-11 items-center gap-2 rounded-[2px] border border-rule-strong bg-surface px-5 font-mono text-[13px] font-medium text-ink no-underline transition-colors hover:border-accent hover:text-accent"
           >
             <span>Ask about {nexus.name}</span>
             <IconArrow />

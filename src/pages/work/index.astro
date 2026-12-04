@@ -1,133 +1,155 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import fusionEngageShot from '@/assets/fusion-engage.png';
 import { archive } from '@/data/ventures';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const engage = work.find((entry) => entry.id === 'fusion-engage');
+const signal = work.find((entry) => entry.id === 'fusion-signal');
 const featuredArchive = archive.slice(0, 5);
 ---
 
 <BaseLayout
   title="Work"
-  description="Selected Axion engineering work: Fusion Engage, a participation platform, and Fusion Signal, an editorial intelligence system."
+  description="What people use Axion software for and what Axion delivered: Fusion Engage and Fusion Signal."
 >
-  <PageHeader eyebrow="Selected work">
-    <span slot="meta" class="label-mono text-ink-soft">Client systems</span>
-    <span slot="title">Selected engineering work.</span>
+  <PageHeader eyebrow="Work">
+    <span slot="meta">· Built for Fusion Party Australia (related party)</span>
+    <span slot="title">What people use the software for, and what we delivered.</span>
     <p slot="intro">
-      Production systems built for Fusion Party Australia, a related party. Each case study covers
-      what the system does, how it was built and what remains incomplete.
+      Our featured engineering work is two production systems for Fusion Party Australia, a related
+      party. Each case study explains what the system does, how it was built and what remains
+      incomplete.
     </p>
   </PageHeader>
 
-  <section class="container-page py-14 md:py-20">
-    <div class="divide-y divide-rule border-b border-obsidian">
-      {
-        work.map((entry, idx) => (
-          <article class="group grid gap-8 py-12 md:grid-cols-12 md:items-start md:gap-10">
-            <div class="border border-obsidian bg-cobalt p-6 text-chalk-raised md:col-span-4">
-              <div class="flex items-center justify-between border-b border-chalk-raised/25 pb-3">
-                <span class="font-mono text-[11px] font-semibold text-cobalt-glow tabular">
-                  0{idx + 1} · {entry.data.client}
-                </span>
-                <span class="font-mono text-[11px] text-chalk-raised/85 tabular">
-                  {entry.data.year}
-                </span>
-              </div>
-              <p class="mt-4 font-mono text-[12px] font-medium text-chalk-raised">
-                {entry.data.role}
+  {
+    engage && (
+      <section class="border-b border-rule bg-paper">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12 md:items-start md:gap-12">
+            <div class="md:col-span-5">
+              <p class="label-mono text-ink-soft">
+                01 · {engage.data.client} · {engage.data.status}
               </p>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                {entry.data.stack.map((tech) => (
-                  <span class="rounded-[2px] border border-chalk-raised/30 bg-cobalt-deep/60 px-2 py-0.5 font-mono text-[11px] text-chalk-raised">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div class="md:col-span-8">
-              <Status status={entry.data.status} tone="active" />
-              <h2 class="display-md mt-4 text-obsidian">
-                <a
-                  href={`/work/${entry.id}`}
-                  class="transition-colors group-hover:text-cobalt"
-                >
-                  {entry.data.title}
+              <h2 class="display-lg mt-3 text-ink">
+                <a href={`/work/${engage.id}`} class="transition-colors hover:text-accent">
+                  {engage.data.title}
                 </a>
               </h2>
-              <p class="body-copy mt-4 max-w-[60ch]">{entry.data.summary}</p>
-              <a href={`/work/${entry.id}`} class="link-arrow mt-6">
-                <span>See how it was built</span>
+              <p class="body-copy mt-4 max-w-[48ch]">{engage.data.summary}</p>
+              <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-soft">
+                Delivered: full application architecture, hash-bound ballot state machine, Better
+                Auth membership gating, MongoDB versioning and production deployment.
+              </p>
+              <a href={`/work/${engage.id}`} class="link-arrow mt-6">
+                <span>Read the case study</span>
                 <IconArrow class="arrow h-3.5 w-3.5" />
               </a>
             </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+            <div class="md:col-span-7">
+              <a
+                href={`/work/${engage.id}`}
+                class="block overflow-hidden border border-rule-strong bg-surface transition-colors hover:border-accent"
+              >
+                <Image
+                  src={fusionEngageShot}
+                  alt="Fusion Engage interface showing proposal discussion and ballot workflows"
+                  widths={[640, 960, 1280]}
+                  sizes="(max-width: 768px) 100vw, 42rem"
+                  class="block h-auto w-full"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
-  <section class="border-t border-obsidian bg-chalk-raised">
+  {
+    signal && (
+      <section class="border-b border-rule bg-paper">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-8 md:grid-cols-12 md:items-start md:gap-12">
+            <div class="md:col-span-4">
+              <p class="label-mono text-ink-soft">
+                02 · {signal.data.client} · {signal.data.status}
+              </p>
+              <h2 class="display-lg mt-3 text-ink">
+                <a href={`/work/${signal.id}`} class="transition-colors hover:text-accent">
+                  {signal.data.title}
+                </a>
+              </h2>
+            </div>
+            <div class="md:col-span-8">
+              <p class="lede max-w-[58ch]">{signal.data.summary}</p>
+              <p class="body-copy mt-4 max-w-[58ch]">
+                Delivered: Cloudflare Workers pipeline backed by D1, KV and Queues, a three-signal
+                verification gate with human approval required by default, and per-lane publishing
+                reconciliation.
+              </p>
+              <a href={`/work/${signal.id}`} class="link-arrow mt-6">
+                <span>Read the case study</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bg-inset">
     <div class="container-page py-14 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12">
+      <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-4">
-          <h2 class="display-md text-obsidian">Earlier projects</h2>
-          <a href="/work/archive" class="link-arrow mt-5">
+          <h2 class="display-md text-ink">Earlier projects</h2>
+          <a href="/work/archive" class="link-arrow mt-4">
             <span>Full archive</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
-        <div class="md:col-span-7 md:col-start-6">
+        <div class="md:col-span-8">
           <ul class="border-t border-rule">
             {
               featuredArchive.map((item) => (
                 <li class="flex items-baseline justify-between gap-6 border-b border-rule py-4">
                   <div>
-                    <p class="text-base font-semibold text-obsidian">
+                    <p class="text-base font-medium text-ink">
                       {item.route ? (
-                        <a href={item.route} class="transition-colors hover:text-cobalt">
+                        <a href={item.route} class="transition-colors hover:text-accent">
                           {item.name}
                         </a>
                       ) : (
                         item.name
                       )}
                     </p>
-                    <p class="mt-1 font-mono text-[11px] text-ink-soft">
-                      {item.evidence.join(' · ')}
-                    </p>
+                    <p class="mt-1 max-w-[54ch] text-sm text-ink-soft">{item.summary}</p>
                   </div>
-                  <span class="whitespace-nowrap font-mono text-[11px] text-ink-soft tabular">
-                    {item.year}
-                  </span>
+                  <span class="label-mono whitespace-nowrap text-ink-soft">{item.year}</span>
                 </li>
               ))
             }
           </ul>
-        </div>
-      </div>
 
-      <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-obsidian pt-8">
-        <div>
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-obsidian">
-            Need engineering help or an assessment?
-          </h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="/contact?topic=client"
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
-          >
-            <span>Discuss your work</span>
-            <IconArrow />
-          </a>
-          <a href="/assess" class="link-arrow">
-            <span>Compare assessments</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
+          <div class="mt-10 flex flex-wrap items-center gap-5">
+            <a
+              href="/contact?topic=client"
+              class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              <span>Discuss a project</span>
+              <IconArrow />
+            </a>
+            <a href="/assess" class="link-arrow">
+              <span>Compare assessments</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

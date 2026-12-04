@@ -1,83 +1,85 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import AssessmentAdvisor from '@/components/interactive/AssessmentAdvisor';
 import { assessmentTiers, assessmentNotes } from '@/data/services';
 
-const startSteps = [
+const bookingSteps = [
   {
     number: '01',
     title: 'Send your question or brief',
-    detail: 'Tell us what you are deciding and whether you need a second opinion or full discovery.',
+    detail: 'Tell us what you are deciding and share any timeline or constraints.',
   },
   {
     number: '02',
-    title: 'Confirm scope in writing',
-    detail: 'We reply within two business days and agree the fixed scope and fee before starting.',
+    title: 'Confirm scope and fee in writing',
+    detail: 'We reply within two business days and confirm exact scope before starting.',
   },
   {
     number: '03',
-    title: 'Get written findings',
-    detail: 'Share read-only access and receive your written assessment in 3 working days or 2 weeks.',
+    title: 'Grant read-only access',
+    detail: 'Receive your written second opinion in 3 working days or full discovery in 2 weeks.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Platform discovery and assessment"
-  description="Compare A$490 second opinion (3 working days) and A$9,900 platform discovery (2 weeks). Fixed scope, clear deliverables and written findings."
+  title="Assessments"
+  description="Compare A$490 second opinion (3 working days) and A$9,900 platform discovery (2 weeks): what each delivers, who it suits, access needed and how to book."
 >
-  <PageHeader eyebrow="Platform assessment">
-    <span slot="meta" class="label-mono text-ink-soft">Fixed-fee engineering review</span>
-    <span slot="title">Know what you have before you rebuild.</span>
+  <PageHeader eyebrow="Assessments">
+    <span slot="meta">· Fixed-fee engineering reviews</span>
+    <span slot="title">Understand your software before you commit.</span>
     <p slot="intro">
-      Compare scope, price, turnaround and deliverables below so you can pick the right assessment
-      before committing to a rebuild, repair or new round of investment.
+      Compare our two fixed-fee assessments side by side. Both end with written engineering
+      findings you own and can take to any build partner.
     </p>
   </PageHeader>
 
-  <section class="container-page py-12 md:py-16" aria-label="Assessment options">
-    <div class="grid gap-6 md:grid-cols-2">
+  <section class="container-page py-14 md:py-20" aria-label="Assessment options">
+    <div class="grid gap-8 md:grid-cols-2">
       {
         assessmentTiers.map((tier) => (
-          <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7 md:p-9">
+          <article class="flex flex-col justify-between border border-rule-strong bg-surface p-7 md:p-9">
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-                <h2 class="display-md text-obsidian">{tier.title}</h2>
-                <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-orange-ink tabular">
-                  {tier.price}
-                </span>
+                <h2 class="display-md text-ink">{tier.title}</h2>
+                <span class="font-mono text-xl font-medium text-ink tabular">{tier.price}</span>
               </div>
-              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold text-ink-soft tabular">
-                  Option {tier.number}
-                </span>
-                <span class="font-mono text-[11px] font-medium text-ink-soft tabular">
-                  {tier.duration}
-                </span>
-              </div>
-              <p class="body-copy mt-5 max-w-[54ch]">{tier.description}</p>
-              <div class="mt-6 border-t border-rule pt-5">
-                <p class="label-mono text-ink-soft">What you receive</p>
-                <ul class="mt-4 space-y-2.5">
-                  {tier.highlights.map((item) => (
-                    <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
-                      <span
-                        class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              <p class="mt-3 font-mono text-[12px] text-ink-soft tabular">{tier.duration}</p>
+
+              <div class="mt-6 space-y-5">
+                <div>
+                  <p class="label-mono text-ink-soft">Who it suits</p>
+                  <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-ink-mid">{tier.suits}</p>
+                </div>
+
+                <div>
+                  <p class="label-mono text-ink-soft">What it delivers</p>
+                  <ul class="mt-2 space-y-2">
+                    {tier.deliverables.map((item) => (
+                      <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
+                        <span
+                          class="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="label-mono text-ink-soft">Access needed</p>
+                  <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-ink-mid">{tier.access}</p>
+                </div>
               </div>
             </div>
-            <div class="mt-8 border-t border-rule pt-5">
+
+            <div class="mt-8 border-t border-rule pt-6">
               <a
                 href={`/contact?topic=${tier.topic}`}
-                class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
+                class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors hover:bg-accent-hover"
               >
                 <span>{tier.ctaLabel}</span>
                 <IconArrow />
@@ -89,37 +91,33 @@ const startSteps = [
     </div>
 
     <div class="mt-8 grid gap-4 border-t border-rule pt-6 md:grid-cols-2">
-      <p class="max-w-[56ch] text-sm leading-relaxed text-ink-soft">{assessmentNotes.currency}</p>
-      <p class="max-w-[56ch] text-sm leading-relaxed text-ink-soft">
+      <p class="max-w-[54ch] text-sm leading-relaxed text-ink-soft">{assessmentNotes.currency}</p>
+      <p class="max-w-[54ch] text-sm leading-relaxed text-ink-soft">
         {assessmentNotes.certification}
       </p>
     </div>
   </section>
 
-  <section class="border-t border-obsidian bg-chalk-ash" aria-label="Scope matcher and process">
+  <section class="border-t border-rule bg-inset" aria-labelledby="how-to-book">
     <div class="container-page py-14 md:py-20">
-      <SectionHeader number="01" label="Decision guide" title="Not sure which fits?">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-5">
+        <div>
+          <p class="label-mono text-ink-soft">How to book</p>
+          <h2 id="how-to-book" class="display-md mt-2 text-ink">Three steps from note to findings.</h2>
+        </div>
         <a href="/services" class="link-arrow">
-          <span>Looking for build delivery instead?</span>
+          <span>Already know what needs building? See Services</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
-      </SectionHeader>
-
-      <div class="mt-8">
-        <AssessmentAdvisor client:visible />
       </div>
 
-      <ol class="mt-10 grid gap-6 border-t border-obsidian pt-8 md:grid-cols-3">
+      <ol class="mt-8 grid gap-8 md:grid-cols-3">
         {
-          startSteps.map((step) => (
+          bookingSteps.map((step) => (
             <li>
-              <p class="text-base font-bold tracking-[-0.015em] text-obsidian tabular">
-                <span class="mr-2 font-mono text-[11px] font-semibold text-orange-ink">
-                  {step.number}
-                </span>
-                {step.title}
-              </p>
-              <p class="mt-2 max-w-[42ch] text-sm leading-relaxed text-ink-mid">{step.detail}</p>
+              <span class="label-mono text-ink-soft">{step.number}</span>
+              <h3 class="mt-3 font-sans text-base font-semibold text-ink">{step.title}</h3>
+              <p class="mt-2 max-w-[38ch] text-sm leading-relaxed text-ink-mid">{step.detail}</p>
             </li>
           ))
         }

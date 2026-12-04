@@ -5,32 +5,30 @@ import { site } from '@/data/site';
 ---
 
 <BaseLayout title="Enquiry sent" description="Your enquiry has been sent to Axion Ventures." noindex>
-  <section class="container-page py-20 md:py-32">
-    <div class="max-w-2xl rounded-[4px] border border-obsidian bg-chalk-raised p-8 md:p-10">
-      <h1 class="display-lg text-obsidian">Thanks. We&rsquo;ll be in touch.</h1>
-      <p class="lede mt-6">
+  <section class="container-page py-20 md:py-28">
+    <div class="max-w-xl border border-rule-strong bg-surface p-8 md:p-10">
+      <h1 class="display-lg text-ink">Thanks. We&rsquo;ll be in touch.</h1>
+      <p class="lede mt-5">
         You will get a reply within two business days. If it is urgent, email{' '}
         <a
           href={`mailto:${site.email}`}
-          class="text-obsidian underline decoration-cobalt underline-offset-4"
+          class="text-ink underline decoration-accent underline-offset-4"
         >
           {site.email}
         </a>
         .
       </p>
-      <div class="mt-10 flex flex-wrap gap-4">
+      <div class="mt-8 flex flex-wrap items-center gap-5">
         <a
           href="/"
-          class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
+          class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors hover:bg-accent-hover"
         >
           <span>Back to Axion</span>
           <IconArrow />
         </a>
-        <a
-          href="/work"
-          class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
-        >
+        <a href="/work" class="link-arrow">
           <span>Read the work</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
       </div>
     </div>
