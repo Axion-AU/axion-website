@@ -168,6 +168,44 @@ export default function AssessPage() {
         </div>
       </div>
 
+      <div className="mb-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold font-headline text-center mb-4">
+            After the work: keeping it running
+          </h2>
+          <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-8">
+            An assessment, or a fix, is a moment in time. Software drifts after it — dependencies
+            age, a provider changes an API, a disk fills up at 2am. Care is an optional monthly
+            service for people who would rather hear about it from us than from a customer.
+          </p>
+          <Card className="bg-card/50 border-border/50">
+            <CardHeader className="flex flex-row items-baseline justify-between gap-4 flex-wrap">
+              <div>
+                <CardDescription>Ongoing care</CardDescription>
+                <CardTitle className="font-headline text-3xl">A$99 / month</CardTitle>
+                <CardDescription>ex GST, month to month, cancel any time</CardDescription>
+              </div>
+              <p className="text-muted-foreground text-sm max-w-sm">
+                No lock-in and no minimum term. It is a separate, optional service — not a
+                retainer you have to sign to get the work done.
+              </p>
+            </CardHeader>
+            <CardContent>
+              <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-muted-foreground text-sm">
+                <li>Monthly dependency and security patch pass</li>
+                <li>Uptime and error monitoring, with alerts to you</li>
+                <li>Quarterly backup-and-restore test</li>
+                <li>One-page monthly report: what changed, what it means</li>
+              </ul>
+              <p className="text-muted-foreground text-sm mt-4">
+                Fixing is not included — if the pass finds something that needs work, we quote it
+                at a fixed price before touching anything. Most months there is nothing to quote.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
       <div className="mx-auto max-w-3xl rounded-xl border border-border/50 bg-muted/40 p-8 md:p-12 text-center">
         <h2 className="text-2xl font-bold font-headline mb-3">
           Why it often costs more to guess
