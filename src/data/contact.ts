@@ -1,7 +1,7 @@
 export const topics = [
   ['general', 'General enquiry'],
-  ['deslop', 'Deslop (AI prototype to production)'],
   ['client', 'Client project'],
+  ['deslop', 'Deslop (AI prototype to production)'],
   ['second-opinion', 'A$490 second opinion'],
   ['discovery', 'A$9,900 platform discovery'],
   ['partnership', 'Venture partnership'],

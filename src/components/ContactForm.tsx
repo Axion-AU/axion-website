@@ -129,16 +129,16 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
   if (status === 'success') {
     return (
-      <div className="border border-rule-strong bg-surface p-7" role="status" aria-live="polite">
-        <p className="label-mono text-accent">Message sent</p>
-        <h2 className="mt-4 font-display text-3xl font-normal text-ink">
+      <div className="rounded-[4px] border border-obsidian bg-chalk p-7" role="status" aria-live="polite">
+        <p className="label-mono text-orange-ink">Message sent</p>
+        <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-obsidian">
           Thanks. We&rsquo;ll be in touch.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-mid">
           You will get a reply within two business days. If it is urgent, email{' '}
           <a
             href="mailto:hello@axionventures.com.au"
-            className="text-ink underline decoration-accent underline-offset-4"
+            className="text-obsidian underline decoration-cobalt underline-offset-4"
           >
             hello@axionventures.com.au
           </a>
@@ -147,7 +147,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="mt-6 font-mono text-[12px] font-medium text-accent underline underline-offset-4"
+          className="mt-6 font-mono text-[11px] font-semibold tracking-[0.02em] text-cobalt underline underline-offset-4"
         >
           Send another message
         </button>
@@ -164,7 +164,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
       className="flex flex-col gap-6"
     >
       <div>
-        <h2 className="font-display text-2xl font-normal text-ink">Send an enquiry</h2>
+        <h2 className="text-xl font-bold tracking-[-0.02em] text-obsidian">Send an enquiry</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
           Choose a topic and tell us what you are working on.
         </p>
@@ -172,7 +172,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
       {formError && (
         <p
-          className="rounded-[2px] border border-danger bg-surface px-4 py-3 text-sm font-medium text-danger"
+          className="rounded-[4px] border border-orange-ink bg-orange-wash px-4 py-3 text-sm font-medium text-obsidian"
           role="alert"
         >
           {formError}
@@ -181,7 +181,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
       <div>
         <label htmlFor="topic" className="label-mono block text-ink-soft">
-          Topic <span className="text-danger">*</span>
+          Topic <span className="text-orange-ink">*</span>
         </label>
         <select
           id="topic"
@@ -191,7 +191,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
             const value = event.target.value;
             if (isValidTopic(value)) update('topic', value);
           }}
-          className="mt-2 flex h-12 w-full rounded-[2px] border border-rule-strong bg-surface px-3.5 py-2.5 text-base text-ink transition-colors focus-visible:border-accent focus-visible:outline-none"
+          className="mt-2 flex h-12 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 py-2.5 text-base text-obsidian transition-colors focus-visible:border-cobalt focus-visible:outline-none"
         >
           {topics.map(([value, label]) => (
             <option key={value} value={value}>
@@ -204,7 +204,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="label-mono block text-ink-soft">
-            Name <span className="text-danger">*</span>
+            Name <span className="text-orange-ink">*</span>
           </label>
           <Input
             id="name"
@@ -217,7 +217,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
             className="mt-2"
           />
           {errors.name && (
-            <p id="name-error" className="mt-2 text-xs font-medium text-danger">
+            <p id="name-error" className="mt-2 text-xs font-medium text-orange-ink">
               {errors.name}
             </p>
           )}
@@ -225,7 +225,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
         <div>
           <label htmlFor="email" className="label-mono block text-ink-soft">
-            Email <span className="text-danger">*</span>
+            Email <span className="text-orange-ink">*</span>
           </label>
           <Input
             id="email"
@@ -239,7 +239,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
             className="mt-2"
           />
           {errors.email && (
-            <p id="email-error" className="mt-2 text-xs font-medium text-danger">
+            <p id="email-error" className="mt-2 text-xs font-medium text-orange-ink">
               {errors.email}
             </p>
           )}
@@ -262,7 +262,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
       <div>
         <label htmlFor="message" className="label-mono block text-ink-soft">
-          What&rsquo;s going on? <span className="text-danger">*</span>
+          What&rsquo;s going on? <span className="text-orange-ink">*</span>
         </label>
         <Textarea
           id="message"
@@ -275,7 +275,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
           placeholder="The system, the people affected, what you have already tried, and any deadline."
         />
         {errors.message ? (
-          <p id="message-error" className="mt-2 text-xs font-medium text-danger">
+          <p id="message-error" className="mt-2 text-xs font-medium text-orange-ink">
             {errors.message}
           </p>
         ) : (
@@ -293,7 +293,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
       <div className="flex flex-col gap-4 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-xs leading-relaxed text-ink-soft">
           Your message goes to Ethan. See our{' '}
-          <a href="/policies/privacy" className="underline decoration-accent">
+          <a href="/policies/privacy" className="underline decoration-cobalt">
             privacy policy
           </a>
           .
@@ -307,7 +307,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
       <noscript>
         <p className="text-sm text-ink-mid">
           This form works without JavaScript. If it does not, email{' '}
-          <a href="mailto:hello@axionventures.com.au" className="underline decoration-accent">
+          <a href="mailto:hello@axionventures.com.au" className="underline decoration-cobalt">
             hello@axionventures.com.au
           </a>
           .

@@ -7,40 +7,44 @@ import { site } from '@/data/site';
 ---
 
 <BaseLayout title={site.legalName} description={site.description}>
-  {/* 1. Why Axion exists */}
-  <section class="container-page py-16 md:py-28">
-    <div class="max-w-[42rem]">
-      <h1 class="display-hero text-ink reveal">
-        Every venture starts with <em class="italic">something broken.</em>
-      </h1>
-      <p class="lede mt-6 max-w-[54ch] reveal reveal-1">
-        Axion is a Melbourne venture studio that builds software where existing systems fail the
-        people who rely on them. We also help organisations improve software they already have.
-      </p>
-      <div class="mt-9 reveal reveal-1">
-        <a
-          href="/services"
-          class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors duration-150 hover:bg-accent-hover"
-        >
-          <span>Explore services</span>
-          <IconArrow />
-        </a>
+  {/* 1. Lead with why Axion exists */}
+  <section class="swiss-grid-bg border-b border-obsidian bg-chalk">
+    <div class="container-page py-14 md:py-24">
+      <div class="max-w-3xl">
+        <h1 class="display-hero text-obsidian reveal">
+          Every venture starts with something broken.
+        </h1>
+        <p class="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-ink-mid reveal reveal-1">
+          Axion is a Melbourne venture studio that builds software where existing systems fail the
+          people who rely on them. We also help organisations improve software they already have.
+        </p>
+        <div class="mt-8 reveal reveal-2">
+          <a
+            href="/services"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+          >
+            <span>Explore services</span>
+            <IconArrow />
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  {/* 2. One real piece of work: Fusion Engage */}
-  <section class="border-t border-rule bg-paper" aria-labelledby="engage-showcase">
+  {/* 2. Show one real piece of work: Fusion Engage */}
+  <section class="border-b border-obsidian bg-chalk-raised" aria-labelledby="engage-showcase">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
         <div class="md:col-span-5">
-          <p class="label-mono text-ink-soft">Selected work</p>
-          <h2 id="engage-showcase" class="display-lg mt-3 text-ink">Fusion Engage</h2>
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+            01 / Selected work
+          </p>
+          <h2 id="engage-showcase" class="display-lg mt-3 text-obsidian">Fusion Engage</h2>
           <p class="body-copy mt-4 max-w-[46ch]">
             Fusion Party Australia uses Engage to discuss proposals, run member ballots and publish
             adopted policy from a single record.
           </p>
-          <p class="mt-3 max-w-[46ch] text-sm text-ink-soft">
+          <p class="mt-4 max-w-[46ch] text-sm text-ink-soft">
             Built for Fusion Party Australia, a related party.
           </p>
           <a href="/work/fusion-engage" class="link-arrow mt-6">
@@ -52,13 +56,13 @@ import { site } from '@/data/site';
         <div class="md:col-span-7">
           <a
             href="/work/fusion-engage"
-            class="block overflow-hidden border border-rule-strong bg-surface transition-colors duration-150 hover:border-accent"
+            class="block overflow-hidden border border-obsidian bg-chalk transition-colors hover:border-cobalt"
           >
             <Image
               src={fusionEngageShot}
               alt="Screenshot of Fusion Engage showing policy proposal deliberation and member voting stages"
               widths={[640, 960, 1280]}
-              sizes="(max-width: 768px) 100vw, 42rem"
+              sizes="(max-width: 768px) 100vw, 56rem"
               class="block h-auto w-full"
               loading="eager"
             />
@@ -69,23 +73,28 @@ import { site } from '@/data/site';
   </section>
 
   {/* 3. Small paid offer: A$490 second opinion */}
-  <section class="border-t border-rule bg-inset" aria-labelledby="second-opinion-offer">
-    <div class="container-page py-14 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12 md:items-end">
+  <section class="swiss-grid-bg bg-chalk-ash" aria-labelledby="second-opinion-offer">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-8 border border-obsidian bg-chalk-raised p-8 md:grid-cols-12 md:items-end md:p-10">
         <div class="md:col-span-7">
-          <p class="label-mono text-ink-soft">A$490 · Fixed fee · Three working days</p>
-          <h2 id="second-opinion-offer" class="display-md mt-3 text-ink">
+          <p class="font-mono text-[12px] font-semibold text-cobalt tabular">
+            A$490 · Fixed fee · Three working days
+          </p>
+          <h2 id="second-opinion-offer" class="display-md mt-3 text-obsidian">
             Start with a second opinion on one engineering decision.
           </h2>
           <p class="body-copy mt-4 max-w-[54ch]">
-            Share read-only repository access and the decision in front of you. You get a written
-            engineering review in three working days (AUD excl. GST).
+            Share read-only repository access and the decision in front of you. You get a one-page
+            written engineering review in three working days (AUD excl. GST).
           </p>
         </div>
         <div class="md:col-span-5 md:flex md:justify-end">
-          <a href="/assess" class="link-arrow">
-            <span>Compare with A$9,900 platform discovery</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
+          <a
+            href="/assess"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+          >
+            <span>Compare with A$9,900 discovery</span>
+            <IconArrow />
           </a>
         </div>
       </div>

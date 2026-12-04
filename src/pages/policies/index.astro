@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { policies } from '@/data/policies';
 ---
@@ -10,7 +11,7 @@ import { policies } from '@/data/policies';
   description="Read Axion’s business, AI, privacy, commercial and product commitments and find out how to raise a concern."
 >
   <PageHeader eyebrow="Public policies">
-    <span slot="meta">· Nine operating commitments</span>
+    <span slot="meta" class="label-mono text-ink-soft">Nine operating commitments</span>
     <span slot="title">What you can hold us to.</span>
     <p slot="intro">
       These policies set out our operating commitments. Where we describe an aim, it is labelled as
@@ -19,22 +20,25 @@ import { policies } from '@/data/policies';
   </PageHeader>
 
   <section class="container-page py-14 md:py-20" aria-label="Policy index">
-    <div class="border-t border-rule">
+    <div class="grid gap-px border border-obsidian bg-obsidian md:grid-cols-2 lg:grid-cols-3">
       {
         policies.map((policy) => (
           <a
             href={`/policies/${policy.slug}`}
-            class="group grid gap-4 border-b border-rule py-6 transition-colors hover:bg-surface md:grid-cols-12 md:items-baseline md:px-4"
+            class="group flex flex-col justify-between bg-chalk-raised p-7 transition-colors hover:bg-chalk"
           >
-            <span class="label-mono text-ink-soft md:col-span-1">{policy.number}</span>
-            <h2 class="display-md text-ink transition-colors group-hover:text-accent md:col-span-4">
-              {policy.title}
-            </h2>
-            <p class="max-w-[52ch] text-sm leading-relaxed text-ink-mid md:col-span-6">
-              {policy.summary}
-            </p>
-            <span class="hidden justify-end text-accent transition-transform group-hover:translate-x-1 md:col-span-1 md:flex">
-              <IconArrow />
+            <div>
+              <h2 class="flex items-baseline gap-2.5 text-2xl font-bold leading-tight tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                  {policy.number}
+                </span>
+                <span>{policy.title}</span>
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-ink-mid">{policy.summary}</p>
+            </div>
+            <span class="link-arrow mt-6">
+              <span>Read policy</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
             </span>
           </a>
         ))
@@ -42,22 +46,28 @@ import { policies } from '@/data/policies';
     </div>
   </section>
 
-  <section class="border-t border-rule bg-inset">
-    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-12">
-      <div>
-        <h2 class="display-md text-ink">Raise a concern</h2>
-        <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">
-          If you think we have fallen short of a commitment or have a question about your
-          information, contact us directly.
-        </p>
+  <section class="border-t border-obsidian bg-chalk-raised">
+    <div class="container-page py-14 md:py-20">
+      <SectionHeader number="10" label="Accountability" title="Raise a concern.">
+        <span class="label-mono text-ink-soft">Direct response</span>
+      </SectionHeader>
+      <div class="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-7">
+          <p class="body-copy max-w-2xl">
+            If you think we have fallen short of a commitment or you have a question about your
+            information, contact us directly.
+          </p>
+        </div>
+        <div class="md:col-span-5 md:flex md:justify-end">
+          <a
+            href="/contact?topic=policy"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
+          >
+            <span>Contact about a policy</span>
+            <IconArrow />
+          </a>
+        </div>
       </div>
-      <a
-        href="/contact?topic=policy"
-        class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors hover:bg-accent-hover"
-      >
-        <span>Contact about a policy</span>
-        <IconArrow />
-      </a>
     </div>
   </section>
 </BaseLayout>

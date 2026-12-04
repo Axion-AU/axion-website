@@ -2,23 +2,25 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-paper: #f8f6f3;
-  --color-surface: #ffffff;
-  --color-inset: #efece8;
-  --color-ink: #1c1917;
-  --color-ink-mid: #44403c;
-  --color-ink-soft: #57534e;
-  --color-ink-faint: #78716c;
-  --color-rule: rgba(28, 25, 23, 0.1);
-  --color-rule-strong: rgba(28, 25, 23, 0.24);
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-accent-wash: rgba(37, 99, 235, 0.08);
-  --color-danger: #b91c1c;
+  --color-chalk: #f4f4f0;
+  --color-chalk-raised: #ffffff;
+  --color-chalk-ash: #e8e8e2;
+  --color-obsidian: #111315;
+  --color-ink-mid: #2e333b;
+  --color-ink-soft: #525862;
+  --color-ink-faint: #676e7a;
+  --color-rule: rgba(17, 19, 21, 0.14);
+  --color-rule-strong: rgba(17, 19, 21, 0.34);
+  --color-orange: #ff4518;
+  --color-orange-ink: #b82807;
+  --color-orange-wash: rgba(255, 69, 24, 0.1);
+  --color-cobalt: #1a4bff;
+  --color-cobalt-deep: #0f32b8;
+  --color-cobalt-glow: #38e8ff;
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --radius-card: 4px;
   --breakpoint-xs: 30rem;
@@ -37,7 +39,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent-theme: var(--accent);
+  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -50,25 +52,25 @@
 }
 
 :root {
-  --background: #f8f6f3;
-  --foreground: #1c1917;
+  --background: #f4f4f0;
+  --foreground: #111315;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #111315;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --secondary: #efece8;
-  --secondary-foreground: #1c1917;
-  --muted: #efece8;
-  --muted-foreground: #57534e;
-  --accent: #2563eb;
-  --accent-foreground: #ffffff;
-  --destructive: #b91c1c;
+  --popover-foreground: #111315;
+  --primary: #111315;
+  --primary-foreground: #f4f4f0;
+  --secondary: #e8e8e2;
+  --secondary-foreground: #111315;
+  --muted: #e8e8e2;
+  --muted-foreground: #525862;
+  --accent: #ff4518;
+  --accent-foreground: #111315;
+  --destructive: #b82807;
   --destructive-foreground: #ffffff;
-  --border: rgba(28, 25, 23, 0.1);
-  --input: rgba(28, 25, 23, 0.24);
-  --ring: #2563eb;
+  --border: rgba(17, 19, 21, 0.14);
+  --input: rgba(17, 19, 21, 0.28);
+  --ring: #1a4bff;
   --radius: 4px;
   color-scheme: light;
 }
@@ -81,25 +83,46 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scrollbar-color: #111315 #e8e8e2;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-chalk-ash);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-obsidian);
+    border: 2px solid var(--color-chalk-ash);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cobalt);
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-chalk);
+    color: var(--color-obsidian);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
+    caret-color: var(--color-orange);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-accent-wash);
-    color: var(--color-ink);
+    background: var(--color-orange);
+    color: #111315;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 3px;
   }
 
@@ -108,10 +131,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -153,60 +175,90 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 68rem;
+    max-width: 90rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
 
   @media (min-width: 48rem) {
     .container-page {
-      padding-inline: 2.25rem;
+      padding-inline: 2rem;
     }
+  }
+
+  @media (min-width: 80rem) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Exposed Swiss 12-column hairline grid */
+  .swiss-grid-bg {
+    background-image: linear-gradient(
+      to right,
+      rgba(17, 19, 21, 0.055) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / 4) 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .swiss-grid-bg {
+      background-size: calc(100% / 12) 100%;
+    }
+  }
+
+  /* Blueprint cobalt technical grid */
+  .blueprint-grid-bg {
+    background-color: var(--color-cobalt);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
   .display-hero {
     font-family: var(--font-display);
-    font-size: clamp(2.65rem, 5.8vw, 4.35rem);
-    font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.85rem, 6.2vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.036em;
   }
 
   .display-xl {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.032em;
   }
 
   .display-lg {
     font-family: var(--font-display);
-    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-    font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.028em;
   }
 
   .display-md {
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-    font-weight: 400;
-    line-height: 1.18;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
   }
 
   .lede {
-    font-family: var(--font-sans);
-    font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
-    line-height: 1.6;
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.5;
     color: var(--color-ink-mid);
   }
 
   .label-mono {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.35;
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
@@ -215,7 +267,7 @@
   .body-copy {
     color: var(--color-ink-mid);
     font-size: 1.03125rem;
-    line-height: 1.68;
+    line-height: 1.65;
   }
 
   .body-copy > p + p {
@@ -223,26 +275,27 @@
   }
 
   .body-copy a {
-    color: var(--color-ink);
+    color: var(--color-obsidian);
     text-decoration: underline;
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-orange-ink);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
   .body-copy a:hover {
-    color: var(--color-accent-hover);
+    color: var(--color-cobalt);
+    text-decoration-color: var(--color-cobalt);
   }
 
   .body-copy strong {
     font-weight: 600;
-    color: var(--color-ink);
+    color: var(--color-obsidian);
   }
 
   .article {
     color: var(--color-ink-mid);
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.68;
   }
 
   .article > * + * {
@@ -250,44 +303,44 @@
   }
 
   .article h2 {
-    margin-top: 2.5em;
+    margin-top: 2.6em;
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-    font-weight: 400;
-    line-height: 1.14;
-    color: var(--color-ink);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.024em;
+    color: var(--color-obsidian);
   }
 
   .article h3 {
-    margin-top: 1.9em;
-    font-family: var(--font-sans);
-    font-size: 1.125rem;
+    margin-top: 2em;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
     font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    color: var(--color-ink);
+    line-height: 1.15;
+    color: var(--color-obsidian);
   }
 
   .article strong {
     font-weight: 600;
-    color: var(--color-ink);
+    color: var(--color-obsidian);
   }
 
   .article a {
-    color: var(--color-ink);
+    color: var(--color-obsidian);
     text-decoration: underline;
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-cobalt);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
   .article a:hover {
-    color: var(--color-accent-hover);
+    color: var(--color-cobalt);
   }
 
   .article ul,
   .article ol {
-    padding-left: 1.2rem;
+    padding-left: 1.15rem;
   }
 
   .article ul {
@@ -305,9 +358,9 @@
     position: absolute;
     left: 0;
     top: 0.72em;
-    width: 0.45rem;
+    width: 0.55rem;
     height: 1.5px;
-    background: var(--color-accent);
+    background: var(--color-orange);
   }
 
   .article ol {
@@ -320,21 +373,22 @@
   }
 
   .article ol > li::marker {
-    color: var(--color-ink-soft);
+    color: var(--color-orange-ink);
     font-family: var(--font-mono);
     font-size: 0.85em;
   }
 
   .article blockquote {
     margin-block: 2em;
-    border-left: 2px solid var(--color-accent);
-    background: var(--color-surface);
+    border-left: 1px solid var(--color-obsidian);
+    background: var(--color-chalk-raised);
     padding: 1.25rem 1.5rem;
     font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 400;
+    font-size: 1.375rem;
+    font-weight: 600;
     line-height: 1.3;
-    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    color: var(--color-obsidian);
   }
 
   .article table {
@@ -354,7 +408,7 @@
   .article th {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--color-ink-soft);
   }
@@ -362,7 +416,7 @@
   .article code {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    background: var(--color-inset);
+    background: var(--color-chalk-ash);
     padding: 0.1em 0.35em;
   }
 
@@ -371,15 +425,15 @@
     align-items: center;
     gap: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--color-accent);
-    transition: color 150ms ease;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-obsidian);
+    transition: color 160ms ease;
   }
 
   .link-arrow:hover {
-    color: var(--color-accent-hover);
+    color: var(--color-cobalt);
   }
 
   .link-arrow .arrow {
@@ -393,8 +447,8 @@
 
 @keyframes settle-in {
   from {
-    opacity: 0.94;
-    transform: translateY(6px);
+    opacity: 0.92;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -403,9 +457,17 @@
 }
 
 .reveal {
-  animation: settle-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: settle-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reveal-1 {
   animation-delay: 50ms;
+}
+
+.reveal-2 {
+  animation-delay: 110ms;
+}
+
+.reveal-3 {
+  animation-delay: 170ms;
 }

@@ -1,0 +1,30 @@
+---
+interface Props {
+  status: string;
+  tone?: 'active' | 'hold' | 'archive';
+}
+
+const { status, tone = 'active' } = Astro.props;
+
+const boxClass = {
+  active: 'border-obsidian bg-cobalt text-chalk-raised',
+  hold: 'border-dashed border-rule-strong bg-chalk-ash text-ink-mid',
+  archive: 'border-rule bg-chalk text-ink-soft',
+}[tone];
+
+const dotClass = {
+  active: 'bg-cobalt-glow',
+  hold: 'bg-orange',
+  archive: 'bg-ink-faint',
+}[tone];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 rounded-[2px] border px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.02em]',
+    boxClass,
+  ]}
+>
+  <span class:list={['inline-block h-1.5 w-1.5 shrink-0 rounded-full', dotClass]} aria-hidden="true"></span>
+  {status}
+</span>

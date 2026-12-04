@@ -4,33 +4,21 @@ interface Props {
   title?: string;
 }
 
-const { class: className = 'h-7 w-7', title = 'Axion Ventures' } = Astro.props;
+const { class: className = 'h-8 w-8', title = 'Axion Ventures' } = Astro.props;
 ---
 
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 24 24"
-  fill="none"
+  viewBox="0 0 36 36"
   class={className}
   role="img"
   aria-label={title}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
 >
-  <rect x="1.75" y="1.75" width="20.5" height="20.5" stroke="#1C1917" stroke-width="1.5" />
-  <text
-    x="12"
-    y="16"
-    text-anchor="middle"
-    font-family="'Instrument Serif', Georgia, serif"
-    font-style="italic"
-    font-size="13.5"
-    fill="#1C1917"
-  >
-    A
-  </text>
-  <path
-    d="M22.25 17.25 L22.25 22.25 L17.25 22.25"
-    stroke="#2563EB"
-    stroke-width="1.5"
-    stroke-linecap="square"
-  />
+  <rect x="1.5" y="1.5" width="33" height="33" stroke="currentColor" stroke-width="2" />
+  <path d="M1.5 1.5H16V16H1.5V1.5Z" fill="currentColor" />
+  <path d="M20 20H34.5V34.5H20V20Z" fill="currentColor" />
+  <path d="M16 1.5L34.5 20" stroke="currentColor" stroke-width="2" />
+  <path d="M1.5 16L20 34.5" stroke="currentColor" stroke-width="2" />
+  <rect x="13" y="13" width="10" height="10" fill="#ff4518" stroke="currentColor" stroke-width="1.5" />
 </svg>

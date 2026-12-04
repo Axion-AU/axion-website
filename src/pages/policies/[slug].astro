@@ -18,7 +18,10 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
 
 <BaseLayout title={policy.title} description={policy.summary}>
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
-    <span slot="meta">· Axion Ventures</span>
+    <a slot="meta" href="/policies" class="link-arrow">
+      <span>All policies</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
     <span slot="title">{policy.title}</span>
     <p slot="intro">{policy.summary}</p>
   </PageHeader>
@@ -26,12 +29,12 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
   <section class="container-page py-14 md:py-20">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
-        <h2 class="font-sans text-lg font-semibold text-ink">Our commitments</h2>
-        <p class="mt-2 max-w-[34ch] text-sm leading-relaxed text-ink-soft">
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">Our commitments</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
           Operating commitments for how Axion Ventures works.
         </p>
       </div>
-      <div class="article max-w-[60ch] md:col-span-8">
+      <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
         {policy.commitments.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
@@ -39,16 +42,16 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
 
   {
     policy.aims && (
-      <section class="border-t border-rule bg-surface">
+      <section class="border-t border-rule bg-chalk-raised">
         <div class="container-page py-14 md:py-20">
           <div class="grid gap-10 md:grid-cols-12">
             <div class="md:col-span-4">
-              <h2 class="font-sans text-lg font-semibold text-ink">What we aim for</h2>
-              <p class="mt-2 max-w-[34ch] text-sm leading-relaxed text-ink-soft">
+              <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">What we aim for</h2>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
                 Stated aims distinct from baseline contractual commitments.
               </p>
             </div>
-            <div class="article max-w-[60ch] md:col-span-8">
+            <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
               <p>{policy.aims}</p>
             </div>
           </div>
@@ -57,19 +60,21 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
     )
   }
 
-  <section class="border-t border-rule bg-inset">
+  <section class="border-t border-obsidian bg-chalk-ash">
     <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
-      <div class="flex flex-wrap items-center gap-5">
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/policies"
+          class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+        >
+          All policies
+        </a>
         <a
           href="/contact?topic=policy"
-          class="inline-flex h-11 items-center gap-2 rounded-[2px] bg-accent px-5 font-mono text-[13px] font-medium text-white transition-colors hover:bg-accent-hover"
+          class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
         >
           <span>Ask a question or raise a concern</span>
           <IconArrow />
-        </a>
-        <a href="/policies" class="link-arrow">
-          <span>All 9 policies</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
       </div>
       {
