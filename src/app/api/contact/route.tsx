@@ -1,5 +1,6 @@
 
 import { NextResponse } from 'next/server';
+import { readFormFields } from '@/lib/form-guard';
 
 export const runtime = 'edge';
 
@@ -9,7 +10,24 @@ const FROM_EMAIL = 'onboarding@resend.dev';
 
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: 'Malformed request body.' }, { status: 400 });
+    }
+
+    const guarded = readFormFields(body, {
+      name: { min: 2, max: 100 },
+      email: { min: 5, max: 254 },
+      message: { min: 2, max: 5000 },
+    });
+
+    if (!guarded.ok) {
+      return NextResponse.json({ error: guarded.error }, { status: 400 });
+    }
+
+    const { name, email, message } = guarded.values;
 
     if (!TO_EMAIL) {
       console.error('FORM_SUBMISSION_EMAIL environment variable is not set.');
