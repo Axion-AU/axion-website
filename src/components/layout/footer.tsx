@@ -104,6 +104,13 @@ export function Footer() {
           >
             © {new Date().getFullYear()} Axion Ventures. All rights reserved. · ABN: 31 279 957 127
           </p>
+          <Link
+            href="/privacy"
+            className="text-[11px] text-[#A8A29E] transition-colors duration-200 hover:text-[#2563EB]"
+            style={{ fontFamily: '"DM Mono", monospace' }}
+          >
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>
