@@ -201,6 +201,12 @@ export default function AssessPage() {
                 Fixing is not included — if the pass finds something that needs work, we quote it
                 at a fixed price before touching anything. Most months there is nothing to quote.
               </p>
+              <a
+                href="https://buy.stripe.com/7sYaEX2GgfHwbW4bZFasg02"
+                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                Start care <ArrowRight className="h-4 w-4" />
+              </a>
             </CardContent>
           </Card>
         </div>
