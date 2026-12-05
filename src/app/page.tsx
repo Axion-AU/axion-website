@@ -24,8 +24,9 @@ const ventures = [
     status: 'Active — engineering bench',
     statusActive: true,
     href: '/ventures/zetto',
-    externalHref: 'https://zetto.app',
-    externalLabel: 'zetto.app',
+    externalHref:
+      'https://axion-au.github.io/zetto/?utm_source=axionventures&utm_medium=referral&utm_campaign=zetto-venture-listing&utm_content=home-card',
+    externalLabel: 'axion-au.github.io/zetto',
     secondaryHref: null,
     secondaryLabel: null,
   },

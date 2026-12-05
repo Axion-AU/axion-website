@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { track } from "@/lib/analytics";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -48,6 +49,7 @@ export function ContactForm() {
         throw new Error(`Server error: ${response.statusText}`);
       }
 
+      track('contact_form_submit', { form: 'contact_page' });
       toast({
         title: "Message Sent!",
         description: "Thanks for reaching out. We will get back to you shortly.",

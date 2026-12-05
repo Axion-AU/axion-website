@@ -203,6 +203,8 @@ export default function AssessPage() {
               </p>
               <a
                 href="https://buy.stripe.com/7sYaEX2GgfHwbW4bZFasg02"
+                data-analytics-event="assess_checkout_click"
+                data-analytics-props='{"target":"care_plan","price":"A$99/month","currency":"AUD","interval":"month","surface":"assess"}'
                 className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 Start care <ArrowRight className="h-4 w-4" />
@@ -227,6 +229,8 @@ export default function AssessPage() {
         </p>
         <Link
           href="/contact"
+          data-analytics-event="assess_contact_click"
+          data-analytics-props='{"target":"contact","surface":"assess"}'
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
         >
           Talk to us about your platform <ArrowRight className="h-4 w-4" />
