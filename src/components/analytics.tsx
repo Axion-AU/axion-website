@@ -90,13 +90,29 @@ export function Analytics() {
     const reason = exclusionReason();
     const utm = readUtm();
     const enabled = reason === null;
+    const pending: Array<{ name: string; props?: Props }> = [];
     const send = (name: string, props?: Props) => {
       try {
         const umami = (window as unknown as {
           umami?: { track?: (name: string, props?: Props) => void };
         }).umami;
-        if (umami && typeof umami.track === 'function') umami.track(name, props);
+        if (umami && typeof umami.track === 'function') {
+          umami.track(name, props);
+        } else {
+          pending.push({ name, props });
+        }
       } catch {}
+    };
+    const flush = () => {
+      while (pending.length > 0) {
+        const item = pending.shift();
+        try {
+          const umami = (window as unknown as {
+            umami?: { track?: (name: string, props?: Props) => void };
+          }).umami;
+          if (item && umami && typeof umami.track === 'function') umami.track(item.name, item.props);
+        } catch {}
+      }
     };
 
     const track = (name: string, props?: Props) => {
@@ -121,6 +137,7 @@ export function Analytics() {
     script.setAttribute('data-domains', ALLOWED_HOSTS.join(','));
     script.setAttribute('data-do-not-track', 'true');
     script.onload = () => {
+      flush();
       if (Object.keys(utm).length > 0) {
         try {
           const umami = (window as unknown as {
