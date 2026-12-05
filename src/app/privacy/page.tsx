@@ -36,7 +36,7 @@ const sections = [
     label: 'If you ask us not to',
     body: [
       'We honour Do Not Track and Global Privacy Control. If your browser sends either signal, the tracking request receives no response body and nothing is written to our database. This is enforced on the server, not requested politely of the client.',
-      'You can also block analytics.axionventures.com.au in your browser or a content blocker. The site works normally without it.',
+      'You can also block analytics.axionventures.com.au in your browser or a content blocker, or add ?analytics=off to any page once and this browser will stop sending analytics. The site works normally without it.',
     ],
   },
   {
