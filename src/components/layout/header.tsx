@@ -13,6 +13,7 @@ import { Logo } from "@/components/logo";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/ventures", label: "Ventures" },
+  { href: "/writing", label: "Writing" },
   { href: "/assess", label: "Assess" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
