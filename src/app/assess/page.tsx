@@ -201,6 +201,11 @@ export default function AssessPage() {
                 Fixing is not included — if the pass finds something that needs work, we quote it
                 at a fixed price before touching anything. Most months there is nothing to quote.
               </p>
+              <p className="text-muted-foreground text-sm mt-4">
+                <span className="text-foreground font-medium">First month free.</span> We run the
+                first pass and send you the report before you pay anything. If the report is not
+                useful, you owe nothing and we part ways.
+              </p>
               <a
                 href="https://buy.stripe.com/7sYaEX2GgfHwbW4bZFasg02"
                 data-analytics-event="assess_checkout_click"
