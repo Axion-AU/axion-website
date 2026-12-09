@@ -16,7 +16,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'We read a lot of these codebases. One pass covered 145 of them across our own ventures, a partner organisation, and personal projects. The reading was read-only and the method is documented, so the claim is checkable. What follows is not a statistical survey. It is the list of faults we keep meeting, roughly in the order they cost money.',
+      text: 'We read a lot of codebases—including an internal inventory of 145 repositories across our own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented, so the claim is checkable. What follows is not a statistical survey. It is the list of faults we keep meeting, roughly in the order they cost money.',
     },
     { type: 'h2', text: 'Nothing here is exotic' },
     {
