@@ -15,6 +15,7 @@ const toolSchema = {
   operatingSystem: 'Any modern browser',
   browserRequirements: 'JavaScript enabled',
   isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
   url: toolUrl,
   description,
   provider: { '@id': `${site.url}/#organization` },
@@ -146,7 +147,7 @@ const breadcrumbSchema = {
                 </a>
                 <label id="brief-consent-wrap" class="mt-4 flex items-start gap-3 text-xs leading-relaxed text-ink-mid" hidden>
                   <input id="brief-consent" type="checkbox" class="mt-0.5 h-4 w-4 accent-cobalt" />
-                  <span>Include this recommendation and my selected answers in the Axion enquiry. The brief stays in this browser until I submit the enquiry.</span>
+                  <span>Add this recommendation and my selected answers to the Axion contact form. The brief stays in this browser until I submit the enquiry.</span>
                 </label>
                 <p id="decision-privacy-note" class="mt-3 text-xs leading-relaxed text-ink-soft"></p>
                 <button id="copy-action-plan" type="button" class="mt-5 min-h-11 w-full border border-obsidian px-4 py-2 text-left text-sm font-semibold text-obsidian underline underline-offset-4 hover:bg-chalk-raised focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">Copy action plan for a coding agent</button>
@@ -208,15 +209,6 @@ const breadcrumbSchema = {
     </div>
   </section>
 </BaseLayout>
-
-<script type="application/ld+json" slot="head" set:html={JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'How do I decide whether to repair, refactor or rebuild software?', acceptedAnswer: { '@type': 'Answer', text: 'Start with the failures users experience, the scope of the constraint, the clarity of requirements and whether you can test and reverse a change. Repair isolated defects, refactor working systems with broad structural friction, stabilise relied-on systems without a safe release path, and consider a rebuild when a verified constraint blocks agreed requirements across the application.' } },
-    { '@type': 'Question', name: 'When is a complete rebuild justified?', acceptedAnswer: { '@type': 'Answer', text: 'A rebuild may be justified when necessary requirements are clear, a verified technical constraint affects the wider application, core journeys fail, and smaller changes cannot remove the constraint. Compare total cost and migration risk against repair and staged replacement before deciding.' } },
-  ],
-})} />
 
 <script>
   import { recommendRepairPath, type RepairAnswers } from '@/lib/repair-decision';
@@ -375,7 +367,7 @@ const breadcrumbSchema = {
     consentWrap.hidden = !needsAxionContext;
     if (consent) consent.checked = false;
     if (needsAxionContext) {
-      privacyNote.textContent = 'Your answers stay in this page. The enquiry link includes the brief only if you tick the consent box and choose this button. It will stay in this browser until you submit the enquiry.';
+      privacyNote.textContent = 'The contact form will include your brief only if you tick the consent box and choose this button. The brief stays in this browser until you submit that enquiry.';
     } else {
       privacyNote.textContent = 'Your answers stay in this page. SlopCheck opens separately and receives no answers from this tool.';
     }
