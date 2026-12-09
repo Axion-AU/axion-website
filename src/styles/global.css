@@ -595,14 +595,6 @@
   text-decoration-thickness: 2px;
 }
 
-.slc-active .feature-row[data-fate='remove'] {
-  opacity: 0.42;
-}
-
-.slc-active .feature-row[data-fate='defer'] {
-  opacity: 0.62;
-}
-
 .journey-before {
   color: var(--color-ink-soft);
   text-decoration: line-through;

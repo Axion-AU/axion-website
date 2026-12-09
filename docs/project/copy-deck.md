@@ -34,7 +34,7 @@ Legal line: © 2026 Axion Ventures · ABN 31 279 957 127 · Privacy · No analyt
 **Actions:** Discuss a project · Read the case studies
 
 **Fact strip:**
-- Selected work — Fusion Engage and Fusion Signal are in use.
+- Selected work — Fusion Engage is in production. Fusion Signal has an internal deployment.
 - Discovery first — Most engagements start with a fixed-scope assessment.
 - Direct access — You work with the people building the system.
 - Client ownership — Code, infrastructure and accounts stay in your name.
@@ -76,13 +76,12 @@ H2: Axion also builds its own products.
 
 Body: Ventures are separate from client work. They let us test commercial models that would be difficult to run inside a client project, particularly models where the company's revenue would depend on customers being better off.
 
-Nexus:
-> Prototype / on hold
-> **Nexus**
-> A shared financial workspace for couples.
-> Nexus is a prototype for couples who manage money together. It is intended to give both people the same view of household finances without making one of them the administrator.
-> The commercial model is not settled. The design constraint is that Axion does not sell advertising or user data and does not benefit from keeping a household in debt. We have not demonstrated that the rest of the model works.
-> About Nexus →
+Current work:
+> In progress
+> **Nexus · Forge · Zetto**
+> Nexus, Forge and Zetto are the products Axion is building. All three share our adaptive coach as a foundation. State only that foundation.
+> Nexus has no authorisation to take deposits and offers no financial products.
+> About the ventures →
 
 **Contact**
 
@@ -318,9 +317,9 @@ The system is used internally. It is not a public product, and it is not present
 ## Ventures
 
 **Eyebrow:** Ventures
-**Meta:** One prototype
+**Meta:** Three in progress
 **H1:** Products Axion builds for itself.
-**Intro:** Axion builds a small number of its own products alongside client work. They are funded by the studio, developed slowly and kept separate from client engagements.
+**Intro:** Axion builds a small number of its own products alongside client work. Nexus, Forge and Zetto are in progress and share our adaptive coach as a foundation. State only that foundation; do not add detail about it.
 
 ### Why ventures
 
@@ -328,15 +327,13 @@ Axion's client work pays for the studio. Ventures are where we test commercial m
 
 Most software businesses earn money through advertising, data sales, lock-in or subscriptions that are hard to cancel. We want to know whether a product can be sustainable without those mechanisms. That is a design question, and the answer is not obvious. Most ideas do not become ventures.
 
-### Current venture
+### Current work
 
-> Proof of concept / on hold
-> **Nexus**
-> A shared financial workspace for couples.
-> Nexus is a prototype for couples who manage money together. It is intended to give both people the same view of household finances without making one of them the administrator.
-> The commercial model is not settled. The design constraint is that Axion does not sell advertising or user data and does not benefit from keeping a household in debt. We have not demonstrated that the rest of the model works.
-> A working proof of concept exists. It has no users, no revenue and is on hold. We will update this page if that changes.
-> Read about Nexus →
+- **Nexus** — In progress. Shared financial planning and saving for individuals and couples. Nexus has no authorisation to take deposits and offers no financial products.
+- **Forge** — In progress. No further detail is public.
+- **Zetto** — In progress. Japanese language learning through reading, writing and speech.
+
+All three share our adaptive coach as a foundation. State only that foundation.
 
 ### What we look for
 
@@ -351,12 +348,12 @@ Not every useful project is a venture. The Transport Inequality Engine is a publ
 ## Nexus
 
 **Eyebrow:** Venture / 01
-**Status:** Proof of concept / on hold
+**Status:** In progress
 **H1:** Nexus
 **Tagline:** A shared financial workspace for couples.
-**Intro:** Nexus is a prototype for couples who manage money together. It is intended to give both people the same view of household finances without making one of them the administrator.
+**Intro:** Nexus is a product in progress for couples who manage money together. It is intended to give both people the same view of household finances without making one of them the administrator. Nexus has no authorisation to take deposits and offers no financial products.
 
-Meta: Status — Proof of concept, on hold. Stage — No users. No revenue. Model — No advertising or data sales (intended). Stack — Next.js, TypeScript, FastAPI, PostgreSQL.
+Meta: Status — In progress. Model — No advertising or data sales (intended). Stack — Next.js, TypeScript, FastAPI, PostgreSQL.
 
 ### The problem
 
@@ -374,7 +371,7 @@ The model is not settled. The design constraint is that Axion does not sell adve
 
 ### Where it is
 
-A working proof of concept exists. It has no users, no revenue and no launch date. It is on hold while we decide whether to take it further. If we proceed, the next step would be a small private trial, not a public launch.
+Nexus is in progress. It has no authorisation to take deposits and offers no financial products. No users, revenue or launch date are claimed.
 
 ### Technology
 
@@ -459,7 +456,6 @@ Success: Thanks. Your enquiry has been sent. We will reply, usually within two b
 
 - **Transport Inequality Engine** — 2026 — Live. A public tool that scores every public transport stop in Victoria for access, frequency and connectivity. It uses the state's GTFS data and publishes its method so the results can be checked. Rust · TypeScript · Leaflet · GTFS open data. transportscore.fusionparty.org.au ↗
 - **PoliCRM** — 2025 — Delivered. A tool built in 48 hours to check party membership records against electoral rolls, replacing a manual spreadsheet process. It is not maintained. Python · FastAPI · Selenium · React.
-- **Zetto** — 2024–25 — Prototype / not shipped. A prototype for voice-based Japanese practice. It reached a working prototype and was not shipped. Gemini Live API · TypeScript · speech interfaces.
 - **SPARC** — 2025 — Internal. An internal set of tools and conventions for working with coding agents. It is used inside Axion, not sold as a product. Agent runtimes · TypeScript · Markdown specifications.
 
 Footer note: Projects are archived when they are no longer maintained or no longer represent the work we do.
@@ -500,8 +496,8 @@ Actions: Back to Axion · Read the case studies.
 | Work | Work — Axion | Case studies: Fusion Engage, a participation platform, and Fusion Signal, an internal publishing system. Built by Axion. |
 | Engage | Fusion Engage — Axion | A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy. |
 | Signal | Fusion Signal — Axion | An internal publishing system for Fusion Party Australia. It watches sources, drafts and verifies posts, and publishes through approved accounts. |
-| Ventures | Ventures — Axion | Axion builds a small number of its own products, including Nexus, a shared financial workspace for couples. |
-| Nexus | Nexus — Axion | Nexus is an Axion prototype for couples who manage money together. Proof of concept, on hold. |
+| Ventures | Ventures — Axion | Axion builds Nexus, Forge and Zetto, which share an adaptive coach as a foundation. |
+| Nexus | Nexus — Axion | Nexus is an Axion product in progress for couples who manage money together. It has no authorisation to take deposits and offers no financial products. |
 | About | About — Axion | Axion is an independent software engineering studio and venture builder in Melbourne, founded by Ethan Cornwill. |
 | Contact | Contact — Axion | Contact Axion about a software project, technical discovery or modernisation work. |
 | Archive | Archive — Axion | Earlier Axion projects, kept for context. |
