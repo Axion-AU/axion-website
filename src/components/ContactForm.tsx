@@ -38,15 +38,34 @@ function ArrowRightSvg() {
   );
 }
 
-export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey }) {
+export default function ContactForm({
+  initialTopic,
+  initialMessage = '',
+  onRemoveBrief,
+  onSubmitSuccess,
+}: {
+  initialTopic?: TopicKey;
+  initialMessage?: string;
+  onRemoveBrief?: () => void;
+  onSubmitSuccess?: () => void;
+}) {
   const [fields, setFields] = useState<Fields>(() => ({
     ...initialFields,
     topic: initialTopic ?? 'general',
+    message: initialMessage,
   }));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [formError, setFormError] = useState('');
   const [startedAt] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (initialMessage) {
+      setFields((current) => current.message.includes(initialMessage)
+        ? current
+        : { ...current, message: [initialMessage, current.message].filter(Boolean).join('\n\n') });
+    }
+  }, [initialMessage]);
 
   useEffect(() => {
     const syncTopic = () => {
@@ -117,6 +136,8 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
         return;
       }
 
+      try { window.sessionStorage.removeItem('axion.repair-tool.brief'); } catch { /* ignore storage restrictions */ }
+      onSubmitSuccess?.();
       setStatus('success');
       setFields((current) => ({ ...initialFields, topic: current.topic }));
     } catch {
@@ -264,6 +285,18 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
         <label htmlFor="message" className="label-mono block text-ink-soft">
           What&rsquo;s going on? <span className="text-orange-ink">*</span>
         </label>
+        {initialMessage && (
+          <button
+            type="button"
+            onClick={() => {
+              setFields((current) => ({ ...current, message: current.message.replace(initialMessage, '').trim() }));
+              onRemoveBrief?.();
+            }}
+            className="mt-2 text-xs text-cobalt underline underline-offset-4"
+          >
+            Remove the decision tool summary
+          </button>
+        )}
         <Textarea
           id="message"
           name="message"

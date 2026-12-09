@@ -32,6 +32,7 @@ export const footerNavigation = [
   { label: 'SlopCheck', href: '/slopcheck' },
   { label: 'SLC', href: '/slc' },
   { label: 'Assessments', href: '/assess' },
+  { label: 'Tools', href: '/tools' },
   { label: 'Work', href: '/work' },
   { label: 'Writing', href: '/writing' },
   { label: 'Ventures', href: '/ventures' },
