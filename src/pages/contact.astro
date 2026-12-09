@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import ContactForm from '@/components/ContactForm';
+import ClientIntakeFlow from '@/components/interactive/ClientIntakeFlow';
 import { site, availability } from '@/data/site';
 ---
 
@@ -12,9 +12,10 @@ import { site, availability } from '@/data/site';
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">{availability.label}</span>
     <span slot="title">Tell us what you&rsquo;re deciding or building.</span>
-    <p slot="intro">
-      Pick a topic on the right or send a plain summary—On-call Forward Deployed Engineering,
-      fixed-fee advisory scopes, ventures, SlopCheck support or a policy question.
+        <p slot="intro">
+      Start a short guided project brief on the right, send a direct message, or email us—for
+      On-call Forward Deployed Engineering, fixed-fee assessments, AI-built app remediation or
+      ventures.
     </p>
   </PageHeader>
 
@@ -61,7 +62,7 @@ import { site, availability } from '@/data/site';
       </div>
 
       <div class="border border-obsidian bg-chalk-raised p-6 md:col-span-6 md:col-start-7 md:p-8">
-        <ContactForm client:load />
+        <ClientIntakeFlow client:load />
       </div>
     </div>
   </div>

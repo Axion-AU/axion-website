@@ -46,5 +46,6 @@ export default defineConfig({
     '/deslop': { destination: '/slopcheck', status: 301 },
     '/fde': { destination: '/services', status: 301 },
     '/after-the-cut': { destination: '/ventures/munchrun', status: 301 },
+    '/sitemap.xml': { destination: '/sitemap-index.xml', status: 301 },
   },
 });
