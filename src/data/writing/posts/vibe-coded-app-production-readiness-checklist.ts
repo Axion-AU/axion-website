@@ -12,7 +12,7 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. Most founders do not need a rewrite—they need an ordered check of the failure boundaries that break once real customers, real money and multiple changes arrive.',
+      text: 'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. Most founders can fix these codebases with an ordered check of the failure boundaries that break once real customers, payments and multiple changes arrive.',
     },
     {
       type: 'h2',
@@ -21,7 +21,7 @@ const post: Post = {
     {
       type: 'ul',
       items: [
-        'Verify that every protected route and API handler enforces authorisation on the server, not only by hiding buttons or checking session state in the browser.',
+        'Verify that every protected route and API handler enforces authorisation on the server, in addition to hiding buttons or checking session state in the browser.',
         'Check environment variables prefixed with VITE_ or NEXT_PUBLIC_: anything exposed there ships in the public JavaScript bundle. Confirm service-role keys, webhook secrets and database admin credentials live strictly on the server.',
         'If using managed backends such as Supabase or Firebase, verify Row-Level Security (RLS) or Firestore rules explicitly deny unauthenticated reads and cross-tenant writes.',
       ],
@@ -35,7 +35,7 @@ const post: Post = {
       items: [
         'Test webhook handlers (such as Stripe checkout events) for signature verification, idempotency on duplicate retries, and clean failure recovery when downstream delivery fails.',
         'Confirm empty states, network timeouts and 4xx/5xx API responses show clear recovery paths instead of infinite loading spinners or unhandled exceptions.',
-        'Verify input validation and length bounds exist on every public POST endpoint, not only in browser form controls.',
+        'Verify input validation and length bounds exist on every public POST endpoint alongside browser form controls.',
       ],
     },
     {
@@ -47,7 +47,7 @@ const post: Post = {
       items: [
         'Keep one package manager lockfile committed and ensure .env files with real secrets are excluded from git history (if a key was committed, rotate it).',
         'Run the type checker and automated tests from a clean checkout. A test script that echoes success or skips failing assertions gives false confidence.',
-        'Check that build artifacts and node_modules are ignored rather than committed to source control.',
+        'Check that build artifacts and node_modules stay out of source control via .gitignore.',
       ],
     },
     {
@@ -56,7 +56,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Founders often assume a messy AI-built codebase requires throwing everything away and starting from scratch. In practice, full rewrites frequently waste months rebuilding edge cases the existing app already handles—while introducing new bugs.',
+      text: 'Founders often assume a messy AI-built codebase requires starting again from scratch. In practice, full rewrites frequently waste months rebuilding edge cases the existing app already handles while introducing new bugs.',
     },
     {
       type: 'ul',

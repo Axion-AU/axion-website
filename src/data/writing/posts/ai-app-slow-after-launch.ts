@@ -47,7 +47,7 @@ const post: Post = {
     { type: 'h2', text: 'What the reading turned up' },
     {
       type: 'p',
-      text: 'On 3 December we read 145 repositories across our own ventures, a partner organisation and personal projects. Six met a bar that ought to be low. The code builds, the tests run, and it implements a domain rather than a screen with data behind it.',
+      text: 'On 3 December we read 145 repositories across our own ventures, a partner organisation and personal projects. Six met a bar that ought to be low: the code builds, the tests pass, and the codebase models a real domain behind the interface.',
     },
     {
       type: 'p',
@@ -68,7 +68,7 @@ const post: Post = {
     { type: 'h2', text: 'Why fast-built code arrives here early' },
     {
       type: 'p',
-      text: 'AI-assisted work gets written one feature at a time. Each feature is decided on its own, with no memory of the last one, so you end up with four currency formatters. That is not a flaw in the tool. It is what the work looks like when nothing in the process compares new code to old.',
+      text: 'AI-assisted work gets written one feature at a time. Each feature is decided in isolation with no memory of the previous commit, so you end up with four currency formatters. Nothing in the generation step compares new code to old.',
     },
     {
       type: 'p',
