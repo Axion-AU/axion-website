@@ -11,40 +11,34 @@ const base = {
   constraint: 'no',
 };
 
-test('repair recommendation requires a working journey, isolated scope and safe release', () => {
-  assert.equal(
-    recommendRepairPath({ ...base, journey: 'works', scope: 'isolated' }),
-    'repair',
-  );
-  assert.equal(recommendRepairPath({ ...base, journey: 'works', scope: 'wide' }), 'assess');
+test('repair is recommended for a working app with a bounded defect and safe release path', () => {
+  assert.equal(recommendRepairPath({ ...base, journey: 'works', scope: 'isolated' }), 'repair');
+  assert.equal(recommendRepairPath({ ...base, journey: 'blocked', scope: 'isolated' }), 'assess');
   assert.equal(recommendRepairPath({ ...base, journey: 'works', scope: 'isolated', release: 'partial' }), 'assess');
 });
 
-test('stabilisation takes priority for relied-on apps without a safe release path', () => {
+test('refactor is recommended when working behaviour is clear but structural friction spans the app', () => {
+  assert.equal(recommendRepairPath({ ...base, journey: 'works', scope: 'wide', requirements: 'clear' }), 'refactor');
+  assert.equal(recommendRepairPath({ ...base, journey: 'blocked', scope: 'wide', requirements: 'clear' }), 'assess');
+});
+
+test('stabilisation takes priority when relied-on apps lack a safe release path', () => {
   assert.equal(recommendRepairPath({ ...base, users: 'pilot', release: 'partial' }), 'stabilise');
   assert.equal(recommendRepairPath({ ...base, users: 'customers', release: 'unsafe' }), 'stabilise');
   assert.equal(recommendRepairPath({ ...base, journey: 'blocked', release: 'unsafe' }), 'stabilise');
+  assert.equal(recommendRepairPath({ ...base, users: 'personal', journey: 'works', release: 'unsafe' }), 'assess');
 });
 
-test('staged replacement needs a clear requirement and a known boundary', () => {
-  assert.equal(
-    recommendRepairPath({ ...base, scope: 'wide', requirements: 'clear', constraint: 'yes' }),
-    'replace',
-  );
-  assert.equal(
-    recommendRepairPath({ ...base, scope: 'unknown', requirements: 'clear', constraint: 'yes' }),
-    'assess',
-  );
-  assert.equal(
-    recommendRepairPath({ ...base, scope: 'wide', requirements: 'changing', constraint: 'yes' }),
-    'assess',
-  );
+test('a rebuild is a genuine option when clear requirements, broad constraints and failing journeys align', () => {
+  const rebuild = { ...base, users: 'customers', journey: 'blocked', scope: 'wide', requirements: 'clear', constraint: 'yes' };
+  assert.equal(recommendRepairPath(rebuild), 'rebuild');
+  assert.equal(recommendRepairPath({ ...rebuild, release: 'unsafe' }), 'stabilise');
+  assert.equal(recommendRepairPath({ ...rebuild, requirements: 'changing' }), 'assess');
+  assert.equal(recommendRepairPath({ ...rebuild, scope: 'isolated' }), 'assess');
 });
 
-test('unclear or mixed evidence leads to assessment, not a rewrite decision', () => {
+test('unclear evidence leads to independent assessment', () => {
   assert.equal(recommendRepairPath(base), 'assess');
-  assert.equal(
-    recommendRepairPath({ ...base, users: 'customers', release: 'safe', constraint: 'yes', requirements: 'clear', scope: 'wide' }),
-    'replace',
-  );
+  assert.equal(recommendRepairPath({ ...base, scope: 'wide', requirements: 'clear', constraint: 'yes' }), 'assess');
+  assert.equal(recommendRepairPath({ ...base, scope: 'unknown', requirements: 'clear', constraint: 'yes' }), 'assess');
 });
