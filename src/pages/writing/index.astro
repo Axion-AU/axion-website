@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { posts } from '@/data/writing';
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout
+  title="Writing"
+  description="Notes on building software with AI: what breaks, what it costs, and what we do about it at Axion Ventures."
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Engineering notes</span>
+    <span slot="title">What we find, and what it costs.</span>
+    <p slot="intro">
+      Short reports from the work. No launch announcements, no thought leadership. Where a number
+      appears, it comes from something we read or measured.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-label="Published articles">
+    <div class="divide-y divide-rule border-y border-obsidian">
+      {
+        posts.map((post) => (
+          <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+            <div class="md:col-span-3">
+              <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                {formatDate(post.date)}
+              </p>
+              <p class="mt-1 font-mono text-[11px] text-ink-soft">
+                {post.category} · {post.readingMinutes} min read
+              </p>
+            </div>
+            <div class="md:col-span-9">
+              <h2 class="display-md text-obsidian">
+                <a
+                  href={`/writing/${post.slug}`}
+                  class="transition-colors group-hover:text-cobalt"
+                >
+                  {post.title}
+                </a>
+              </h2>
+              <p class="body-copy mt-3 max-w-[60ch]">{post.description}</p>
+              <a href={`/writing/${post.slug}`} class="link-arrow mt-5">
+                <span>Read article</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

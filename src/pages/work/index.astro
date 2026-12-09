@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Status from '@/components/Status.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { archive } from '@/data/ventures';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featuredArchive = archive.slice(0, 5);
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected Axion engineering work: Fusion Engage, a participation platform, and Fusion Signal, an editorial intelligence system."
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Production systems</span>
+    <span slot="title">Selected engineering work.</span>
+    <p slot="intro">
+      Production systems built for Fusion Party Australia, a related party. Each case study covers
+      what the system does, how it was built and what remains incomplete.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="divide-y divide-rule border-b border-obsidian">
+      {
+        work.map((entry, idx) => (
+          <article class="group grid gap-8 py-12 md:grid-cols-12 md:items-start md:gap-10">
+            <div class="border border-obsidian bg-cobalt p-6 text-chalk-raised md:col-span-4">
+              <div class="flex items-center justify-between border-b border-chalk-raised/25 pb-3">
+                <span class="font-mono text-[11px] font-semibold text-chalk-raised/90 tabular">
+                  0{idx + 1} · {entry.data.client}
+                </span>
+                <span class="font-mono text-[11px] text-chalk-raised/85 tabular">
+                  {entry.data.year}
+                </span>
+              </div>
+              <p class="mt-4 font-mono text-[12px] font-medium text-chalk-raised">
+                {entry.data.role}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {entry.data.stack.map((tech) => (
+                  <span class="rounded-[2px] border border-chalk-raised/30 bg-cobalt-deep/60 px-2 py-0.5 font-mono text-[11px] text-chalk-raised">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="md:col-span-8">
+              <Status status={entry.data.status} tone="active" />
+              <h2 class="display-md mt-4 text-obsidian">
+                <a
+                  href={`/work/${entry.id}`}
+                  class="transition-colors group-hover:text-cobalt"
+                >
+                  {entry.data.title}
+                </a>
+              </h2>
+              <p class="body-copy mt-4 max-w-[60ch]">{entry.data.summary}</p>
+              <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
+                {entry.id === 'fusion-engage'
+                  ? 'Delivered: full application architecture, hash-bound ballot state machine, Better Auth membership gating, MongoDB versioning and production deployment.'
+                  : 'Delivered: Cloudflare Workers pipeline backed by D1, KV and Queues, a three-signal verification gate with human approval required by default, and lane reconciliation.'}
+              </p>
+              <a href={`/work/${entry.id}`} class="link-arrow mt-6">
+                <span>See how it was built</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-raised">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 class="display-md text-obsidian">Earlier projects</h2>
+          <a href="/work/archive" class="link-arrow mt-5">
+            <span>Full archive</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <ul class="border-t border-rule">
+            {
+              featuredArchive.map((item) => (
+                <li class="flex items-baseline justify-between gap-6 border-b border-rule py-4">
+                  <div>
+                    <p class="text-base font-semibold text-obsidian">
+                      {item.route ? (
+                        <a href={item.route} class="transition-colors hover:text-cobalt">
+                          {item.name}
+                        </a>
+                      ) : (
+                        item.name
+                      )}
+                    </p>
+                    <p class="mt-1 font-mono text-[11px] text-ink-soft">
+                      {item.evidence.join(' · ')}
+                    </p>
+                  </div>
+                  <span class="whitespace-nowrap font-mono text-[11px] text-ink-soft tabular">
+                    {item.year}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-obsidian pt-8">
+        <div>
+          <h2 class="text-2xl font-bold tracking-[-0.02em] text-obsidian">
+            Need engineering help or a software assessment?
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href="/contact?topic=fde"
+            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+          >
+            <span>Discuss On-call FDE</span>
+            <IconArrow />
+          </a>
+          <a href="/slopcheck" class="link-arrow">
+            <span>Explore SlopCheck</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

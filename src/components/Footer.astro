@@ -1,0 +1,122 @@
+---
+import Logo from '@/components/Logo.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site, footerNavigation } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-stage-rule bg-stage text-stage-ink">
+  <div class="container-page">
+    <div class="grid gap-12 py-16 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-6">
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Axion Ventures, home">
+          <Logo class="h-8 w-8 text-stage-ink" />
+          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-stage-ink">
+            {site.legalName}
+          </span>
+        </a>
+        <p class="mt-8 max-w-md text-3xl font-bold leading-[1.02] tracking-[-0.03em] text-stage-ink md:text-4xl">
+          Better businesses. Better outcomes.
+        </p>
+        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-stage-muted">
+          Melbourne engineering partner and purpose-led venture studio. On-call Forward Deployed
+          Engineering, SlopCheck software assessments and software built to last.
+        </p>
+        <div class="mt-7">
+          <a
+            href="/contact"
+            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+          >
+            <span>Contact Axion</span>
+            <IconArrow />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-6">
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
+            Practice
+          </p>
+          <nav class="mt-4 flex flex-col gap-2.5" aria-label="Footer">
+            {
+              footerNavigation.map((item) => (
+                <a
+                  href={item.href}
+                  class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1">
+          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
+            Direct
+          </p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <a
+              href={`mailto:${site.email}`}
+              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+            >
+              {site.email}
+            </a>
+            <p class="text-sm text-stage-muted">{site.location}</p>
+            <p class="font-mono text-[11px] text-stage-muted">ABN {site.abn}</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
+            Commitments
+          </p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <a
+              href="/policies"
+              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+            >
+              All 9 policies
+            </a>
+            <a
+              href="/policies/privacy"
+              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+            >
+              Privacy policy
+            </a>
+            <a
+              href="/policies/ai"
+              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+            >
+              AI disclosure
+            </a>
+            {
+              site.socials.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+                >
+                  <span>{social.label}</span>
+                  <IconArrow direction="up-right" class="h-3 w-3" />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-stage-rule py-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[11px] tracking-[0.02em] text-stage-muted">
+        © {year} {site.legalName} · Melbourne, Australia
+      </p>
+      <p class="font-mono text-[11px] tracking-[0.02em] text-stage-muted">
+        No advertising or tracking cookies
+      </p>
+    </div>
+  </div>
+</footer>

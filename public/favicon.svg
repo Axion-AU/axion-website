@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect width="24" height="24" fill="#F8F6F3" />
+  <rect x="1.75" y="1.75" width="20.5" height="20.5" stroke="#1C1917" stroke-width="1.5" />
+  <text
+    x="12"
+    y="16"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-size="13.5"
+    fill="#1C1917"
+  >
+    A
+  </text>
+  <path
+    d="M22.25 17.25 L22.25 22.25 L17.25 22.25"
+    stroke="#2563EB"
+    stroke-width="1.5"
+    stroke-linecap="square"
+  />
+</svg>

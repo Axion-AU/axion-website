@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { policies } from '@/data/policies';
+
+export function getStaticPaths() {
+  return policies.map((policy) => ({
+    params: { slug: policy.slug },
+    props: { policy },
+  }));
+}
+
+const { policy } = Astro.props;
+const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
+const nextPolicy = policies[(currentIndex + 1) % policies.length];
+---
+
+<BaseLayout title={policy.title} description={policy.summary}>
+  <PageHeader eyebrow={`Public policy · ${policy.number}`}>
+    <a slot="meta" href="/policies" class="link-arrow">
+      <span>All policies</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+    <span slot="title">{policy.title}</span>
+    <p slot="intro">{policy.summary}</p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">Our commitments</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          Operating commitments for how Axion Ventures works.
+        </p>
+      </div>
+      <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
+        {policy.commitments.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {
+    policy.aims && (
+      <section class="border-t border-rule bg-chalk-raised">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">What we aim for</h2>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Stated aims distinct from baseline contractual commitments.
+              </p>
+            </div>
+            <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
+              <p>{policy.aims}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="border-t border-obsidian bg-chalk-ash">
+    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/policies"
+          class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+        >
+          All policies
+        </a>
+        <a
+          href="/contact?topic=policy"
+          class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
+        >
+          <span>Ask a question or raise a concern</span>
+          <IconArrow />
+        </a>
+      </div>
+      {
+        nextPolicy && nextPolicy.slug !== policy.slug && (
+          <a href={`/policies/${nextPolicy.slug}`} class="link-arrow">
+            <span>Next: {nextPolicy.title}</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

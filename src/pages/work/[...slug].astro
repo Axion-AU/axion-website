@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Status from '@/components/Status.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import EngageExplorer from '@/components/interactive/EngageExplorer';
+import SignalExplorer from '@/components/interactive/SignalExplorer';
+import fusionEngageShot from '@/assets/fusion-engage.png';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const current = all.findIndex((item) => item.id === entry.id);
+const next = all[(current + 1) % all.length];
+---
+
+<BaseLayout
+  title={entry.data.seoTitle ?? `${entry.data.title} | ${entry.data.client}`}
+  description={entry.data.seoDescription ?? entry.data.summary}
+  type="article"
+>
+  <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
+    <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
+      <h1 class="display-xl max-w-5xl text-obsidian">{entry.data.title}</h1>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <Status status={entry.data.status} tone="active" />
+        <span class="font-mono text-[11px] text-ink-soft">
+          {entry.data.client} · {entry.data.year} · {entry.data.role}
+        </span>
+      </div>
+      <p class="lede mt-6 max-w-[60ch]">{entry.data.summary}</p>
+    </div>
+  </header>
+
+  <div class="container-page py-12 md:py-16">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Client</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">{entry.data.client}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Year</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian tabular">{entry.data.year}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Role</dt>
+            <dd class="mt-2 text-sm text-obsidian">{entry.data.role}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Stack</dt>
+            <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
+              {entry.data.stack.map((item) => <span class="block">{item}</span>)}
+            </dd>
+          </div>
+        </dl>
+
+        {
+          entry.data.disclosure && (
+            <div class="mt-6 border-l-2 border-orange-ink bg-chalk-raised p-4">
+              <p class="label-mono text-orange-ink">Engagement disclosure</p>
+              <p class="mt-2 text-[12px] leading-relaxed text-ink-mid">{entry.data.disclosure}</p>
+            </div>
+          )
+        }
+      </aside>
+
+      <div class="md:col-span-9 md:pl-4">
+        {entry.id === 'fusion-engage' && (
+          <div class="mb-8 overflow-hidden border border-obsidian bg-chalk-raised">
+            <Image
+              src={fusionEngageShot}
+              alt="Fusion Engage live interface showing proposal discussion and ballot workflow"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 768px) 100vw, 56rem"
+              class="block h-auto w-full"
+            />
+          </div>
+        )}
+        {entry.data.diagram === 'engage' && <EngageExplorer client:visible />}
+        {entry.data.diagram === 'signal' && <SignalExplorer client:visible />}
+        <div class="article mt-12 max-w-[68ch]">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    next && next.id !== entry.id && (
+      <section class="border-t border-obsidian bg-chalk-raised">
+        <div class="container-page py-12 md:py-16">
+          <a
+            href={`/work/${next.id}`}
+            class="group flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-8"
+          >
+            <div>
+              <h2 class="display-md text-obsidian transition-colors group-hover:text-cobalt">
+                {next.data.title}
+              </h2>
+              <p class="mt-2 font-mono text-[11px] text-orange-ink">
+                Next case study · {next.data.client}
+              </p>
+            </div>
+            <span class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian px-4 font-mono text-[11px] font-semibold text-obsidian transition-colors group-hover:bg-obsidian group-hover:text-chalk-raised">
+              <span>Read next</span>
+              <IconArrow />
+            </span>
+          </a>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+            <p class="text-sm text-ink-mid">Explore the rest of Axion Ventures:</p>
+            <div class="flex flex-wrap gap-6">
+              <a href="/ventures" class="link-arrow">
+                <span>Explore studio ventures</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+              <a href="/about" class="link-arrow">
+                <span>About Axion</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+              <a href="/assess" class="link-arrow">
+                <span>Assessments</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

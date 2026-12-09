@@ -1,0 +1,29 @@
+export const topics = [
+  ['fde', 'On-call Forward Deployed Engineering'],
+  ['slopcheck', 'SlopCheck support or billing'],
+  ['second-opinion', 'A$490 second opinion'],
+  ['discovery', 'A$9,900 platform discovery'],
+  ['client', 'Scoped engineering project'],
+  ['partnership', 'Venture collaboration'],
+  ['nexus', 'Nexus Mutual enquiry'],
+  ['munchrun', 'MunchRun enquiry'],
+  ['policy', 'Policy, privacy or complaint'],
+  ['general', 'General enquiry'],
+] as const;
+
+export type TopicKey = (typeof topics)[number][0];
+
+export function isValidTopic(value: string): value is TopicKey {
+  return topics.some(([key]) => key === value);
+}
+
+export function normalizeTopic(value: string | null | undefined): TopicKey {
+  if (!value) return 'general';
+  if (value === 'deslop') return 'slopcheck';
+  return isValidTopic(value) ? value : 'general';
+}
+
+export function getTopicLabel(key: string): string {
+  const normalized = normalizeTopic(key);
+  return topics.find(([k]) => k === normalized)?.[1] ?? 'General enquiry';
+}

@@ -1,0 +1,25 @@
+---
+interface Props {
+  status: string;
+  tone?: 'active' | 'hold' | 'archive';
+}
+
+const { status, tone = 'active' } = Astro.props;
+
+const textClass = {
+  active: 'text-cobalt',
+  hold: 'text-orange-ink',
+  archive: 'text-ink-soft',
+}[tone];
+
+const dotClass = {
+  active: 'bg-cobalt',
+  hold: 'bg-orange-ink',
+  archive: 'bg-ink-faint',
+}[tone];
+---
+
+<span class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.02em]">
+  <span class:list={['inline-block h-1.5 w-1.5 shrink-0', dotClass]} aria-hidden="true"></span>
+  <span class={textClass}>{status}</span>
+</span>

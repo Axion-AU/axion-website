@@ -1,0 +1,181 @@
+---
+import Logo from '@/components/Logo.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { navigation, site } from '@/data/site';
+
+interface Props {
+  theme?: 'light' | 'dark';
+}
+
+const { theme = 'light' } = Astro.props;
+const dark = theme === 'dark';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(`${href}/`));
+---
+
+<header
+  class:list={[
+    'sticky top-0 z-50 border-b backdrop-blur-sm transition-colors',
+    dark
+      ? 'border-stage-rule bg-stage/92 text-stage-ink'
+      : 'border-rule-strong bg-chalk/95 text-obsidian',
+  ]}
+>
+  <div class="container-page flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+    <a href="/" class="group flex items-center gap-3" aria-label="Axion Ventures, home">
+      <Logo
+        class:list={[
+          'h-8 w-8 transition-transform duration-200 group-hover:scale-[1.04]',
+          dark ? 'text-stage-ink' : 'text-obsidian',
+        ]}
+      />
+      <span class="flex flex-col leading-none">
+        <span
+          class:list={[
+            'font-mono text-[12px] font-semibold uppercase tracking-[0.08em]',
+            dark ? 'text-stage-ink' : 'text-obsidian',
+          ]}
+        >
+          Axion
+        </span>
+        <span
+          class:list={[
+            'font-mono text-[10px] font-medium uppercase tracking-[0.08em]',
+            dark ? 'text-stage-muted' : 'text-ink-soft',
+          ]}
+        >
+          Ventures
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Primary">
+      {
+        navigation.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'relative py-2 text-[14px] font-medium transition-colors duration-150',
+                active
+                  ? dark
+                    ? 'text-stage-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-stage-vermilion'
+                    : 'text-obsidian after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-orange'
+                  : dark
+                    ? 'text-stage-muted hover:text-stage-ink'
+                    : 'text-ink-mid hover:text-cobalt',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="hidden items-center md:flex">
+      <a
+        href="/contact"
+        class:list={[
+          'inline-flex h-10 items-center gap-2 rounded-[3px] px-5 text-[14px] font-semibold transition-colors',
+          dark
+            ? 'bg-stage-ink text-stage hover:bg-stage-vermilion hover:text-stage'
+            : 'bg-obsidian text-chalk hover:bg-cobalt hover:text-chalk-raised',
+        ]}
+      >
+        Contact
+      </a>
+    </div>
+
+    <details id="mobile-nav" class="group relative md:hidden">
+      <summary
+        class:list={[
+          'flex h-11 cursor-pointer list-none items-center gap-2.5 rounded-[3px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.02em] [&::-webkit-details-marker]:hidden',
+          dark
+            ? 'border-stage-rule-strong bg-stage-surface text-stage-ink'
+            : 'border-rule-strong bg-chalk-raised text-obsidian',
+        ]}
+        aria-label="Open navigation menu"
+      >
+        <span>Menu</span>
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span
+            class:list={[
+              'absolute left-0 top-0 h-[1.5px] w-4 transition-transform group-open:translate-y-[5px] group-open:rotate-45',
+              dark ? 'bg-stage-ink' : 'bg-obsidian',
+            ]}
+          />
+          <span
+            class:list={[
+              'absolute left-0 top-[5px] h-[1.5px] w-4 transition-opacity group-open:opacity-0',
+              dark ? 'bg-stage-ink' : 'bg-obsidian',
+            ]}
+          />
+          <span
+            class:list={[
+              'absolute left-0 top-[10px] h-[1.5px] w-4 transition-transform group-open:-translate-y-[5px] group-open:-rotate-45',
+              dark ? 'bg-stage-ink' : 'bg-obsidian',
+            ]}
+          />
+        </span>
+      </summary>
+      <div
+        class:list={[
+          'absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2.5rem))] rounded-[3px] border p-5',
+          dark
+            ? 'border-stage-rule-strong bg-stage-surface text-stage-ink'
+            : 'border-2 border-obsidian bg-chalk-raised text-obsidian',
+        ]}
+      >
+        <nav class="flex flex-col" aria-label="Mobile">
+          {
+            navigation.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-11 items-center justify-between border-b py-3 text-[15px] font-medium',
+                  dark ? 'border-stage-rule' : 'border-rule',
+                  isActive(item.href)
+                    ? dark
+                      ? 'text-stage-vermilion'
+                      : 'text-orange-ink'
+                    : dark
+                      ? 'text-stage-ink'
+                      : 'text-obsidian',
+                ]}
+              >
+                <span>{item.label}</span>
+                <IconArrow class={dark ? 'h-3.5 w-3.5 text-stage-muted' : 'h-3.5 w-3.5 text-ink-soft'} />
+              </a>
+            ))
+          }
+        </nav>
+        <a
+          href="/contact"
+          class:list={[
+            'mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[3px] px-4 text-[14px] font-semibold transition-colors',
+            dark
+              ? 'bg-stage-ink text-stage hover:bg-stage-vermilion hover:text-stage'
+              : 'bg-obsidian text-chalk hover:bg-cobalt',
+          ]}
+        >
+          <span>Contact {site.name}</span>
+          <IconArrow />
+        </a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const nav = document.getElementById('mobile-nav');
+    if (nav instanceof HTMLDetailsElement) {
+      nav.open = false;
+    }
+  });
+</script>
