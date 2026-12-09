@@ -1,13 +1,36 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import { site } from '@/data/site';
 
 const title = 'Should you fix, refactor or rebuild your app?';
 const description =
-  'Answer six questions about your software to get a practical starting point: repair it, stabilise it, replace one part or assess it first.';
+  'Use this free repair, refactor or rebuild decision tool to weigh software problems, release safety and requirements, then get a practical next step.';
+const toolUrl = `${site.url}/tools/repair-or-rebuild`;
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Repair, refactor or rebuild decision tool',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern browser',
+  browserRequirements: 'JavaScript enabled',
+  isAccessibleForFree: true,
+  url: toolUrl,
+  description,
+  provider: { '@id': `${site.url}/#organization` },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${site.url}/tools` },
+    { '@type': 'ListItem', position: 3, name: 'Repair, refactor or rebuild', item: toolUrl },
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={[toolSchema, breadcrumbSchema]}>
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Free decision tool</span>
     <span slot="title">Should you fix, refactor or rebuild your app?</span>
@@ -24,8 +47,8 @@ const description =
           What is happening with the app?
         </h2>
         <p class="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-mid">
-          Choose the closest answer. You do not need to share a name, code or project details. Your
-          selections stay in this page and are not sent to Axion.
+          Choose the closest answer. This tool does not inspect your code. Your choices stay in this
+          page unless you choose to include the resulting brief in an Axion enquiry.
         </p>
 
         <form id="repair-decision-form" class="mt-8 space-y-8">
@@ -100,17 +123,40 @@ const description =
           </div>
         </form>
 
-        <section id="decision-result" class="mt-8 border border-obsidian bg-chalk p-6 md:p-8" aria-labelledby="decision-result-title" aria-live="polite" hidden>
-          <p class="label-mono text-cobalt">A starting point</p>
-          <h2 id="decision-result-title" class="mt-3 text-2xl font-bold tracking-[-0.02em] text-obsidian" tabindex="-1"></h2>
-          <p id="decision-result-summary" class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid"></p>
-          <h3 class="mt-7 text-base font-bold text-obsidian">What to check next</h3>
-          <ul id="decision-result-actions" class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-mid"></ul>
-          <p class="mt-6 max-w-[62ch] border-t border-rule pt-5 text-xs leading-relaxed text-ink-soft">
-            This is a decision aid, not a diagnosis. Confirm the recommendation against the code,
-            data, user workflows and deployment setup before committing to a change.
+        <section id="decision-result" class="decision-result mt-8 border border-obsidian bg-chalk" aria-labelledby="decision-result-title" aria-live="polite" hidden>
+          <div class="bg-obsidian px-6 py-7 text-chalk md:px-9 md:py-9">
+            <p class="label-mono text-[#b9c8ff]">Your recommended next step</p>
+            <h2 id="decision-result-title" class="mt-3 max-w-[24ch] text-3xl font-bold tracking-[-0.03em] md:text-4xl" tabindex="-1"></h2>
+            <p id="decision-result-summary" class="mt-4 max-w-[62ch] text-sm leading-relaxed text-chalk/80"></p>
+            <p id="decision-result-reason" class="mt-5 max-w-[62ch] border-l-2 border-[#b9c8ff] pl-4 text-sm leading-relaxed text-chalk"></p>
+          </div>
+          <div class="grid gap-8 p-6 md:grid-cols-12 md:p-9">
+            <div class="md:col-span-7">
+              <h3 class="text-lg font-bold text-obsidian">Your next actions, in order</h3>
+              <ol id="decision-result-actions" class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ink-mid"></ol>
+              <h3 class="mt-8 text-base font-bold text-obsidian">Answers used</h3>
+              <ul id="decision-result-evidence" class="mt-3 space-y-2 text-sm leading-relaxed text-ink-mid"></ul>
+            </div>
+            <div class="md:col-span-5">
+              <div class="border border-cobalt bg-[#eef1ff] p-5 md:p-6">
+                <p class="label-mono text-cobalt">A clear next move</p>
+                <p id="decision-cta-context" class="mt-3 text-sm leading-relaxed text-obsidian"></p>
+                <a id="decision-primary-cta" href="/assess" class="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">
+                  <span id="decision-primary-cta-label">Get an independent assessment</span><span aria-hidden="true">↗</span>
+                </a>
+                <label id="brief-consent-wrap" class="mt-4 flex items-start gap-3 text-xs leading-relaxed text-ink-mid" hidden>
+                  <input id="brief-consent" type="checkbox" class="mt-0.5 h-4 w-4 accent-cobalt" />
+                  <span>Include this recommendation and my selected answers in the Axion enquiry. The brief stays in this browser until I submit the enquiry.</span>
+                </label>
+                <p id="decision-privacy-note" class="mt-3 text-xs leading-relaxed text-ink-soft"></p>
+                <button id="copy-action-plan" type="button" class="mt-5 min-h-11 w-full border border-obsidian px-4 py-2 text-left text-sm font-semibold text-obsidian underline underline-offset-4 hover:bg-chalk-raised focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">Copy action plan for a coding agent</button>
+                <p id="copy-status" class="mt-2 text-xs text-ink-soft" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+          <p class="border-t border-rule px-6 py-5 text-xs leading-relaxed text-ink-soft md:px-9">
+            This is a decision aid, not a code review. Check the code, data, user workflows and release setup before committing to a change. A rebuild is appropriate when the evidence supports its scope and cost.
           </p>
-          <a href="/assess" class="link-arrow mt-6 inline-flex">Ask Axion for an independent software assessment <span aria-hidden="true">↗</span></a>
         </section>
       </div>
 
@@ -133,7 +179,7 @@ const description =
   <section class="container-page grid gap-10 py-14 md:grid-cols-12 md:py-20" aria-labelledby="guide-heading">
     <div class="md:col-span-4">
       <p class="label-mono text-orange-ink">Decision guide</p>
-      <h2 id="guide-heading" class="display-md mt-3 text-obsidian">Four sensible paths</h2>
+      <h2 id="guide-heading" class="display-md mt-3 text-obsidian">Choose the scope the evidence supports</h2>
     </div>
     <div class="space-y-8 md:col-span-7 md:col-start-6">
       <article>
@@ -145,8 +191,12 @@ const description =
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">If customers rely on the app and you cannot test, back up or roll back a release, first map access, data recovery and the current deployment. Pause changes that could make recovery harder.</p>
       </article>
       <article>
-        <h3 class="text-lg font-bold text-obsidian">Replace a part in stages</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">If a specific technical constraint blocks a clear requirement, identify the boundary and the behaviour that must stay the same. Compare replacing that part with a broader rewrite before choosing the scope.</p>
+        <h3 class="text-lg font-bold text-obsidian">Refactor a system that still works</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">When connected parts are hard to change but the main journey works, improve the structure in small verified steps. Refactoring should preserve behaviour while making later changes easier.</p>
+      </article>
+      <article>
+        <h3 class="text-lg font-bold text-obsidian">Rebuild when the constraint is broad and verified</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">A rebuild can make sense when agreed requirements are blocked across the app and core journeys fail. Inventory the behaviour, data and integrations first, then compare full replacement with staged migration and the cost of maintaining the current system.</p>
       </article>
       <article>
         <h3 class="text-lg font-bold text-obsidian">Assess before choosing</h3>
@@ -159,6 +209,15 @@ const description =
   </section>
 </BaseLayout>
 
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'How do I decide whether to repair, refactor or rebuild software?', acceptedAnswer: { '@type': 'Answer', text: 'Start with the failures users experience, the scope of the constraint, the clarity of requirements and whether you can test and reverse a change. Repair isolated defects, refactor working systems with broad structural friction, stabilise relied-on systems without a safe release path, and consider a rebuild when a verified constraint blocks agreed requirements across the application.' } },
+    { '@type': 'Question', name: 'When is a complete rebuild justified?', acceptedAnswer: { '@type': 'Answer', text: 'A rebuild may be justified when necessary requirements are clear, a verified technical constraint affects the wider application, core journeys fail, and smaller changes cannot remove the constraint. Compare total cost and migration risk against repair and staged replacement before deciding.' } },
+  ],
+})} />
+
 <script>
   import { recommendRepairPath, type RepairAnswers } from '@/lib/repair-decision';
 
@@ -168,58 +227,109 @@ const description =
   const result = document.querySelector<HTMLElement>('#decision-result');
   const resultTitle = document.querySelector<HTMLElement>('#decision-result-title');
   const resultSummary = document.querySelector<HTMLElement>('#decision-result-summary');
-  const resultActions = document.querySelector<HTMLUListElement>('#decision-result-actions');
+  const resultReason = document.querySelector<HTMLElement>('#decision-result-reason');
+  const resultActions = document.querySelector<HTMLOListElement>('#decision-result-actions');
+  const resultEvidence = document.querySelector<HTMLUListElement>('#decision-result-evidence');
   const error = document.querySelector<HTMLElement>('#decision-error');
+  const primaryCta = document.querySelector<HTMLAnchorElement>('#decision-primary-cta');
+  const primaryCtaLabel = document.querySelector<HTMLElement>('#decision-primary-cta-label');
+  const ctaContext = document.querySelector<HTMLElement>('#decision-cta-context');
+  const privacyNote = document.querySelector<HTMLElement>('#decision-privacy-note');
+  const consentWrap = document.querySelector<HTMLElement>('#brief-consent-wrap');
+  const consent = document.querySelector<HTMLInputElement>('#brief-consent');
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-action-plan');
+  const copyStatus = document.querySelector<HTMLElement>('#copy-status');
+  let currentBrief = '';
 
   const decisions = {
     repair: {
       title: 'Repair the affected area first',
-      summary:
-        'Your answers point to a mostly working app with a problem that appears limited to one part. Keep the rest of the system while you verify the failure and its cause.',
+      summary: 'The main journey works and the problem appears limited to one area. Confirm the fault and make the smallest safe change that restores the expected behaviour.',
+      cta: 'Find out what needs fixing',
+      href: 'https://slopcheck.axionventures.com.au',
+      ctaContext: 'Use SlopCheck to inspect a repository and get file-level findings. Its scan cannot confirm live workflows or deployment safety.',
       actions: [
-        'Write down the user action that fails and what should happen instead.',
-        'Reproduce it in a safe environment, then check the smallest change that can correct it.',
-        'Test the affected workflow and one nearby workflow before release.',
+        'Record the exact user action, expected result and observed failure.',
+        'Reproduce the defect in a safe environment and trace it to the smallest responsible area.',
+        'Fix that area, then verify the failed journey and one related journey before release.',
+      ],
+    },
+    refactor: {
+      title: 'Refactor in small, verifiable steps',
+      summary: 'The app still supports its main journey, while the difficulty spans connected parts. Improve the structure incrementally and keep behaviour stable as you go.',
+      cta: 'Assess your codebase',
+      href: 'https://slopcheck.axionventures.com.au',
+      ctaContext: 'SlopCheck can surface code quality findings to help you choose where to start. Review the findings against the system behaviour before changing structure.',
+      actions: [
+        'Choose one high-change area and write down the behaviour that must remain unchanged.',
+        'Add or identify checks around that behaviour before moving code.',
+        'Refactor one boundary at a time, review the diff and run the checks after each change.',
       ],
     },
     stabilise: {
       title: 'Stabilise the release path before changing features',
-      summary:
-        'The app has users or important workflows, and you cannot yet confirm a safe way to test or undo changes. First reduce the risk of losing data or making a customer problem harder to recover from.',
+      summary: 'People rely on the app, and you cannot yet verify a safe way to test or reverse a release. Reduce recovery risk before adding features or changing data paths.',
+      cta: 'Get engineering support',
+      href: '/contact?topic=ai-remediation',
+      ctaContext: 'Talk with Axion about restoring a safe release and recovery path before making higher-risk changes.',
       actions: [
-        'Confirm who controls the code, hosting, database and domain accounts.',
-        'Create and verify a backup, then document how to restore it.',
-        'Establish a staging or rollback path and reproduce the most important failure safely.',
+        'Confirm who controls source code, hosting, data and domain access.',
+        'Create a backup and verify that it can be restored to a separate environment.',
+        'Establish a release and rollback procedure, then reproduce the most important failure safely.',
       ],
     },
-    replace: {
-      title: 'Assess a staged replacement of the blocked part',
-      summary:
-        'A clear requirement appears to be blocked by a technical constraint. That can justify replacing part of the system, but it does not establish that a full rewrite is the right choice.',
+    rebuild: {
+      title: 'Plan a rebuild against the evidence',
+      summary: 'Your answers point to a broad constraint that blocks clear requirements while important journeys fail. A full rebuild is a reasonable option to cost alongside staged migration and targeted repair.',
+      cta: 'Plan your rebuild',
+      href: '/contact?topic=client',
+      ctaContext: 'Bring the required user journeys, data, integrations and release constraints. Axion can help scope a rebuild or recommend a smaller path if the evidence supports it.',
       actions: [
-        'Describe the requirement and the constraint in terms a user or operator can verify.',
-        'Map the affected component, data it owns and the other parts that depend on it.',
-        'Compare a staged replacement with an in-place change before estimating a full rebuild.',
+        'List the user journeys and business rules the replacement must preserve.',
+        'Inventory data, integrations, access rules, ownership and migration constraints.',
+        'Estimate full rebuild, staged replacement and continued repair on the same scope and operating assumptions.',
+        'Set a migration and acceptance plan before retiring any working behaviour.',
       ],
     },
     assess: {
       title: 'Get evidence before choosing a path',
-      summary:
-        'Your answers leave important details open. A codebase can look difficult to change while still containing valuable behaviour, rules and data that a rewrite would need to reproduce.',
+      summary: 'Some key facts remain unknown or requirements are still changing. An independent assessment can map the system and compare realistic options before you commit to a scope.',
+      cta: 'Get an independent assessment',
+      href: '/assess',
+      ctaContext: 'Review Axion’s independent software assessment options and choose the level of investigation that fits the decision.',
       actions: [
         'Collect two or three examples of what is failing or difficult to change.',
-        'List the user workflows, data and external services the app must keep working with.',
-        'Ask for a written assessment that compares repair, staged replacement and rebuild scope.',
+        'List user workflows, data and external services that must keep working.',
+        'Ask for a written comparison of repair, refactor, staged replacement and rebuild scope.',
       ],
     },
   };
+
+  const answerNames: Record<keyof RepairAnswers, string> = {
+    users: 'Who relies on it', journey: 'Main user journey', scope: 'Problem scope',
+    release: 'Safe release path', requirements: 'Requirements', constraint: 'Technical constraint',
+  };
+
+  function answerText(name: keyof RepairAnswers): string {
+    const input = form?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    return input?.closest('label')?.textContent?.trim() ?? '';
+  }
+
+  function makeBrief(key: keyof typeof decisions): string {
+    return [
+      `Repair / refactor / rebuild decision tool`,
+      `Starting recommendation: ${decisions[key].title}`,
+      ...Object.keys(answerNames).map((name) => `${answerNames[name as keyof RepairAnswers]}: ${answerText(name as keyof RepairAnswers)}`),
+      `Suggested first action: ${decisions[key].actions[0]}`,
+    ].join('\n');
+  }
 
   function selected<K extends keyof RepairAnswers>(name: K): RepairAnswers[K] | null {
     return form?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value as RepairAnswers[K] | null ?? null;
   }
 
   showButton?.addEventListener('click', () => {
-    if (!form || !result || !resultTitle || !resultSummary || !resultActions || !error) return;
+    if (!form || !result || !resultTitle || !resultSummary || !resultActions || !resultEvidence || !resultReason || !error || !primaryCta || !primaryCtaLabel || !ctaContext || !privacyNote || !consentWrap) return;
     const groups: (keyof RepairAnswers)[] = ['users', 'journey', 'scope', 'release', 'requirements', 'constraint'];
     const firstMissing = groups.find((group) => !selected(group));
     if (firstMissing) {
@@ -240,8 +350,10 @@ const description =
     const key = recommendRepairPath(answers);
 
     const decision = decisions[key];
+    currentBrief = makeBrief(key);
     resultTitle.textContent = decision.title;
     resultSummary.textContent = decision.summary;
+    resultReason.textContent = `Why this fits your answers: ${answers.users === 'customers' ? 'customers or operations rely on the app' : answers.users === 'pilot' ? 'a pilot group relies on the app' : 'use is currently personal or internal'}; ${answers.journey === 'blocked' ? 'important tasks often fail' : answers.journey === 'one-gap' ? 'one known problem area remains' : 'the main journey usually works'}; ${answers.scope === 'wide' ? 'the problem spans connected parts' : answers.scope === 'isolated' ? 'the problem is bounded' : 'the problem scope is unknown'}; and ${answers.constraint === 'yes' ? 'a technical constraint blocks a necessary change' : answers.constraint === 'maybe' ? 'the constraint needs verification' : 'no blocking constraint is currently known'}.`;
     resultActions.replaceChildren(
       ...decision.actions.map((action) => {
         const item = document.createElement('li');
@@ -249,8 +361,53 @@ const description =
         return item;
       }),
     );
+    resultEvidence.replaceChildren(
+      ...Object.keys(answerNames).map((name) => {
+        const item = document.createElement('li');
+        item.textContent = `${answerNames[name as keyof RepairAnswers]}: ${answerText(name as keyof RepairAnswers)}`;
+        return item;
+      }),
+    );
+    primaryCta.href = decision.href;
+    primaryCtaLabel.textContent = decision.cta;
+    ctaContext.textContent = decision.ctaContext;
+    const needsAxionContext = key === 'stabilise' || key === 'rebuild' || key === 'assess';
+    consentWrap.hidden = !needsAxionContext;
+    if (consent) consent.checked = false;
+    if (needsAxionContext) {
+      privacyNote.textContent = 'Your answers stay in this page. The enquiry link includes the brief only if you tick the consent box and choose this button. It will stay in this browser until you submit the enquiry.';
+    } else {
+      privacyNote.textContent = 'Your answers stay in this page. SlopCheck opens separately and receives no answers from this tool.';
+    }
+    result.dataset.path = key;
     result.hidden = false;
-    resultTitle.focus();
+    result.animate(
+      [{ opacity: 0, transform: 'translateY(0.75rem)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240, easing: 'ease-out' },
+    );
+    result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    window.setTimeout(() => resultTitle.focus({ preventScroll: true }), 240);
+    import('@/lib/attribution').then(({ trackSafeEvent }) => trackSafeEvent('repair_decision_completed', { outcome: key }));
+  });
+
+  primaryCta?.addEventListener('click', () => {
+    if (result?.dataset.path && ['stabilise', 'rebuild', 'assess'].includes(result.dataset.path) && consent?.checked) {
+      try { window.sessionStorage.setItem('axion.repair-tool.brief', currentBrief); } catch { /* continue without context */ }
+    } else {
+      try { window.sessionStorage.removeItem('axion.repair-tool.brief'); } catch { /* ignore storage restrictions */ }
+    }
+    const path = result?.dataset.path ?? 'unknown';
+    import('@/lib/attribution').then(({ trackSafeEvent }) => trackSafeEvent('repair_decision_cta_clicked', { outcome: path }));
+  });
+
+  copyButton?.addEventListener('click', async () => {
+    if (!currentBrief || !copyStatus) return;
+    try {
+      await navigator.clipboard.writeText(`${currentBrief}\n\nPrioritised action plan:\n${Array.from(resultActions?.querySelectorAll('li') ?? []).map((item, index) => `${index + 1}. ${item.textContent}`).join('\n')}\n\nPlease inspect the repository and verify these assumptions before editing. Keep a full rebuild in scope only if the evidence supports it.`);
+      copyStatus.textContent = 'Action plan copied. Review it before sharing with a coding agent.';
+    } catch {
+      copyStatus.textContent = 'Clipboard access is unavailable in this browser. Select and copy the answers and actions above.';
+    }
   });
 
   resetButton?.addEventListener('click', () => {
@@ -264,6 +421,14 @@ const description =
   .decision-question {
     border-top: 1px solid var(--color-rule);
     padding-top: 1.25rem;
+  }
+
+  .decision-result {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .decision-result[hidden] {
+    display: none;
   }
 
   .decision-question legend {
