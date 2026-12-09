@@ -12,16 +12,15 @@ import { site, availability } from '@/data/site';
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">{availability.label}</span>
     <span slot="title">Tell us what you&rsquo;re deciding or building.</span>
-        <p slot="intro">
-      Start a short guided project brief on the right, send a direct message, or email us—for
-      On-call Forward Deployed Engineering, fixed-fee assessments, AI-built app remediation or
-      ventures.
+    <p slot="intro">
+      Complete a short project brief, send a direct message or email us about On-call Forward
+      Deployed Engineering, fixed-fee reviews, AI-built app remediation or ventures.
     </p>
   </PageHeader>
 
   <div class="container-page py-14 md:py-20">
     <div class="grid gap-14 md:grid-cols-12 md:gap-10">
-      <div class="md:col-span-5">
+      <div class="order-2 md:order-1 md:col-span-5">
         <div class="border-t border-obsidian pt-5">
           <p class="label-mono text-ink-soft">What happens next</p>
           <ol class="mt-5 space-y-5">
@@ -61,7 +60,7 @@ import { site, availability } from '@/data/site';
         </div>
       </div>
 
-      <div class="border border-obsidian bg-chalk-raised p-6 md:col-span-6 md:col-start-7 md:p-8">
+      <div class="order-1 border border-obsidian bg-chalk-raised p-6 md:order-2 md:col-span-6 md:col-start-7 md:p-8">
         <ClientIntakeFlow client:load />
       </div>
     </div>

@@ -10,7 +10,7 @@ export type FdeQuality = {
 export const fdeQualities: FdeQuality[] = [
   {
     title: 'Continuity',
-    body: 'You work with an engineering partner who learns your systems, constraints and priorities over time rather than starting from zero on every ticket.',
+    body: 'You work with an engineering partner who learns your systems, constraints and priorities over time instead of starting from zero on every ticket.',
   },
   {
     title: 'Flexibility',
@@ -50,7 +50,7 @@ export const fdeAreas: FdeArea[] = [
     title: 'Build and ship',
     summary:
       'Design and deliver web applications, APIs, data pipelines and internal tools in verified increments.',
-    body: 'Architecture, interface, data model, automated tests and deployment move together. Each increment ships working software with clear ownership rather than unverified handoffs.',
+    body: 'Architecture, interface, data model, automated tests and deployment move together. Every increment ships working software with a clear single owner.',
     outcomes: [
       'Production software delivered in agreed increments',
       'Clean data models, auth boundaries and test coverage',
@@ -63,7 +63,7 @@ export const fdeAreas: FdeArea[] = [
     title: 'Harden and rescue',
     summary:
       'Stabilise fragile systems, unshipped prototypes or stalled vendor builds without a needless rewrite.',
-    body: 'We establish what is actually running—code, data, dependencies and failure paths—then secure boundaries, fix unreliable state and add verification in an order that keeps the organisation moving.',
+    body: 'We map what is actually running across code, data, dependencies and failure paths, then secure boundaries, fix unreliable state and add verification in an order that keeps the organisation moving.',
     outcomes: [
       'Auth, permissions and input validation hardened for real users',
       'Data integrity and failure-path recovery stabilised',
@@ -113,7 +113,7 @@ export const slopCheckAreas: SlopCheckArea[] = [
   },
   {
     title: 'Product simplicity',
-    question: 'Is the product focused around real user tasks rather than feature sprawl?',
+    question: 'Does the product stay focused on core user workflows and keep scope disciplined?',
     detail:
       'Surfaces unnecessary complexity, redundant flows and ungrounded surfaces that slow down shipping and confuse buyers.',
   },
@@ -133,7 +133,7 @@ export const slopCheckTiers: SlopCheckTier[] = [
     title: 'SlopCheck Free',
     price: 'A$0 · In-browser',
     summary:
-      'Assess a public GitHub repository or a local private ZIP archive directly in your browser—no account required.',
+      'Assess a public GitHub repository or a local private ZIP archive directly in your browser without creating an account.',
     details: [
       'Up to 250 prioritised GitHub files (3 MB) or 500 local ZIP files (6 MB)',
       'Private ZIP source code stays in browser memory and never leaves your device',
