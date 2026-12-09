@@ -3,7 +3,7 @@ export const site = {
   legalName: 'Axion Ventures',
   url: 'https://axionventures.com.au',
   description:
-    'Axion is a Melbourne venture studio that builds software where existing systems fail the people who rely on them, and helps organisations improve software they already have.',
+    'Axion Ventures is a Melbourne engineering partner and purpose-led venture studio offering On-call Forward Deployed Engineering and SlopCheck software assessments.',
   email: 'hello@axionventures.com.au',
   location: 'Melbourne, Australia',
   abn: '31 279 957 127',
@@ -13,17 +13,31 @@ export const site = {
   ],
 } as const;
 
+export const slopcheck = {
+  url: 'https://slopcheck.axionventures.com.au',
+  reportUrl: 'https://slopcheck.axionventures.com.au/report/',
+  ciUrl: 'https://slopcheck.axionventures.com.au/ci/',
+} as const;
+
 export const navigation = [
-  { label: 'Services', href: '/services' },
+  { label: 'Engineering', href: '/services' },
+  { label: 'SlopCheck', href: '/slopcheck' },
+  { label: 'Work', href: '/work' },
+  { label: 'About', href: '/about' },
+] as const;
+
+export const footerNavigation = [
+  { label: 'Engineering', href: '/services' },
+  { label: 'SlopCheck', href: '/slopcheck' },
+  { label: 'Assessments', href: '/assess' },
   { label: 'Work', href: '/work' },
   { label: 'Ventures', href: '/ventures' },
-  { label: 'Assessments', href: '/assess' },
   { label: 'About', href: '/about' },
 ] as const;
 
 export const availability = {
-  label: 'Available for assessments and projects',
-  detail: 'Fixed-scope assessments from A$490',
+  label: 'Available for On-call FDE and SlopCheck',
+  detail: 'Replies within two business days',
 } as const;
 
 export type Principle = {
@@ -59,26 +73,3 @@ export const principles: Principle[] = [
     body: 'We match the effort to the problem. We reuse existing tools where they work, start with the simplest useful test and build only what is missing.',
   },
 ];
-
-export const operatingModel = [
-  {
-    number: '01',
-    title: 'Find a problem worth solving',
-    detail: 'Look for everyday systems where people put up with broken tools or misaligned incentives.',
-  },
-  {
-    number: '02',
-    title: 'Improve conditions for the people affected',
-    detail: 'Give customers, workers and communities real control over their data and choices.',
-  },
-  {
-    number: '03',
-    title: 'Earn from created value',
-    detail: 'Build sustainable margins where revenue rises when customers and workers do better.',
-  },
-  {
-    number: '04',
-    title: 'Reinvest in better work',
-    detail: 'Use studio returns to buy time, pay contributors fairly and fund harder problems.',
-  },
-] as const;

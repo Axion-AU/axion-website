@@ -14,8 +14,8 @@ const featuredArchive = archive.slice(0, 5);
   title="Work"
   description="Selected Axion engineering work: Fusion Engage, a participation platform, and Fusion Signal, an editorial intelligence system."
 >
-  <PageHeader eyebrow="Selected work">
-    <span slot="meta" class="label-mono text-ink-soft">Client systems</span>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Production systems</span>
     <span slot="title">Selected engineering work.</span>
     <p slot="intro">
       Production systems built for Fusion Party Australia, a related party. Each case study covers
@@ -30,7 +30,7 @@ const featuredArchive = archive.slice(0, 5);
           <article class="group grid gap-8 py-12 md:grid-cols-12 md:items-start md:gap-10">
             <div class="border border-obsidian bg-cobalt p-6 text-chalk-raised md:col-span-4">
               <div class="flex items-center justify-between border-b border-chalk-raised/25 pb-3">
-                <span class="font-mono text-[11px] font-semibold text-cobalt-glow tabular">
+                <span class="font-mono text-[11px] font-semibold text-chalk-raised/90 tabular">
                   0{idx + 1} · {entry.data.client}
                 </span>
                 <span class="font-mono text-[11px] text-chalk-raised/85 tabular">
@@ -118,19 +118,19 @@ const featuredArchive = archive.slice(0, 5);
       <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-obsidian pt-8">
         <div>
           <h2 class="text-2xl font-bold tracking-[-0.02em] text-obsidian">
-            Need engineering help or an assessment?
+            Need engineering help or a software assessment?
           </h2>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-5">
           <a
-            href="/contact?topic=client"
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+            href="/contact?topic=fde"
+            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
-            <span>Discuss your work</span>
+            <span>Discuss On-call FDE</span>
             <IconArrow />
           </a>
-          <a href="/assess" class="link-arrow">
-            <span>Compare assessments</span>
+          <a href="/slopcheck" class="link-arrow">
+            <span>Explore SlopCheck</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

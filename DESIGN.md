@@ -1,50 +1,60 @@
 ---
 name: "Axion Ventures"
-description: "Swiss Kinetic Spec & Signal Grid design system for Axion Ventures"
+description: "Architectural Signal & Instrument Craft design system for Axion Ventures"
 colors:
   orange: "#ff4518"
   orange-ink: "#b82807"
   orange-wash: "rgba(255, 69, 24, 0.1)"
   cobalt: "#1a4bff"
-  cobalt-deep: "#0f32b8"
-  cobalt-glow: "#38e8ff"
+  cobalt-deep: "#1035c2"
+  cobalt-glow: "#5e87ff"
+  stage: "#0b0d10"
+  stage-surface: "#13171d"
+  stage-ink: "#f4f4f0"
+  stage-muted: "#a4acb8"
+  stage-cobalt: "#5e87ff"
+  stage-vermilion: "#ff5a33"
   chalk: "#f4f4f0"
   chalk-raised: "#ffffff"
-  chalk-ash: "#e8e8e2"
+  chalk-ash: "#e7e6e0"
   obsidian: "#111315"
-  ink-mid: "#2e333b"
-  ink-soft: "#525862"
-  ink-faint: "#676e7a"
+  ink-mid: "#2c313a"
+  ink-soft: "#505661"
+  ink-faint: "#636a76"
   rule: "rgba(17, 19, 21, 0.14)"
-  rule-strong: "rgba(17, 19, 21, 0.34)"
+  rule-strong: "rgba(17, 19, 21, 0.32)"
   input-border: "rgba(17, 19, 21, 0.28)"
   swiss-grid-line: "rgba(17, 19, 21, 0.055)"
   blueprint-grid-line: "rgba(255, 255, 255, 0.12)"
 typography:
   display:
     fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.85rem, 6.2vw, 5.5rem)"
-    fontWeight: 800
-    lineHeight: 0.94
-    letterSpacing: "-0.036em"
+    fontSize: "clamp(2.85rem, 6.8vw, 6rem)"
+    fontWeight: 780
+    fontStretch: "112%"
+    lineHeight: 0.91
+    letterSpacing: "-0.04em"
   display-xl:
     fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 5.4vw, 4.75rem)"
-    fontWeight: 800
-    lineHeight: 0.96
-    letterSpacing: "-0.032em"
+    fontSize: "clamp(2.45rem, 5.2vw, 4.5rem)"
+    fontWeight: 780
+    fontStretch: "108%"
+    lineHeight: 0.94
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4.2vw, 3.5rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.028em"
+    fontSize: "clamp(1.95rem, 4vw, 3.25rem)"
+    fontWeight: 740
+    fontStretch: "108%"
+    lineHeight: 0.98
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 2.6vw, 2.15rem)"
+    fontSize: "clamp(1.45rem, 2.5vw, 2.05rem)"
     fontWeight: 700
+    fontStretch: "104%"
     lineHeight: 1.06
-    letterSpacing: "-0.022em"
+    letterSpacing: "-0.024em"
   lede:
     fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.0625rem, 1.35vw, 1.25rem)"
@@ -57,9 +67,31 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: "normal"
+  body-sm:
+    fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  ui:
+    fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  ui-sm:
+    fontFamily: "\"Archivo Variable\", \"Archivo\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 700
+    lineHeight: 1.2
   label:
     fontFamily: "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: "0.02em"
+    fontFeature: "tabular-nums"
+  meta-xs:
+    fontFamily: "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.6875rem"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "0.02em"

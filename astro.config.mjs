@@ -42,5 +42,8 @@ export default defineConfig({
     '/ventures/policrm': { destination: '/work/archive', status: 301 },
     '/work/engage': { destination: '/work/fusion-engage', status: 301 },
     '/work/signal': { destination: '/work/fusion-signal', status: 301 },
+    '/ventures/sparc': { destination: '/work', status: 301 },
+    '/deslop': { destination: '/slopcheck', status: 301 },
+    '/fde': { destination: '/services', status: 301 },
   },
 });

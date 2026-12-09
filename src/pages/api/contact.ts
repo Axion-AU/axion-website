@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getTopicLabel, isValidTopic } from '@/data/contact';
+import { getTopicLabel, normalizeTopic } from '@/data/contact';
 
 export const prerender = false;
 
@@ -42,7 +42,7 @@ export async function handleContactPayload(
   const email = asString(payload.email).slice(0, MAX.email);
   const organisation = asString(payload.organisation).slice(0, MAX.organisation);
   const rawTopic = asString(payload.topic) || 'general';
-  const topic = isValidTopic(rawTopic) ? rawTopic : 'general';
+  const topic = normalizeTopic(rawTopic);
   const topicLabel = getTopicLabel(topic);
   const message = asString(payload.message).slice(0, MAX.message);
   const honeypot = asString(payload.website);

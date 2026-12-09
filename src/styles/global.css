@@ -4,19 +4,27 @@
 @theme {
   --color-chalk: #f4f4f0;
   --color-chalk-raised: #ffffff;
-  --color-chalk-ash: #e8e8e2;
+  --color-chalk-ash: #e7e6e0;
   --color-obsidian: #111315;
-  --color-ink-mid: #2e333b;
-  --color-ink-soft: #525862;
-  --color-ink-faint: #676e7a;
+  --color-ink-mid: #2c313a;
+  --color-ink-soft: #505661;
+  --color-ink-faint: #636a76;
   --color-rule: rgba(17, 19, 21, 0.14);
-  --color-rule-strong: rgba(17, 19, 21, 0.34);
+  --color-rule-strong: rgba(17, 19, 21, 0.32);
   --color-orange: #ff4518;
   --color-orange-ink: #b82807;
   --color-orange-wash: rgba(255, 69, 24, 0.1);
   --color-cobalt: #1a4bff;
-  --color-cobalt-deep: #0f32b8;
-  --color-cobalt-glow: #38e8ff;
+  --color-cobalt-deep: #1035c2;
+  --color-cobalt-glow: #5e87ff;
+  --color-stage: #0b0d10;
+  --color-stage-surface: #13171d;
+  --color-stage-ink: #f4f4f0;
+  --color-stage-muted: #a4acb8;
+  --color-stage-rule: rgba(244, 244, 240, 0.14);
+  --color-stage-rule-strong: rgba(244, 244, 240, 0.28);
+  --color-stage-cobalt: #5e87ff;
+  --color-stage-vermilion: #ff5a33;
 
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -208,6 +216,15 @@
     }
   }
 
+  /* Obsidian stage fallback hairline coordinate grid */
+  .stage-grid-bg {
+    background-color: var(--color-stage);
+    background-image:
+      linear-gradient(to right, rgba(244, 244, 240, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 244, 240, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
   /* Blueprint cobalt technical grid */
   .blueprint-grid-bg {
     background-color: var(--color-cobalt);
@@ -219,34 +236,50 @@
 
   .display-hero {
     font-family: var(--font-display);
-    font-size: clamp(2.85rem, 6.2vw, 5.5rem);
-    font-weight: 800;
-    line-height: 0.94;
-    letter-spacing: -0.036em;
+    font-size: clamp(2.85rem, 6.8vw, 6rem);
+    font-weight: 780;
+    font-stretch: 112%;
+    font-variation-settings: "wdth" 112, "wght" 780;
+    line-height: 0.91;
+    letter-spacing: -0.04em;
   }
 
   .display-xl {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-    font-weight: 800;
-    line-height: 0.96;
-    letter-spacing: -0.032em;
+    font-size: clamp(2.45rem, 5.2vw, 4.5rem);
+    font-weight: 780;
+    font-stretch: 108%;
+    font-variation-settings: "wdth" 108, "wght" 780;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
   }
 
   .display-lg {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.028em;
+    font-size: clamp(1.95rem, 4vw, 3.25rem);
+    font-weight: 740;
+    font-stretch: 108%;
+    font-variation-settings: "wdth" 108, "wght" 740;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
   }
 
   .display-md {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
     font-weight: 700;
+    font-stretch: 104%;
+    font-variation-settings: "wdth" 104, "wght" 700;
     line-height: 1.06;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.024em;
+  }
+
+  .index-condensed {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 76%;
+    font-variation-settings: "wdth" 76, "wght" 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .lede {

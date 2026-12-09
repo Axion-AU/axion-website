@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { topics, isValidTopic, type TopicKey } from '@/data/contact';
+import { topics, isValidTopic, normalizeTopic, type TopicKey } from '@/data/contact';
 
 type Fields = {
   name: string;
@@ -51,8 +51,8 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
   useEffect(() => {
     const syncTopic = () => {
       const param = new URLSearchParams(window.location.search).get('topic');
-      if (param && isValidTopic(param)) {
-        setFields((current) => ({ ...current, topic: param }));
+      if (param) {
+        setFields((current) => ({ ...current, topic: normalizeTopic(param) }));
       }
     };
     syncTopic();

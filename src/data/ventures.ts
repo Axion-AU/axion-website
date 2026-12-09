@@ -37,8 +37,8 @@ export const ventures: Venture[] = [
     economics:
       'We want Nexus to benefit when its customers build savings and become more financially secure. The aim is a commercially sustainable model in which healthier customer balances support the business, without selling user data, running ads, or profiting from household debt.',
     availability:
-      'The proposed model is on hold pending capital and the regulatory infrastructure required to operate it. Nexus Mutual is a concept. It has no authorisation to take deposits and offers no financial products.',
-    stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+      'Nexus Mutual is a concept on hold. It has no authorisation to take deposits and offers no financial products.',
+    stack: ['Shared planning', 'Privacy-preserving design', 'Aligned incentives'],
     comparison: [
       {
         axis: 'Unit of design',
@@ -51,9 +51,9 @@ export const ventures: Venture[] = [
         proposedModel: 'Sustainable margin tied to healthier savings and long-term security.',
       },
       {
-        axis: 'Current reality',
-        defaultMarket: 'Concept only, on hold pending capital and regulatory licensing.',
-        proposedModel: 'No deposits accepted and no financial products currently offered.',
+        axis: 'Current status',
+        defaultMarket: 'Concept only, on hold.',
+        proposedModel: 'No authorisation to take deposits and no financial products offered.',
       },
     ],
   },
@@ -74,7 +74,7 @@ export const ventures: Venture[] = [
     economics:
       'The business would earn its margin by operating efficiently, with enough orders close together to cover labour and delivery costs at a fair price. Restaurants and riders should benefit as order volume grows.',
     availability:
-      'Development is paused. The model needs capital and sufficient order volume to test whether it can pay workers fairly and cover its costs. MunchRun currently offers no delivery service.',
+      'Development is paused. MunchRun currently offers no delivery service.',
     stack: ['Dispatch routing', 'Local batching', 'Transparent pricing'],
     comparison: [
       {
@@ -163,36 +163,6 @@ export const pastVentures: PastVenture[] = [
     ],
   },
   {
-    slug: 'sparc',
-    routeSlug: 'sparc',
-    name: 'SPARC',
-    label: 'Engineering tooling · Internal',
-    year: '2025',
-    status: 'Internal',
-    summary:
-      'A workflow and set of tools for specifying, planning, developing, refining and completing software projects.',
-    seoDescription: 'The engineering workflow and tooling used on Axion projects.',
-    evidence: ['Agent runtimes', 'TypeScript', 'Markdown specifications'],
-    href: 'https://github.com/Axion-AU/SPARC-Engine',
-    linkLabel: 'github.com/Axion-AU/SPARC-Engine',
-    sections: [
-      {
-        heading: 'Where it helps',
-        body: [
-          'SPARC helps us put requirements in writing, give automated tools a defined scope and verify changes against the intended behaviour. People remain responsible for reviewing the result and deciding what is ready to ship.',
-          'It is used inside Axion across engineering engagements and is not sold as a commercial product.',
-        ],
-        links: [
-          {
-            label: 'View the SPARC Engine repository',
-            href: 'https://github.com/Axion-AU/SPARC-Engine',
-            external: true,
-          },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'zetto',
     routeSlug: 'zetto',
     name: 'Zetto',
@@ -201,7 +171,7 @@ export const pastVentures: PastVenture[] = [
     status: 'Prototype, not shipped',
     summary: 'A Japanese language training project centred on speaking practice.',
     seoDescription: 'A Japanese language training project from Axion Ventures.',
-    evidence: ['Gemini Live API', 'TypeScript', 'Speech interfaces'],
+    evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
     sections: [
       {
         heading: 'Practise producing Japanese',
@@ -220,21 +190,21 @@ export const pastVentures: PastVenture[] = [
     year: '2024',
     status: 'Archived',
     summary:
-      'An early-stage AI automation startup that served as the incubator for the SPARC engine and taught the studio why alignment comes before partners.',
-    seoDescription: 'A past software venture and an early setting for the development of SPARC.',
-    evidence: ['SaaS', 'AI automation', 'SPARC origin'],
+      'An early-stage software venture that taught the studio why commercial alignment comes before partners.',
+    seoDescription: 'A past software venture from Axion Ventures.',
+    evidence: ['SaaS', 'Automation', 'Partner alignment'],
     sections: [
       {
         heading: 'What it was',
         body: [
-          'MagnetLab began with two goals: building a sustainable software business and giving early-career contributors real production experience. As co-founder and lead engineer, Ethan architected the first SPARC development workflow.',
+          'MagnetLab began with two goals: building a sustainable software business and giving early-career contributors real production experience.',
         ],
       },
       {
         heading: 'What went wrong',
         body: [
-          'The venture stalled after co-founders split between building proprietary AI software and running a digital agency.',
-          'That experience set an operating rule at Axion: settle the vision and commercial model before bringing on partners. SPARC continued independently and became part of Axion’s engineering foundation.',
+          'The venture stalled after co-founders split between building proprietary software and running a digital agency.',
+          'That experience set an operating rule at Axion: settle the vision and commercial model before bringing on partners.',
         ],
       },
     ],
@@ -253,7 +223,7 @@ export const pastVentures: PastVenture[] = [
       {
         heading: 'What happened',
         body: [
-          'A fully remote university team built the application while juggling coursework and part-time jobs, with no external funding and no formal manager. The software shipped, but momentum fractured midway through.',
+          'A fully remote university team built the application while juggling coursework and part-time jobs, with no formal manager. The software shipped, but momentum fractured midway through.',
         ],
       },
       {
@@ -308,17 +278,7 @@ export const archive: ArchiveEntry[] = [
     summary:
       'A prototype for voice-based Japanese practice. It reached a working prototype and was not shipped.',
     status: 'Prototype, not shipped',
-    evidence: ['Gemini Live API', 'TypeScript', 'Speech interfaces'],
-  },
-  {
-    slug: 'sparc',
-    route: '/ventures/sparc',
-    name: 'SPARC',
-    year: '2025',
-    summary:
-      'An internal set of tools and conventions for working with coding agents. It is used inside Axion, not sold as a product.',
-    status: 'Internal',
-    evidence: ['Agent runtimes', 'TypeScript', 'Markdown specifications'],
+    evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
   },
   {
     slug: 'magnetlab',
@@ -326,9 +286,9 @@ export const archive: ArchiveEntry[] = [
     name: 'MagnetLab',
     year: '2024',
     summary:
-      'An early AI automation venture where SPARC originated before co-founder misalignment stalled the business.',
+      'An early software venture where co-founder misalignment taught the studio why commercial structure must come first.',
     status: 'Archived',
-    evidence: ['SaaS', 'AI automation', 'Lessons learned'],
+    evidence: ['SaaS', 'Automation', 'Lessons learned'],
   },
   {
     slug: 'merry-berry-acai',

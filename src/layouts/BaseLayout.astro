@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/archivo';
+import '@fontsource-variable/archivo/standard.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
@@ -16,6 +16,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  headerTheme?: 'light' | 'dark';
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   image = '/og.png',
   type = 'website',
   noindex = false,
+  headerTheme = 'light',
 } = Astro.props;
 
 const canonicalPath = (pathname: string) => {
@@ -36,7 +38,7 @@ const canonicalPath = (pathname: string) => {
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 const pageTitle =
   title === site.name || title === site.legalName
-    ? `${site.legalName} | Venture Studio and Engineering Practice`
+    ? `${site.legalName} | On-call Engineering, SlopCheck & Venture Studio`
     : `${title} | ${site.legalName}`;
 
 const organisation = {
@@ -71,7 +73,7 @@ const organisation = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#f4f4f0" />
+    <meta name="theme-color" content={headerTheme === 'dark' ? '#0b0d10' : '#f4f4f0'} />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.legalName} />
@@ -98,12 +100,12 @@ const organisation = {
   <body>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[4px] focus:bg-obsidian focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:tracking-[0.02em] focus:text-chalk"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[2px] focus:bg-obsidian focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:tracking-[0.02em] focus:text-chalk"
     >
       Skip to content
     </a>
     <div class="flex min-h-dvh flex-col">
-      <Header />
+      <Header theme={headerTheme} />
       <main id="main" class="flex-1">
         <slot />
       </main>
