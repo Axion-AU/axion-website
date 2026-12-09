@@ -53,18 +53,22 @@ const startSteps = [
 ---
 
 <BaseLayout
-  title="Independent Software Assessment & Second Opinion"
-  description="Fixed-fee independent software assessments in Australia: A$490 engineering second opinion (3 working days), A$9,900 platform discovery, and SlopCheck."
+  title="Software Development Second Opinion & Assessment"
+  description="Get an independent second opinion on a software development quote or architecture decision. Fixed fee of A$490 ex GST, with a written recommendation in 3 working days from access."
   jsonLd={assessJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Fixed-fee codebase &amp; architecture review</span>
-    <span slot="title">Independent technical assessment before you commit.</span>
+    <span slot="title">A second opinion on your software plans.</span>
     <p slot="intro">
-      Compare our fixed-fee software development second opinion (A$490) and platform discovery
-      (A$9,900) before funding a rebuild, repair or partner handover. Both reviews examine codebase
-      structure and architecture; neither serves as an ASD IRAP or penetration-test certification.
+      Before you accept a developer’s quote or commit to a rebuild, get an independent engineering
+      second opinion. For A$490 ex GST, we review one technical decision and send you a one-page
+      recommendation within three working days of getting access.
     </p>
+    <a slot="intro" href="#second-opinion" class="link-arrow mt-5 inline-flex">
+      <span>See what the second opinion covers</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
   </PageHeader>
 
   {/* SlopCheck cross-link */}
@@ -96,7 +100,10 @@ const startSteps = [
     <div class="grid gap-6 md:grid-cols-2">
       {
         assessmentTiers.map((tier) => (
-          <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7 md:p-9">
+          <article
+            id={tier.topic}
+            class="flex scroll-mt-24 flex-col justify-between border border-obsidian bg-chalk-raised p-7 md:p-9"
+          >
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
                 <h2 class="display-md text-obsidian">{tier.title}</h2>
@@ -132,6 +139,12 @@ const startSteps = [
                 <div>
                   <p class="label-mono text-ink-soft">Access needed</p>
                   <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">{tier.access}</p>
+                  {tier.topic === 'second-opinion' && (
+                    <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
+                      If you’re reviewing a quote, include the proposed scope and the decision you
+                      need to make.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

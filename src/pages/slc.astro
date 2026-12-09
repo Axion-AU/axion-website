@@ -1,0 +1,180 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import FeatureInventory from '@/components/slc/FeatureInventory.astro';
+import BeforeAfter from '@/components/slc/BeforeAfter.astro';
+import JourneyAssembly from '@/components/slc/JourneyAssembly.astro';
+import { site } from '@/data/site';
+
+const slcJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Simple. Lovable. Complete.',
+  description:
+    'How Axion applies Jason Cohen’s SLC framework to software built with AI: remove unnecessary scope, design for people, and finish the whole product.',
+  author: { '@type': 'Person', name: 'Ethan Cornwill' },
+  publisher: {
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+  },
+  datePublished: '2026-12-09',
+  mainEntityOfPage: `${site.url}/slc`,
+};
+---
+
+<BaseLayout
+  title="Simple. Lovable. Complete. — Axion"
+  description="Axion applies Simple, Lovable, Complete to AI-generated software: less scope, better experience, and a product that actually works end to end."
+  jsonLd={slcJsonLd}
+  headerTheme="dark"
+>
+  <section class="stage-grid-bg flex min-h-[calc(100svh-4.5rem)] flex-col justify-center bg-stage text-stage-ink">
+    <div class="container-page py-24 md:py-32">
+      <h1 class="slc-opening-word">
+        <span class="block">Simple.</span>
+        <span class="block">Lovable.</span>
+        <span class="block text-stage-cobalt">Complete.</span>
+      </h1>
+      <p class="mt-10 max-w-[54ch] text-base leading-relaxed text-stage-muted md:text-lg">
+        Simple, Lovable, Complete is a product framework by Jason Cohen. Axion applies it to
+        software built with AI, and to products that need to reach customers.
+        <a
+          href="https://longform.asmartbear.com/slc/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-stage-ink underline decoration-stage-vermilion underline-offset-4 hover:text-stage-cobalt"
+        >
+          Read the original framework
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="simple" class="border-b border-obsidian bg-chalk" data-slc-section>
+    <div class="container-page py-20 md:py-28">
+      <h2 class="slc-word slc-word-simple text-obsidian">Simple.</h2>
+      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-5">
+          <p class="lede text-obsidian">Do less. Do it better.</p>
+          <p class="body-copy mt-5 max-w-[52ch]">
+            AI makes adding features cheap. A coding agent will build another dashboard, setting or
+            integration without asking whether it earns its place. We inventory what the product
+            does and give every significant feature one of four decisions.
+          </p>
+          <p class="body-copy mt-4 max-w-[52ch]">
+            We are willing to recommend deleting software. Feature count is not evidence of product
+            maturity.
+          </p>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <FeatureInventory />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lovable" class="border-b border-obsidian bg-chalk-ash" data-slc-section>
+    <div class="container-page py-20 md:py-28">
+      <h2 class="slc-word slc-word-lovable text-right text-obsidian">Lovable.</h2>
+      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-5">
+          <p class="lede text-obsidian">Make it a pleasure to use.</p>
+          <p class="body-copy mt-5 max-w-[52ch]">
+            A product can pass every technical check and still feel unfinished. Generic layout,
+            weak hierarchy, robotic copy and unclear journeys make people hesitate.
+          </p>
+          <p class="body-copy mt-4 max-w-[52ch]">
+            We assess the interface, the language and the path from first visit to first success.
+            Visual polish is not good UX; the important tasks still have to be easy to complete.
+          </p>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <BeforeAfter />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="complete" class="border-b border-obsidian bg-chalk-raised" data-slc-section>
+    <div class="container-page py-20 md:py-28">
+      <h2 class="slc-word slc-word-complete text-obsidian">Complete.</h2>
+      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-5">
+          <p class="lede text-obsidian">Finish what you start.</p>
+          <p class="body-copy mt-5 max-w-[52ch]">
+            A demo is not a product. We trace the journey end to end, looking for placeholders,
+            broken workflows and dead ends, then check authentication, payments, data integrity,
+            recovery and deployment.
+          </p>
+          <p class="body-copy mt-4 max-w-[52ch]">
+            Critical security, privacy and data-integrity failures remain release blockers whatever
+            the rest of the product does.
+          </p>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <JourneyAssembly />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-obsidian text-chalk-raised">
+    <div class="container-page py-20 md:py-28">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-8">
+          <h2 class="display-xl text-chalk-raised">
+            AI made building software easy. Building good software still takes judgement.
+          </h2>
+        </div>
+        <div class="md:col-span-4 md:pt-3">
+          <p class="text-sm leading-relaxed text-chalk-raised/80">
+            Axion applies SLC to products built with Claude Code, Codex, Cursor, Lovable, Bolt,
+            Replit and GitHub Copilot. The assessment covers scope, design, copy, customer journeys
+            and engineering, with an explicit launch-readiness verdict.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-5">
+            <a
+              href="/assess"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-orange"
+            >
+              <span>Explore product assessments</span>
+              <IconArrow />
+            </a>
+            <a
+              href="/contact?topic=ai-remediation"
+              class="group inline-flex items-center gap-2 text-sm font-semibold text-chalk-raised transition-colors hover:text-orange"
+            >
+              <span class="border-b border-chalk-raised/40 pb-1 group-hover:border-orange">
+                Discuss remediation
+              </span>
+              <IconArrow
+                class="arrow h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>('[data-slc-section]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('slc-active');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    sections.forEach((section) => observer.observe(section));
+  } else {
+    sections.forEach((section) => section.classList.add('slc-active'));
+  }
+</script>

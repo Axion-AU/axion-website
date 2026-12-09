@@ -1,0 +1,63 @@
+---
+// Illustrative specimens, not a client example or a captured screenshot.
+---
+
+<figure class="grid gap-6 md:grid-cols-2 md:gap-8" aria-labelledby="before-after-caption">
+  <div class="slc-demo-reveal border border-rule bg-chalk-ash p-6 md:p-8">
+    <span class="label-mono text-ink-soft">Typical AI output</span>
+    <div class="mt-5 border border-rule bg-chalk-raised p-5">
+      <h3 class="text-lg font-semibold tracking-[-0.02em] text-obsidian">
+        Welcome to your new workspace!
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+        Discover a world of possibilities with our powerful, intuitive platform.
+      </p>
+      <div class="mt-5 grid grid-cols-3 gap-3" aria-hidden="true">
+        <div class="h-16 border border-rule bg-chalk"></div>
+        <div class="h-16 border border-rule bg-chalk"></div>
+        <div class="h-16 border border-rule bg-chalk"></div>
+      </div>
+      <p class="mt-4 text-xs text-ink-soft">Get started now →</p>
+    </div>
+  </div>
+
+  <div class="slc-demo-reveal border border-obsidian bg-chalk-raised p-6 md:p-8">
+    <span class="label-mono text-ink-soft">After SLC · Nook</span>
+    <div class="mt-5 border border-obsidian bg-chalk p-5">
+      <h3 class="text-xl font-bold tracking-[-0.025em] text-obsidian">Review and publish proposals.</h3>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+        Members comment, amend and vote. The wording that was voted on stays fixed.
+      </p>
+      <ol class="mt-5 divide-y divide-rule border-t border-rule text-sm text-obsidian">
+        <li class="py-2">1. Open the proposal</li>
+        <li class="py-2">2. Record the decision</li>
+        <li class="py-2">3. Publish the policy</li>
+      </ol>
+      <button
+        type="button"
+        data-reserve
+        class="mt-5 flex h-10 w-full items-center justify-between bg-orange px-4 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+      >
+        <span>Reserve the reading room</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <p data-reserved class="mt-3 hidden text-xs leading-relaxed text-cobalt" aria-live="polite">
+        Time held. Reference NK-1042.
+      </p>
+    </div>
+  </div>
+
+  <figcaption id="before-after-caption" class="text-sm leading-relaxed text-ink-mid md:col-span-2">
+    An illustrative comparison of interface and copy, not a client example.
+  </figcaption>
+</figure>
+
+<script>
+  const figure = document.querySelector('[aria-labelledby="before-after-caption"]');
+  const button = figure?.querySelector<HTMLButtonElement>('[data-reserve]');
+  const reserved = figure?.querySelector<HTMLElement>('[data-reserved]');
+  button?.addEventListener('click', () => {
+    reserved?.classList.remove('hidden');
+    button.setAttribute('aria-disabled', 'true');
+  });
+</script>

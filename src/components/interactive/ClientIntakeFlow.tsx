@@ -280,7 +280,7 @@ export default function ClientIntakeFlow() {
           Thanks. We have your brief.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-mid">
-          Ethan will review what you shared and reply {confirmation.responseWindow.toLowerCase()} with
+          We&rsquo;ll review what you shared and reply {confirmation.responseWindow.toLowerCase()} with
           suggested next steps or any follow-up questions.
         </p>
 

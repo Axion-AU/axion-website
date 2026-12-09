@@ -1,0 +1,42 @@
+---
+const features = [
+  { name: 'Onboarding tour with five screens', decision: 'Remove', fate: 'remove' },
+  { name: 'Team permissions matrix', decision: 'Defer', fate: 'defer' },
+  { name: 'Email magic-link sign in', decision: 'Keep', fate: 'keep' },
+  { name: 'Usage analytics dashboard', decision: 'Remove', fate: 'remove' },
+  { name: 'Password reset flow', decision: 'Improve', fate: 'improve' },
+  { name: 'Slack integration', decision: 'Defer', fate: 'defer' },
+];
+---
+
+<figure class="border-t border-obsidian" aria-labelledby="feature-inventory-caption">
+  <div class="flex items-baseline justify-between gap-4 py-4">
+    <span class="label-mono text-ink-soft">Illustrative feature inventory</span>
+    <span class="label-mono text-ink-soft">Four decisions</span>
+  </div>
+
+  <ul class="border-t border-rule">
+    {
+      features.map((feature, index) => (
+        <li
+          class="slc-demo-reveal feature-row flex items-baseline justify-between gap-6 border-b border-rule py-5"
+          data-fate={feature.fate}
+        >
+          <span class="flex min-w-0 items-baseline gap-4">
+            <span class="label-mono shrink-0 tabular text-orange-ink">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="feature-name text-base font-semibold tracking-[-0.02em] text-obsidian">
+              {feature.name}
+            </span>
+          </span>
+          <span class="label-mono shrink-0 text-ink-soft">{feature.decision}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <figcaption id="feature-inventory-caption" class="mt-5 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
+    Keep what delivers value. Improve what is necessary but poorly built. Remove what adds complexity without value. Defer what may matter later.
+  </figcaption>
+</figure>

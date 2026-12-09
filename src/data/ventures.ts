@@ -23,21 +23,21 @@ export const ventures: Venture[] = [
   {
     slug: 'nexus',
     number: '01',
-    name: 'Nexus Mutual',
+    name: 'Nexus',
     tagline: 'Shared financial planning and saving for individuals and couples.',
-    status: 'Financial services concept · On hold',
-    statusTone: 'hold',
+    status: 'In progress',
+    statusTone: 'active',
     topic: 'nexus',
     description:
       'A proposed way for individuals and couples to manage money together, build savings and work towards financial independence.',
     problem:
       'Managing money as a household often means piecing together individual bank accounts, spreadsheets and spending trackers. These tools can show where money went while giving people little help planning together or building reserves.',
     proposal:
-      'Nexus Mutual would bring shared planning and saving into one experience while letting people decide which information and decisions they share.',
+      'Nexus brings shared planning and saving into one experience while letting people decide which information and decisions they share.',
     economics:
       'We want Nexus to benefit when its customers build savings and become more financially secure. The aim is a commercially sustainable model in which healthier customer balances support the business, without selling user data, running ads, or profiting from household debt.',
     availability:
-      'Nexus Mutual is a concept on hold. It has no authorisation to take deposits and offers no financial products.',
+      'Nexus has no authorisation to take deposits and offers no financial products.',
     stack: ['Shared planning', 'Privacy-preserving design', 'Aligned incentives'],
     comparison: [
       {
@@ -52,7 +52,7 @@ export const ventures: Venture[] = [
       },
       {
         axis: 'Current status',
-        defaultMarket: 'Concept only, on hold.',
+        defaultMarket: 'In progress.',
         proposedModel: 'No authorisation to take deposits and no financial products offered.',
       },
     ],
@@ -96,6 +96,31 @@ export const ventures: Venture[] = [
   },
 ];
 
+export type CurrentWork = {
+  name: string;
+  note: string;
+  href?: string;
+};
+
+export const currentWork: CurrentWork[] = [
+  {
+    name: 'Nexus',
+    note: 'Shared financial planning and saving for individuals and couples.',
+    href: '/ventures/nexus',
+  },
+  {
+    name: 'Forge',
+    note: 'In active development.',
+  },
+  {
+    name: 'Zetto',
+    note: 'Japanese language learning through reading, writing and speech.',
+    href: '/ventures/zetto',
+  },
+];
+
+export const sharedFoundation = 'All three share our adaptive coach as a foundation.';
+
 export type PastVentureSection = {
   heading: string;
   body: string[];
@@ -136,7 +161,7 @@ export const pastVentures: PastVenture[] = [
       {
         heading: 'Live deployment',
         body: [
-          'Every Melbourne public transport stop (train, tram and bus alike) is scored 0 to 100 from the full PTV GTFS corpus. TIE is licensed to Fusion Party Australia and deployed publicly as Fusion Transport Score, while Axion retains the underlying IP and methodology.',
+          'Every Melbourne public transport stop (train, tram and bus alike) is scored 0 to 100 from the full PTV GTFS corpus. The engine is deployed publicly as Fusion Transport Score.',
         ],
         links: [
           {
@@ -166,18 +191,18 @@ export const pastVentures: PastVenture[] = [
     slug: 'zetto',
     routeSlug: 'zetto',
     name: 'Zetto',
-    label: 'Development project · Not shipped',
-    year: '2024 to 2025',
-    status: 'Prototype, not shipped',
-    summary: 'A Japanese language training project centred on speaking practice.',
-    seoDescription: 'A Japanese language training project from Axion Ventures.',
+    label: 'Current venture',
+    year: '2026',
+    status: 'In progress',
+    summary: 'A Japanese language learning product built around reading, writing and speech.',
+    seoDescription: 'A Japanese language learning product currently in progress at Axion Ventures.',
     evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
     sections: [
       {
         heading: 'Practise producing Japanese',
         body: [
-          'Recognising a word in a quiz and recalling it in a conversation are different skills. Zetto explores how spoken exercises can help learners build the second skill. The proposed approach adapts difficulty as learners gain confidence and introduces written characters through their components.',
-          'It reached a working voice prototype and was not shipped as a commercial product.',
+          'Recognising a word in a quiz and recalling it in a conversation are different skills. Zetto is built around reading, writing and speech so learners practise producing Japanese rather than only recognising it.',
+          'It is one of the studio ventures currently in progress.',
         ],
       },
     ],
@@ -186,25 +211,20 @@ export const pastVentures: PastVenture[] = [
     slug: 'magnetlab',
     routeSlug: 'magnetlab',
     name: 'MagnetLab',
-    label: 'Previous venture · Archived',
-    year: '2024',
-    status: 'Archived',
+    label: "Founder's experience · Before Axion",
+    year: 'Before Axion',
+    status: 'Prior professional experience',
     summary:
-      'An early-stage software venture that taught the studio why commercial alignment comes before partners.',
-    seoDescription: 'A past software venture from Axion Ventures.',
-    evidence: ['SaaS', 'Automation', 'Partner alignment'],
+      'Several years of software engineering and technical leadership before Ethan Cornwill founded Axion.',
+    seoDescription:
+      'MagnetLab is part of the founder’s professional history, not an Axion venture or client engagement.',
+    evidence: ['Software engineering', 'Technical leadership'],
     sections: [
       {
-        heading: 'What it was',
+        heading: 'Where the experience came from',
         body: [
-          'MagnetLab began with two goals: building a sustainable software business and giving early-career contributors real production experience.',
-        ],
-      },
-      {
-        heading: 'What went wrong',
-        body: [
-          'The venture stalled after co-founders split between building proprietary software and running a digital agency.',
-          'That experience set an operating rule at Axion: settle the vision and commercial model before bringing on partners.',
+          'Before founding Axion, Ethan Cornwill worked at MagnetLab for several years in software engineering and technical leadership roles.',
+          'MagnetLab is not an Axion venture and was not an Axion client. It is prior professional experience that informs how Axion is run.',
         ],
       },
     ],
@@ -269,26 +289,6 @@ export const archive: ArchiveEntry[] = [
       'A tool built in 48 hours to check party membership records against electoral rolls, replacing a manual spreadsheet process. Now retired.',
     status: 'Delivered',
     evidence: ['Python', 'FastAPI', 'Selenium', 'React'],
-  },
-  {
-    slug: 'zetto',
-    route: '/ventures/zetto',
-    name: 'Zetto',
-    year: '2024 to 2025',
-    summary:
-      'A prototype for voice-based Japanese practice. It reached a working prototype and was not shipped.',
-    status: 'Prototype, not shipped',
-    evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
-  },
-  {
-    slug: 'magnetlab',
-    route: '/ventures/magnetlab',
-    name: 'MagnetLab',
-    year: '2024',
-    summary:
-      'An early software venture where co-founder misalignment taught the studio why commercial structure must come first.',
-    status: 'Archived',
-    evidence: ['SaaS', 'Automation', 'Lessons learned'],
   },
   {
     slug: 'merry-berry-acai',

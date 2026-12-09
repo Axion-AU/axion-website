@@ -14,7 +14,6 @@ stack:
   - Browser Rendering
 order: 2
 diagram: signal
-disclosure: Fusion is a related party. This case study describes the engineering, not an independent commercial reference.
 seoTitle: Fusion Signal | editorial intelligence and publishing infrastructure
 seoDescription: How Axion built Fusion Signal, a Cloudflare-based system for source ingestion, AI-assisted drafting, independent verification and controlled publishing.
 ---
@@ -93,20 +92,20 @@ stable idempotency key. Bluesky uses a stable key derived from the delivery. Fac
 case: a timeout leaves the remote outcome unknown, so the row is quarantined for an operator rather
 than retried blindly.
 
-D1 and external platforms cannot commit in one transaction. A crash can strand a scheduled row, and a Bluesky thread can partially publish. The documentation describes this as retry protection, avoiding false claims of exactly-once delivery, with reconciliation handling the recovery.
+D1 and external platforms cannot commit in one transaction. A crash can strand a scheduled row, and a Bluesky thread can partially publish. This is retry protection, not exactly-once delivery; reconciliation handles recovery.
 
 ## Cost and learning are part of the design
 
 Generation is bounded by inventory targets, per-feed daily shares and a cap on policy grinds per
 half-hour tick. Spend is recorded per call and per Take. There is a ledger and indirect budgets, not
-a dollar cap, which we document as an open gap.
+a dollar cap. That is an open gap.
 
 The learning loop tracks outcomes at one, six, twenty-four and seventy-two hours, rewards slots and
 content classes, and turns findings into proposals that a human must approve. Exploration is
 preserved with dropout and sampling, so the system does not collapse onto its current best guess.
 
-## What we are not claiming
+## Limits and known gaps
 
-The repository documents source behaviour, leaving Cloudflare build settings, schema state and quotas outside version control. Auto-approval is off by default; automated mention polling has been retired; some dashboard metrics are aggregate and partial. The integrity and grounding gates run mechanical checks and leave factual accuracy to human reviewers.
+Auto-approval is off by default. Automated mention polling has been retired. Some dashboard metrics are aggregate and partial. The integrity and grounding gates run mechanical checks and leave factual accuracy to human reviewers.
 
 Signal shows what editorial AI needs in production: fair ingestion, durable state, independent verification, approval invariants, platform reconciliation, cost control and an audit trail. The model generates drafts, while the surrounding gates enforce trust.

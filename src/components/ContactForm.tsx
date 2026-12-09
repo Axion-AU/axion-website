@@ -135,7 +135,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
           Thanks. We&rsquo;ll be in touch.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-mid">
-          You will get a reply within two business days. If it is urgent, email{' '}
+          We&rsquo;ll get back to you, usually within two business days. If it is urgent, email{' '}
           <a
             href="mailto:hello@axionventures.com.au"
             className="text-obsidian underline decoration-cobalt underline-offset-4"
@@ -292,7 +292,7 @@ export default function ContactForm({ initialTopic }: { initialTopic?: TopicKey 
 
       <div className="flex flex-col gap-4 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-xs leading-relaxed text-ink-soft">
-          Your message goes to Ethan. See our{' '}
+          We&rsquo;ll get back to you, usually within two business days. See our{' '}
           <a href="/policies/privacy" className="underline decoration-cobalt">
             privacy policy
           </a>

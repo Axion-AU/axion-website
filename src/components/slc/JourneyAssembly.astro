@@ -1,0 +1,42 @@
+---
+const steps = [
+  { name: 'Sign in with library card', before: 'Not signed in', after: 'Signed in' },
+  { name: 'Hold the room', before: 'Time unavailable', after: 'Tuesday held' },
+  { name: 'Record the booking', before: 'No record', after: 'Reference NK-1042' },
+  { name: 'Send confirmation', before: 'Not sent', after: 'Details sent' },
+];
+---
+
+<figure class="border-t border-obsidian" aria-labelledby="journey-caption">
+  <div class="flex items-baseline justify-between gap-4 py-4">
+    <span class="label-mono text-ink-soft">Illustrative customer journey</span>
+    <span class="label-mono text-ink-soft">Nook / Reservation</span>
+  </div>
+
+  <ol class="ml-2 border-l border-rule">
+    {
+      steps.map((step, index) => (
+        <li class="slc-demo-reveal relative border-b border-rule py-4 pl-6">
+          <span class="absolute -left-[3px] top-6 h-[5px] w-[5px] bg-orange-ink" aria-hidden="true"></span>
+          <span class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span class="flex min-w-0 items-baseline gap-4">
+              <span class="label-mono shrink-0 tabular text-ink-soft">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="text-base font-semibold tracking-[-0.02em] text-obsidian">{step.name}</span>
+            </span>
+            <span class="label-mono flex items-baseline gap-2">
+              <span class="journey-before">{step.before}</span>
+              <span class="text-ink-soft" aria-hidden="true">→</span>
+              <span class="journey-after">{step.after}</span>
+            </span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <figcaption id="journey-caption" class="mt-5 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
+    Completeness is relative to the product&rsquo;s promise, not the number of features it contains.
+  </figcaption>
+</figure>
