@@ -213,7 +213,10 @@ const breadcrumbSchema = {
 <script>
   import { recommendRepairPath, type RepairAnswers } from '@/lib/repair-decision';
 
-  const form = document.querySelector<HTMLFormElement>('#repair-decision-form');
+  function initializeRepairTool() {
+    const form = document.querySelector<HTMLFormElement>('#repair-decision-form');
+    if (!form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
   const showButton = document.querySelector<HTMLButtonElement>('#show-decision');
   const resetButton = document.querySelector<HTMLButtonElement>('#reset-decision');
   const result = document.querySelector<HTMLElement>('#decision-result');
@@ -407,6 +410,10 @@ const breadcrumbSchema = {
     if (error) error.hidden = true;
     form?.querySelector<HTMLInputElement>('input[name="users"]')?.focus();
   });
+  }
+
+  document.addEventListener('astro:page-load', initializeRepairTool);
+  initializeRepairTool();
 </script>
 
 <style>
