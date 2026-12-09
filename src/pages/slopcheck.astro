@@ -1,30 +1,64 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { slopcheck } from '@/data/site';
+import slopcheckFreeShot from '@/assets/slopcheck-free-scan.png';
+import slopcheckReportShot from '@/assets/slopcheck-sample-report.png';
+import { site, slopcheck } from '@/data/site';
 import { slopCheckAreas, slopCheckTiers } from '@/data/services';
 
 const situations = [
   {
-    title: 'Inheriting or acquiring a codebase',
-    detail: 'Verify structural quality, maintainability and operational risk before taking ownership.',
+    title: 'Evaluating an AI-assisted or vibe-coded build',
+    detail: 'Separate working demos from production readiness across code, UI, copy and scope.',
   },
   {
-    title: 'Evaluating an AI-assisted build',
-    detail: 'Separate demo behaviour from production discipline across code, UI, copy and scope.',
+    title: 'Inheriting or acquiring a codebase',
+    detail: 'Verify structural quality, maintainability and operational risk before taking ownership.',
   },
   {
     title: 'Checking external vendor delivery',
     detail: 'Get an independent, evidence-backed read on repository quality before paying off a milestone.',
   },
 ];
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SlopCheck',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: slopcheck.url,
+  description:
+    'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
+  provider: {
+    '@id': `${site.url}/#organization`,
+  },
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'SlopCheck Free In-Browser Scan',
+      price: '0',
+      priceCurrency: 'AUD',
+      url: slopcheck.url,
+    },
+    {
+      '@type': 'Offer',
+      name: 'SlopCheck Full-Tree Report',
+      price: '79',
+      priceCurrency: 'AUD',
+      url: slopcheck.reportUrl,
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="SlopCheck"
-  description="SlopCheck is a self-service software assessment product. Run a free in-browser scan on a public GitHub repo or private ZIP archive, or order an A$79 full-tree report."
+  title="SlopCheck — AI Code Quality Scanner & Readiness Audit"
+  description="Free in-browser AI-generated code quality scanner and software assessment. Inspect public GitHub repos or local private ZIP archives across code, design, copy and simplicity."
+  jsonLd={softwareJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Self-service assessment</span>
@@ -65,6 +99,62 @@ const situations = [
             </div>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  {/* Genuine Product Output Preview */}
+  <section class="border-b border-obsidian bg-chalk" aria-labelledby="product-output-heading">
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader title="Actual output, not marketing mockups.">
+        <a href={slopcheck.url} class="link-arrow">
+          <span>Run a scan now</span>
+          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+      </SectionHeader>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        <figure class="border border-obsidian bg-chalk-raised">
+          <div class="overflow-hidden border-b border-obsidian bg-chalk">
+            <Image
+              src={slopcheckFreeShot}
+              alt="SlopCheck free browser scan results for Axion-AU/slopcheck-action showing four-area ratings, file coverage, and actionable findings with an agent prompt copy button"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 768px) 100vw, 44rem"
+              class="block h-auto w-full"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="p-5 text-sm leading-relaxed text-ink-mid">
+            <span class="font-mono text-[11px] font-semibold text-orange-ink">01 · Free scan</span>
+            <p class="mt-1.5">
+              Live browser scan of <code>Axion-AU/slopcheck-action</code> (11 of 18 files read):
+              four-area summary, exact file evidence and a copyable prompt for your coding agent.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="border border-obsidian bg-chalk-raised">
+          <div class="overflow-hidden border-b border-obsidian bg-chalk">
+            <Image
+              src={slopcheckReportShot}
+              alt="SlopCheck sample engineering assessment page linking to the PDF assessment, Markdown backlog, JSON evidence, and simplified deduplication findings"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 768px) 100vw, 44rem"
+              class="block h-auto w-full"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="p-5 text-sm leading-relaxed text-ink-mid">
+            <span class="font-mono text-[11px] font-semibold text-cobalt">
+              02 · Sample full-tree output
+            </span>
+            <p class="mt-1.5">
+              Published sample deliverable at <code>/sample-report/</code> with downloadable PDF
+              assessment, Markdown backlog and structured JSON evidence.
+            </p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -159,7 +249,7 @@ const situations = [
 
       <p class="mt-6 max-w-[68ch] text-xs leading-relaxed text-ink-soft">
         SlopCheck is a heuristic static assessment, not a penetration test, runtime audit or human
-        code review. A clean score is not an assurance of safety or fitness for purpose.
+        code review. A clean result is not an assurance of safety or fitness for purpose.
       </p>
     </div>
   </section>
@@ -169,17 +259,18 @@ const situations = [
     <div class="grid gap-8 md:grid-cols-12 md:items-end">
       <div class="md:col-span-7">
         <h2 id="optional-fde-heading" class="display-md text-obsidian">
-          Want engineering help resolving what SlopCheck finds?
+          Need help fixing what SlopCheck finds?
         </h2>
         <p class="body-copy mt-4 max-w-[54ch]">
           SlopCheck stands on its own—you can take the findings to any engineer or team. If you
-          would like Axion to step in and resolve issues directly, explore{' '}
-          <a href="/services">On-call Forward Deployed Engineering</a>.
+          would like Axion to step in and harden or rescue the codebase directly, explore{' '}
+          <a href="/services">On-call Forward Deployed Engineering</a> or request an{' '}
+          <a href="/assess">independent fixed-fee assessment</a>.
         </p>
       </div>
       <div class="md:col-span-5 md:flex md:justify-end">
-        <a href="/services" class="link-arrow">
-          <span>Explore On-call Forward Deployed Engineering</span>
+        <a href="/contact?topic=ai-remediation" class="link-arrow">
+          <span>Start a remediation brief</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
       </div>

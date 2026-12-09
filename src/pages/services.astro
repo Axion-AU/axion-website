@@ -5,13 +5,29 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { fdeQualities, fdeAreas, engagementSteps, commitments } from '@/data/services';
+import { site } from '@/data/site';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'On-call Forward Deployed Engineering',
+  serviceType: 'Fractional Technical Leadership and Software Engineering',
+  provider: {
+    '@id': `${site.url}/#organization`,
+  },
+  areaServed: 'Australia',
+  url: `${site.url}/services`,
+  description:
+    'Melbourne-based fractional engineering partner helping organisations decide what to build, deliver new software, rescue AI-built prototypes, and maintain production systems.',
+};
 ---
 
 <BaseLayout
   title="On-call Forward Deployed Engineering"
-  description="Axion partners with organisations to decide what should be built and provide senior engineering capability as required."
+  description="Fractional technical leadership and senior software engineering from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep systems reliable."
+  jsonLd={serviceJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Engineering partnership</span>

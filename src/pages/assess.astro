@@ -2,8 +2,36 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { slopcheck } from '@/data/site';
+import { site, slopcheck } from '@/data/site';
 import { assessmentTiers, assessmentNotes } from '@/data/services';
+
+const assessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Independent Software Technical Assessment',
+  serviceType: 'Software Architecture Review and Technical Due Diligence',
+  provider: {
+    '@id': `${site.url}/#organization`,
+  },
+  areaServed: 'Australia',
+  url: `${site.url}/assess`,
+  description:
+    'Independent fixed-fee software technical assessments from Melbourne: A$490 engineering second opinion (3 working days) and A$9,900 platform discovery (2 weeks).',
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Engineering Second Opinion',
+      price: '490',
+      priceCurrency: 'AUD',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Platform Discovery',
+      price: '9900',
+      priceCurrency: 'AUD',
+    },
+  ],
+};
 
 const startSteps = [
   {
@@ -25,8 +53,9 @@ const startSteps = [
 ---
 
 <BaseLayout
-  title="Platform discovery and assessment"
-  description="Compare fixed-fee engineering assessments from Axion Ventures: A$490 second opinion, A$9,900 platform discovery and SlopCheck."
+  title="Independent Software Assessment & Second Opinion"
+  description="Fixed-fee independent software assessments in Australia: A$490 engineering second opinion (3 working days), A$9,900 platform discovery, and SlopCheck."
+  jsonLd={assessJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Fixed-fee engineering review</span>
