@@ -24,29 +24,17 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 
-const MODE_OPTIONS: ReadonlyArray<{
-  id: HeroMode;
-  code: string;
-  label: string;
-}> = [
-  { id: 'equilibrium', code: '00', label: 'Equilibrium' },
-  { id: 'fde', code: '01', label: 'Engineering' },
-  { id: 'slopcheck', code: '02', label: 'Diagnostic' },
-];
-
 export default function AxionHeroStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [pinnedMode, setPinnedMode] = useState<HeroMode>('equilibrium');
-  const [hoverMode, setHoverMode] = useState<HeroMode | null>(null);
-  const activeMode: HeroMode = hoverMode ?? pinnedMode;
+  const [mode, setMode] = useState<HeroMode>('equilibrium');
   const modeRef = useRef<HeroMode>('equilibrium');
   const redrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    modeRef.current = activeMode;
+    modeRef.current = mode;
     redrawRef.current?.();
-  }, [activeMode]);
+  }, [mode]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -689,8 +677,8 @@ export default function AxionHeroStage() {
     };
   }, []);
 
-  const line1Dimmed = activeMode === 'slopcheck';
-  const line2Dimmed = activeMode === 'fde';
+  const line1Dimmed = mode === 'slopcheck';
+  const line2Dimmed = mode === 'fde';
 
   return (
     <section
@@ -705,7 +693,7 @@ export default function AxionHeroStage() {
       />
 
       {/* Primary Hero Statement */}
-      <div className="container-page relative z-10 flex flex-1 flex-col justify-center pb-8 pt-28 md:pb-12 md:pt-20">
+      <div className="container-page relative z-10 flex flex-1 flex-col justify-center pb-10 pt-24 md:pb-14 md:pt-20">
         <div className="max-w-3xl">
           <h1 className="display-hero tracking-[-0.04em] text-stage-ink">
             <span
@@ -713,7 +701,7 @@ export default function AxionHeroStage() {
                 line1Dimmed ? 'opacity-45' : 'opacity-100'
               }`}
             >
-              Build it right<span className={activeMode === 'fde' ? 'text-stage-cobalt' : ''}>.</span>
+              Build it right<span className={mode === 'fde' ? 'text-stage-cobalt' : ''}>.</span>
             </span>
             <span
               className={`block transition-opacity duration-200 ${
@@ -721,45 +709,12 @@ export default function AxionHeroStage() {
               }`}
             >
               Know if it is
-              <span className={activeMode === 'slopcheck' ? 'text-stage-vermilion' : ''}>.</span>
+              <span className={mode === 'slopcheck' ? 'text-stage-vermilion' : ''}>.</span>
             </span>
           </h1>
           <p className="mt-7 max-w-[42ch] text-[17px] leading-relaxed text-stage-muted md:text-[19px]">
             Engineering partnership and software assessment from Melbourne.
           </p>
-
-          <div
-            role="group"
-            aria-label="Preview interactive geometry state"
-            className="mt-7 inline-flex max-w-full flex-nowrap items-center gap-1 border border-stage-rule bg-stage/85 p-1 backdrop-blur-xs"
-          >
-            {MODE_OPTIONS.map((option) => {
-              const selected = activeMode === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setPinnedMode(option.id);
-                    setHoverMode(null);
-                  }}
-                  className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 whitespace-nowrap px-2 py-1 font-mono text-[10.5px] font-medium transition-colors sm:px-2.5 sm:text-[11px] ${
-                    selected
-                      ? option.id === 'slopcheck'
-                        ? 'bg-stage-vermilion text-stage'
-                        : option.id === 'fde'
-                          ? 'bg-stage-cobalt text-stage'
-                          : 'bg-stage-ink text-stage'
-                      : 'text-stage-muted hover:text-stage-ink'
-                  }`}
-                >
-                  <span className="opacity-70 tabular">{option.code}</span>
-                  <span>{option.label}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
 
@@ -768,10 +723,10 @@ export default function AxionHeroStage() {
         <div className="container-page grid md:grid-cols-2">
           <a
             href="/services"
-            onMouseEnter={() => setHoverMode('fde')}
-            onMouseLeave={() => setHoverMode(null)}
-            onFocus={() => setHoverMode('fde')}
-            onBlur={() => setHoverMode(null)}
+            onMouseEnter={() => setMode('fde')}
+            onMouseLeave={() => setMode('equilibrium')}
+            onFocus={() => setMode('fde')}
+            onBlur={() => setMode('equilibrium')}
             className="group flex flex-col justify-between border-b border-stage-rule py-7 transition-colors hover:bg-stage-surface/80 focus-visible:bg-stage-surface md:border-b-0 md:border-r md:py-9 md:pr-10"
           >
             <div>
@@ -805,10 +760,10 @@ export default function AxionHeroStage() {
 
           <a
             href="/slopcheck"
-            onMouseEnter={() => setHoverMode('slopcheck')}
-            onMouseLeave={() => setHoverMode(null)}
-            onFocus={() => setHoverMode('slopcheck')}
-            onBlur={() => setHoverMode(null)}
+            onMouseEnter={() => setMode('slopcheck')}
+            onMouseLeave={() => setMode('equilibrium')}
+            onFocus={() => setMode('slopcheck')}
+            onBlur={() => setMode('equilibrium')}
             className="group flex flex-col justify-between py-7 transition-colors hover:bg-stage-surface/80 focus-visible:bg-stage-surface md:py-9 md:pl-10"
           >
             <div>
@@ -834,8 +789,8 @@ export default function AxionHeroStage() {
                 </svg>
               </div>
               <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-stage-muted">
-                Free in-browser assessment across engineering, design, copy and simplicity—with an
-                optional A$79 full-tree report.
+                Free in-browser scan across engineering, design, copy and simplicity. Upgrade to
+                an A$79 full-tree report when you need deeper checks.
               </p>
             </div>
           </a>

@@ -156,7 +156,7 @@ export const pastVentures: PastVenture[] = [
         body: [
           'Full-corpus GTFS processing: a Rust pipeline ingests the complete PTV GTFS feed without sampling a subset of routes.',
           'Suburb-level aggregation & dasymetric population modelling: scores are weighted by residential land use so well-served train corridors do not mask poorly served residential pockets.',
-          'Route-level & orbital accessibility: measures individual route performance plus suburb-to-suburb orbital trips, not only CBD-radial commutes.',
+          'Route-level & orbital accessibility: measures individual route performance and suburb-to-suburb orbital connections alongside CBD-radial trips.',
           'Privacy architecture & reproducibility: address lookups run via OpenStreetMap Nominatim without storing addresses, and every score uses a timestamped GTFS snapshot.',
         ],
       },
@@ -266,7 +266,7 @@ export const archive: ArchiveEntry[] = [
     name: 'PoliCRM',
     year: '2025',
     summary:
-      'A tool built in 48 hours to check party membership records against electoral rolls, replacing a manual spreadsheet process. It is not maintained.',
+      'A tool built in 48 hours to check party membership records against electoral rolls, replacing a manual spreadsheet process. Now retired.',
     status: 'Delivered',
     evidence: ['Python', 'FastAPI', 'Selenium', 'React'],
   },

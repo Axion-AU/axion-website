@@ -16,7 +16,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'We read a lot of codebases—including an internal inventory of 145 repositories across our own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented, so the claim is checkable. What follows is not a statistical survey. It is the list of faults we keep meeting, roughly in the order they cost money.',
+      text: 'We read a lot of codebases. That includes an internal inventory of 145 repositories across our own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented, so the claim is checkable. What follows is the list of faults we keep meeting, roughly in the order they cost money.',
     },
     { type: 'h2', text: 'Nothing here is exotic' },
     {
@@ -59,7 +59,7 @@ const post: Post = {
     { type: 'h2', text: '6. One file that holds the app' },
     {
       type: 'p',
-      text: 'We sample for files over 900 lines. The pattern is a single component that owns state, layout, data fetching and formatting. It is not a style problem. It means every two people who work on it conflict, and every test of it needs the whole app.',
+      text: 'We sample for files over 900 lines. Typically a single component owns state, layout, data fetching and formatting. When everything lives in one file, any two developers touching unrelated screens collide, and every unit test has to mount the whole application.',
     },
     { type: 'h2', text: '7. Raw HTML injection' },
     {
@@ -88,11 +88,11 @@ const post: Post = {
     { type: 'h2', text: 'What this list is not' },
     {
       type: 'p',
-      text: 'It is not a security audit. We read at most 40 files per repository, and we cannot see what we did not sample. A clean result means we found nothing in the part we read. It does not mean the app is safe, and any tool that tells you otherwise is overstating what a scan can know.',
+      text: 'This checklist reflects automated checks across a 40-file sample per repository, so it misses issues in unread files. Passing the sample tells you those 40 files were clean, whereas a formal security assurance audit tests the full application at runtime.',
     },
     {
       type: 'p',
-      text: 'It is also not an argument against AI-assisted development. Building with these tools is how a single person ships a working product at all. The list exists because the same shortcuts recur, they are findable, and the cost of finding them early is measured in hours rather than quarters.',
+      text: 'Building with AI tools is how a small team or solo founder can ship a working product fast. These patterns matter simply because they recur cleanly in static checks, and catching them early takes hours instead of quarters.',
     },
     { type: 'h2', text: 'The bill arrives as a decision' },
     {

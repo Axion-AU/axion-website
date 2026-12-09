@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ContactForm from '@/components/ContactForm';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +25,7 @@ import {
 
 type Mode = 'guided' | 'direct';
 type Step = 1 | 2 | 3 | 4;
+type Direction = 'forward' | 'backward';
 
 interface FormState {
   need: ClientNeed;
@@ -58,6 +59,13 @@ const initialForm: FormState = {
   notes: '',
 };
 
+const STEP_TITLES: Record<Step, string> = {
+  1: 'What brings you here?',
+  2: 'About the software',
+  3: 'Budget and timing',
+  4: 'Where should we reply?',
+};
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function ArrowRightSvg() {
@@ -76,6 +84,8 @@ function ArrowRightSvg() {
 export default function ClientIntakeFlow() {
   const [mode, setMode] = useState<Mode>('guided');
   const [step, setStep] = useState<Step>(1);
+  const [direction, setDirection] = useState<Direction>('forward');
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [form, setForm] = useState<FormState>(initialForm);
   const [directTopic, setDirectTopic] = useState<TopicKey>('general');
   const [attribution, setAttribution] = useState<IntakeAttribution>({ channel: 'unknown' });
@@ -87,6 +97,7 @@ export default function ClientIntakeFlow() {
     responseWindow: string;
     bookingUrl: string | null;
   } | null>(null);
+  const stepFocusRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     setAttribution(captureSessionAttribution());
@@ -111,6 +122,12 @@ export default function ClientIntakeFlow() {
     document.addEventListener('astro:page-load', syncFromUrl);
     return () => document.removeEventListener('astro:page-load', syncFromUrl);
   }, []);
+
+  useEffect(() => {
+    if (hasNavigated && mode === 'guided' && submitState !== 'success') {
+      stepFocusRef.current?.focus({ preventScroll: true });
+    }
+  }, [step, hasNavigated, mode, submitState]);
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -151,6 +168,8 @@ export default function ClientIntakeFlow() {
     if (step === 1 && nextStep === 2) {
       trackSafeEvent('intake_started', { need: form.need });
     }
+    setDirection(nextStep >= step ? 'forward' : 'backward');
+    setHasNavigated(true);
     setErrors({});
     setStep(nextStep);
   }
@@ -169,7 +188,11 @@ export default function ClientIntakeFlow() {
     }
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      if (nextErrors.desiredOutcome) setStep(2);
+      if (nextErrors.desiredOutcome) {
+        setDirection('backward');
+        setHasNavigated(true);
+        setStep(2);
+      }
       return;
     }
 
@@ -247,21 +270,26 @@ export default function ClientIntakeFlow() {
 
   if (submitState === 'success' && confirmation) {
     return (
-      <div className="rounded-[4px] border border-obsidian bg-chalk p-7" role="status" aria-live="polite">
-        <p className="label-mono text-orange-ink">Brief received · {confirmation.referenceId}</p>
+      <div
+        className="intake-step-forward rounded-[4px] border border-obsidian bg-chalk p-7"
+        role="status"
+        aria-live="polite"
+      >
+        <p className="label-mono text-orange-ink">Brief sent · {confirmation.referenceId}</p>
         <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-obsidian">
-          Thanks. We have your project brief.
+          Thanks. We have your brief.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-mid">
           Ethan will review what you shared and reply {confirmation.responseWindow.toLowerCase()} with
-          suggested next steps or clarifying questions.
+          suggested next steps or any follow-up questions.
         </p>
 
         {confirmation.bookingUrl && (
           <div className="mt-6 border border-obsidian bg-chalk-raised p-5">
-            <p className="label-mono text-cobalt">Optional next step</p>
+            <p className="label-mono text-cobalt">Book a call</p>
             <p className="mt-2 text-sm text-ink-mid">
-              Prefer to lock in a short introductory call straight away?
+              If you prefer to pick a time for an introductory conversation now, use the calendar
+              link below.
             </p>
             <a
               href={confirmation.bookingUrl}
@@ -281,6 +309,7 @@ export default function ClientIntakeFlow() {
             onClick={() => {
               setSubmitState('idle');
               setConfirmation(null);
+              setHasNavigated(false);
               setStep(1);
               setForm(initialForm);
             }}
@@ -299,6 +328,12 @@ export default function ClientIntakeFlow() {
     );
   }
 
+  const transitionClass = hasNavigated
+    ? direction === 'forward'
+      ? 'intake-step-forward'
+      : 'intake-step-backward'
+    : '';
+
   return (
     <div className="flex flex-col gap-6">
       <div
@@ -311,41 +346,62 @@ export default function ClientIntakeFlow() {
           role="tab"
           aria-selected={mode === 'guided'}
           onClick={() => setMode('guided')}
-          className={`min-h-[40px] cursor-pointer whitespace-nowrap px-2 font-mono text-[10.5px] font-semibold transition-colors sm:px-3 sm:text-[11px] ${
+          className={`min-h-[40px] cursor-pointer whitespace-nowrap px-2 font-mono text-[11px] font-semibold transition-colors sm:px-3 ${
             mode === 'guided' ? 'bg-obsidian text-chalk-raised' : 'text-ink-mid hover:text-obsidian'
           }`}
         >
-          01 · Guided brief
+          Project brief
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={mode === 'direct'}
           onClick={() => setMode('direct')}
-          className={`min-h-[40px] cursor-pointer whitespace-nowrap px-2 font-mono text-[10.5px] font-semibold transition-colors sm:px-3 sm:text-[11px] ${
+          className={`min-h-[40px] cursor-pointer whitespace-nowrap px-2 font-mono text-[11px] font-semibold transition-colors sm:px-3 ${
             mode === 'direct' ? 'bg-obsidian text-chalk-raised' : 'text-ink-mid hover:text-obsidian'
           }`}
         >
-          02 · Direct message
+          Direct message
         </button>
       </div>
 
       {mode === 'direct' ? (
-        <ContactForm initialTopic={directTopic} />
+        <div className="intake-step-forward">
+          <ContactForm initialTopic={directTopic} />
+        </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-          <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-4">
-            <div>
-              <h2 className="text-xl font-bold tracking-[-0.02em] text-obsidian">
-                Start an engineering brief
-              </h2>
-              <p className="mt-1 text-sm text-ink-soft">
-                Plain-English questions—no technical specification required.
-              </p>
+          <div className="border-b border-rule pb-4">
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <h2
+                  ref={stepFocusRef}
+                  tabIndex={-1}
+                  className="text-xl font-bold tracking-[-0.02em] text-obsidian focus:outline-none"
+                >
+                  {STEP_TITLES[step]}
+                </h2>
+                <p className="mt-1 text-sm text-ink-soft">
+                  Four short steps so we can reply with something useful.
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[11px] font-semibold text-orange-ink tabular">
+                Step {step} of 4
+              </span>
             </div>
-            <span className="shrink-0 font-mono text-[11px] font-semibold text-orange-ink tabular">
-              Step {step} of 4
-            </span>
+            <div
+              className="mt-4 h-[2px] w-full bg-chalk-ash"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={4}
+              aria-valuenow={step}
+              aria-label="Project brief progress"
+            >
+              <div
+                className="h-full bg-cobalt transition-[width] duration-250 ease-out"
+                style={{ width: `${step * 25}%` }}
+              />
+            </div>
           </div>
 
           {serverError && (
@@ -357,372 +413,379 @@ export default function ClientIntakeFlow() {
             </p>
           )}
 
-          {step === 1 && (
-            <fieldset className="flex flex-col gap-3">
-              <legend className="label-mono mb-1 text-ink-soft">
-                What brings you here?
-              </legend>
-              <div className="grid gap-2.5">
-                {NEED_OPTIONS.map((option) => {
-                  const selected = form.need === option.value;
-                  return (
-                    <label
-                      key={option.value}
-                      className={`flex cursor-pointer items-start gap-3 border p-3.5 transition-colors ${
-                        selected
-                          ? 'border-obsidian bg-chalk ring-1 ring-obsidian'
-                          : 'border-rule-strong bg-chalk-raised hover:border-cobalt'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="need"
-                        value={option.value}
-                        checked={selected}
-                        onChange={() => {
-                          updateField('need', option.value);
-                          if (option.value === 'new-product') {
-                            updateField('maturity', 'idea');
-                          } else if (form.maturity === 'idea') {
-                            updateField('maturity', 'prototype');
-                          }
-                        }}
-                        className="mt-1 accent-cobalt"
-                      />
-                      <span>
-                        <span className="block text-sm font-semibold text-obsidian">
-                          {option.label}
-                        </span>
-                        <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
-                          {option.description}
-                        </span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-              <div className="mt-2 flex justify-end">
-                <Button type="button" onClick={() => goToStep(2)}>
-                  <span>Continue</span>
-                  <ArrowRightSvg />
-                </Button>
-              </div>
-            </fieldset>
-          )}
-
-          {step === 2 && (
-            <div className="flex flex-col gap-5">
-              <div>
-                <label htmlFor="desiredOutcome" className="label-mono block text-ink-soft">
-                  What outcome are you aiming for? <span className="text-orange-ink">*</span>
-                </label>
-                <Textarea
-                  id="desiredOutcome"
-                  name="desiredOutcome"
-                  value={form.desiredOutcome}
-                  onChange={(e) => updateField('desiredOutcome', e.target.value)}
-                  placeholder="For example: get our prototype ready for paying customers, add a customer portal, or review a contractor codebase before handover."
-                  rows={3}
-                  aria-invalid={Boolean(errors.desiredOutcome)}
-                  className="mt-2 min-h-[100px]"
-                />
-                {errors.desiredOutcome && (
-                  <p className="mt-2 text-xs font-medium text-orange-ink">{errors.desiredOutcome}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="maturity" className="label-mono block text-ink-soft">
-                  Current stage of the software
-                </label>
-                <select
-                  id="maturity"
-                  name="maturity"
-                  value={form.maturity}
-                  onChange={(e) => updateField('maturity', e.target.value as SoftwareMaturity)}
-                  className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
-                >
-                  {MATURITY_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label} — {opt.description}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <p className="label-mono text-ink-soft">Any specific concerns? (optional)</p>
-                <div className="mt-2 grid gap-2">
-                  {visibleChallenges.map((item) => {
-                    const checked = form.challenges.includes(item.value);
+          <div key={step} className={transitionClass}>
+            {step === 1 && (
+              <fieldset className="flex flex-col gap-3">
+                <legend className="sr-only">What brings you here?</legend>
+                <div className="grid gap-2.5">
+                  {NEED_OPTIONS.map((option) => {
+                    const selected = form.need === option.value;
                     return (
                       <label
-                        key={item.value}
-                        className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2.5 text-xs transition-colors ${
-                          checked
-                            ? 'border-cobalt bg-chalk text-obsidian'
-                            : 'border-rule bg-chalk-raised text-ink-mid hover:border-rule-strong'
+                        key={option.value}
+                        className={`flex cursor-pointer items-start gap-3 border p-3.5 transition-colors ${
+                          selected
+                            ? 'border-obsidian bg-chalk ring-1 ring-obsidian'
+                            : 'border-rule-strong bg-chalk-raised hover:border-cobalt'
                         }`}
                       >
                         <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleChallenge(item.value)}
-                          className="mt-0.5 accent-cobalt"
+                          type="radio"
+                          name="need"
+                          value={option.value}
+                          checked={selected}
+                          onChange={() => {
+                            updateField('need', option.value);
+                            if (option.value === 'new-product') {
+                              updateField('maturity', 'idea');
+                            } else if (form.maturity === 'idea') {
+                              updateField('maturity', 'prototype');
+                            }
+                          }}
+                          className="mt-1 accent-cobalt"
                         />
-                        <span>{item.label}</span>
+                        <span>
+                          <span className="block text-sm font-semibold text-obsidian">
+                            {option.label}
+                          </span>
+                          <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
+                            {option.description}
+                          </span>
+                        </span>
                       </label>
                     );
                   })}
                 </div>
-              </div>
+                <div className="mt-2 flex justify-end">
+                  <Button type="button" onClick={() => goToStep(2)}>
+                    <span>Continue</span>
+                    <ArrowRightSvg />
+                  </Button>
+                </div>
+              </fieldset>
+            )}
 
-              {showUrl && (
+            {step === 2 && (
+              <div className="flex flex-col gap-5">
                 <div>
-                  <label htmlFor="projectUrl" className="label-mono block text-ink-soft">
-                    App URL or repository link (optional)
+                  <label htmlFor="desiredOutcome" className="label-mono block text-ink-soft">
+                    What outcome are you aiming for? <span className="text-orange-ink">*</span>
                   </label>
-                  <Input
-                    id="projectUrl"
-                    name="projectUrl"
-                    type="url"
-                    value={form.projectUrl}
-                    onChange={(e) => updateField('projectUrl', e.target.value)}
-                    placeholder="https://... or github.com/org/repo"
-                    className="mt-2"
+                  <Textarea
+                    id="desiredOutcome"
+                    name="desiredOutcome"
+                    value={form.desiredOutcome}
+                    onChange={(e) => updateField('desiredOutcome', e.target.value)}
+                    placeholder="Example: get our prototype ready for paying customers, add a client portal, or review a contractor codebase before handover."
+                    rows={3}
+                    aria-invalid={Boolean(errors.desiredOutcome)}
+                    className="mt-2 min-h-[100px]"
+                  />
+                  {errors.desiredOutcome && (
+                    <p className="mt-2 text-xs font-medium text-orange-ink">
+                      {errors.desiredOutcome}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="maturity" className="label-mono block text-ink-soft">
+                    Where the software stands today
+                  </label>
+                  <select
+                    id="maturity"
+                    name="maturity"
+                    value={form.maturity}
+                    onChange={(e) => updateField('maturity', e.target.value as SoftwareMaturity)}
+                    className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
+                  >
+                    {MATURITY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <p className="label-mono text-ink-soft">Main issues right now (optional)</p>
+                  <div className="mt-2 grid gap-2">
+                    {visibleChallenges.map((item) => {
+                      const checked = form.challenges.includes(item.value);
+                      return (
+                        <label
+                          key={item.value}
+                          className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2.5 text-xs transition-colors ${
+                            checked
+                              ? 'border-cobalt bg-chalk text-obsidian'
+                              : 'border-rule bg-chalk-raised text-ink-mid hover:border-rule-strong'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleChallenge(item.value)}
+                            className="mt-0.5 accent-cobalt"
+                          />
+                          <span>{item.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {showUrl && (
+                  <div>
+                    <label htmlFor="projectUrl" className="label-mono block text-ink-soft">
+                      App URL or repository link (optional)
+                    </label>
+                    <Input
+                      id="projectUrl"
+                      name="projectUrl"
+                      type="url"
+                      value={form.projectUrl}
+                      onChange={(e) => updateField('projectUrl', e.target.value)}
+                      placeholder="https://... or github.com/org/repo"
+                      className="mt-2"
+                    />
+                  </div>
+                )}
+
+                {showSlopCheckTip && (
+                  <div className="border border-rule-strong bg-chalk p-3.5 text-xs leading-relaxed text-ink-mid">
+                    Want an automated first look before we talk?{' '}
+                    <a
+                      href="https://slopcheck.axionventures.com.au"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-cobalt underline underline-offset-2"
+                    >
+                      Run SlopCheck Free in your browser
+                    </a>{' '}
+                    on a public repository or local ZIP archive, or continue here for direct help.
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
+                  <button
+                    type="button"
+                    onClick={() => goToStep(1)}
+                    className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
+                  >
+                    Back
+                  </button>
+                  <Button type="button" onClick={() => goToStep(3)}>
+                    <span>Continue</span>
+                    <ArrowRightSvg />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <label htmlFor="budgetBand" className="label-mono block text-ink-soft">
+                    Indicative budget range
+                  </label>
+                  <select
+                    id="budgetBand"
+                    name="budgetBand"
+                    value={form.budgetBand}
+                    onChange={(e) => updateField('budgetBand', e.target.value as BudgetBand)}
+                    className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
+                  >
+                    {BUDGET_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label} ({opt.description})
+                      </option>
+                    ))}
+                  </select>
+                  <p className="mt-1.5 text-xs text-ink-soft">
+                    A rough range helps us suggest the right size of engagement. Choosing
+                    &ldquo;Not sure yet&rdquo; is fine.
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="fundingStatus" className="label-mono block text-ink-soft">
+                    How the work is funded
+                  </label>
+                  <select
+                    id="fundingStatus"
+                    name="fundingStatus"
+                    value={form.fundingStatus}
+                    onChange={(e) => updateField('fundingStatus', e.target.value as FundingStatus)}
+                    className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
+                  >
+                    {FUNDING_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="urgency" className="label-mono block text-ink-soft">
+                    Target timeframe
+                  </label>
+                  <select
+                    id="urgency"
+                    name="urgency"
+                    value={form.urgency}
+                    onChange={(e) => updateField('urgency', e.target.value as Urgency)}
+                    className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
+                  >
+                    {URGENCY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
+                  <button
+                    type="button"
+                    onClick={() => goToStep(2)}
+                    className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
+                  >
+                    Back
+                  </button>
+                  <Button type="button" onClick={() => goToStep(4)}>
+                    <span>Continue</span>
+                    <ArrowRightSvg />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === 4 && (
+              <div className="flex flex-col gap-5">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="intake-name" className="label-mono block text-ink-soft">
+                      Name <span className="text-orange-ink">*</span>
+                    </label>
+                    <Input
+                      id="intake-name"
+                      name="name"
+                      autoComplete="name"
+                      value={form.name}
+                      onChange={(e) => updateField('name', e.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                      className="mt-2"
+                    />
+                    {errors.name && (
+                      <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="intake-email" className="label-mono block text-ink-soft">
+                      Email <span className="text-orange-ink">*</span>
+                    </label>
+                    <Input
+                      id="intake-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={(e) => updateField('email', e.target.value)}
+                      aria-invalid={Boolean(errors.email)}
+                      className="mt-2"
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.email}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="intake-org" className="label-mono block text-ink-soft">
+                      Organisation (optional)
+                    </label>
+                    <Input
+                      id="intake-org"
+                      name="organisation"
+                      autoComplete="organization"
+                      value={form.organisation}
+                      onChange={(e) => updateField('organisation', e.target.value)}
+                      className="mt-2"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="intake-role" className="label-mono block text-ink-soft">
+                      Role (optional)
+                    </label>
+                    <Input
+                      id="intake-role"
+                      name="role"
+                      value={form.role}
+                      onChange={(e) => updateField('role', e.target.value)}
+                      placeholder="Founder, Operations Lead, CTO"
+                      className="mt-2"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="intake-notes" className="label-mono block text-ink-soft">
+                    Anything else worth sharing? (optional)
+                  </label>
+                  <Textarea
+                    id="intake-notes"
+                    name="notes"
+                    rows={3}
+                    value={form.notes}
+                    onChange={(e) => updateField('notes', e.target.value)}
+                    className="mt-2 min-h-[88px]"
                   />
                 </div>
-              )}
 
-              {showSlopCheckTip && (
-                <div className="border border-rule-strong bg-chalk p-3.5 text-xs leading-relaxed text-ink-mid">
-                  Want an immediate automated check first?{' '}
-                  <a
-                    href="https://slopcheck.axionventures.com.au"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-cobalt underline underline-offset-2"
-                  >
-                    Run SlopCheck Free in your browser
-                  </a>{' '}
-                  on a public repo or local ZIP—or continue here for direct engineering help.
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="intake-website">Leave blank</label>
+                  <input
+                    id="intake-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    defaultValue=""
+                  />
                 </div>
-              )}
 
-              <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
-                <button
-                  type="button"
-                  onClick={() => goToStep(1)}
-                  className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
-                >
-                  Back
-                </button>
-                <Button type="button" onClick={() => goToStep(3)}>
-                  <span>Continue</span>
-                  <ArrowRightSvg />
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <div className="flex flex-col gap-5">
-              <div>
-                <label htmlFor="budgetBand" className="label-mono block text-ink-soft">
-                  Indicative budget range
-                </label>
-                <select
-                  id="budgetBand"
-                  name="budgetBand"
-                  value={form.budgetBand}
-                  onChange={(e) => updateField('budgetBand', e.target.value as BudgetBand)}
-                  className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
-                >
-                  {BUDGET_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label} — {opt.description}
-                    </option>
-                  ))}
-                </select>
-                <p className="mt-1.5 text-xs text-ink-soft">
-                  We work across small fixed-fee reviews and larger builds—selecting &ldquo;Not sure
-                  yet&rdquo; or a smaller range never disqualifies your enquiry.
+                <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
+                  <button
+                    type="button"
+                    onClick={() => goToStep(3)}
+                    className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
+                  >
+                    Back
+                  </button>
+                  <Button type="submit" disabled={submitState === 'submitting'}>
+                    <span>
+                      {submitState === 'submitting' ? 'Sending brief...' : 'Send project brief'}
+                    </span>
+                    <ArrowRightSvg />
+                  </Button>
+                </div>
+                <p className="font-mono text-[11px] text-ink-soft">
+                  Replies arrive within two business days.{' '}
+                  <a
+                    href="/policies/privacy"
+                    className="underline underline-offset-2 hover:text-obsidian"
+                  >
+                    Privacy policy
+                  </a>
+                  .
                 </p>
               </div>
-
-              <div>
-                <label htmlFor="fundingStatus" className="label-mono block text-ink-soft">
-                  How the work is funded
-                </label>
-                <select
-                  id="fundingStatus"
-                  name="fundingStatus"
-                  value={form.fundingStatus}
-                  onChange={(e) => updateField('fundingStatus', e.target.value as FundingStatus)}
-                  className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
-                >
-                  {FUNDING_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="urgency" className="label-mono block text-ink-soft">
-                  Timeframe
-                </label>
-                <select
-                  id="urgency"
-                  name="urgency"
-                  value={form.urgency}
-                  onChange={(e) => updateField('urgency', e.target.value as Urgency)}
-                  className="mt-2 flex h-11 w-full rounded-[4px] border border-rule-strong bg-chalk-raised px-3.5 text-sm text-obsidian focus-visible:border-cobalt focus-visible:outline-none"
-                >
-                  {URGENCY_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label} — {opt.description}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
-                <button
-                  type="button"
-                  onClick={() => goToStep(2)}
-                  className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
-                >
-                  Back
-                </button>
-                <Button type="button" onClick={() => goToStep(4)}>
-                  <span>Continue</span>
-                  <ArrowRightSvg />
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {step === 4 && (
-            <div className="flex flex-col gap-5">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="intake-name" className="label-mono block text-ink-soft">
-                    Name <span className="text-orange-ink">*</span>
-                  </label>
-                  <Input
-                    id="intake-name"
-                    name="name"
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={(e) => updateField('name', e.target.value)}
-                    aria-invalid={Boolean(errors.name)}
-                    className="mt-2"
-                  />
-                  {errors.name && (
-                    <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.name}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="intake-email" className="label-mono block text-ink-soft">
-                    Email <span className="text-orange-ink">*</span>
-                  </label>
-                  <Input
-                    id="intake-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={(e) => updateField('email', e.target.value)}
-                    aria-invalid={Boolean(errors.email)}
-                    className="mt-2"
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.email}</p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="intake-org" className="label-mono block text-ink-soft">
-                    Organisation (optional)
-                  </label>
-                  <Input
-                    id="intake-org"
-                    name="organisation"
-                    autoComplete="organization"
-                    value={form.organisation}
-                    onChange={(e) => updateField('organisation', e.target.value)}
-                    className="mt-2"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="intake-role" className="label-mono block text-ink-soft">
-                    Your role (optional)
-                  </label>
-                  <Input
-                    id="intake-role"
-                    name="role"
-                    value={form.role}
-                    onChange={(e) => updateField('role', e.target.value)}
-                    placeholder="Founder, Operations Lead, CTO"
-                    className="mt-2"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="intake-notes" className="label-mono block text-ink-soft">
-                  Anything else we should know? (optional)
-                </label>
-                <Textarea
-                  id="intake-notes"
-                  name="notes"
-                  rows={3}
-                  value={form.notes}
-                  onChange={(e) => updateField('notes', e.target.value)}
-                  className="mt-2 min-h-[88px]"
-                />
-              </div>
-
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="intake-website">Leave blank</label>
-                <input
-                  id="intake-website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  defaultValue=""
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
-                <button
-                  type="button"
-                  onClick={() => goToStep(3)}
-                  className="cursor-pointer font-mono text-[11px] font-semibold text-ink-mid underline underline-offset-4 hover:text-obsidian"
-                >
-                  Back
-                </button>
-                <Button type="submit" disabled={submitState === 'submitting'}>
-                  <span>{submitState === 'submitting' ? 'Sending brief...' : 'Send project brief'}</span>
-                  <ArrowRightSvg />
-                </Button>
-              </div>
-              <p className="font-mono text-[11px] text-ink-soft">
-                Replies arrive within two business days.{' '}
-                <a href="/policies/privacy" className="underline underline-offset-2 hover:text-obsidian">
-                  Privacy policy
-                </a>
-                .
-              </p>
-            </div>
-          )}
+            )}
+          </div>
         </form>
       )}
     </div>

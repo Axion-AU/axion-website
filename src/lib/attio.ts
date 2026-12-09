@@ -152,7 +152,7 @@ export async function syncIntakeToAttio(
     let dealId: string | undefined;
     if (personId) {
       // Best-effort opportunity record; never fail lead capture if custom Deals fields differ.
-      const dealName = `${intake.testMode ? '[TEST] ' : ''}${intake.contact.organisation || intake.contact.name} — ${intake.need}`;
+      const dealName = `${intake.testMode ? '[TEST] ' : ''}${intake.contact.organisation || intake.contact.name} - ${intake.need}`;
       const dealValues: Record<string, unknown> = {
         name: [{ value: dealName }],
         associated_people: [{ target_object: 'people', target_record_id: personId }],
