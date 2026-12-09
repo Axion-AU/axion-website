@@ -88,6 +88,7 @@ export default function ClientIntakeFlow() {
   const [hasNavigated, setHasNavigated] = useState(false);
   const [form, setForm] = useState<FormState>(initialForm);
   const [directTopic, setDirectTopic] = useState<TopicKey>('general');
+  const [decisionBrief, setDecisionBrief] = useState('');
   const [attribution, setAttribution] = useState<IntakeAttribution>({ channel: 'unknown' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -105,6 +106,12 @@ export default function ClientIntakeFlow() {
       const sp = new URLSearchParams(window.location.search);
       const topic = sp.get('topic');
       const modeParam = sp.get('mode');
+      try {
+        const savedBrief = window.sessionStorage.getItem('axion.repair-tool.brief') ?? '';
+        if (savedBrief) setDecisionBrief(savedBrief);
+      } catch {
+        // Continue without the optional browser-local brief.
+      }
       if (modeParam === 'direct' || topic === 'policy' || topic === 'slopcheck') {
         setMode('direct');
       }
@@ -122,6 +129,23 @@ export default function ClientIntakeFlow() {
     document.addEventListener('astro:page-load', syncFromUrl);
     return () => document.removeEventListener('astro:page-load', syncFromUrl);
   }, []);
+
+  useEffect(() => {
+    if (!decisionBrief) return;
+    setForm((previous) => previous.notes.includes(decisionBrief)
+      ? previous
+      : { ...previous, notes: [decisionBrief, previous.notes].filter(Boolean).join('\n\n') });
+  }, [decisionBrief]);
+
+  function clearDecisionBrief() {
+    try { window.sessionStorage.removeItem('axion.repair-tool.brief'); } catch { /* ignore storage restrictions */ }
+    if (decisionBrief) {
+      setForm((previous) => ({ ...previous, notes: previous.notes.replace(decisionBrief, '').trim() }));
+    }
+    setDecisionBrief('');
+  }
+
+  const removeDecisionBrief = clearDecisionBrief;
 
   useEffect(() => {
     if (hasNavigated && mode === 'guided' && submitState !== 'success') {
@@ -246,6 +270,7 @@ export default function ClientIntakeFlow() {
         need: form.need,
         channel: attribution.channel,
       });
+      clearDecisionBrief();
 
       setConfirmation({
         referenceId: data.referenceId ?? 'Received',
@@ -367,7 +392,12 @@ export default function ClientIntakeFlow() {
 
       {mode === 'direct' ? (
         <div className="intake-step-forward">
-          <ContactForm initialTopic={directTopic} />
+          <ContactForm
+            initialTopic={directTopic}
+            initialMessage={decisionBrief}
+            onRemoveBrief={removeDecisionBrief}
+            onSubmitSuccess={clearDecisionBrief}
+          />
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
@@ -736,6 +766,11 @@ export default function ClientIntakeFlow() {
                   <label htmlFor="intake-notes" className="label-mono block text-ink-soft">
                     Anything else worth sharing? (optional)
                   </label>
+                  {decisionBrief && (
+                    <button type="button" onClick={removeDecisionBrief} className="mt-2 text-xs text-cobalt underline underline-offset-4">
+                      Remove the decision tool summary
+                    </button>
+                  )}
                   <Textarea
                     id="intake-notes"
                     name="notes"
