@@ -17,6 +17,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   headerTheme?: 'light' | 'dark';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   type = 'website',
   noindex = false,
   headerTheme = 'light',
+  jsonLd,
 } = Astro.props;
 
 const canonicalPath = (pathname: string) => {
@@ -44,6 +46,7 @@ const pageTitle =
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
@@ -62,6 +65,8 @@ const organisation = {
   },
   sameAs: site.socials.map((social) => social.href),
 };
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -94,6 +99,11 @@ const organisation = {
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    {
+      extraSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
     <script is:inline>
       (function () {
         if (window.__axionAnalyticsInit) return;
