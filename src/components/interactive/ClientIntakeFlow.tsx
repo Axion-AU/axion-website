@@ -105,6 +105,13 @@ export default function ClientIntakeFlow() {
       const sp = new URLSearchParams(window.location.search);
       const topic = sp.get('topic');
       const modeParam = sp.get('mode');
+      let decisionBrief = '';
+      try {
+        decisionBrief = window.sessionStorage.getItem('axion.repair-tool.brief') ?? '';
+        if (decisionBrief) window.sessionStorage.removeItem('axion.repair-tool.brief');
+      } catch {
+        // Continue without the optional browser-local brief.
+      }
       if (modeParam === 'direct' || topic === 'policy' || topic === 'slopcheck') {
         setMode('direct');
       }
@@ -115,7 +122,10 @@ export default function ClientIntakeFlow() {
           ...prev,
           need: mappedNeed,
           maturity: mappedNeed === 'new-product' ? 'idea' : prev.maturity,
+          ...(decisionBrief ? { notes: `${decisionBrief}\n\n${prev.notes}`.trim() } : {}),
         }));
+      } else if (decisionBrief) {
+        setForm((prev) => ({ ...prev, notes: `${decisionBrief}\n\n${prev.notes}`.trim() }));
       }
     };
     syncFromUrl();
