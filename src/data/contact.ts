@@ -1,6 +1,8 @@
 export const topics = [
   ['fde', 'On-call Forward Deployed Engineering'],
   ['slopcheck', 'SlopCheck support or billing'],
+  ['ai-remediation', 'AI-built app remediation'],
+  ['rescue', 'Engineering rescue'],
   ['second-opinion', 'A$490 second opinion'],
   ['discovery', 'A$9,900 platform discovery'],
   ['client', 'Scoped engineering project'],
