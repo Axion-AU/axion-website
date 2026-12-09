@@ -45,5 +45,6 @@ export default defineConfig({
     '/ventures/sparc': { destination: '/work', status: 301 },
     '/deslop': { destination: '/slopcheck', status: 301 },
     '/fde': { destination: '/services', status: 301 },
+    '/after-the-cut': { destination: '/ventures/munchrun', status: 301 },
   },
 });

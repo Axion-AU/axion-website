@@ -94,6 +94,41 @@ const organisation = {
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    <script is:inline>
+      (function () {
+        if (window.__axionAnalyticsInit) return;
+        window.__axionAnalyticsInit = true;
+        var WEBSITE_ID = 'e1d3f000-8b8d-4e08-905c-d090b2d3729b';
+        var HOST_URL = 'https://analytics.axionventures.com.au';
+        var ALLOWED_HOSTS = ['axionventures.com.au', 'www.axionventures.com.au'];
+        var OPT_OUT_KEY = 'axion.analytics.exclude';
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('analytics') === 'off') {
+            localStorage.setItem(OPT_OUT_KEY, '1');
+            return;
+          }
+          if (params.get('analytics') === 'on') {
+            localStorage.removeItem(OPT_OUT_KEY);
+          }
+          if (localStorage.getItem(OPT_OUT_KEY) === '1') return;
+        } catch (e) {}
+        var nav = navigator;
+        if (nav.doNotTrack === '1' || window.doNotTrack === '1' || nav.msDoNotTrack === '1') return;
+        if (nav.globalPrivacyControl === true || nav.webdriver === true) return;
+        if (ALLOWED_HOSTS.indexOf(window.location.hostname) === -1) return;
+        var ua = nav.userAgent || '';
+        if (/HeadlessChrome|Electron|PhantomJS|SlimerJS|Puppeteer|Playwright|Chrome-Lighthouse|bingbot|Googlebot|crawler|spider|curl\/|wget\/|python-requests|axios\/|uptime|pingdom|statuscake|site24x7|datadog/i.test(ua)) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = HOST_URL + '/script.js';
+        s.setAttribute('data-website-id', WEBSITE_ID);
+        s.setAttribute('data-host-url', HOST_URL);
+        s.setAttribute('data-domains', ALLOWED_HOSTS.join(','));
+        s.setAttribute('data-do-not-track', 'true');
+        (document.head || document.documentElement).appendChild(s);
+      })();
+    </script>
     <ClientRouter />
     <slot name="head" />
   </head>

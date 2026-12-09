@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { posts, type Post } from '@/data/writing';
+import { slopcheck } from '@/data/site';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout title={post.title} description={post.description} type="article">
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">
+      {post.category} · {formatDate(post.date)} · {post.readingMinutes} min read
+    </span>
+    <span slot="title">{post.title}</span>
+    <p slot="intro">{post.description}</p>
+  </PageHeader>
+
+  <article class="container-page py-14 md:py-20">
+    <div class="article mx-auto max-w-[68ch]">
+      {
+        post.blocks.map((block, index) => {
+          if (block.type === 'h2') {
+            return <h2 class={index === 0 ? '!mt-0' : ''}>{block.text}</h2>;
+          }
+          if (block.type === 'ul') {
+            return (
+              <ul>
+                {block.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            );
+          }
+          if (block.type === 'quote') {
+            return <blockquote>{block.text}</blockquote>;
+          }
+          if (block.type === 'code') {
+            return (
+              <pre class="overflow-x-auto border border-obsidian bg-chalk-ash p-4 font-mono text-[13px] leading-relaxed text-obsidian">
+                <code>{block.text}</code>
+              </pre>
+            );
+          }
+          return <p>{block.text}</p>;
+        })
+      }
+    </div>
+  </article>
+
+  <section class="border-t border-obsidian bg-chalk-ash" aria-label="Further reading">
+    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
+      <a href="/writing" class="link-arrow">
+        <span>All articles</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href={slopcheck.url} class="link-arrow">
+          <span>Try SlopCheck free</span>
+          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/services" class="link-arrow">
+          <span>On-call Engineering</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
