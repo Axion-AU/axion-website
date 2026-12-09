@@ -44,7 +44,7 @@ These are diagnostic, not a banned-word list. If a sentence resembles one of the
 - **Ethics as a badge.** Do not call the model ethical. Describe the mechanism and say what is proven and what is not.
 - **Em dashes as connectors.** Use a full stop, comma or colon. Ranges may use an en dash.
 - **Triads for rhythm.** A list of three is fine when there are three things. Do not force the shape.
-- **Relationship and payment detail in portfolio copy.** Describe Fusion work by the problem, the software, the engineering and the outcome. Do not add "related party", "not an independent commercial reference", or how the work was funded. Do not invent a commercial arrangement or endorsement. This is settled as D11; do not re-escalate it.
+- **Relationship and payment detail in portfolio copy.** Describe Fusion work by the problem, the software, the engineering and the outcome. Do not add "related party", "not an independent commercial reference", or how the work was funded unless the law requires it or the detail is material to a specific claim. Do not invent a commercial arrangement or endorsement. This is settled as D11; do not re-escalate it.
 - **Internal implementation detail in public copy.** Do not cite the repository, documentation, version control or an internal register as the source of a public claim. State the fact directly, with the limit where it matters.
 - **Caveats that do not inform a decision.** Keep a limit where it qualifies a specific claim about a system. Cut hedges that only protect the writer.
 - **Founder-centric framing.** Axion is the speaker. Use "we", "us" and "our" on Axion's behalf, including replies and confirmations. Name Ethan only where his individual identity, professional experience or founder role is the subject, as on About. Do not promise that a named person will handle an enquiry unless that is guaranteed, and do not invent personnel or credentials. This is settled as D12.
@@ -84,8 +84,8 @@ Do not put philosophy above evidence on the home page. Do not repeat the engagem
 | Fusion Signal is deployed | Verified: repository records an internal Coolify deployment; docs describe source behaviour, not verified production | "Internal deployment" |
 | Signal auto-approval is off by default | Verified in code | "Off by default" |
 | Signal is exactly-once | Not true | Do not claim. Say "retry protection, not exactly-once" |
-| Nexus has users or revenue | Not true | "Prototype, no users, no revenue, on hold" |
-| Fusion work is genuine engineering work | Verified in the Fusion repositories and live deployments | Describe the problem, the system, the engineering and the outcome. Do not state relationship or payment details. |
+| Nexus status and claims | In progress; no users or revenue claimed | "In progress". Nexus has no authorisation to take deposits and offers no financial products. |
+| Fusion work is genuine engineering work | Verified in the Fusion repositories and live deployments | Describe the problem, the system, the engineering and the outcome. State relationship or payment details only where legally required or material to a specific claim. |
 | Axion replies to enquiries | Commitment, not a named assignment | "We'll get back to you, usually within two business days." |
 | Axion has a large team | Not true | "Small studio" |
 | Axion has delivered outcomes for unnamed clients | Not evidenced | Do not claim |

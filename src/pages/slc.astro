@@ -160,21 +160,26 @@ const slcJsonLd = {
 </BaseLayout>
 
 <script>
-  const sections = document.querySelectorAll<HTMLElement>('[data-slc-section]');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('slc-active');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    sections.forEach((section) => observer.observe(section));
-  } else {
-    sections.forEach((section) => section.classList.add('slc-active'));
-  }
+  const initSectionEffects = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-slc-section]');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('slc-active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      sections.forEach((section) => observer.observe(section));
+    } else {
+      sections.forEach((section) => section.classList.add('slc-active'));
+    }
+  };
+
+  initSectionEffects();
+  document.addEventListener('astro:page-load', initSectionEffects);
 </script>

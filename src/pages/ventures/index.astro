@@ -7,7 +7,9 @@ import IconArrow from '@/components/IconArrow.astro';
 import { currentWork, sharedFoundation, pastVentures } from '@/data/ventures';
 
 const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
-const archivedVentures = pastVentures.filter((v) => v.slug !== 'tie' && v.slug !== 'zetto');
+const archivedVentures = pastVentures.filter(
+  (v) => v.slug !== 'tie' && v.slug !== 'zetto' && v.slug !== 'magnetlab'
+);
 ---
 
 <BaseLayout

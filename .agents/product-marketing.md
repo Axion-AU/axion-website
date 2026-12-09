@@ -162,7 +162,7 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 | Evidentiary | Say what is verified, qualified or not true | Certainty, "proven" where only intent exists | "Internal deployment. The repository describes source behaviour, not a verified production deployment." |
 | Direct, not performed | State the point once, with the reason | Slogans, two-part reveals, performed informality | "Fees in Australian dollars, excluding GST. Scope and fee are confirmed in writing before work begins." |
 | Small and accountable | "We" for Axion; direct access; name limitations | Huge-team theatre, account-manager distance | "The person who scopes the work is involved in building it." |
-| Unhyped | Short sentences that carry facts | Em dashes as connectors, invented drama, forced triads | "No users, no revenue and is on hold." |
+| Unhyped | Short sentences that carry facts | Em dashes as connectors, invented drama, forced triads | "In progress. No users or revenue claimed." |
 
 **Tone by context:**
 - Support: practical, specific about what happens next and what is needed.
@@ -188,7 +188,7 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 | Theme | Proof |
 |-------|-------|
 | Complex governance engineering | Engage case study with versioned wording, ballots, outbox, known-gaps register |
-| Honest operational limits | Signal auto-approval off by default; "retry protection, not exactly-once"; Nexus "prototype, no users, no revenue, on hold" |
+| Honest operational limits | Signal auto-approval off by default; "retry protection, not exactly-once"; Nexus in progress with no users or revenue claimed |
 | Bounded commercial commitment | Published fixed fees and written scope; one-page second opinion in 3 working days |
 | Assessment credibility | SlopCheck calibration methodology published with labelled splits and held-out results |
 | Client control | Code, infrastructure and accounts in client name; nine public operating policies |

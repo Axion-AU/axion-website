@@ -6,7 +6,7 @@ Started 18 November 2026. This folder is the durable memory for the rebuild. Sou
 
 | Page | What it holds |
 |---|---|
-| [plan.md](plan.md) | Staged plan, current state and open decisions |
+| [decisions.md](decisions.md) | Decisions taken, current state and consequences |
 | [decisions.md](decisions.md) | Decisions taken, with reasons and consequences |
 | [research/current-site.md](research/current-site.md) | Audit of the Next.js site, portfolio classification and redirect map |
 | [research/engage.md](research/engage.md) | Verified facts and case-study angles for Fusion Engage |

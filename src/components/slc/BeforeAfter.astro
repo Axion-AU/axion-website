@@ -53,11 +53,16 @@
 </figure>
 
 <script>
-  const figure = document.querySelector('[aria-labelledby="before-after-caption"]');
-  const button = figure?.querySelector<HTMLButtonElement>('[data-reserve]');
-  const reserved = figure?.querySelector<HTMLElement>('[data-reserved]');
-  button?.addEventListener('click', () => {
-    reserved?.classList.remove('hidden');
-    button.setAttribute('aria-disabled', 'true');
-  });
+  const initReserveButton = () => {
+    const figure = document.querySelector('[aria-labelledby="before-after-caption"]');
+    const button = figure?.querySelector<HTMLButtonElement>('[data-reserve]');
+    const reserved = figure?.querySelector<HTMLElement>('[data-reserved]');
+    button?.addEventListener('click', () => {
+      reserved?.classList.remove('hidden');
+      button.setAttribute('aria-disabled', 'true');
+    });
+  };
+
+  initReserveButton();
+  document.addEventListener('astro:page-load', initReserveButton);
 </script>
