@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v5
-**Last updated:** 2026-12-09
+**Document version:** v6
+**Last updated:** 2026-12-11
 
 > **Current ventures (D13):** Nexus, Forge and Zetto are the studio's current work. They share the adaptive coach as a foundation; public copy states that and nothing more about it. Do not invent details about Forge or the coach. Nexus has no authorisation to take deposits and offers no financial products — that notice is legally required and stays.
 
@@ -203,7 +203,7 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 
 ## Paid Ads
 
-**Not applicable.** Axion does not run paid advertising and has no tracking or advertising scripts. No CPA/ROAS, budget, campaign naming or agent permissions to record. Revisit only if paid acquisition is actually started.
+**SlopCheck runs advertising.** The site also uses self-hosted Umami analytics and Google Analytics via Google Tag Manager (GTM-5N4VZ5L7), with `?analytics=off`, Do Not Track and Global Privacy Control opt-outs. The ad platform, spend, pacing, target CPA/ROAS and hard floor are **MISSING** — get them from the founder before recommending budget or bid changes. Campaign naming and conversion values are **MISSING**. Until then the agent may read and report, but must not change budgets, bids, tracking, campaigns or launch ads.
 
 ## Learnings
 
@@ -216,6 +216,7 @@ No marketing tests are recorded in the repo. Add rows only when a test reaches i
 ## Changelog
 
 *Newest first. One line per revision: what changed and why.*
+- v6 (2026-12-11) — Recorded analytics and advertising reality: Umami plus Google Analytics via GTM, opt-outs, and ads in SlopCheck. Updated the Paid Ads section to MISSING for unreported account details and set a read-only agent boundary. No positioning change.
 - v5 (2026-12-09) — Recorded D13: Nexus, Forge and Zetto are current work on a shared adaptive coach; public copy names the foundation only. No invented detail.
 - v4 (2026-12-09) — Recorded settled editorial decisions D11 (Fusion work described on its merits, no relationship or compensation detail) and D12 (organisation-first copy, first-person plural, Ethan named only where individually relevant); removed related-party caveats from public copy. No positioning change.
 - v3 (2026-12-09) — Replaced the pending competitive landscape with primary-source findings on direct and tool vendors; rewrote "why alternatives fall short" as verified facts plus a labelled inference. No positioning change.

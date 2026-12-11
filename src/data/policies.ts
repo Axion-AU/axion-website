@@ -37,7 +37,8 @@ export const policies: Policy[] = [
     summary: 'What the website collects and how to make a privacy request.',
     commitments: [
       'The contact form asks for your name, email address, enquiry topic and message so we can respond. Cloudflare provides website infrastructure and the form uses Resend to deliver enquiries to our email inbox. Hosting and email providers may process technical and delivery information as part of those services.',
-      'Client work and future ventures may use other service providers, including external AI providers. We disclose relevant processors and uses in the engagement or product information. We do not sell personal information or use it as a source of advertising revenue.',
+      'Client work and future ventures may use other service providers, including external AI providers. We disclose relevant processors and uses in the engagement or product information. We do not sell personal information.',
+      'This website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager (GTM-5N4VZ5L7). Google may process device and usage information and set cookies. SlopCheck may display advertising, and advertising providers may set cookies or use identifiers. You can disable analytics by adding ?analytics=off to an Axion URL, or by enabling Do Not Track or Global Privacy Control.',
       'We limit retention to what we need for the work, to handle follow-up or disputes, to honour opt-outs or to meet legal obligations. Contact us to request access, correction, a copy or deletion. We will explain what we can provide, any information we need to verify your identity and any reason we need to keep particular records.',
     ],
     aims: 'We favour local processing and storage where it gives people more control and fits the product. We aim to make privacy settings and exports easy to find and understand.',

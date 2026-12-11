@@ -23,7 +23,7 @@ Axion combines verified production engineering case studies (Fusion Engage, Fusi
 ## Operating Context
 
 - Static-first Astro 7 publication hosted on Cloudflare Workers (`@astrojs/cloudflare`), with server-side form handling on `/api/contact` and `/api/collaborate` via Resend.
-- No tracking cookies, no advertising scripts, and progressive enhancement so enquiries work without client-side JavaScript.
+- Self-hosted Umami analytics and Google Analytics via Google Tag Manager (GTM-5N4VZ5L7), with `?analytics=off`, Do Not Track and Global Privacy Control opt-outs; SlopCheck may display advertising. Disclose both in the privacy policy. Enquiries work without client-side JavaScript.
 - Client work (assessments and scoped engineering) solves immediate problems for organisations and funds the studio's own venture development.
 
 ## Capabilities and Constraints
