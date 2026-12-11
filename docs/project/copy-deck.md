@@ -21,7 +21,7 @@ This is the approved draft for implementation. It applies the voice guide and re
 >
 > Contact Axion →
 
-Legal line: © 2026 Axion Ventures · ABN 31 279 957 127 · Privacy · No analytics or advertising cookies.
+Legal line: © 2026 Axion Ventures · ABN 31 279 957 127 · Privacy · Analytics and advertising disclosed in our privacy policy.
 
 ## Home
 
@@ -462,7 +462,7 @@ Action: Back to selected work →
 **H1:** Privacy.
 **Intro:** How Axion handles information sent through this website.
 
-Body: existing policy copy, with "A short, honest policy" removed. Keep the six sections: Information you send, Server logs, Cookies, Your choices, Changes, Contact. Replace "Axion does not set advertising or analytics cookies" with "Axion does not use analytics or advertising cookies." Keep the Cloudflare security cookie note.
+Body: existing policy copy, with "A short, honest policy" removed. Keep the six sections: Information you send, Server logs, Cookies, Your choices, Changes, Contact. State that the website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager, that SlopCheck may display advertising, and that analytics can be disabled with ?analytics=off or by Do Not Track / Global Privacy Control. Keep the Cloudflare security cookie note.
 
 ## 404
 

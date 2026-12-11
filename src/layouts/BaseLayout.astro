@@ -139,6 +139,39 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         (document.head || document.documentElement).appendChild(s);
       })();
     </script>
+    <script is:inline>
+      (function () {
+        if (window.dataLayer) return;
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('analytics') === 'off') {
+            localStorage.setItem('axion.analytics.exclude', '1');
+            return;
+          }
+          if (params.get('analytics') === 'on') {
+            localStorage.removeItem('axion.analytics.exclude');
+          }
+          if (localStorage.getItem('axion.analytics.exclude') === '1') return;
+        } catch (e) {}
+        if (
+          navigator.doNotTrack === '1' ||
+          window.doNotTrack === '1' ||
+          navigator.msDoNotTrack === '1' ||
+          navigator.globalPrivacyControl === true
+        ) {
+          return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5N4VZ5L7';
+        (document.head || document.documentElement).appendChild(tag);
+      })();
+    </script>
     <ClientRouter />
     <slot name="head" />
   </head>
