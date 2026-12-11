@@ -14,7 +14,6 @@ stack:
   - Coolify
 order: 1
 diagram: engage
-disclosure: Fusion is a related party. This case study describes the work, not an independent commercial reference.
 seoTitle: Fusion Engage | participation and policy platform
 seoDescription: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy.
 ---
@@ -78,9 +77,8 @@ National ballots are open to any verified member. Branch ballots require a recog
 active membership. Because following a branch differs from membership, a follower sees why they
 are ineligible before any vote screen opens.
 
-Eligibility is checked when a vote is cast. There is no snapshot of the electorate taken when a
-ballot opens, so the system cannot reconstruct a historical roll. For a party of this size that
-trade-off is acceptable, but it is a real limitation.
+Eligibility is checked when a vote is cast. There is no snapshot of the electorate at ballot open,
+so the system cannot reconstruct a historical roll.
 
 ## Notifications and permissions
 
@@ -91,7 +89,7 @@ decision.
 
 Permissions are partly centralised. Ballot commands use a route-policy table that maps each command
 to a required permission, and a test fails if a governed route is not declared. Older administrative
-routes still use broader role checks. The repository's known-gaps register records the difference.
+routes still use broader role checks.
 
 ## The technology
 
@@ -109,8 +107,8 @@ Those numbers indicate the size of the governance surface the system has to cove
 
 ## What is not finished
 
-The repository publishes a capability matrix and a known-gaps register. At the time of writing, the
-policy registry is empty on a fresh install; the 78 seeded records are proposals, not adopted policy.
+On a fresh install the policy registry is empty; the 78 seeded records are proposals, not adopted
+policy.
 Role-based access control is partly enforced. The notification outbox is not yet driven by a
 production scheduler. There is no eligibility snapshot at ballot open. Vote secrecy depends on
 configuration. Accessibility is a written requirement, not an audited result.

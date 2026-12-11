@@ -3,14 +3,18 @@ import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import AxionHeroStage from '@/components/interactive/AxionHeroStage';
+import ExperienceStrip from '@/components/ExperienceStrip.astro';
 import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
+import { currentWork, sharedFoundation } from '@/data/ventures';
 ---
 
 <BaseLayout title={site.legalName} description={site.description} headerTheme="dark">
   {/* 1. Interactive Obsidian Stage Hero */}
   <AxionHeroStage client:load />
+
+  <ExperienceStrip />
 
   {/* 2. On-call Forward Deployed Engineering */}
   <section class="border-b border-obsidian bg-chalk" aria-labelledby="fde-heading">
@@ -122,9 +126,6 @@ import { site, slopcheck } from '@/data/site';
             A production participation and policy platform where proposal wording, member ballots
             and ratified policy stay cryptographically and structurally separate.
           </p>
-          <p class="mt-4 max-w-[44ch] text-sm text-ink-soft">
-            Built for Fusion Party Australia, a related party.
-          </p>
           <a href="/work/fusion-engage" class="link-arrow mt-6">
             <span>Read the case study</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
@@ -192,17 +193,17 @@ import { site, slopcheck } from '@/data/site';
             An independent venture studio in Melbourne.
           </h2>
           <p class="body-copy mt-4 max-w-[54ch]">
-            Alongside client engineering and assessments, Axion develops software products built
-            around plain terms, user control and public operating commitments.
+            Alongside client engineering and assessments, Axion is building Nexus, Forge and Zetto.
+            {sharedFoundation}
           </p>
         </div>
         <div class="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
-          <a href="/about" class="link-arrow">
-            <span>About Axion</span>
+          <a href="/ventures" class="link-arrow">
+            <span>See what we're working on</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
-          <a href="/ventures" class="link-arrow">
-            <span>Ventures</span>
+          <a href="/about" class="link-arrow">
+            <span>About Axion</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/policies" class="link-arrow">
@@ -211,6 +212,17 @@ import { site, slopcheck } from '@/data/site';
           </a>
         </div>
       </div>
+
+      <ul class="mt-12 grid border-t border-obsidian md:grid-cols-3">
+        {
+          currentWork.map((item) => (
+            <li class="border-b border-rule py-6 md:px-6 md:first:pl-0">
+              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{item.name}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-mid">{item.note}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </BaseLayout>

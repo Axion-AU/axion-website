@@ -22,6 +22,7 @@ export const slopcheck = {
 export const navigation = [
   { label: 'Engineering', href: '/services' },
   { label: 'SlopCheck', href: '/slopcheck' },
+  { label: 'SLC', href: '/slc' },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
 ] as const;
@@ -29,6 +30,7 @@ export const navigation = [
 export const footerNavigation = [
   { label: 'Engineering', href: '/services' },
   { label: 'SlopCheck', href: '/slopcheck' },
+  { label: 'SLC', href: '/slc' },
   { label: 'Assessments', href: '/assess' },
   { label: 'Tools', href: '/tools' },
   { label: 'Work', href: '/work' },
