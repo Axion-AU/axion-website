@@ -7,7 +7,7 @@ export const topics = [
   ['discovery', 'A$9,900 platform discovery'],
   ['client', 'Scoped engineering project'],
   ['partnership', 'Venture collaboration'],
-  ['nexus', 'Nexus Mutual enquiry'],
+  ['nexus', 'Nexus enquiry'],
   ['munchrun', 'MunchRun enquiry'],
   ['policy', 'Policy, privacy or complaint'],
   ['general', 'General enquiry'],

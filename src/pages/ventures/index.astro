@@ -4,15 +4,17 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { ventures, pastVentures } from '@/data/ventures';
+import { currentWork, sharedFoundation, pastVentures } from '@/data/ventures';
 
 const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
-const archivedVentures = pastVentures.filter((v) => v.slug !== 'tie');
+const archivedVentures = pastVentures.filter(
+  (v) => v.slug !== 'tie' && v.slug !== 'zetto' && v.slug !== 'magnetlab'
+);
 ---
 
 <BaseLayout
   title="Ventures"
-  description="Explore the live Transport Inequality Engine, paused venture concepts and earlier studio work from Axion Ventures."
+  description="Current Axion ventures Nexus, Forge and Zetto, built on a shared adaptive coach, alongside the live Transport Inequality Engine and earlier studio work."
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Studio ventures</span>
@@ -63,37 +65,41 @@ const archivedVentures = pastVentures.filter((v) => v.slug !== 'tie');
     </div>
   </section>
 
-  {/* Paused concepts, clearly framed as inactive */}
-  <section class="border-b border-obsidian bg-chalk-ash" aria-label="Paused concepts">
+  {/* Current ventures */}
+  <section class="border-b border-obsidian bg-chalk-ash" aria-label="Current work">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Paused concepts.">
+      <SectionHeader title="Current work.">
         <a href="/policies/venture-development" class="link-arrow">
           <span>How we decide what to build</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
       </SectionHeader>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <p class="mt-5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
+        {sharedFoundation}
+      </p>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
         {
-          ventures.map((venture) => (
+          currentWork.map((item) => (
             <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-8">
               <div>
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
-                  <Status status={venture.status} tone={venture.statusTone} />
-                </div>
-                <h3 class="display-md mt-6 text-obsidian">{venture.name}</h3>
-                <p class="mt-2 text-base font-medium text-ink-mid">{venture.tagline}</p>
-                <p class="body-copy mt-4 max-w-[54ch]">{venture.problem}</p>
-                <p class="mt-5 max-w-[54ch] border-t border-dashed border-rule-strong pt-4 text-sm leading-relaxed text-ink-mid">
-                  {venture.availability}
-                </p>
+                <h3 class="display-md text-obsidian">{item.name}</h3>
+                <p class="body-copy mt-4 max-w-[42ch]">{item.note}</p>
+                {item.availability && (
+                  <p class="mt-3 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
+                )}
               </div>
-              <div class="mt-8 border-t border-rule pt-5">
-                <a href={`/ventures/${venture.slug}`} class="link-arrow">
-                  <span>About {venture.name}</span>
-                  <IconArrow class="arrow h-3.5 w-3.5" />
-                </a>
-              </div>
+              {
+                item.href && (
+                  <div class="mt-8 border-t border-rule pt-5">
+                    <a href={item.href} class="link-arrow">
+                      <span>About {item.name}</span>
+                      <IconArrow class="arrow h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                )
+              }
             </article>
           ))
         }
