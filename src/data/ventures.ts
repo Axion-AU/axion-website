@@ -99,6 +99,7 @@ export const ventures: Venture[] = [
 export type CurrentWork = {
   name: string;
   note: string;
+  availability?: string;
   href?: string;
 };
 
@@ -106,6 +107,7 @@ export const currentWork: CurrentWork[] = [
   {
     name: 'Nexus',
     note: 'Shared financial planning and saving for individuals and couples.',
+    availability: 'Nexus has no authorisation to take deposits and offers no financial products.',
     href: '/ventures/nexus',
   },
   {

@@ -79,7 +79,7 @@ Body: Ventures are separate from client work. They let us test commercial models
 Current work:
 > In progress
 > **Nexus · Forge · Zetto**
-> Nexus, Forge and Zetto are the products Axion is building. All three share our adaptive coach as a foundation. State only that foundation.
+> Nexus, Forge and Zetto are the products Axion is building. All three share our adaptive coach as a foundation.
 > Nexus has no authorisation to take deposits and offers no financial products.
 > About the ventures →
 
@@ -319,7 +319,7 @@ The system is used internally. It is not a public product, and it is not present
 **Eyebrow:** Ventures
 **Meta:** Three in progress
 **H1:** Products Axion builds for itself.
-**Intro:** Axion builds a small number of its own products alongside client work. Nexus, Forge and Zetto are in progress and share our adaptive coach as a foundation. State only that foundation; do not add detail about it.
+**Intro:** Axion builds a small number of its own products alongside client work. Nexus, Forge and Zetto are in progress and share our adaptive coach as a foundation.
 
 ### Why ventures
 
@@ -333,7 +333,7 @@ Most software businesses earn money through advertising, data sales, lock-in or 
 - **Forge** — In progress. No further detail is public.
 - **Zetto** — In progress. Japanese language learning through reading, writing and speech.
 
-All three share our adaptive coach as a foundation. State only that foundation.
+All three share our adaptive coach as a foundation.
 
 ### What we look for
 
@@ -353,7 +353,7 @@ Not every useful project is a venture. The Transport Inequality Engine is a publ
 **Tagline:** A shared financial workspace for couples.
 **Intro:** Nexus is a product in progress for couples who manage money together. It is intended to give both people the same view of household finances without making one of them the administrator. Nexus has no authorisation to take deposits and offers no financial products.
 
-Meta: Status — In progress. Model — No advertising or data sales (intended). Stack — Next.js, TypeScript, FastAPI, PostgreSQL.
+Meta: Status — In progress. Model — No advertising or data sales (intended).
 
 ### The problem
 
@@ -372,10 +372,6 @@ The model is not settled. The design constraint is that Axion does not sell adve
 ### Where it is
 
 Nexus is in progress. It has no authorisation to take deposits and offers no financial products. No users, revenue or launch date are claimed.
-
-### Technology
-
-The prototype uses Next.js and TypeScript for the application, FastAPI for the API and PostgreSQL for storage. These are implementation details from the prototype, not a claim about the final product.
 
 If you are working on a similar problem, contact Axion.
 
