@@ -27,6 +27,55 @@ function formatDate(iso: string) {
   });
 }
 
+// FAQ optimisation scoped to this article only — other writing posts render exactly as before.
+const isVibeChecklist = post.slug === 'vibe-coded-app-production-readiness-checklist';
+
+const faqEntries = [
+  {
+    question: 'What should you check before launching an app built with AI coding tools?',
+    answer:
+      'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. The article works through an ordered check of the failure boundaries that break once real customers, payments and multiple changes arrive: authentication, authorisation and client-side trust; data integrity, payments and failure paths; and repository hygiene and repeatable builds. It is written for founders shipping apps built with Lovable, Bolt, Replit or Cursor.',
+  },
+  {
+    question: 'How do you check authentication and client-side trust?',
+    answer:
+      'Verify that every protected route and API handler enforces authorisation on the server, in addition to hiding buttons or checking session state in the browser. Check environment variables prefixed with VITE_ or NEXT_PUBLIC_: anything exposed there ships in the public JavaScript bundle, so service-role keys, webhook secrets and database admin credentials must live strictly on the server. With managed backends such as Supabase or Firebase, verify Row-Level Security (RLS) or Firestore rules explicitly deny unauthenticated reads and cross-tenant writes.',
+  },
+  {
+    question: 'Which payment and failure paths need testing?',
+    answer:
+      'Test webhook handlers such as Stripe checkout events for signature verification, idempotency on duplicate retries, and clean failure recovery when downstream delivery fails. Confirm empty states, network timeouts and 4xx/5xx API responses show clear recovery paths instead of infinite loading spinners or unhandled exceptions, and verify input validation and length bounds exist on every public POST endpoint alongside browser form controls.',
+  },
+  {
+    question: 'What repository hygiene makes builds repeatable?',
+    answer:
+      'Keep one package manager lockfile committed and ensure .env files with real secrets are excluded from git history — if a key was committed, rotate it. Run the type checker and automated tests from a clean checkout: a test script that echoes success or skips failing assertions gives false confidence. Check that build artifacts and node_modules stay out of source control via .gitignore.',
+  },
+  {
+    question: 'When should you harden an AI-built app in place rather than rebuild it?',
+    answer:
+      'Harden and refactor in place when the core data model is sound, user workflows work, and faults sit in isolated boundaries: missing server-side auth checks, exposed client secrets, oversized components, missing tests or brittle third-party error handling. Consider a selective rebuild of specific modules (or the whole system) only when the fundamental data model cannot represent real business rules, authentication and tenancy are tangled through every query with no test safety net, or dependency/runtime lock-in blocks basic operational requirements. Full rewrites frequently waste months rebuilding edge cases the existing app already handles while introducing new bugs.',
+  },
+  {
+    question: 'What can this checklist not verify, and what is the first step?',
+    answer:
+      'A checklist and static code scan establish structural hygiene and visible configuration risks; they do not replace runtime testing against real accounts, load testing or a formal penetration test where compliance demands one. The article closes by pointing to the first move: run SlopCheck free on a public GitHub repository or local private ZIP archive first, or start a guided project brief if you need an engineering second opinion or hands-on hardening.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
+
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -60,7 +109,7 @@ const articleJsonLd = {
     { name: 'Writing', href: '/writing' },
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
-  jsonLd={articleJsonLd}
+  jsonLd={isVibeChecklist ? [articleJsonLd, faqJsonLd] : articleJsonLd}
   publishedTime={post.date}
   modifiedTime={post.date}
 >
@@ -103,6 +152,38 @@ const articleJsonLd = {
       }
     </div>
   </article>
+
+  {
+    isVibeChecklist && (
+      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="vibe-checklist-faq-heading">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <h2 id="vibe-checklist-faq-heading" class="display-md text-obsidian">Questions about production readiness for AI-built apps</h2>
+            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+              The checklist above in brief: what to verify before launch, when to harden in place
+              rather than rebuild, and what a checklist cannot prove.
+            </p>
+          </div>
+          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+            {faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="border-t border-obsidian bg-chalk-ash" aria-label="Further reading">
     <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
