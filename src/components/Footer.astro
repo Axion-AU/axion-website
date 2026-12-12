@@ -1,6 +1,7 @@
 ---
 import Logo from '@/components/Logo.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import NewsletterForm from '@/components/NewsletterForm.astro';
 import { navSections, site, type NavSection } from '@/data/site';
 
 const year = new Date().getFullYear();
@@ -60,6 +61,15 @@ function hoverColor(accent: NavSection['accent']) {
             {site.email}
           </a>
           <p>{site.location} · ABN {site.abn}</p>
+        </div>
+        <div class="mt-10 max-w-sm">
+          <h2 class="text-[15px] font-bold">Get the research, not the sales pitch.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-stage-muted">
+            Original findings, benchmarks and free tools, roughly once a month.
+          </p>
+          <div class="mt-4">
+            <NewsletterForm source="footer" variant="compact" />
+          </div>
         </div>
       </div>
 

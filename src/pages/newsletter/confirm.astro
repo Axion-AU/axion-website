@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Confirm your subscription"
+  description="Confirm your subscription to Axion research and product notes."
+  noindex
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">One more click.</span>
+    <p slot="intro">
+      Press the button to confirm your subscription. We ask for this second step so nobody can
+      sign you up without your say-so.
+    </p>
+  </PageHeader>
+  <section class="container-page py-14">
+    <form method="post" action="/api/newsletter/confirm">
+      <input type="hidden" name="token" data-token />
+      <button
+        type="submit"
+        class="inline-flex h-11 items-center rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+      >
+        Confirm subscription
+      </button>
+    </form>
+    <p class="body-copy mt-6">
+      Changed your mind? Close this page and nothing happens. You will not be added to the list.
+    </p>
+  </section>
+  <script>
+    const token = new URLSearchParams(window.location.search).get('token') ?? '';
+    document.querySelectorAll('[data-token]').forEach((input) => {
+      if (input instanceof HTMLInputElement) input.value = token;
+    });
+  </script>
+</BaseLayout>

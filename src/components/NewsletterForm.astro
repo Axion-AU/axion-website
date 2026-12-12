@@ -1,0 +1,125 @@
+---
+import { INTERESTS } from '@/lib/newsletter';
+
+interface Props {
+  source?: string;
+  variant?: 'compact' | 'full';
+  defaultInterests?: string[];
+}
+
+const { source = 'website', variant = 'full', defaultInterests = [] } = Astro.props;
+const id = `newsletter-${source.replace(/[^a-z0-9-]/gi, '-')}`;
+---
+
+<form
+  class="newsletter-form"
+  method="post"
+  action="/api/newsletter"
+  data-newsletter-form
+  aria-label="Subscribe to Axion research and product notes"
+>
+  <input type="hidden" name="source" value={source} />
+  <div class="hidden" aria-hidden="true">
+    <label>
+      Leave this field empty
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  {
+    variant === 'full' && (
+      <fieldset class="mb-5">
+        <legend class="mb-3 text-sm font-semibold">What would you like to hear about?</legend>
+        <div class="flex flex-col gap-3">
+          {INTERESTS.map((interest) => (
+            <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                name="interests"
+                value={interest.id}
+                checked={defaultInterests.includes(interest.id)}
+                class="mt-1 h-4 w-4 shrink-0 accent-[#b82807]"
+              />
+              <span>
+                <span class="font-semibold">{interest.label}.</span> {interest.description}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p class="mt-3 text-[13px] opacity-70">Tick nothing and we will send you all three.</p>
+      </fieldset>
+    )
+  }
+  {
+    variant === 'compact' &&
+      defaultInterests.map((interest) => <input type="hidden" name="interests" value={interest} />)
+  }
+
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <div class="flex-1">
+      <label class="sr-only" for={`${id}-email`}>Email address</label>
+      <input
+        id={`${id}-email`}
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="h-11 w-full rounded-[4px] border border-current/30 bg-transparent px-4 text-[15px] outline-none placeholder:opacity-50 focus:border-current"
+      />
+    </div>
+    <button
+      type="submit"
+      class="inline-flex h-11 shrink-0 items-center justify-center rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink hover:text-stage"
+    >
+      Subscribe
+    </button>
+  </div>
+
+  <p class="mt-3 text-[13px] leading-relaxed opacity-70">
+    We email when we publish research, a benchmark or a useful free tool, roughly once a month.
+    No sales sequences. Confirm by email, unsubscribe in one click, and read our
+    <a href="/policies/privacy" class="underline underline-offset-2">privacy policy</a>.
+  </p>
+  <p class="mt-2 hidden text-sm font-semibold" data-newsletter-status role="status"></p>
+</form>
+
+<script>
+  document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement) || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector('[data-newsletter-status]');
+      const button = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+      try {
+        const response = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: data.get('email'),
+            interests: data.getAll('interests'),
+            source: data.get('source'),
+            website: data.get('website'),
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (status instanceof HTMLElement) {
+          status.textContent =
+            result.message ?? 'Something went wrong. Please try again.';
+          status.classList.remove('hidden');
+        }
+        if (response.ok) form.reset();
+      } catch {
+        if (status instanceof HTMLElement) {
+          status.textContent = 'Something went wrong. Please try again.';
+          status.classList.remove('hidden');
+        }
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
+    });
+  });
+</script>
