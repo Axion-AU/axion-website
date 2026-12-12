@@ -17,7 +17,7 @@ const situations = [
   },
   {
     title: 'Inheriting or acquiring a codebase',
-    detail: 'Verify structural quality, maintainability and operational risk before taking ownership.',
+    detail: 'Check code quality, maintainability and operational risk before taking ownership.',
   },
   {
     title: 'Checking external vendor delivery',
@@ -64,7 +64,7 @@ const softwareJsonLd = {
 
 <BaseLayout
   title="SlopCheck | AI-Generated Code Audit & Quality Scanner"
-  description="Free in-browser AI code audit and A$79 full-tree report from Axion Assure. Evaluate GitHub repositories, private ZIP archives or live URLs for engineering, UX and copy."
+  description="Free in-browser AI code audit and A$79 whole-repository report from Axion Assure. Evaluate GitHub repositories, private ZIP archives or live URLs for engineering, UX and copy."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -145,7 +145,7 @@ const softwareJsonLd = {
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
-              <span>Generates local unified patches for high-confidence mechanical fixes.</span>
+              <span>Creates local patches for straightforward fixes it is confident about.</span>
             </li>
           </ul>
           <div class="mt-7">
@@ -193,8 +193,8 @@ const softwareJsonLd = {
             An executive brief and ordered backlog you can hand straight to an engineer.
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-stage-muted">
-            When the browser file cap stops short, the full-tree report scans the whole repository,
-            maps module dependencies and produces an implementation-ready queue across engineering,
+            When the free scan reaches its file limit, the paid report covers the whole repository,
+            maps how modules depend on each other and gives you a prioritised list of fixes across engineering,
             interface design, copy and product simplicity.
           </p>
           <ul class="mt-6 space-y-2.5 border-t border-stage-vermilion/25 pt-5 text-sm leading-relaxed text-stage-ink/90">
@@ -204,7 +204,7 @@ const softwareJsonLd = {
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
-              <span>Ordered ticket table sequenced from launch blockers to structural hardening.</span>
+              <span>Tickets ordered from launch blockers to longer-term fixes.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
@@ -216,7 +216,7 @@ const softwareJsonLd = {
               href={slopcheck.reportUrl}
               class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
             >
-              <span>Order full-tree report (A$79)</span>
+              <span>Order the whole-repository report (A$79)</span>
               <IconArrow direction="up-right" />
             </a>
           </div>
@@ -298,7 +298,7 @@ const softwareJsonLd = {
   {/* Free vs Paid capabilities */}
   <section class="border-y border-obsidian bg-chalk-ash" aria-labelledby="tiers-heading">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Free scan and full-tree report.">
+      <SectionHeader title="Free scan and whole-repository report.">
         <a href={slopcheck.url} class="link-arrow">
           <span>Open SlopCheck</span>
           <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
