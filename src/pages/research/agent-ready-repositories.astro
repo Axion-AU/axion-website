@@ -1,0 +1,321 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const rows = [
+  { signal: 'Both CI workflows and a root test directory', agent: 44, plain: 22 },
+  { signal: 'CI workflows present', agent: 90, plain: 72 },
+  { signal: 'Root test directory', agent: 48, plain: 30 },
+  { signal: 'Documentation directory', agent: 87, plain: 52 },
+  { signal: 'Contributing guide', agent: 69, plain: 39 },
+  { signal: 'Dependency lockfile', agent: 82, plain: 55 },
+  { signal: 'Licence file', agent: 98, plain: 90 },
+  { signal: 'Security policy at root', agent: 44, plain: 34 },
+  { signal: 'Changelog', agent: 41, plain: 33 },
+  { signal: 'Examples directory', agent: 31, plain: 18 },
+  { signal: 'Neither CI nor a root test directory', agent: 6, plain: 20 },
+];
+
+const languages = [
+  { name: 'TypeScript', share: '62% (31 of 50)' },
+  { name: 'Rust', share: '58% (29 of 50)' },
+  { name: 'Go', share: '48% (24 of 50)' },
+  { name: 'Python', share: '36% (18 of 50)' },
+];
+
+const pageUrl = `${site.url}/research/agent-ready-repositories`;
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline:
+      'Repositories with agent instructions are twice as likely to have CI and tests',
+    description:
+      'Axion studied 200 new, popular public GitHub repositories. Those with agent instruction files were twice as likely to have both CI workflows and a root test directory: 44% against 22%.',
+    datePublished: '2026-12-12',
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Agent-ready repository census, December 2026',
+    description:
+      'Maintenance signals for 200 new, popular public GitHub repositories in TypeScript, Python, Go and Rust, collected 12 December 2026. Each record shows whether the repository ships an agent instruction file and which basic maintenance signals are present at its root.',
+    url: pageUrl,
+    datePublished: '2026-12-12',
+    creator: { '@id': `${site.url}/#organization` },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/csv',
+        contentUrl: `${site.url}/research/agent-ready-repositories-2026.csv`,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: `${site.url}/research/agent-ready-repositories-2026.json`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Agent-ready repositories: CI, tests and maintenance"
+  description="We studied 200 new, popular public GitHub repositories. Those with agent instruction files were twice as likely to have both CI workflows and a root test directory: 44% against 22%."
+  type="article"
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'Agent-ready repository census', href: '/research/agent-ready-repositories' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Axion research · 12 December 2026</span>
+    <span slot="title">
+      Repositories with agent instructions are twice as likely to have CI and tests.
+    </span>
+    <p slot="intro">
+      We studied 200 new, popular public GitHub projects. Half ship instructions for coding
+      agents, such as AGENTS.md or CLAUDE.md. Those projects were twice as likely to have both
+      CI workflows and a root test directory: 44% against 22%.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-12 md:py-16" aria-label="Census findings">
+    <div class="grid gap-6 md:grid-cols-3">
+      <article class="border border-obsidian bg-chalk-raised p-7">
+        <p class="display-md text-obsidian">44% vs 22%</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+          Have both CI workflows and a root test directory, with and without agent instructions.
+        </p>
+      </article>
+      <article class="border border-obsidian bg-chalk-raised p-7">
+        <p class="display-md text-obsidian">102 of 200</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+          Repositories ship an agent instruction file at the root. AGENTS.md appears in 89 and
+          CLAUDE.md in 55, with overlap.
+        </p>
+      </article>
+      <article class="border border-obsidian bg-chalk-raised p-7">
+        <p class="display-md text-obsidian">7.2 vs 5.6</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+          Average score out of nine basic maintenance signals, with and without agent
+          instructions.
+        </p>
+      </article>
+    </div>
+
+    <div class="mt-10 max-w-[72ch]">
+      <h2 class="display-md text-obsidian">What we found</h2>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        Projects with agent instructions looked better maintained on every signal we measured.
+        They were more likely to run CI, keep tests in a visible root directory, document the
+        project, explain how to contribute and lock their dependencies. Median popularity was
+        almost identical in both groups, at about 4,300 stars, so the gap is not explained by
+        one group simply being more popular.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        This does not prove that briefing an agent causes better maintenance. Teams that bother
+        to write instructions for an agent probably bother with other things too. The finding
+        still matters, because it cuts against the assumption that agent-assisted projects are
+        automatically sloppy. In this sample, the projects that brief their agents are also the
+        projects with the clearest maintenance structure.
+      </p>
+    </div>
+
+    <div class="mt-10 overflow-x-auto border border-obsidian bg-chalk-raised p-7 md:p-9">
+      <h2 class="display-md text-obsidian">Results in full</h2>
+      <p class="mt-3 max-w-[64ch] text-sm leading-relaxed text-ink-mid">
+        Share of repositories with each signal. The first group has an agent instruction file
+        (102 repositories). The second does not (98 repositories).
+      </p>
+      <table class="mt-6 w-full min-w-[560px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-obsidian">
+            <th class="py-3 pr-4 font-semibold text-obsidian">Signal</th>
+            <th class="py-3 pr-4 font-semibold text-obsidian">With agent instructions</th>
+            <th class="py-3 font-semibold text-obsidian">Without</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-rule">
+              <td class="py-3 pr-4 text-ink-mid">{row.signal}</td>
+              <td class="py-3 pr-4">
+                <span class="font-semibold text-obsidian">{row.agent}%</span>
+                <span class="mt-1 block h-2 w-32 bg-chalk-ash">
+                  <span class="block h-2 bg-orange" style={`width:${row.agent}%`}></span>
+                </span>
+              </td>
+              <td class="py-3">
+                <span class="font-semibold text-obsidian">{row.plain}%</span>
+                <span class="mt-1 block h-2 w-32 bg-chalk-ash">
+                  <span class="block h-2 bg-ink-soft" style={`width:${row.plain}%`}></span>
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-5 max-w-[64ch] text-sm leading-relaxed text-ink-mid">
+        Projects with agent instructions also run more workflow files: a median of six against
+        three. The pattern holds within each language for tests and documentation, and for CI in
+        three of four languages. It also holds after removing projects tagged as AI projects.
+        Among the rest, CI is present in 89% of repositories with agent instructions against 69%
+        without.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <article class="border border-obsidian bg-chalk-raised p-7 md:p-9">
+        <h2 class="display-md text-obsidian">Agent instructions by language</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-mid">
+          {languages.map((language) => (
+            <li class="flex justify-between gap-6 border-b border-rule pb-3">
+              <span class="font-semibold text-obsidian">{language.name}</span>
+              <span>{language.share}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="border border-obsidian bg-chalk-ash p-7 md:p-9">
+        <h2 class="display-md text-obsidian">Download the data</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          The full dataset covers all 200 repositories, with the signals we recorded for each
+          one. Use it, check it and cite it. If you find an error, tell us and we will correct
+          the record.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+          <a href="/research/agent-ready-repositories-2026.csv" class="link-arrow inline-flex">
+            <span>Dataset (CSV)</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/research/agent-ready-repositories-2026.json" class="link-arrow inline-flex">
+            <span>Dataset (JSON)</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/research/agent-ready-repositories-analysis.py" class="link-arrow inline-flex">
+            <span>Analysis script (Python)</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-10 max-w-[72ch]">
+      <h2 class="display-md text-obsidian">How we collected it</h2>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        On 12 December 2026 we sampled public GitHub repositories that were not forks or
+        archived, created on or after 1 January 2024, pushed to since 1 June 2026, and written
+        mainly in TypeScript, Python, Go or Rust. For each language we listed the 100 most
+        starred matching projects and took every second one, giving 50 per language and 200 in
+        total. The sampled projects have between 2,512 and 4,998 stars, so this is a study of
+        new projects that have already found an audience, not of GitHub as a whole.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        For each repository we recorded the files and directories at the root of the default
+        branch, plus the workflow files under .github/workflows where that directory exists. An
+        agent instruction file means AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules or a similar
+        file at the root. Instructions kept only in subdirectories are missed, so some
+        repositories counted as having no agent file may still brief agents. That would shrink
+        the observed gap, not inflate it.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        With about 100 repositories per group, differences smaller than roughly 10 percentage
+        points should be treated as suggestive. The large gaps, including CI with tests,
+        documentation, contributing guides and lockfiles, are well clear of that.
+      </p>
+
+      <h2 class="display-md mt-10 text-obsidian">Limits</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-mid">
+        <li>
+          Correlation is not causation. Careful teams may simply do all of these things.
+        </li>
+        <li>
+          We only looked at the root directory. Tests kept under src/ or inside packages are
+          missed, so the test figures understate testing in both groups. The comparison is
+          fair; the absolute level is a floor.
+        </li>
+        <li>
+          Presence is not quality. A workflow file can check nothing, and a documentation
+          directory can be empty. We measured visible maintenance structure, not code quality.
+        </li>
+        <li>
+          The sample favours new, popular, recently updated projects in four languages. Older
+          projects, private code and other ecosystems may differ.
+        </li>
+        <li>
+          This is one snapshot from 12 December 2026. We plan to repeat the census each quarter
+          with the same method, so the trend becomes visible over time.
+        </li>
+      </ul>
+
+      <h2 class="display-md mt-10 text-obsidian">What this means for your project</h2>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        If your team uses coding agents, the cheapest useful step is to write down how the
+        project works: how to build it, how to run the tests, and what must never change without
+        review. The census suggests the teams doing that also tend to have the checks in place
+        that catch mistakes, whoever or whatever wrote the code.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
+        Axion builds tools for exactly those checks. <a href="/slopcheck" class="underline decoration-orange-ink underline-offset-4">SlopCheck</a> reviews
+        repository quality and offers a free scan. <a href="/mergegate" class="underline decoration-orange-ink underline-offset-4">MergeGate</a> checks
+        whether your GitHub merge rules work as intended. <a href="https://github.com/Axion-AU/bundlebound" class="underline decoration-orange-ink underline-offset-4">Bundlebound</a> checks
+        documents against their sources, and <a href="https://github.com/Axion-AU/quarantinecheck" class="underline decoration-orange-ink underline-offset-4">QuarantineCheck</a> manages
+        flaky tests so they cannot quietly block or wave through a merge.
+      </p>
+    </div>
+
+    <div class="mt-12 border border-obsidian bg-obsidian p-7 text-chalk-raised md:p-9">
+      <h2 class="display-md">Get the next census</h2>
+      <p class="mt-3 max-w-[64ch] text-sm leading-relaxed text-chalk-raised/80">
+        We publish original research like this, with the data and method shown, roughly once a
+        month. Subscribe and the next census will land in your inbox. No sales sequences.
+      </p>
+      <form
+        class="mt-6 flex flex-col gap-3 sm:flex-row"
+        method="post"
+        action="/api/newsletter"
+        aria-label="Subscribe to Axion research"
+      >
+        <input type="hidden" name="source" value="research-agent-census" />
+        <input type="hidden" name="interests" value="research" />
+        <div class="hidden" aria-hidden="true">
+          <label>
+            Leave this field empty
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <label class="sr-only" for="census-email">Email address</label>
+        <input
+          id="census-email"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="h-11 flex-1 rounded-[4px] border border-chalk-raised/40 bg-transparent px-4 text-[15px] text-chalk-raised outline-none placeholder:text-chalk-raised/50 focus:border-chalk-raised"
+        />
+        <button
+          type="submit"
+          class="inline-flex h-11 shrink-0 items-center justify-center rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-chalk-raised"
+        >
+          Subscribe
+        </button>
+      </form>
+      <p class="mt-3 text-[13px] leading-relaxed text-chalk-raised/70">
+        We will email you a confirmation link. You are only on the list once you confirm.
+        Unsubscribe in one click. Read our <a href="/policies/privacy" class="underline underline-offset-2">privacy policy</a>.
+      </p>
+    </div>
+
+  </section>
+</BaseLayout>

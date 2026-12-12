@@ -6,8 +6,13 @@ import { archive } from '@/data/ventures';
 ---
 
 <BaseLayout
-  title="Archive"
-  description="Earlier Axion projects kept for context: the Transport Inequality Engine, PoliCRM and studio prototypes."
+  title="Archived Software Projects & Engineering History"
+  description="Earlier Axion Ventures builds kept on record, including the live Melbourne Transport Inequality Engine, PoliCRM and earlier studio prototypes."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+    { name: 'Archive', href: '/work/archive' },
+  ]}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Historical record</span>

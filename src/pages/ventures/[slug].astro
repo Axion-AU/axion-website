@@ -14,7 +14,15 @@ export function getStaticPaths() {
 const { item } = Astro.props;
 ---
 
-<BaseLayout title={item.name} description={item.seoDescription}>
+<BaseLayout
+  title={item.name}
+  description={item.seoDescription}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+    { name: item.name, href: `/ventures/${item.routeSlug}` },
+  ]}
+>
   <PageHeader eyebrow={item.label}>
     <a slot="meta" href="/ventures" class="link-arrow">
       <span>All ventures</span>

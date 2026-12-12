@@ -1,0 +1,558 @@
+{
+ "summary": {
+  "sample_repos": 100,
+  "with_workflows": 83,
+  "with_pr_workflows": 77,
+  "tier_a": [
+   {
+    "label": ">=1 path-filtered PR workflow",
+    "k": 50,
+    "n": 77,
+    "pct": 64.9,
+    "ci95": [
+     53.8,
+     74.7
+    ]
+   },
+   {
+    "label": ">=1 aggregate gate job",
+    "k": 45,
+    "n": 77,
+    "pct": 58.4,
+    "ci95": [
+     47.3,
+     68.8
+    ]
+   },
+   {
+    "label": ">=1 unsafe always() gate",
+    "k": 1,
+    "n": 77,
+    "pct": 1.3,
+    "ci95": [
+     0.2,
+     7.0
+    ]
+   },
+   {
+    "label": ">=1 gate skipped on dependency failure",
+    "k": 42,
+    "n": 77,
+    "pct": 54.5,
+    "ci95": [
+     43.5,
+     65.2
+    ]
+   },
+   {
+    "label": ">=1 duplicate check name",
+    "k": 19,
+    "n": 77,
+    "pct": 24.7,
+    "ci95": [
+     16.4,
+     35.4
+    ]
+   },
+   {
+    "label": ">=1 conditional (if:) job in PR workflows",
+    "k": 46,
+    "n": 77,
+    "pct": 59.7,
+    "ci95": [
+     48.6,
+     70.0
+    ]
+   },
+   {
+    "label": "any merge_group trigger on PR workflows",
+    "k": 9,
+    "n": 77,
+    "pct": 11.7,
+    "ci95": [
+     6.3,
+     20.7
+    ]
+   },
+   {
+    "label": "no merge_group trigger anywhere in PR workflows",
+    "k": 68,
+    "n": 77,
+    "pct": 88.3,
+    "ci95": [
+     79.3,
+     93.7
+    ]
+   }
+  ],
+  "rulesets": {
+   "repos_with_active_branch_ruleset": 50,
+   "ruleset_applies_to_default": 48,
+   "repos_with_visible_required_checks": 27,
+   "total_visible_required_checks": 91,
+   "merge_queue_repos": 5
+  },
+  "tier_b_finding_codes": {
+   "no_workflow_producer_unexplained": 10,
+   "conditional_producer_job": 8,
+   "no_workflow_producer_external_hint": 6,
+   "no_workflow_producer_reusable_pattern": 5,
+   "aggregate_gate_skipped_on_failure": 4
+  },
+  "tier_b_repos_with_findings": 16
+ },
+ "tier_b": [
+  {
+   "repo": "Comfy-Org/ComfyUI",
+   "required": [
+    "Run Ruff",
+    "test"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "required": [
+    "All required checks pass (v2)",
+    "Plugin catalog trusted-tier approval"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Plugin catalog trusted-tier approval",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "required": [
+    "Check PR Status"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "TauricResearch/TradingAgents",
+   "required": [
+    "build"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "build",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "required": [
+    "bot-scope",
+    "typecheck",
+    "unit (linux)"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "typecheck",
+     "code": "conditional_producer_job",
+     "workflow": "check.yml",
+     "job": "check"
+    },
+    {
+     "context": "unit (linux)",
+     "code": "conditional_producer_job",
+     "workflow": "check-test.yml",
+     "job": "unit"
+    }
+   ]
+  },
+  {
+   "repo": "anthropics/skills",
+   "required": [
+    "Claude Approvals"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Claude Approvals",
+     "code": "no_workflow_producer_external_hint"
+    }
+   ]
+  },
+  {
+   "repo": "avelino/awesome-go",
+   "required": [
+    "Running test"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "debpalash/VoiceStudio",
+   "required": [
+    "CLA",
+    "Commit identity policy",
+    "Tests (backend + frontend)"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "CLA",
+     "code": "no_workflow_producer_external_hint"
+    },
+    {
+     "context": "Commit identity policy",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "electron/electron",
+   "required": [
+    "API Review",
+    "Backport Labels Added",
+    "GitHub Actions Completed",
+    "Semver Label Enforcement",
+    "Socket Security: Pull Request Alerts",
+    "Validate PR Title",
+    "faraday/cage",
+    "lint / Lint",
+    "release-notes"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "API Review",
+     "code": "no_workflow_producer_unexplained"
+    },
+    {
+     "context": "Backport Labels Added",
+     "code": "no_workflow_producer_unexplained"
+    },
+    {
+     "context": "Semver Label Enforcement",
+     "code": "no_workflow_producer_unexplained"
+    },
+    {
+     "context": "Socket Security: Pull Request Alerts",
+     "code": "no_workflow_producer_external_hint"
+    },
+    {
+     "context": "faraday/cage",
+     "code": "no_workflow_producer_unexplained"
+    },
+    {
+     "context": "lint / Lint",
+     "code": "no_workflow_producer_reusable_pattern"
+    },
+    {
+     "context": "release-notes",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "required": [
+    "Core unit tests"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "freeCodeCamp/freeCodeCamp",
+   "required": [
+    "Build",
+    "Lint",
+    "Test"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Lint",
+     "code": "conditional_producer_job",
+     "workflow": "node.js-tests.yml",
+     "job": "lint"
+    },
+    {
+     "context": "Test",
+     "code": "aggregate_gate_skipped_on_failure",
+     "workflow": "node.js-tests.yml",
+     "job": "test"
+    }
+   ]
+  },
+  {
+   "repo": "garrytan/gstack",
+   "required": [
+    "Check VERSION is not stale vs queue",
+    "Plain title",
+    "actionlint",
+    "check-freshness",
+    "free-tests",
+    "quality",
+    "windows-smoke"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "github/gitignore",
+   "required": [
+    "Check gitignore formatting"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "langchain-ai/langchain",
+   "required": [
+    "Detect Changes & Set Matrix",
+    "\u2705 CI Success"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Detect Changes & Set Matrix",
+     "code": "conditional_producer_job",
+     "workflow": "check_diffs.yml",
+     "job": "build"
+    }
+   ]
+  },
+  {
+   "repo": "langflow-ai/langflow",
+   "required": [
+    "CI Success",
+    "Validate PR"
+   ],
+   "merge_queue": true,
+   "findings": []
+  },
+  {
+   "repo": "langgenius/dify",
+   "required": [
+    "API Tests",
+    "DB Migration Test",
+    "Style Check / Python Style",
+    "Style Check / SuperLinter",
+    "Style Check / TS Common",
+    "Style Check / Web Style",
+    "VDB Tests",
+    "Validate PR title",
+    "Web Full-Stack E2E",
+    "Web Tests",
+    "autofix"
+   ],
+   "merge_queue": true,
+   "findings": [
+    {
+     "context": "Style Check / Python Style",
+     "code": "no_workflow_producer_reusable_pattern"
+    },
+    {
+     "context": "Style Check / SuperLinter",
+     "code": "no_workflow_producer_reusable_pattern"
+    },
+    {
+     "context": "Style Check / TS Common",
+     "code": "no_workflow_producer_reusable_pattern"
+    },
+    {
+     "context": "Style Check / Web Style",
+     "code": "no_workflow_producer_reusable_pattern"
+    },
+    {
+     "context": "autofix",
+     "code": "conditional_producer_job",
+     "workflow": "autofix.yml",
+     "job": "autofix"
+    }
+   ]
+  },
+  {
+   "repo": "microsoft/markitdown",
+   "required": [
+    "license/cla",
+    "mcp-tests (ubuntu-latest, 3.10)",
+    "mcp-tests (ubuntu-latest, 3.11)",
+    "mcp-tests (ubuntu-latest, 3.12)",
+    "mcp-tests (ubuntu-latest, 3.13)",
+    "mcp-tests (windows-latest, 3.12)",
+    "ocr-tests (ubuntu-latest, 3.10)",
+    "ocr-tests (ubuntu-latest, 3.11)",
+    "ocr-tests (ubuntu-latest, 3.12)",
+    "ocr-tests (ubuntu-latest, 3.13)",
+    "ocr-tests (windows-latest, 3.12)",
+    "pre-commit",
+    "tests (ubuntu-latest, 3.10)",
+    "tests (ubuntu-latest, 3.11)",
+    "tests (ubuntu-latest, 3.12)",
+    "tests (ubuntu-latest, 3.13)",
+    "tests (windows-latest, 3.12)"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "license/cla",
+     "code": "no_workflow_producer_external_hint"
+    }
+   ]
+  },
+  {
+   "repo": "morluto/rea",
+   "required": [
+    "CI required",
+    "Conventional PR title",
+    "Portable tests",
+    "Static checks"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "n8n-io/n8n",
+   "required": [
+    "CLA Check",
+    "Required Checks",
+    "Required PR Quality Checks",
+    "Required Reviews"
+   ],
+   "merge_queue": true,
+   "findings": [
+    {
+     "context": "CLA Check",
+     "code": "no_workflow_producer_external_hint"
+    },
+    {
+     "context": "Required Reviews",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "openai/codex",
+   "required": [
+    "CI required",
+    "cla"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "cla",
+     "code": "conditional_producer_job",
+     "workflow": "cla.yml",
+     "job": "cla"
+    }
+   ]
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "required": [
+    "openclaw/ci-gate"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "required": [
+    "test (Node 22.18.0)",
+    "test (Node 24)"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "test (Node 22.18.0)",
+     "code": "aggregate_gate_skipped_on_failure",
+     "workflow": "ci.yml",
+     "job": "test-matrix"
+    },
+    {
+     "context": "test (Node 24)",
+     "code": "aggregate_gate_skipped_on_failure",
+     "workflow": "ci.yml",
+     "job": "test-matrix"
+    }
+   ]
+  },
+  {
+   "repo": "react/react-native",
+   "required": [
+    "Meta Internal-Only Changes Check"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Meta Internal-Only Changes Check",
+     "code": "no_workflow_producer_unexplained"
+    }
+   ]
+  },
+  {
+   "repo": "stablyai/orca",
+   "required": [
+    "PR checks passed"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "vercel/next.js",
+   "required": [
+    "Potentially publish release",
+    "Vercel Security Review",
+    "thank you, build",
+    "thank you, next"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Potentially publish release",
+     "code": "aggregate_gate_skipped_on_failure",
+     "workflow": "build_and_deploy.yml",
+     "job": "publishRelease"
+    },
+    {
+     "context": "Vercel Security Review",
+     "code": "no_workflow_producer_external_hint"
+    }
+   ]
+  },
+  {
+   "repo": "vinta/awesome-python",
+   "required": [
+    "test"
+   ],
+   "merge_queue": false,
+   "findings": []
+  },
+  {
+   "repo": "yt-dlp/yt-dlp",
+   "required": [
+    "Check workflows",
+    "Code check",
+    "Core test",
+    "Run zizmor"
+   ],
+   "merge_queue": false,
+   "findings": [
+    {
+     "context": "Code check",
+     "code": "conditional_producer_job",
+     "workflow": "quick-test.yml",
+     "job": "check"
+    },
+    {
+     "context": "Core test",
+     "code": "conditional_producer_job",
+     "workflow": "quick-test.yml",
+     "job": "tests"
+    }
+   ]
+  }
+ ]
+}

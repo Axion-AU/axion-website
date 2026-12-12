@@ -1,9 +1,11 @@
 export const topics = [
   ['fde', 'On-call Forward Deployed Engineering'],
+  ['prototype-rescue', 'A$2,490 AI prototype rescue sprint'],
   ['assure', 'Axion Assure / A$990 launch-readiness pass'],
   ['tender-check', 'A$490 tender and grant claim check'],
   ['slopcheck', 'SlopCheck support or billing'],
-  ['ai-remediation', 'AI-built app remediation'],
+  ['mergegate', 'MergeGate free audit'],
+  ['ai-remediation', 'Fixing an AI-built app'],
   ['rescue', 'Engineering rescue'],
   ['second-opinion', 'A$490 second opinion'],
   ['discovery', 'A$9,900 platform discovery'],

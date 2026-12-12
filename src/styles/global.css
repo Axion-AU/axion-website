@@ -4,7 +4,7 @@
 @theme {
   --color-chalk: #f4f4f0;
   --color-chalk-raised: #ffffff;
-  --color-chalk-ash: #e7e6e0;
+  --color-chalk-ash: #e2e1d9;
   --color-obsidian: #111315;
   --color-ink-mid: #2c313a;
   --color-ink-soft: #505661;
@@ -13,18 +13,30 @@
   --color-rule-strong: rgba(17, 19, 21, 0.32);
   --color-orange: #ff4518;
   --color-orange-ink: #b82807;
-  --color-orange-wash: rgba(255, 69, 24, 0.1);
+  --color-orange-ink-dark: #29100a;
+  --color-orange-wash: rgba(255, 69, 24, 0.12);
   --color-cobalt: #1a4bff;
   --color-cobalt-deep: #1035c2;
   --color-cobalt-glow: #5e87ff;
+  --color-cobalt-ink-soft: #dbe5ff;
+  --color-cobalt-wash: rgba(26, 75, 255, 0.12);
   --color-stage: #0b0d10;
-  --color-stage-surface: #13171d;
+  --color-stage-surface: #181d25;
+  --color-stage-elevated: #202733;
   --color-stage-ink: #f4f4f0;
-  --color-stage-muted: #a4acb8;
+  --color-stage-muted: #b0b8c5;
   --color-stage-rule: rgba(244, 244, 240, 0.14);
   --color-stage-rule-strong: rgba(244, 244, 240, 0.28);
   --color-stage-cobalt: #5e87ff;
   --color-stage-vermilion: #ff5a33;
+  --color-engineering-surface: #0f1f4d;
+  --color-engineering-surface-raised: #152a66;
+  --color-engineering-muted: #c7d6ff;
+  --color-engineering-tint: #e6ecff;
+  --color-assure-surface: #2b130d;
+  --color-assure-surface-raised: #3a1a12;
+  --color-assure-muted: #f2c5b8;
+  --color-assure-tint: #fae6df;
 
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -68,10 +80,10 @@
   --popover-foreground: #111315;
   --primary: #111315;
   --primary-foreground: #f4f4f0;
-  --secondary: #e8e8e2;
+  --secondary: var(--color-chalk-ash);
   --secondary-foreground: #111315;
-  --muted: #e8e8e2;
-  --muted-foreground: #525862;
+  --muted: var(--color-chalk-ash);
+  --muted-foreground: var(--color-ink-soft);
   --accent: #ff4518;
   --accent-foreground: #111315;
   --destructive: #b82807;
@@ -91,7 +103,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scrollbar-color: #111315 #e8e8e2;
+    scrollbar-color: var(--color-obsidian) var(--color-chalk-ash);
     scrollbar-width: thin;
   }
 
@@ -132,6 +144,31 @@
   :focus-visible {
     outline: 2px solid var(--color-cobalt);
     outline-offset: 3px;
+  }
+
+  .bg-stage :focus-visible,
+  .stage-grid-bg :focus-visible,
+  .surface-dark :focus-visible,
+  .bg-stage-surface :focus-visible,
+  .bg-engineering-surface :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-stage-cobalt);
+  }
+
+  .surface-assure :focus-visible,
+  .bg-assure-surface :focus-visible {
+    outline-color: var(--color-stage-vermilion);
+  }
+
+  .bg-cobalt:focus-visible,
+  .bg-orange:focus-visible {
+    outline-color: var(--color-obsidian);
+  }
+
+  .bg-stage-vermilion:focus-visible,
+  .bg-stage .bg-cobalt:focus-visible,
+  .surface-dark .bg-cobalt:focus-visible {
+    outline-color: var(--color-stage-ink);
   }
 
   h1,
@@ -216,22 +253,35 @@
     }
   }
 
-  /* Obsidian stage fallback hairline coordinate grid */
+  /* Obsidian stage flat architectural surface */
   .stage-grid-bg {
     background-color: var(--color-stage);
-    background-image:
-      linear-gradient(to right, rgba(244, 244, 240, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 244, 240, 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
   }
 
-  /* Blueprint cobalt technical grid */
-  .blueprint-grid-bg {
-    background-color: var(--color-cobalt);
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-    background-size: 40px 40px;
+  /* Engineering deep blueprint flat surface */
+  .engineering-grid-bg {
+    background-color: var(--color-engineering-surface);
+  }
+
+  /* Axion Assure vermilion-slate flat surface */
+  .assure-grid-bg {
+    background-color: var(--color-assure-surface);
+  }
+
+  .surface-dark .link-arrow {
+    color: var(--color-stage-ink);
+  }
+
+  .surface-dark .link-arrow:hover {
+    color: var(--color-stage-cobalt);
+  }
+
+  .surface-assure .link-arrow {
+    color: var(--color-stage-ink);
+  }
+
+  .surface-assure .link-arrow:hover {
+    color: var(--color-stage-vermilion);
   }
 
   .display-hero {
@@ -475,6 +525,43 @@
 
   .link-arrow:hover .arrow {
     transform: translateX(3px);
+  }
+
+  .mega-panel {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition:
+      opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 160ms linear;
+  }
+
+  .mega-panel[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mega-backdrop {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 160ms linear;
+  }
+
+  .mega-backdrop[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [data-mega-trigger][aria-expanded="true"] .mega-chevron {
+    transform: rotate(180deg);
   }
 }
 

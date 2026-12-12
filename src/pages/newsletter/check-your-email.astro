@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Check your email" description="We have sent you a confirmation link. Click it, press the confirm button, and you are on the list. If it does not arrive within a few minutes, check your spam folder." noindex>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">Almost done</span>
+    <p slot="intro">We have sent you a confirmation link. Click it, press the confirm button, and you are on the list. If it does not arrive within a few minutes, check your spam folder.</p>
+  </PageHeader>
+  <section class="container-page py-14">
+    <p class="body-copy">
+      <a href="/newsletter">About the mailing list</a> · <a href="/writing">Read our research notes</a>
+    </p>
+  </section>
+</BaseLayout>

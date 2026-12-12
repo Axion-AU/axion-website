@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="You are subscribed" description="Thanks for confirming. The next research note, benchmark or free tool we publish will land in your inbox. Every email has a one-click unsubscribe if you change your mind." noindex>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">You are on the list</span>
+    <p slot="intro">Thanks for confirming. The next research note, benchmark or free tool we publish will land in your inbox. Every email has a one-click unsubscribe if you change your mind.</p>
+  </PageHeader>
+  <section class="container-page py-14">
+    <p class="body-copy">
+      <a href="/newsletter">About the mailing list</a> · <a href="/writing">Read our research notes</a>
+    </p>
+  </section>
+</BaseLayout>

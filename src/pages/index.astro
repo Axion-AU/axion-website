@@ -8,20 +8,34 @@ import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
 import { currentWork, sharedFoundation } from '@/data/ventures';
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.legalName,
+  alternateName: site.name,
+  url: site.url,
+  description: site.description,
+  publisher: {
+    '@id': `${site.url}/#organization`,
+  },
+};
 ---
 
-<BaseLayout title={site.legalName} description={site.description} headerTheme="dark">
+<BaseLayout title={site.legalName} description={site.description} headerTheme="dark" jsonLd={homeJsonLd}>
   {/* 1. Interactive Obsidian Stage Hero */}
   <AxionHeroStage client:load />
 
   <ExperienceStrip />
 
-  {/* 2. On-call Forward Deployed Engineering */}
-  <section class="border-b border-obsidian bg-chalk" aria-labelledby="fde-heading">
+  {/* 2. On-call Forward Deployed Engineering (Cobalt / Engineering Tint) */}
+  <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="fde-heading">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-12 md:grid-cols-12 md:gap-12">
         <div class="md:col-span-5">
-          <h2 id="fde-heading" class="display-lg text-obsidian">
+          <p class="label-mono text-cobalt-deep">Engineering</p>
+          <h2 id="fde-heading" class="display-lg mt-3 text-obsidian">
             Engineering capacity that stays in context.
           </h2>
           <p class="body-copy mt-5 max-w-[44ch]">
@@ -29,15 +43,27 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
             operates, help decide what is worth building and step in with senior engineering when
             needed.
           </p>
-          <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-soft">
-            Continuity without full-time hiring overhead, and practical software you own outright.
+          <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-mid">
+            Continuity without full-time hiring overhead, from{' '}
+            <a href="/prototype-rescue" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+              five-day AI prototype rescue sprints
+            </a>{' '}
+            and{' '}
+            <a href="/slc" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+              SLC product scope reviews
+            </a>{' '}
+            to{' '}
+            <a href="/assess" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+              fixed-fee technical assessments
+            </a>
+            .
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <a
               href="/services"
-              class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt-deep"
             >
-              <span>Explore On-call FDE</span>
+              <span>See on-call engineering</span>
               <IconArrow />
             </a>
             <a href="/contact?topic=fde" class="link-arrow">
@@ -48,17 +74,17 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
         </div>
 
         <div class="md:col-span-7">
-          <ol class="divide-y divide-rule border-y border-obsidian">
+          <ol class="divide-y divide-cobalt/25 border-y border-obsidian">
             {
               fdeAreas.map((area, idx) => (
-                <li class="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6">
-                  <span class="index-condensed text-lg text-orange-ink sm:col-span-1">
+                <li class="grid gap-3 pb-6 pt-7 sm:grid-cols-12 sm:items-start sm:gap-5">
+                  <span class="index-condensed inline-flex h-7 w-7 items-center justify-center bg-cobalt text-sm text-chalk-raised sm:col-span-1">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <div class="sm:col-span-4">
+                  <div class="sm:col-span-11">
                     <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{area.title}</h3>
+                    <p class="mt-1.5 max-w-[56ch] text-sm leading-relaxed text-ink-mid">{area.summary}</p>
                   </div>
-                  <p class="text-sm leading-relaxed text-ink-mid sm:col-span-7">{area.summary}</p>
                 </li>
               ))
             }
@@ -68,46 +94,63 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
     </div>
   </section>
 
-  {/* 3. SlopCheck Standalone Product */}
-  <section class="border-b border-obsidian bg-chalk-ash" aria-labelledby="slopcheck-heading">
+  {/* 3. Axion Assure & SlopCheck (Dark Stage + Orange + Assure Surface) */}
+  <section class="surface-dark surface-assure border-b border-stage-rule-strong bg-stage" aria-labelledby="slopcheck-heading">
     <div class="container-page py-16 md:py-24">
-      <div class="grid border border-obsidian bg-chalk-raised md:grid-cols-12">
-        <div class="flex flex-col justify-between border-b border-obsidian p-8 md:col-span-5 md:border-b-0 md:border-r md:p-10">
+      <div class="grid border border-stage-rule-strong md:grid-cols-12">
+        <div class="flex flex-col justify-between bg-orange p-8 text-obsidian md:col-span-5 md:p-10">
           <div>
-            <h2 id="slopcheck-heading" class="display-lg text-obsidian">
+            <p class="label-mono text-obsidian">Axion Assure</p>
+            <h2 id="slopcheck-heading" class="display-lg mt-3 text-obsidian">
               Know what you are standing on.
             </h2>
-            <p class="body-copy mt-5 max-w-[42ch]">
+            <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-obsidian">
               SlopCheck is a self-service software assessment. Run a free in-browser scan on a
-              public GitHub repository or private local ZIP archive, or order an A$79 full-tree
+              public GitHub repository or private local ZIP archive, or order an A$79 whole-repository
               report directly.
             </p>
-            <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-ink-soft">
-              Built to stand alone, with optional engineering support if you want help resolving
-              findings.
+            <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-orange-ink-dark">
+              Part of{' '}
+              <a href="/assure" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+                Axion Assure
+              </a>
+              , alongside{' '}
+              <a href="/tender-check" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+                Australian tender and grant claim checks
+              </a>{' '}
+              and free open-source tools that check AI-written reports and flaky tests in CI.
             </p>
           </div>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <a
               href={slopcheck.url}
-              class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-orange-ink"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage"
             >
               <span>Run free assessment</span>
               <IconArrow direction="up-right" />
             </a>
-            <a href="/slopcheck" class="link-arrow">
+            <a href="/slopcheck" class="link-arrow !text-obsidian hover:!text-orange-ink-dark">
               <span>How SlopCheck works</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+            <a href="/assure" class="link-arrow !text-obsidian hover:!text-orange-ink-dark">
+              <span>See Axion Assure</span>
               <IconArrow class="arrow h-3.5 w-3.5" />
             </a>
           </div>
         </div>
 
-        <div class="divide-y divide-rule md:col-span-7">
+        <div class="divide-y divide-stage-vermilion/20 bg-assure-surface text-stage-ink md:col-span-7">
           {
-            slopCheckAreas.map((area) => (
-              <div class="p-6 md:px-9 md:py-7">
-                <h3 class="text-base font-bold tracking-[-0.015em] text-obsidian">{area.title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-ink-mid">{area.question}</p>
+            slopCheckAreas.map((area, idx) => (
+              <div class="grid gap-2 p-6 sm:grid-cols-12 sm:items-start sm:gap-4 md:px-9 md:py-7">
+                <span class="index-condensed text-base text-stage-vermilion sm:col-span-1">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div class="sm:col-span-11">
+                  <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-assure-muted">{area.question}</p>
+                </div>
               </div>
             ))
           }
@@ -117,14 +160,15 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
   </section>
 
   {/* 4. Selected Production Proof */}
-  <section class="border-b border-obsidian bg-chalk-raised" aria-labelledby="proof-heading">
+  <section class="border-b border-obsidian bg-chalk" aria-labelledby="proof-heading">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
         <div class="md:col-span-5">
-          <h2 id="proof-heading" class="display-lg text-obsidian">Fusion Engage</h2>
+          <p class="label-mono text-cobalt">Production proof</p>
+          <h2 id="proof-heading" class="display-lg mt-3 text-obsidian">Fusion Engage</h2>
           <p class="body-copy mt-4 max-w-[44ch]">
             A production participation and policy platform where proposal wording, member ballots
-            and ratified policy stay cryptographically and structurally separate.
+            and ratified policy are kept as separate records.
           </p>
           <a href="/work/fusion-engage" class="link-arrow mt-6">
             <span>Read the case study</span>
@@ -135,7 +179,7 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
         <div class="md:col-span-7">
           <a
             href="/work/fusion-engage"
-            class="block overflow-hidden border border-obsidian bg-chalk transition-colors hover:border-cobalt"
+            class="block overflow-hidden border border-obsidian bg-engineering-surface p-2 transition-colors hover:border-cobalt"
           >
             <Image
               src={fusionEngageShot}
@@ -150,10 +194,10 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
         </div>
       </div>
 
-      <div class="mt-12 grid divide-y divide-rule border-t border-obsidian md:grid-cols-2 md:divide-x md:divide-y-0">
+      <div class="mt-12 grid divide-y divide-obsidian border border-obsidian bg-chalk-raised md:grid-cols-2 md:divide-x md:divide-y-0">
         <a
           href="/work/fusion-signal"
-          class="group flex items-baseline justify-between gap-4 py-6 transition-colors md:pr-8"
+          class="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-engineering-tint md:p-7"
         >
           <div>
             <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
@@ -163,12 +207,12 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
               Editorial intake, verification and controlled publishing infrastructure.
             </p>
           </div>
-          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-ink-soft" />
+          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
         </a>
 
         <a
           href="/ventures/tie"
-          class="group flex items-baseline justify-between gap-4 py-6 transition-colors md:pl-8"
+          class="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-engineering-tint md:p-7"
         >
           <div>
             <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
@@ -178,14 +222,14 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
               Live public accessibility scoring across Melbourne&rsquo;s PTV GTFS network.
             </p>
           </div>
-          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-ink-soft" />
+          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
         </a>
       </div>
     </div>
   </section>
 
   {/* 5. Purpose-led Venture Studio */}
-  <section class="bg-chalk" aria-labelledby="studio-heading">
+  <section class="bg-chalk-ash" aria-labelledby="studio-heading">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-8 md:grid-cols-12 md:items-end">
         <div class="md:col-span-7">
@@ -213,10 +257,10 @@ import { currentWork, sharedFoundation } from '@/data/ventures';
         </div>
       </div>
 
-      <ul class="mt-12 grid border-t border-obsidian md:grid-cols-3">
+      <ul class="mt-12 grid divide-y divide-obsidian border border-obsidian bg-chalk-raised md:grid-cols-3 md:divide-x md:divide-y-0">
         {
           currentWork.map((item) => (
-            <li class="border-b border-rule py-6 md:px-6 md:first:pl-0">
+            <li class="p-6 md:p-7">
               <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{item.name}</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-ink-mid">{item.note}</p>
             </li>

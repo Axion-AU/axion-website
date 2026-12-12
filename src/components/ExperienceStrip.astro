@@ -28,11 +28,11 @@ const organisations = [
 ---
 
 <section
-  class="swiss-grid-bg border-b border-obsidian bg-chalk"
+  class="swiss-grid-bg border-b border-obsidian bg-chalk-ash"
   aria-labelledby="experience-heading"
   data-experience
 >
-  <div class="container-page py-20 md:py-28">
+  <div class="container-page py-16 md:py-24">
     <div class="grid items-start gap-12 md:grid-cols-12 md:gap-10">
       <div class="experience-delay-1 md:col-span-5" data-experience-item>
         <h2 id="experience-heading" class="display-lg text-obsidian">
@@ -45,15 +45,14 @@ const organisations = [
       </div>
 
       <ul
-        class="grid border-t border-obsidian sm:grid-cols-2 sm:divide-x sm:divide-rule md:col-span-7 md:col-start-6"
+        class="grid divide-y divide-obsidian border border-obsidian bg-chalk-raised sm:grid-cols-2 sm:divide-x sm:divide-y-0 md:col-span-7 md:col-start-6"
       >
         {
           organisations.map((item, index) => (
             <li
               class:list={[
                 'experience-delay-' + (index + 2),
-                'border-b border-rule px-1 py-10 sm:px-8',
-                index === 0 ? 'sm:pl-0' : 'sm:pr-0',
+                'p-8',
               ]}
               data-experience-item
             >
