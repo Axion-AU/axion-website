@@ -4,17 +4,64 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'AI Prototype Rescue Sprint',
-  serviceType: 'Software Engineering Sprint',
-  provider: { '@id': `${site.url}/#organization` },
-  areaServed: 'Australia',
-  url: `${site.url}/prototype-rescue`,
-  description: 'Fixed-scope engineering sprint to take one critical workflow in an AI-built prototype from demo to usable.',
-  offers: { '@type': 'Offer', name: 'AI Prototype Rescue Sprint', price: '2490', priceCurrency: 'AUD' },
-};
+const faqEntries = [
+  {
+    question: 'What is an AI prototype rescue sprint?',
+    answer:
+      'A fixed-scope engineering sprint to take one critical workflow in an AI-built prototype from demo to usable. Prototypes built with Lovable, Bolt, Replit, Cursor or Claude Code often demo well until a real user has to complete the job, so the sprint finishes one workflow — intake, payment, onboarding, reporting, or support — end to end, with the data path and checks finished.',
+  },
+  {
+    question: 'What does the A$2,490 rescue sprint deliver?',
+    answer:
+      'One critical user workflow working end to end in a staging branch or demo, with simplified copy, navigation and steps for that workflow; the smallest code changes needed to complete the real data path and permission checks; happy-path, failed/duplicate submission and recovery coverage where applicable; and a short handover note listing what shipped and what remains before launch. The fixed fee is A$2,490 excluding GST for one workflow over five working days.',
+  },
+  {
+    question: 'What do I need to send to scope a rescue sprint?',
+    answer:
+      'Repository or export access, the one workflow that must work, and any deadline or pilot date. The fixed scope is confirmed in writing before starting.',
+  },
+  {
+    question: 'How is the sprint paid for?',
+    answer:
+      '50% on booking and 50% on delivery. The fee includes one consolidated revision round within the original scope, and no production changes are made without your approval.',
+  },
+  {
+    question: 'What is not included in a rescue sprint?',
+    answer:
+      'One workflow only. No whole-app redesign, migration, certification, or live release is included unless separately scoped. Existing customer obligations take priority.',
+  },
+  {
+    question: 'What if I am not sure what to fix first?',
+    answer:
+      'Start with the A$490 second opinion: one technical decision, one page, and a clear salvage-or-rebuild recommendation in three working days. A free SlopCheck scan is also linked from this page as a smaller first step.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'AI Prototype Rescue Sprint',
+    serviceType: 'Software Engineering Sprint',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: `${site.url}/prototype-rescue`,
+    description: 'Fixed-scope engineering sprint to take one critical workflow in an AI-built prototype from demo to usable.',
+    offers: { '@type': 'Offer', name: 'AI Prototype Rescue Sprint', price: '2490', priceCurrency: 'AUD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
 
 const deliverables = [
   'One critical user workflow working end to end in a staging branch or demo.',
@@ -128,6 +175,36 @@ const deliverables = [
           </a>
         </div>
       </article>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-14 md:py-20" aria-labelledby="prototype-rescue-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="prototype-rescue-faq-heading" class="display-md text-obsidian">Rescue sprint questions, answered</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What the sprint delivers, what to send, and where the boundaries sit.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>
