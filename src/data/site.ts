@@ -120,7 +120,7 @@ export const navSections: readonly NavSection[] = [
     accent: 'orange',
     summary:
       'Independent verification for AI-built software, tender claims, and agent outputs. Evidence before you ship, sign, or submit.',
-    matchPrefixes: ['/assure', '/slopcheck', '/tender-check'],
+    matchPrefixes: ['/assure', '/slopcheck', '/tender-check', '/mergegate'],
     groups: [
       {
         heading: 'Products & services',
@@ -140,6 +140,13 @@ export const navSections: readonly NavSection[] = [
               'Australian tender and grant claim verification against your source documents. A$490 in three days.',
           },
           {
+            label: 'MergeGate Audit',
+            footerLabel: 'MergeGate Audit',
+            href: '/mergegate',
+            description:
+              'Checks whether your GitHub required checks can actually run and block a merge. Five free audits until 26 December 2026.',
+          },
+          {
             label: 'Bundlebound',
             footerLabel: 'Bundlebound',
             href: 'https://github.com/Axion-AU/bundlebound',
@@ -152,7 +159,7 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'QuarantineCheck',
             href: 'https://github.com/Axion-AU/quarantinecheck',
             description:
-              'Open-source deterministic checks to keep untrusted agent-generated code and artefacts out of production.',
+              'Open-source flaky-test quarantine for CI, with an owner, reason and expiry date for each quarantined test.',
             external: true,
           },
         ],

@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { posts } from '@/data/writing';
+import { site } from '@/data/site';
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
@@ -12,6 +13,17 @@ function formatDate(iso: string) {
     timeZone: 'UTC',
   });
 }
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Axion Ventures research and articles',
+  itemListElement: posts.map((post, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `${site.url}/writing/${post.slug}`,
+    name: post.title,
+  })),
+};
 ---
 
 <BaseLayout
@@ -23,6 +35,7 @@ function formatDate(iso: string) {
     { name: 'Company', href: '/about' },
     { name: 'Writing', href: '/writing' },
   ]}
+  jsonLd={itemListJsonLd}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Engineering notes</span>
@@ -30,6 +43,11 @@ function formatDate(iso: string) {
     <p slot="intro">
       Short reports from the work. No launch announcements, no thought leadership. Where a number
       appears, it comes from something we read or measured.
+    </p>
+    <p slot="intro" class="mt-4">
+      <a href="/rss.xml" class="underline decoration-orange-ink underline-offset-4">
+        Subscribe by RSS
+      </a>
     </p>
   </PageHeader>
 
