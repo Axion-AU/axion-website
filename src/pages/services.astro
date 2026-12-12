@@ -22,12 +22,64 @@ const serviceJsonLd = {
   description:
     'Melbourne-based fractional engineering partner helping organisations decide what to build, deliver new software, rescue AI-built prototypes, and maintain production systems.',
 };
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Engineering', item: `${site.url}/services` },
+  ],
+};
+
+const faqEntries = [
+  {
+    question: 'What is on-call Forward Deployed Engineering?',
+    answer:
+      'A fractional technical partner based in Melbourne, working across Australia, who learns your organisation and steps in with senior engineering. Support covers four areas: decide what to build, build and ship, harden and rescue fragile systems, and maintain and evolve software after launch. Involvement scales up during critical builds or handovers, then back to steady maintenance.',
+  },
+  {
+    question: 'Can you rescue an AI-built prototype without rewriting it?',
+    answer:
+      'Yes — that is the harden and rescue area. We map what is actually running across code, data, dependencies and failure paths, then secure boundaries, fix unreliable state and add automated checks in an order that keeps the organisation moving, without a needless rewrite. The free SlopCheck scan and the repair-or-rebuild decision tool are a sensible first look.',
+  },
+  {
+    question: 'How does an engagement start, and how fast will you reply?',
+    answer:
+      'Share what you are building, maintaining or deciding. Replies arrive within two business days. The next step is a written scope confirming whether to begin with SlopCheck, a fixed-fee advisory scope, or direct On-call FDE delivery, followed by iterative delivery in agreed increments with working software.',
+  },
+  {
+    question: 'What does it cost to start?',
+    answer:
+      'Scope, expectations and commercial terms are agreed and confirmed in writing before work begins; fees are in Australian dollars excluding GST. Published fixed-fee entry points are a A$490 second opinion (3 working days from access) and A$9,900 platform discovery (2 weeks from access). There is no published hourly rate for ongoing On-call FDE — the written scope confirms the fee first.',
+  },
+  {
+    question: 'Who owns the code, infrastructure and accounts?',
+    answer:
+      'You do. Code, infrastructure, documentation and accounts remain in your name so your team is never locked in, and systems are documented so your team can operate or transition them cleanly at any point.',
+  },
+  {
+    question: 'Does an assessment certify a system as safe for live use?',
+    answer:
+      'No. Assessments identify engineering issues and risks requiring attention; they do not certify a system as safe for live use. That limit is stated in writing alongside the published assessment terms.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
   title="On-call Forward Deployed Engineering"
   description="Fractional technical leadership and senior software engineering from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep systems reliable."
-  jsonLd={serviceJsonLd}
+  jsonLd={[serviceJsonLd, breadcrumbSchema, faqSchema]}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Fractional &amp; On-call Engineering</span>
@@ -170,6 +222,37 @@ const serviceJsonLd = {
         ))
       }
     </ol>
+  </section>
+
+  {/* FAQ */}
+  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="services-faq-heading">
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="services-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What on-call Forward Deployed Engineering covers, how an engagement starts, who owns the
+          work, and what an assessment does not certify.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
   </section>
 
   {/* Client commitments + conversion */}
