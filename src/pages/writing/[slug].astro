@@ -32,6 +32,7 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: post.title,
   description: post.description,
+  image: new URL('/og.png', site.url).toString(),
   datePublished: post.date,
   author: {
     '@type': 'Person',
@@ -47,7 +48,17 @@ const articleJsonLd = {
 };
 ---
 
-<BaseLayout title={post.title} description={post.description} type="article" jsonLd={articleJsonLd}>
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Writing', href: '/writing' },
+    { name: post.title, href: `/writing/${post.slug}` },
+  ]}
+  jsonLd={articleJsonLd}
+>
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">
       {post.category} · {formatDate(post.date)} · {post.readingMinutes} min read
@@ -98,6 +109,14 @@ const articleJsonLd = {
         <a href={slopcheck.url} class="link-arrow">
           <span>Try SlopCheck free</span>
           <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/prototype-rescue" class="link-arrow">
+          <span>A$2,490 prototype rescue</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/assure" class="link-arrow">
+          <span>Axion Assure</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
         <a href="/services" class="link-arrow">
           <span>On-call Engineering</span>

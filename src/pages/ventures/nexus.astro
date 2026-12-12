@@ -8,7 +8,15 @@ import { ventures } from '@/data/ventures';
 const nexus = ventures.find((item) => item.slug === 'nexus')!;
 ---
 
-<BaseLayout title={nexus.name} description={nexus.description}>
+<BaseLayout
+  title={`${nexus.name} | Shared Financial Planning Venture`}
+  description={nexus.description}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+    { name: nexus.name, href: '/ventures/nexus' },
+  ]}
+>
   <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
       <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-12">

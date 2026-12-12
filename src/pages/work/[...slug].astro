@@ -7,6 +7,7 @@ import IconArrow from '@/components/IconArrow.astro';
 import EngageExplorer from '@/components/interactive/EngageExplorer';
 import SignalExplorer from '@/components/interactive/SignalExplorer';
 import fusionEngageShot from '@/assets/fusion-engage.png';
+import { site } from '@/data/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('work');
@@ -22,23 +23,45 @@ const { Content } = await render(entry);
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const current = all.findIndex((item) => item.id === entry.id);
 const next = all[(current + 1) % all.length];
+
+const caseStudyJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.seoTitle ?? entry.data.title,
+  description: entry.data.seoDescription ?? entry.data.summary,
+  image: new URL('/og.png', site.url).toString(),
+  author: { '@id': `${site.url}/#organization` },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${site.url}/work/${entry.id}`,
+  },
+};
 ---
 
 <BaseLayout
   title={entry.data.seoTitle ?? `${entry.data.title} | ${entry.data.client}`}
   description={entry.data.seoDescription ?? entry.data.summary}
   type="article"
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Engineering', href: '/services' },
+    { name: 'Selected Work', href: '/work' },
+    { name: entry.data.title, href: `/work/${entry.id}` },
+  ]}
+  jsonLd={caseStudyJsonLd}
 >
-  <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
+  <header class="surface-dark engineering-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-cobalt text-stage-ink">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
-      <h1 class="display-xl max-w-5xl text-obsidian">{entry.data.title}</h1>
+      <h1 class="display-xl max-w-5xl text-stage-ink">{entry.data.title}</h1>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <Status status={entry.data.status} tone="active" />
-        <span class="font-mono text-[11px] text-ink-soft">
+        <span class="font-mono text-[11px] text-engineering-muted">
           {entry.data.client} · {entry.data.year} · {entry.data.role}
         </span>
       </div>
-      <p class="lede mt-6 max-w-[60ch]">{entry.data.summary}</p>
+      <p class="lede mt-6 max-w-[60ch] !text-engineering-muted">{entry.data.summary}</p>
     </div>
   </header>
 
@@ -68,7 +91,7 @@ const next = all[(current + 1) % all.length];
 
         {
           entry.data.disclosure && (
-            <div class="mt-6 border-l-2 border-orange-ink bg-chalk-raised p-4">
+            <div class="mt-6 border border-orange-ink bg-assure-tint p-4">
               <p class="label-mono text-orange-ink">Engagement disclosure</p>
               <p class="mt-2 text-[12px] leading-relaxed text-ink-mid">{entry.data.disclosure}</p>
             </div>
@@ -99,7 +122,7 @@ const next = all[(current + 1) % all.length];
 
   {
     next && next.id !== entry.id && (
-      <section class="border-t border-obsidian bg-chalk-raised">
+      <section class="border-t border-obsidian bg-engineering-tint">
         <div class="container-page py-12 md:py-16">
           <a
             href={`/work/${next.id}`}
