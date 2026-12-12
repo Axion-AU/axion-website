@@ -86,9 +86,11 @@ const securityPolicyFaqJsonLd = {
   '@type': 'FAQPage',
   url: `${site.url}/policies/security`,
   mainEntity: securityPolicyFaqEntries.map((entry) => ({
-      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
-  },
-];
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 const productDesignPolicyFaqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
