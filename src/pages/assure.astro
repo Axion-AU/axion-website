@@ -4,6 +4,34 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
+const faqEntries = [
+  {
+    question: 'What is Axion Assure?',
+    answer:
+      'Axion Assure is the umbrella for our independent assurance products: SlopCheck for AI-built codebases, Bundlebound for verifying agent reports against their sources, QuarantineCheck for flaky tests, MergeGate Audit for GitHub required checks, Tender Check for Australian tender claims, and the A$490 Second Opinion. Each product keeps its own identity and job: check the code, check the documents, or check the claims.',
+  },
+  {
+    question: 'What does the A$990 launch-readiness pass include?',
+    answer:
+      'For a launch, handover or tender submission: one codebase check plus one document set checked against its sources, returned as one lead-engineer-reviewed action list in priority order within three working days. The fixed fee is A$990 excluding GST, paid 50% on booking and 50% on delivery, with one consolidated revision round within the original scope.',
+  },
+  {
+    question: 'Which single check should I start with?',
+    answer:
+      'It depends on the risk in front of you. Start with a free SlopCheck scan to know what an AI-built codebase will cost to own, Bundlebound in CI to stop agent reports inventing their sources, QuarantineCheck to prove a test is flaky before quarantining it with an owner and expiry, or Tender Check before submitting material quotes, figures and dates in a tender response.',
+  },
+  {
+    question: 'What do the A$490 options cover?',
+    answer:
+      'The Second Opinion is a one-page, lead-engineer-reviewed recommendation on one build/buy, architecture or vendor-quote decision. Tender Check is a fixed-fee, lead-engineer-reviewed check of material quotes, figures and dates in one tender response against your sources. Both are A$490 excluding GST with 50% on booking and 50% on delivery; the Second Opinion includes one revision round.',
+  },
+  {
+    question: 'What are the limits of an Axion Assure check?',
+    answer:
+      'Checks return evidence and an action list for your decision. No production changes are made without your approval, and unrelated follow-on fixes are quoted separately. Start with the free tools where they fit, and escalate to the fixed-fee passes when you need a lead-engineer-reviewed judgement.',
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -36,6 +64,18 @@ const jsonLd = [
     description:
       'Fixed-fee A$990 ex GST combined codebase check and document claim check returned within three working days.',
     offers: { '@type': 'Offer', name: 'Launch-readiness pass', price: '990', priceCurrency: 'AUD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
   },
 ];
 
@@ -186,6 +226,36 @@ const products = [
           <span>Book the A$990 launch-readiness pass</span>
           <IconArrow />
         </a>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-14 md:py-20" aria-labelledby="assure-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="assure-faq-heading" class="display-md text-obsidian">Assure questions, answered</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What Axion Assure covers, where to start, and what the fixed-fee passes include.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
       </div>
     </div>
   </section>
