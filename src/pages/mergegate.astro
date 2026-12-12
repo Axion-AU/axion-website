@@ -51,17 +51,62 @@ const auditMailto = `mailto:${site.email}?subject=${encodeURIComponent(
   ].join('\n'),
 )}`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'MergeGate Audit',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'GitHub Actions',
-  url: `${site.url}/mergegate`,
-  description:
-    'MergeGate Audit checks whether GitHub required checks match the checks your workflows report. It finds renamed jobs, path-filter problems, missing merge queue triggers and gate jobs that can pass after a failure.',
-  provider: { '@id': `${site.url}/#organization` },
-};
+const faqEntries = [
+  {
+    question: 'Why can a pull request wait forever for a required check?',
+    answer:
+      'GitHub matches required checks by name. If a job is renamed, moved into a reusable workflow or changed in a matrix, pull requests may wait for a check that no longer runs. A required workflow that only runs for some paths can also leave other pull requests pending, because those pull requests never receive the check.',
+  },
+  {
+    question: 'Does a check that works on pull requests always run in a merge queue?',
+    answer:
+      'No. A workflow needs a merge_group trigger to report its check in the merge queue. Without one, a check that works on pull requests can go missing at merge time.',
+  },
+  {
+    question: 'Can a final gate job pass even when earlier jobs fail?',
+    answer:
+      'Yes. A gate job that uses if: always() must also check the results of the jobs it depends on. If it does not, it can pass even when those jobs fail.',
+  },
+  {
+    question: 'What does a MergeGate Audit compare?',
+    answer:
+      'It compares the checks GitHub requires before a merge with the checks your workflows actually report. Each finding names the check and workflow involved, and a correctly configured repository returns no findings.',
+  },
+  {
+    question: 'Do I need to give you access to my code for an audit?',
+    answer:
+      'No. Send a public repository URL, or export your rulesets and workflow files for a private repository. Each free audit is prepared manually and explains every problem found in your required checks.',
+  },
+  {
+    question: 'What will MergeGate cost when it launches?',
+    answer:
+      'Paid plans are still in development. We plan a free scanner under the MIT licence that you can run locally or in your own CI, hosted monitoring at A$29/month per organisation, and a one-off engineer-reviewed audit at A$199. We will not reserve basic checks for paid plans or make the free scanner less useful to force an upgrade.',
+  },
+];
+
+const mergegateJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'MergeGate Audit',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'GitHub Actions',
+    url: `${site.url}/mergegate`,
+    description:
+      'MergeGate Audit checks whether GitHub required checks match the checks your workflows report. It finds renamed jobs, path-filter problems, missing merge queue triggers and gate jobs that can pass after a failure.',
+    provider: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${site.url}/mergegate`,
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
@@ -73,7 +118,7 @@ const jsonLd = {
     { name: 'Axion Assure', href: '/assure' },
     { name: 'MergeGate Audit', href: '/mergegate' },
   ]}
-  jsonLd={jsonLd}
+  jsonLd={mergegateJsonLd}
 >
   <PageHeader tone="assure">
     <span slot="meta" class="label-mono">Axion Assure · MergeGate Audit</span>
@@ -162,6 +207,28 @@ const jsonLd = {
           plans or make the free scanner less useful to force an upgrade.
         </p>
       </article>
+    </div>
+
+    <div class="mt-8 border border-obsidian bg-chalk-raised p-7 md:p-9" aria-labelledby="mergegate-faq-heading">
+      <h2 id="mergegate-faq-heading" class="display-md text-obsidian">Questions about required checks and merge queues</h2>
+      <div class="mt-5 border-t border-obsidian">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
 
     <div class="mt-8 border-t border-obsidian pt-7">
