@@ -10,6 +10,51 @@ const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
 const archivedVentures = pastVentures.filter(
   (v) => v.slug !== 'tie' && v.slug !== 'zetto' && v.slug !== 'magnetlab'
 );
+
+const faqEntries = [
+  {
+    question: 'What is the Axion ventures portfolio?',
+    answer:
+      'Independent software ventures built by Axion in Melbourne, alongside commercial engineering and assessments. The page describes products designed so customer and community outcomes align with business sustainability.',
+  },
+  {
+    question: 'Which venture is live in production?',
+    answer:
+      'The Transport Inequality Engine. It is a full-corpus scoring engine for Melbourne public transport, built on the complete PTV GTFS dataset and deployed publicly as a live accessibility tool, using Rust, TypeScript and Leaflet.',
+  },
+  {
+    question: 'What current ventures is Axion working on?',
+    answer:
+      'Nexus, Forge and Zetto. Nexus is shared financial planning and saving for individuals and couples, and has no authorisation to take deposits and offers no financial products. Forge is in active development. Zetto is Japanese language learning through reading, writing and speech.',
+  },
+  {
+    question: 'What do Nexus, Forge and Zetto share?',
+    answer: 'All three share the adaptive coach as a foundation.',
+  },
+  {
+    question: 'How does Axion decide what to build?',
+    answer:
+      'This page links to the venture-development policy, \u201cHow we decide what to build\u201d, for how those decisions are documented. It does not publish selection criteria on this page itself.',
+  },
+  {
+    question: 'Are prices or general availability published for the current ventures?',
+    answer:
+      'No price or general availability is published on this page for Nexus, Forge or Zetto, beyond Nexus having no authorisation to take deposits and offering no financial products, and Forge being in active development. Earlier studio work is kept on record for the engineering and operational lessons it produced, with a link to the work archive.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
@@ -20,6 +65,7 @@ const archivedVentures = pastVentures.filter(
     { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
   ]}
+  jsonLd={faqJsonLd}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Ventures · Studio portfolio</span>
@@ -155,6 +201,38 @@ const archivedVentures = pastVentures.filter(
             ))
           }
         </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="border-t border-obsidian" aria-labelledby="ventures-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="ventures-faq-heading" class="display-md text-obsidian">Questions about Axion ventures</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            What is live, what is currently in progress, and what this page does not publish.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
