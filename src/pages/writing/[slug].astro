@@ -27,6 +27,55 @@ function formatDate(iso: string) {
   });
 }
 
+// FAQ optimisation scoped to this article only — other writing posts render exactly as before.
+const isWhatGoesWrong = post.slug === 'what-goes-wrong-in-ai-built-code';
+
+const faqEntries = [
+  {
+    question: 'What actually goes wrong in AI-built code?',
+    answer:
+      'The apps usually work at first — they take payments and get users. The cost shows up later, when the second year of changes costs three times what the first did. This article lists ten recurring faults, roughly in the order they cost money, drawn from an internal inventory of 145 repositories read read-only with a documented method, alongside newer AI-assisted builds. None of them are exotic: they are ordinary neglect that stays unfixed because the app still loads.',
+  },
+  {
+    question: 'How do tests and the type checker fail in AI-built code?',
+    answer:
+      'A test suite that fails to load because of a config problem can still read as passing, which is worse than no suite because it looks like safety — run the tests yourself and read the exit code, not the summary line. The type checker is often effectively off: count the @ts-ignore, @ts-expect-error and as any lines and check whether strict mode is on. Turning strict off is a reasonable trade during a fast build; leaving it off after launch removes the tool that catches a change before users do.',
+  },
+  {
+    question: 'Why is a committed .env file the urgent check?',
+    answer:
+      'A file named .env in the repository usually means a live key spent time in git history. The fix is rotating the key. Deleting the file is not the fix, because the history keeps it.',
+  },
+  {
+    question: 'Which repository hygiene faults recur?',
+    answer:
+      'Build output committed to git — node_modules, dist, .next and build — makes every clone slow, every merge noisy, and hides which dependency was actually used. No lockfile means the next install can bring a different tree than the one that works; two lockfiles means two package managers disagree and nobody knows which built the current deploy. Both are cheap to fix now and expensive during an incident.',
+  },
+  {
+    question: 'Which code-shape faults make later changes risky?',
+    answer:
+      'One file that slowly becomes the app — sampled here at over 900 lines, owning state, layout, data fetching and formatting — makes unrelated changes collide and forces tests to mount the whole application. Raw HTML injection (dangerouslySetInnerHTML, direct innerHTML assignment) may or may not be a vulnerability, which is worth ten minutes of tracing where the string comes from. eval and new Function, rare in production code but common in generated parsing code, defeat bundling, break analysis tools, and turn any input that reaches them into executable code.',
+  },
+  {
+    question: 'Why do screens break for real users, and what are this list’s limits?',
+    answer:
+      'Screens built only for demo data have seeded numbers and no empty state, so the first real user can see a blank page or a crash — check by signing up as a new user in an incognito window away from the sample data. The same failure appears when every fetch assumes success: with no failure path, a rejected request leaves the spinner running forever. The limits are stated in the article: these are automated checks across a 40-file sample per repository, so unread files are missed, and passing that sample is not a full-application security assurance audit. The article closes by pointing to SlopCheck’s free structural scan, which shows the exact lines found, needs no account, and reads only what you make public.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
+
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -60,7 +109,7 @@ const articleJsonLd = {
     { name: 'Writing', href: '/writing' },
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
-  jsonLd={articleJsonLd}
+  jsonLd={isWhatGoesWrong ? [articleJsonLd, faqJsonLd] : articleJsonLd}
   publishedTime={post.date}
   modifiedTime={post.date}
 >
@@ -103,6 +152,38 @@ const articleJsonLd = {
       }
     </div>
   </article>
+
+  {
+    isWhatGoesWrong && (
+      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="what-goes-wrong-faq-heading">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <h2 id="what-goes-wrong-faq-heading" class="display-md text-obsidian">Questions about faults in AI-built code</h2>
+            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+              The ten faults above in brief: what they are, how to check for them yourself, and
+              what this checklist does not cover.
+            </p>
+          </div>
+          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+            {faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="border-t border-obsidian bg-chalk-ash" aria-label="Further reading">
     <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
