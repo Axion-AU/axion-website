@@ -4,18 +4,69 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Tender and Grant Claim Check',
-  serviceType: 'Tender and Grant Claim Verification',
-  provider: { '@id': `${site.url}/#organization` },
-  areaServed: 'Australia',
-  url: `${site.url}/tender-check`,
-  description:
-    'Fixed-fee Australian tender, RFT, and grant submission review verifying that quotes, figures and delivery claims match your source documents.',
-  offers: { '@type': 'Offer', name: 'Tender and Grant Claim Check', price: '490', priceCurrency: 'AUD' },
-};
+const faqEntries = [
+  {
+    question: 'What does the A$490 tender claim check cover?',
+    answer:
+      'One tender, RFT or grant response checked claim by claim against your source documents. You receive a schedule marking each material claim as supported, unsupported, or needs evidence, with exact source references for every material quote, figure and date, plus a short list of wording changes that remove unsupported claims before submission.',
+  },
+  {
+    question: 'What do I need to send for a claim check?',
+    answer:
+      'The draft response, the brief or criteria, and the source documents you rely on. We work from the files you supply; no account access is needed.',
+  },
+  {
+    question: 'How long does it take, and how is it billed?',
+    answer:
+      'Three working days for one response, at a fixed fee of A$490 excluding GST. Payment is 50% on booking and 50% on delivery, and the check includes one consolidated revision round within the original scope, ending with a final read-through after your edits.',
+  },
+  {
+    question: 'Is this bid writing or legal advice?',
+    answer:
+      'No. This is a fact and consistency check only — not bid writing, legal advice, or a guarantee of award. Sensitive material stays within the engagement and is not reused.',
+  },
+  {
+    question: 'Who checks the claims, and how?',
+    answer:
+      'Bundlebound, our open-source checker, does the first pass against your sources. Your documents are then reviewed by our lead engineer before delivery, separating supported claims from wording that needs evidence or removal.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Tender and Grant Claim Check',
+    serviceType: 'Tender and Grant Claim Verification',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: `${site.url}/tender-check`,
+    description:
+      'Fixed-fee Australian tender, RFT, and grant submission review verifying that quotes, figures and delivery claims match your source documents.',
+    offers: { '@type': 'Offer', name: 'Tender and Grant Claim Check', price: '490', priceCurrency: 'AUD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Axion Assure', item: `${site.url}/assure` },
+      { '@type': 'ListItem', position: 3, name: 'Tender Check', item: `${site.url}/tender-check` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
 
 const deliverables = [
   'A claim-by-claim schedule: supported, unsupported, or needs evidence.',
@@ -129,6 +180,36 @@ const deliverables = [
           </a>
         </div>
       </article>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-14 md:py-20" aria-labelledby="tender-check-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="tender-check-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What the fixed-fee claim check covers, what to send, and what this check does not do.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>
