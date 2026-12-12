@@ -3,7 +3,7 @@ import ContactForm from '@/components/ContactForm';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { normalizeTopic, type TopicKey } from '@/data/contact';
+import { normalizeTopic, opensDirectEnquiry, type TopicKey } from '@/data/contact';
 import { captureSessionAttribution, trackSafeEvent } from '@/lib/attribution';
 import {
   BUDGET_OPTIONS,
@@ -112,7 +112,7 @@ export default function ClientIntakeFlow() {
       } catch {
         // Continue without the optional browser-local brief.
       }
-      if (modeParam === 'direct' || topic === 'policy' || topic === 'slopcheck') {
+      if (opensDirectEnquiry(topic, modeParam)) {
         setMode('direct');
       }
       if (topic) {
