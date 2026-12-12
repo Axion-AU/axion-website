@@ -33,3 +33,10 @@ export function getTopicLabel(key: string): string {
   const normalized = normalizeTopic(key);
   return topics.find(([k]) => k === normalized)?.[1] ?? 'General enquiry';
 }
+
+// Named fixed-fee offers need an enquiry, not a new-project questionnaire.
+const directEnquiryTopics = new Set(['assure', 'second-opinion', 'tender-check', 'policy', 'slopcheck']);
+
+export function opensDirectEnquiry(topic: string | null, mode: string | null): boolean {
+  return mode === 'direct' || (topic !== null && directEnquiryTopics.has(topic));
+}
