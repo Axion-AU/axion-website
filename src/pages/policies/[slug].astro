@@ -16,8 +16,8 @@ const { policy } = Astro.props;
 const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
 
-// Security policy only: FAQPage optimisation grounded in the facts published
-// for this policy in src/data/policies.ts (commitments No.07).
+// Product-design policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments No.06).
 // Other policy pages are unchanged.
 const isSecurityPolicy = policy.slug === 'security';
 const securityPolicyFaqEntries = [
@@ -45,9 +45,24 @@ const securityPolicyFaqEntries = [
     question: 'How are suspected incidents handled?',
     answer:
       'Axion handles suspected incidents in line with applicable obligations and the responsibilities agreed for the service.',
-// Product-design policy only: FAQPage optimisation grounded in the facts published
-// for this policy in src/data/policies.ts (commitments No.06).
-// Other policy pages are unchanged.
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const securityPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/security`,
+  mainEntity: securityPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -78,19 +93,9 @@ const productDesignPolicyFaqEntries = [
   {
     question: 'Does this policy page publish a price, certification or outcome claim?',
     answer:
-      'No. This policy states the commitments above and publishes no specific price, certification or outcome claim.',
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
   },
 ];
-const securityPolicyFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/policies/security`,
-  mainEntity: securityPolicyFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
 const productDesignPolicyFaqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -156,7 +161,6 @@ const productDesignPolicyFaqJsonLd = {
     )
   }
 
-
   {
     isSecurityPolicy && (
       <section class="border-t border-rule" aria-labelledby="security-policy-faq-heading">
@@ -168,6 +172,26 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {securityPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
   {
     isProductDesignPolicy && (
       <section class="border-t border-rule" aria-labelledby="product-design-policy-faq-heading">
