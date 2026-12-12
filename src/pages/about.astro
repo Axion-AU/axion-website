@@ -14,6 +14,53 @@ const aboutJsonLd = {
     'Melbourne software engineering studio and venture builder founded by Ethan Cornwill: commercial engineering, Axion Assure, and operating principles.',
   mainEntity: { '@id': `${site.url}/#organization` },
 };
+
+// FAQ grounded only in facts published on this page: who Axion is, the commercial work named
+// here, the experience and accountability stated here, and what the name means. One array drives
+// both the visible FAQ and the FAQPage JSON-LD so the two cannot drift. No price or outcome
+// claim is added — this page publishes none.
+const faqEntries = [
+  {
+    question: 'What is Axion Ventures?',
+    answer:
+      'Axion Ventures is an independent venture studio and engineering practice founded by Ethan Cornwill in Melbourne. We look for problems people have learnt to put up with: software that breaks under real use, or markets where businesses profit when customers stay stuck.',
+  },
+  {
+    question: 'What commercial work does Axion do?',
+    answer:
+      'Commercially, we partner with organisations through On-call Forward Deployed Engineering, AI prototype rescue sprints, and Axion Assure (including SlopCheck code audits and tender claim checks). Alongside client work, we develop our own ventures where better outcomes for users and workers sustain the business.',
+  },
+  {
+    question: 'Who does the work at Axion?',
+    answer:
+      'Ethan Cornwill brings 13 years of experience in open-source software. His father, an occasional collaborator, brings 32 years in enterprise software environments, alongside trusted specialists from Ethan\u2019s professional network when required. Ethan is the founder of Axion Ventures (ABN 31 279 957 127).',
+  },
+  {
+    question: 'What is Ethan Cornwill\u2019s background before Axion?',
+    answer:
+      'Before founding Axion, Ethan worked at MagnetLab for several years in software engineering and technical leadership. MagnetLab is prior professional experience, not an Axion venture or client engagement.',
+  },
+  {
+    question: 'How does Axion confirm accountability before an engagement?',
+    answer:
+      'We confirm in writing who is doing the work and what we can responsibly take on before any engagement starts, and people remain accountable for everything shipped.',
+  },
+  {
+    question: 'What does the name Axion mean?',
+    answer:
+      'An axion is a hypothetical particle proposed to explain why physical structure holds together. It also sounds like axis, and like action. That is the role we aim for: practical underlying engineering that helps real projects and businesses hold together.',
+  },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/about`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -24,7 +71,7 @@ const aboutJsonLd = {
     { name: 'Home', href: '/' },
     { name: 'Company', href: '/about' },
   ]}
-  jsonLd={aboutJsonLd}
+  jsonLd={[aboutJsonLd, faqJsonLd]}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Melbourne · Independent</span>
@@ -137,6 +184,28 @@ const aboutJsonLd = {
       </div>
     </div>
   </section>
+
+  <div class="container-page pb-4 md:pb-6" aria-labelledby="about-faq-heading">
+    <h2 id="about-faq-heading" class="display-md text-obsidian">Questions about Axion</h2>
+    <div class="mt-5 border-t border-obsidian">
+      {
+        faqEntries.map((entry) => (
+          <details class="group border-b border-rule">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                {entry.question}
+              </h3>
+              <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                <span class="group-open:hidden">+</span>
+                <span class="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
 
   <section class="container-page py-16 md:py-24">
     <div class="grid gap-8 md:grid-cols-12 md:items-end">

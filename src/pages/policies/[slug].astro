@@ -16,9 +16,53 @@ const { policy } = Astro.props;
 const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
 
-// Outreach policy only: FAQPage optimisation grounded in the facts published
-// for this policy in src/data/policies.ts (commitments No.08).
+// Product-design policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments No.06).
 // Other policy pages are unchanged.
+const isSecurityPolicy = policy.slug === 'security';
+const securityPolicyFaqEntries = [
+  {
+    question: 'What does Axion assess before matching security controls?',
+    answer:
+      'Axion assesses foreseeable harm, the sensitivity of the information involved and its ability to operate or support what it delivers, and matches access controls, testing and verification to that assessment.',
+  },
+  {
+    question: 'When are responsibilities for sensitive information agreed?',
+    answer:
+      'Axion agrees responsibilities for sensitive information, maintenance and escalation before work starts.',
+  },
+  {
+    question: 'When does Axion decline work on security grounds?',
+    answer:
+      'Axion declines work when the risk exceeds its capacity or where necessary insurance, professional support or other safeguards cannot be arranged.',
+  },
+  {
+    question: 'How are material limitations communicated?',
+    answer:
+      'Axion communicates material limitations in its work.',
+  },
+  {
+    question: 'How are suspected incidents handled?',
+    answer:
+      'Axion handles suspected incidents in line with applicable obligations and the responsibilities agreed for the service.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const securityPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/security`,
+  mainEntity: securityPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isOutreachPolicy = policy.slug === 'outreach';
 const outreachPolicyFaqEntries = [
   {
@@ -62,6 +106,50 @@ const outreachPolicyFaqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: entry.answer },
   })),
 };
+
+const isProductDesignPolicy = policy.slug === 'product-design';
+const productDesignPolicyFaqEntries = [
+  {
+    question: 'How does Axion handle language for consequential choices?',
+    answer:
+      'Axion uses clear language for consequential choices.',
+  },
+  {
+    question: 'What design patterns does Axion avoid?',
+    answer:
+      'Axion avoids manipulative defaults, obstructive cancellation and artificial dependency.',
+  },
+  {
+    question: 'How are accessibility and privacy considered in product design?',
+    answer:
+      'Axion considers accessibility and privacy when designing and testing a product.',
+  },
+  {
+    question: 'What must be explained before launch about user data?',
+    answer:
+      'Before launch Axion explains how users can access or export their data and what limitations apply.',
+  },
+  {
+    question: 'Are interoperable formats and useful exports commitments or aims?',
+    answer:
+      'They are stated aims: Axion favours interoperable formats, useful exports, understandable interfaces and defaults that limit unnecessary data sharing.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const productDesignPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/product-design`,
+  mainEntity: productDesignPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -72,7 +160,7 @@ const outreachPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isOutreachPolicy ? outreachPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -118,6 +206,37 @@ const outreachPolicyFaqJsonLd = {
   }
 
   {
+    isSecurityPolicy && (
+      <section class="border-t border-rule" aria-labelledby="security-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="security-policy-faq-heading" class="display-md text-obsidian">Questions about security, reliability and responsibility</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {securityPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
     isOutreachPolicy && (
       <section class="border-t border-rule" aria-labelledby="outreach-policy-faq-heading">
         <div class="container-page py-14 md:py-20">
@@ -128,6 +247,37 @@ const outreachPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {outreachPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isProductDesignPolicy && (
+      <section class="border-t border-rule" aria-labelledby="product-design-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="product-design-policy-faq-heading" class="display-md text-obsidian">Questions about product design and user rights</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {productDesignPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
