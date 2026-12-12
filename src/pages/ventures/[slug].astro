@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { pastVentures } from '@/data/ventures';
+import { site } from '@/data/site';
 
 export function getStaticPaths() {
   return pastVentures.map((item) => ({
@@ -12,6 +13,47 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+
+// Zetto only: FAQPage optimisation grounded in the facts published for this venture
+// in src/data/ventures.ts (status, summary and evidence). Other venture pages are unchanged.
+const isZetto = item.slug === 'zetto';
+const zettoFaqEntries = [
+  {
+    question: 'What is Zetto?',
+    answer:
+      'Zetto is a Japanese language learning product built by Axion Ventures around reading, writing and speech. This page lists it as a current studio venture for 2026 with the status "In progress" — it is one of the studio ventures currently in progress, not a finished or archived project.',
+  },
+  {
+    question: 'How is Zetto different from recognising words in a quiz?',
+    answer:
+      'Recognising a word in a quiz and recalling it in a conversation are different skills. Zetto is built around reading, writing and speech so learners practise producing Japanese rather than only recognising it.',
+  },
+  {
+    question: 'Which skills does Zetto practise?',
+    answer:
+      'Reading, writing and speech. The aim stated for Zetto is that learners practise producing Japanese — retrieving and using it — rather than only recognising words when they are presented.',
+  },
+  {
+    question: 'Is Zetto available now, and what does it cost?',
+    answer:
+      'This page does not state that Zetto is available to join or give a price: it lists Zetto as "In progress" for 2026, with real-time voice interfaces, TypeScript and speech interfaces as its evidence. Treat the absence of enrolment or pricing information here as the current published position, and use the contact page for any question about it.',
+  },
+  {
+    question: 'Who is building Zetto?',
+    answer:
+      'Axion Ventures in Melbourne. Zetto is described here as a current venture, alongside Nexus and Forge, and the three share the studio\'s adaptive coach foundation. Its listed evidence is real-time voice interfaces, TypeScript and speech interfaces.',
+  },
+];
+const zettoFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/zetto`,
+  mainEntity: zettoFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -22,6 +64,7 @@ const { item } = Astro.props;
     { name: 'Ventures', href: '/ventures' },
     { name: item.name, href: `/ventures/${item.routeSlug}` },
   ]}
+  jsonLd={isZetto ? zettoFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={item.label}>
     <a slot="meta" href="/ventures" class="link-arrow">
@@ -79,6 +122,29 @@ const { item } = Astro.props;
               )}
             </div>
           ))
+        }
+        {
+          isZetto && (
+            <div class="mt-12" aria-labelledby="zetto-faq-heading">
+              <h2 id="zetto-faq-heading" class="display-md text-obsidian">Questions about Zetto</h2>
+              <div class="mt-5 border-t border-obsidian">
+                {zettoFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )
         }
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
           <a

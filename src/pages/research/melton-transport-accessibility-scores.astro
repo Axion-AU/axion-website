@@ -1,0 +1,315 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import {
+  formatEntries,
+  meltonBusSampleRows,
+  railSampleRows,
+  transportSampleMeta,
+} from '@/data/transport-accessibility-sample';
+
+const scoresFaqEntries = [
+  {
+    question: 'What is this dataset?',
+    answer:
+      'The published December 2026 sample of Axion transport accessibility scores: 9 rail stations on the Melton corridor and its western comparison stations, and 11 Melton LGA local bus routes. The tables and the two CSV downloads are generated from the same source data as the sample tables on the transport accessibility report page, so the numbers cannot drift between the two.',
+  },
+  {
+    question: 'How is an accessibility score calculated?',
+    answer:
+      'Per-direction headway scored on a 0–100 headway curve (60% weekday peak 07:00–09:00 and 16:00–18:00, 25% weekday off-peak 09:00–16:00 and 18:00–22:00, 15% Saturday 07:00–22:00), weighted 60% with weekday service span and 7-day service consistency (40%). A score of 100 would mean frequent services all day, seven days a week; it is not a count of nearby stops alone.',
+  },
+  {
+    question: 'Where does the data come from?',
+    answer:
+      'Public Transport Victoria GTFS timetables (data.ptv.vic.gov.au/downloads/gtfs.zip), GTFS modified 2026-12-10, scored for the representative week of 14–20 December 2026. Station entries, where published, come from the PTV Annual Metropolitan Train Station Entries for FY 2024–25; V/Line stations are not in that metro file, so their entries cell says so rather than showing a zero.',
+  },
+  {
+    question: 'What stands out in the December 2026 scores?',
+    answer:
+      'Watergardens and Sunshine, the western comparison stations, score highest at 96.8. The four V/Line stations in the Melton LGA — Melton, Cobblebank, Rockbank and Caroline Springs — each score 79.2, while electrified Diggers Rest scores 94.2. Among the 11 Melton bus routes, route 464 scores 85.0 and routes 453 and 455 score 50.0.',
+  },
+  {
+    question: 'What does the score not cover?',
+    answer:
+      'It scores scheduled service only: headways, weekday span and seven-day consistency. It includes no real-time delay tracking and no patronage forecast, and the patronage column is absent entirely for V/Line stations because they are not in the metro entries file. Treat it as a timetable-frequency measure, not a reliability or crowding measure.',
+  },
+  {
+    question: 'Can I get scores for another suburb or LGA?',
+    answer:
+      'Yes, as a fixed-fee brief. The A$79 ex GST suburb or site brief is a stop-by-stop timetable audit for one Victorian suburb or address radius, delivered in 2 working days as clean CSV tables plus a neutral, citable brief. The A$490 ex GST LGA data pack covers a full local government area in 3 working days. Both are described on the transport accessibility report page.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: scoresFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const datasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Melton transport accessibility scores (December 2026 PTV GTFS sample)',
+  description:
+    'Accessibility scores from 0 to 100 for 9 rail stations and 11 Melton LGA bus routes, regenerated from Public Transport Victoria GTFS timetables (modified 2026-12-10) for the representative week of 14–20 December 2026. Scores combine per-direction peak, off-peak and Saturday headways (60% weight) with weekday service span and 7-day consistency (40%).',
+  creator: { '@type': 'Organization', name: 'Axion Ventures' },
+  measurementTechnique: transportSampleMeta.methodology,
+  temporalCoverage: '2026-12-14/2026-12-20',
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      name: 'Rail station scores (CSV)',
+      encodingFormat: 'text/csv',
+      contentUrl: '/research/melton-transport-scores-rail-2026.csv',
+    },
+    {
+      '@type': 'DataDownload',
+      name: 'Melton LGA bus route scores (CSV)',
+      encodingFormat: 'text/csv',
+      contentUrl: '/research/melton-transport-scores-bus-2026.csv',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Melton transport accessibility scores — Dec 2026 PTV GTFS dataset"
+  description="Published accessibility scores (0–100) for 9 Melton corridor rail stations and 11 Melton LGA bus routes from Dec 2026 PTV GTFS: headways, span, entries, methodology, limits and CSV downloads."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'Melton transport accessibility scores', href: '/research/melton-transport-accessibility-scores' },
+  ]}
+  jsonLd={[datasetJsonLd, faqJsonLd]}
+>
+  <PageHeader eyebrow="Research dataset">
+    <a slot="meta" href="/research" class="link-arrow">
+      <span>All research</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+    <span slot="title">Melton transport accessibility scores</span>
+    <p slot="intro">
+      December 2026 accessibility scores for the Melton rail corridor and 11 Melton LGA bus
+      routes, regenerated from PTV GTFS timetables — published as tables and CSV so anyone can
+      check or cite them.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Source</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">{transportSampleMeta.gtfsSource}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">GTFS modified</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">{transportSampleMeta.gtfsModified}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Representative week</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              {transportSampleMeta.representativeWeek}
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Patronage source</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              {transportSampleMeta.patronageSource}
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Sample</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              {railSampleRows.length} rail stations · {meltonBusSampleRows.length} bus routes
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="article max-w-none md:col-span-8 md:col-start-5">
+        <h2 class="!mt-0">How to read a score</h2>
+        <p>
+          {transportSampleMeta.methodology} A score of 100 would mean frequent services all day,
+          seven days a week. The score measures the published timetable only — scheduled
+          headways, span and consistency — with no real-time delay tracking and no patronage
+          forecast.
+        </p>
+
+        <h2>What stands out</h2>
+        <ul>
+          <li>
+            Watergardens and Sunshine, the western comparison stations, score highest at 96.8,
+            ahead of Footscray at 94.4.
+          </li>
+          <li>
+            The four V/Line stations in the Melton LGA — Melton, Cobblebank, Rockbank and
+            Caroline Springs — each score 79.2. Electrified Diggers Rest, also in the LGA, scores
+            94.2.
+          </li>
+          <li>
+            The 11 Melton LGA bus routes range from 50.0 (routes 453 and 455) to 85.0 (route 464,
+            Watergardens Station – Rockbank Station).
+          </li>
+          <li>
+            V/Line stations show “Not in metro file (V/Line)” for FY24–25 entries: absence from
+            the metro patronage file is not a zero.
+          </li>
+        </ul>
+
+        <h2>Rail corridor ({railSampleRows.length} stations)</h2>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Station</th>
+                <th class="px-3 py-2.5 font-semibold">Network</th>
+                <th class="px-3 py-2.5 font-semibold">Corridor</th>
+                <th class="px-3 py-2.5 font-semibold">Peak headway</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday</th>
+                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">FY24–25 entries</th>
+                <th class="px-3 py-2.5 font-semibold">Score /100</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                railSampleRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.name}</td>
+                    <td class="px-3 py-2 text-ink-mid">{row.network}</td>
+                    <td class="px-3 py-2 text-ink-mid">{row.corridor}</td>
+                    <td class="px-3 py-2 font-mono">{row.peakHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.offpeakHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.satHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.weekdaySpanHrs.toFixed(1)}h</td>
+                    <td class="px-3 py-2 text-ink-mid">{formatEntries(row.fy2425Entries)}</td>
+                    <td class="px-3 py-2 font-mono font-semibold">{row.score.toFixed(1)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Melton LGA local buses ({meltonBusSampleRows.length} routes)</h2>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Route</th>
+                <th class="px-3 py-2.5 font-semibold">Corridor</th>
+                <th class="px-3 py-2.5 font-semibold">Stops</th>
+                <th class="px-3 py-2.5 font-semibold">Peak</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday</th>
+                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">Score /100</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                meltonBusSampleRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-mono font-semibold text-obsidian">{row.route}</td>
+                    <td class="px-3 py-2 text-ink-mid">{row.description}</td>
+                    <td class="px-3 py-2 font-mono">{row.stops}</td>
+                    <td class="px-3 py-2 font-mono">{row.medianPeakHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.medianOffpeakHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.medianSatHeadwayMin.toFixed(1)}m</td>
+                    <td class="px-3 py-2 font-mono">{row.medianSpanHrs.toFixed(1)}h</td>
+                    <td class="px-3 py-2 font-mono font-semibold">{row.medianScore.toFixed(1)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Download the data</h2>
+        <p>
+          Both CSVs are generated from the same source arrays as the tables above, so the download
+          and the page cannot disagree.
+        </p>
+        <ul>
+          <li>
+            <a href="/research/melton-transport-scores-rail-2026.csv">
+              Rail station scores CSV ({railSampleRows.length} stations)
+            </a>
+          </li>
+          <li>
+            <a href="/research/melton-transport-scores-bus-2026.csv">
+              Melton LGA bus route scores CSV ({meltonBusSampleRows.length} routes)
+            </a>
+          </li>
+        </ul>
+        <p class="text-xs leading-relaxed text-ink-soft">
+          <strong>Methodology:</strong> {transportSampleMeta.methodology} Sources:{' '}
+          {transportSampleMeta.gtfsSource}; {transportSampleMeta.patronageSource}. Representative
+          week: {transportSampleMeta.representativeWeek}.
+        </p>
+
+        <h2>Scores for your suburb, station or LGA</h2>
+        <p>
+          This is the published sample. A fixed-fee brief regenerates the same scoring for one
+          Victorian suburb or address radius (A$79 ex GST, 2 working days) or for a full LGA (A$490
+          ex GST, 3 working days), delivered as clean CSV tables plus a neutral, citable brief.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+          <a
+            href="/transport-accessibility-report"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Transport accessibility briefs</span>
+            <IconArrow />
+          </a>
+          <a href="/research" class="link-arrow !no-underline">
+            <span>All research</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="transport-scores-faq-heading">
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="transport-scores-faq-heading" class="display-md text-obsidian">
+          Questions about this dataset
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          How the scores are calculated, where the data comes from, what stands out in Melton,
+          and what the score does not cover.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          scoresFaqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
