@@ -9,6 +9,22 @@ import {
 
 export const prerender = false;
 
+// Basic abuse guard: at most five confirmation emails per address and IP
+// per hour within a Worker isolate. Cloudflare rate limiting in front of
+// this endpoint remains the stronger control.
+const recentRequests = new Map<string, number[]>();
+function rateLimited(key: string): boolean {
+  const now = Date.now();
+  const hits = (recentRequests.get(key) ?? []).filter((t) => now - t < 60 * 60 * 1000);
+  if (hits.length >= 5) {
+    recentRequests.set(key, hits);
+    return true;
+  }
+  hits.push(now);
+  recentRequests.set(key, hits);
+  return false;
+}
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -78,6 +94,9 @@ export const POST: APIRoute = async ({ request, url }) => {
       'Subscriptions are unavailable right now. Please email hello@axionventures.com.au and we will add you.';
     return isJson ? json({ ok: false, message }, 503) : page('Subscriptions unavailable', message, 503);
   }
+
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  if (rateLimited(`${ip}:${email}`)) return thanks();
 
   const token = {
     purpose: 'confirm' as const,

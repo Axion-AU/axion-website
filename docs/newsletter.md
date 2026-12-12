@@ -29,7 +29,7 @@ tools and products.
 
 ## One-time setup in Resend (account owner)
 
-The code works without this, but segmentation is cleaner with it:
+Complete this setup before opening subscriptions. Without the properties and segments, confirmed subscribers are saved without their topic choices, although the privacy policy says those choices are stored:
 
 1. Audiences → Segments: create `research`, `assurance` and `products`.
    Copy each segment ID into the Worker's environment variables

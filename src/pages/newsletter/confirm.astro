@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+
+export const prerender = false;
+const token = Astro.url.searchParams.get('token') ?? '';
 ---
 
 <BaseLayout
@@ -18,7 +21,7 @@ import PageHeader from '@/components/PageHeader.astro';
   </PageHeader>
   <section class="container-page py-14">
     <form method="post" action="/api/newsletter/confirm">
-      <input type="hidden" name="token" data-token />
+      <input type="hidden" name="token" value={token} />
       <button
         type="submit"
         class="inline-flex h-11 items-center rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
@@ -30,10 +33,4 @@ import PageHeader from '@/components/PageHeader.astro';
       Changed your mind? Close this page and nothing happens. You will not be added to the list.
     </p>
   </section>
-  <script>
-    const token = new URLSearchParams(window.location.search).get('token') ?? '';
-    document.querySelectorAll('[data-token]').forEach((input) => {
-      if (input instanceof HTMLInputElement) input.value = token;
-    });
-  </script>
 </BaseLayout>
