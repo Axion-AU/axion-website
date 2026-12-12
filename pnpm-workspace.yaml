@@ -1,0 +1,8 @@
+# pnpm is the default package manager for Axion (see package.json "packageManager").
+# Dependencies install into the shared content-addressable store
+# (~/.pnpm-store on this machine, configured globally via `pnpm config set store-dir`),
+# so parallel worktrees hard-link from one store instead of duplicating node_modules.
+# Do not reintroduce package-lock.json / yarn.lock — pnpm-lock.yaml is canonical.
+allowBuilds:
+  esbuild: true
+  workerd: true
