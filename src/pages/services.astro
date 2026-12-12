@@ -79,10 +79,15 @@ const faqSchema = {
 <BaseLayout
   title="On-call Forward Deployed Engineering"
   description="Fractional technical leadership and senior software engineering from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep systems reliable."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Engineering', href: '/services' },
+  ]}
   jsonLd={[serviceJsonLd, breadcrumbSchema, faqSchema]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Fractional &amp; On-call Engineering</span>
+  <PageHeader tone="engineering">
+    <span slot="meta" class="label-mono">Engineering · Fractional &amp; On-call</span>
     <span slot="title">On-call Forward Deployed Engineering.</span>
     <p slot="intro">
       A fractional technical partner that learns your organisation, helps decide what should be
@@ -92,9 +97,9 @@ const faqSchema = {
   </PageHeader>
 
   {/* Continuity, Flexibility, Practical expertise */}
-  <section class="border-b border-obsidian bg-chalk-raised" aria-label="How we partner">
+  <section class="border-b border-obsidian bg-engineering-tint" aria-label="How we partner">
     <div class="container-page py-12 md:py-16">
-      <div class="grid divide-y divide-rule border-y border-obsidian md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div class="grid divide-y divide-cobalt/20 border-y border-obsidian md:grid-cols-3 md:divide-x md:divide-y-0">
         {
           fdeQualities.map((quality) => (
             <div class="py-6 md:px-7 md:first:pl-0 md:last:pr-0">
@@ -108,14 +113,14 @@ const faqSchema = {
   </section>
 
   {/* Four areas of engineering support */}
-  <section aria-label="Where we help">
+  <section class="bg-chalk" aria-label="Where we help">
     {
       fdeAreas.map((area, idx) => (
         <article id={area.slug} class="scroll-mt-24 border-b border-rule">
           <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:gap-10 md:py-20">
             <div class="md:col-span-4">
-              <div class="flex items-baseline gap-3">
-                <span class="index-condensed text-lg text-orange-ink">
+              <div class="flex items-center gap-3">
+                <span class="index-condensed inline-flex h-8 w-8 shrink-0 items-center justify-center bg-cobalt text-sm text-chalk-raised">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <h2 class="display-md text-obsidian">{area.title}</h2>
@@ -148,20 +153,26 @@ const faqSchema = {
     }
   </section>
 
-  <section class="border-b border-obsidian bg-chalk-ash" aria-labelledby="repair-tool-title">
-    <div class="container-page grid gap-6 py-10 md:grid-cols-12 md:items-center md:py-12">
+  <section class="surface-dark border-b border-stage-rule-strong bg-stage text-stage-ink" aria-labelledby="repair-tool-title">
+    <div class="container-page grid gap-6 py-12 md:grid-cols-12 md:items-center md:py-14">
       <div class="md:col-span-8">
-        <h2 id="repair-tool-title" class="text-2xl font-bold tracking-[-0.02em] text-obsidian">
+        <p class="label-mono text-stage-cobalt">Diagnostic tool</p>
+        <h2 id="repair-tool-title" class="mt-2 text-2xl font-bold tracking-[-0.02em] text-stage-ink">
           Deciding whether to repair or replace an app?
         </h2>
-        <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
+        <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-stage-muted">
           Answer six questions to get a practical next step and the evidence to check before you commit.
         </p>
       </div>
-      <a href="/tools/repair-or-rebuild" class="link-arrow md:col-span-3 md:col-start-10">
-        <span>Use the free decision tool</span>
-        <IconArrow class="arrow h-3.5 w-3.5" />
-      </a>
+      <div class="md:col-span-4 md:flex md:justify-end">
+        <a
+          href="/tools/repair-or-rebuild"
+          class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage-ink hover:text-stage"
+        >
+          <span>Use the free decision tool</span>
+          <IconArrow />
+        </a>
+      </div>
     </div>
   </section>
 
@@ -183,21 +194,28 @@ const faqSchema = {
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         {
           work.map((entry) => (
-            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
-              <div>
-                <p class="font-mono text-[11px] font-semibold text-orange-ink">
+            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
+              <div class="flex items-center justify-between border-b border-obsidian bg-engineering-surface px-7 py-3.5 text-stage-ink">
+                <p class="font-mono text-[11px] font-semibold text-stage-cobalt">
                   {entry.data.client} · {entry.data.role}
                 </p>
-                <h3 class="display-md mt-3 text-obsidian">{entry.data.title}</h3>
-                <p class="body-copy mt-3 max-w-[52ch]">{entry.data.summary}</p>
-                <p class="mt-4 font-mono text-[11px] text-ink-soft">
-                  {entry.data.stack.slice(0, 4).join(' · ')}
-                </p>
+                <span class="font-mono text-[11px] text-engineering-muted tabular">
+                  {entry.data.year}
+                </span>
               </div>
-              <a href={`/work/${entry.id}`} class="link-arrow mt-6">
-                <span>See how it was built</span>
-                <IconArrow class="arrow h-3.5 w-3.5" />
-              </a>
+              <div class="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <h3 class="display-md text-obsidian">{entry.data.title}</h3>
+                  <p class="body-copy mt-3 max-w-[52ch]">{entry.data.summary}</p>
+                  <p class="mt-4 font-mono text-[11px] text-ink-soft">
+                    {entry.data.stack.slice(0, 4).join(' · ')}
+                  </p>
+                </div>
+                <a href={`/work/${entry.id}`} class="link-arrow mt-6">
+                  <span>See how it was built</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
             </article>
           ))
         }
@@ -206,22 +224,28 @@ const faqSchema = {
   </section>
 
   {/* Engagement rhythm */}
-  <section class="container-page py-16 md:py-24">
-    <SectionHeader title="How an engagement starts.">
-      <span class="label-mono text-ink-soft">Four stages</span>
-    </SectionHeader>
+  <section class="bg-chalk">
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader title="How an engagement starts.">
+        <span class="label-mono text-ink-soft">Four stages</span>
+      </SectionHeader>
 
-    <ol class="mt-8 grid gap-px border border-obsidian bg-obsidian md:grid-cols-4">
-      {
-        engagementSteps.map((step) => (
-          <li class="bg-chalk-raised p-6 md:p-7">
-            <span class="index-condensed text-base text-orange-ink">{step.number}</span>
-            <h3 class="mt-5 text-2xl font-bold tracking-[-0.02em] text-obsidian">{step.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-mid">{step.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+      <ol class="mt-8 grid gap-px border border-obsidian bg-obsidian md:grid-cols-4">
+        {
+          engagementSteps.map((step) => (
+            <li class="flex flex-col bg-chalk-raised">
+              <div class="border-b border-obsidian bg-engineering-surface px-6 py-3.5 text-stage-ink">
+                <span class="index-condensed text-base text-stage-cobalt">{step.number}</span>
+              </div>
+              <div class="p-6 md:p-7">
+                <h3 class="text-2xl font-bold tracking-[-0.02em] text-obsidian">{step.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink-mid">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 
   {/* FAQ */}
@@ -256,7 +280,7 @@ const faqSchema = {
   </section>
 
   {/* Client commitments + conversion */}
-  <section class="border-t border-obsidian bg-chalk-ash">
+  <section class="border-t border-obsidian bg-engineering-tint">
     <div class="container-page py-16 md:py-24">
       <SectionHeader title="Practical commitments.">
         <a href="/policies/commercial" class="link-arrow">
@@ -268,8 +292,8 @@ const faqSchema = {
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
           commitments.map((commitment, index) => (
-            <div class="flex gap-4 border-t border-rule pt-4">
-              <span class="index-condensed text-base text-orange-ink">
+            <div class="flex gap-4 border-t border-cobalt/25 pt-4">
+              <span class="index-condensed inline-flex h-7 w-7 shrink-0 items-center justify-center bg-cobalt text-sm text-chalk-raised">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <p class="text-base leading-relaxed text-obsidian">{commitment}</p>
@@ -290,13 +314,21 @@ const faqSchema = {
         <div class="flex flex-wrap items-center gap-5">
           <a
             href="/contact?topic=fde"
-            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
             <span>Discuss On-call FDE</span>
             <IconArrow />
           </a>
+          <a href="/prototype-rescue" class="link-arrow">
+            <span>A$2,490 AI prototype rescue sprint</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/slc" class="link-arrow">
+            <span>How we scope with SLC</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
           <a href="/slopcheck" class="link-arrow">
-            <span>Need an assessment first? Explore SlopCheck</span>
+            <span>Explore SlopCheck</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

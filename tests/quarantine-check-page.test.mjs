@@ -40,7 +40,7 @@ test('built QuarantineCheck page has expected title, evidence and JSON-LD types'
   }
 
   const html = await readFile(htmlPath, 'utf8');
-  assert.match(html, /<title>Quarantine flaky tests with proof, an owner and an expiry \| Axion Ventures<\/title>/);
+  assert.match(html, /<title>Quarantine flaky tests with proof, an owner and an expiry \| Axion<\/title>/);
   for (const evidence of requiredEvidence) {
     assert.ok(html.includes(evidence), `built page missing verified evidence: ${evidence}`);
   }

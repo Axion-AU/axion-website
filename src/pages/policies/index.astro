@@ -7,11 +7,17 @@ import { policies } from '@/data/policies';
 ---
 
 <BaseLayout
-  title="Public policies"
-  description="Read Axion’s business, AI, privacy, commercial and product commitments and find out how to raise a concern."
+  title="Public Operating Policies & Commitments"
+  description="Axion Ventures public operating commitments: business principles, AI disclosure, privacy, security, commercial terms and open-source policy."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Company', href: '/about' },
+    { name: 'Public Policies', href: '/policies' },
+  ]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Nine operating commitments</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Company · Operating commitments</span>
     <span slot="title">What you can hold us to.</span>
     <p slot="intro">
       These policies set out our operating commitments. Where we describe an aim, it is labelled as
@@ -46,7 +52,7 @@ import { policies } from '@/data/policies';
     </div>
   </section>
 
-  <section class="border-t border-obsidian bg-chalk-raised">
+  <section class="border-t border-obsidian bg-chalk-ash">
     <div class="container-page py-14 md:py-20">
       <SectionHeader title="Raise a concern.">
         <span class="label-mono text-ink-soft">Direct response</span>

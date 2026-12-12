@@ -18,7 +18,7 @@ test('existing direct routes stay short and project leads remain guided', () => 
   for (const topic of ['policy', 'slopcheck']) {
     assert.deepEqual(entry(`/contact?topic=${topic}`), [true, topic]);
   }
-  for (const topic of ['fde', 'client', 'discovery']) {
+  for (const topic of ['fde', 'client', 'discovery', 'prototype-rescue']) {
     assert.deepEqual(entry(`/contact?topic=${topic}`), [false, topic]);
   }
   assert.deepEqual(entry('/contact?topic=client&mode=direct'), [true, 'client']);

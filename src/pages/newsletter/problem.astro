@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Something went wrong" description="Please try again in a few minutes. If it keeps failing, email hello@axionventures.com.au and we will sort it out." noindex>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">Something went wrong at our end</span>
+    <p slot="intro">Please try again in a few minutes. If it keeps failing, email hello@axionventures.com.au and we will sort it out.</p>
+  </PageHeader>
+  <section class="container-page py-14">
+    <p class="body-copy">
+      <a href="/newsletter">About the mailing list</a> · <a href="/writing">Read our research notes</a>
+    </p>
+  </section>
+</BaseLayout>

@@ -2,9 +2,10 @@
 interface Props {
   class?: string;
   title?: string;
+  dark?: boolean;
 }
 
-const { class: className = 'h-8 w-8', title = 'Axion Ventures' } = Astro.props;
+const { class: className = 'h-8 w-8', title = 'Axion Ventures', dark = false } = Astro.props;
 ---
 
 <svg
@@ -29,7 +30,7 @@ const { class: className = 'h-8 w-8', title = 'Axion Ventures' } = Astro.props;
   </text>
   <path
     d="M22.25 17.25 L22.25 22.25 L17.25 22.25"
-    stroke="#2563EB"
+    stroke={dark ? '#5e87ff' : '#1a4bff'}
     stroke-width="1.5"
     stroke-linecap="square"
   />

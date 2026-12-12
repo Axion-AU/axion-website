@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Unsubscribed" description="We will not email you again. If this was a mistake, you can subscribe again any time." noindex>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">You have unsubscribed</span>
+    <p slot="intro">We will not email you again. If this was a mistake, you can subscribe again any time.</p>
+  </PageHeader>
+  <section class="container-page py-14">
+    <p class="body-copy">
+      <a href="/newsletter">About the mailing list</a> · <a href="/writing">Read our research notes</a>
+    </p>
+  </section>
+</BaseLayout>

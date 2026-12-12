@@ -17,7 +17,7 @@ const situations = [
   },
   {
     title: 'Inheriting or acquiring a codebase',
-    detail: 'Verify structural quality, maintainability and operational risk before taking ownership.',
+    detail: 'Check code quality, maintainability and operational risk before taking ownership.',
   },
   {
     title: 'Checking external vendor delivery',
@@ -25,54 +25,132 @@ const situations = [
   },
 ];
 
-const softwareJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'SlopCheck',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Web',
-  url: slopcheck.url,
-  description:
-    'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
-  provider: {
-    '@id': `${site.url}/#organization`,
+const faqEntries = [
+  {
+    question: 'Is my AI-built code production ready?',
+    answer:
+      'A working demo is not evidence of production readiness. SlopCheck checks four areas separately — engineering quality, interface design, copywriting and product simplicity — so a codebase can look finished while still carrying structural, accessibility or scope problems that only surface under change and real traffic.',
   },
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'SlopCheck Free In-Browser Scan',
-      price: '0',
-      priceCurrency: 'AUD',
-      url: slopcheck.url,
+  {
+    question: 'Does the free scan upload my private code?',
+    answer:
+      'No. A local private ZIP archive is analysed inside your own browser tab and never leaves your device. The free scan covers up to 250 prioritised public GitHub files (3 MB) or 500 local ZIP files (6 MB), with no account required.',
+  },
+  {
+    question: 'What is the difference between the free scan and the A$79 full-tree report?',
+    answer:
+      'The free scan is capped by the browser file limits above. The A$79 full-tree report scans the whole repository (up to 1,500 files for a single repository, or 10 repositories / 2,500 files) and delivers a consolidated PDF, a prioritised remediation plan, a Markdown ticket backlog and structured JSON evidence, typically by email within 30–90 minutes.',
+  },
+  {
+    question: 'Can SlopCheck run in CI on pull requests?',
+    answer:
+      'Yes. The free SlopCheck GitHub Action (Axion-AU/slopcheck-action) checks pull requests so findings land where the code changes, not weeks later in a one-off audit.',
+  },
+  {
+    question: 'What does SlopCheck not check?',
+    answer:
+      'SlopCheck analyses static repository files only. Production security assurance still requires runtime testing, access reviews and human inspection of business logic — treat a clean scan as evidence about the codebase, not as a guarantee about a running system.',
+  },
+];
+
+const slopcheckJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SlopCheck',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: slopcheck.url,
+    description:
+      'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
+    provider: {
+      '@id': `${site.url}/#organization`,
     },
-    {
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'SlopCheck Free In-Browser Scan',
+        price: '0',
+        priceCurrency: 'AUD',
+        url: slopcheck.url,
+      },
+      {
+        '@type': 'Offer',
+        name: 'SlopCheck Full-Tree Report',
+        price: '79',
+        priceCurrency: 'AUD',
+        url: slopcheck.reportUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'SlopCheck Full-Tree Report',
+    serviceType: 'AI-Generated Codebase Quality Assessment',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: slopcheck.reportUrl,
+    description:
+      'One-time A$79 whole-repository assessment across engineering quality, interface design, copywriting and product simplicity, delivered as a PDF report with a Markdown ticket backlog and structured JSON evidence for one repository.',
+    offers: {
       '@type': 'Offer',
       name: 'SlopCheck Full-Tree Report',
       price: '79',
       priceCurrency: 'AUD',
-      url: slopcheck.reportUrl,
     },
-  ],
-};
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Decision Tools', item: `${site.url}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'SlopCheck', item: `${site.url}/slopcheck` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="SlopCheck: Software & AI Code Quality Assessment"
   description="Free in-browser code quality scanner and paid A$79 full-tree report. Evaluate public GitHub repositories, private ZIP archives or live web URLs across engineering, interface design, copy and simplicity."
-  jsonLd={softwareJsonLd}
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Axion Assure', href: '/assure' },
+    { name: 'SlopCheck', href: '/slopcheck' },
+  ]}
+  jsonLd={slopcheckJsonLd}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Self-service assessment</span>
+  <PageHeader tone="assure">
+    <span slot="meta" class="label-mono">Axion Assure · Self-service code audit</span>
     <span slot="title">Know whether your software is actually any good.</span>
     <p slot="intro">
-      SlopCheck checks public GitHub repositories, local private ZIP archives and published web
-      URLs across engineering quality, interface design, copywriting and product simplicity. Run it
-      straight in your browser without creating an account.
+      Part of{' '}
+      <a href="/assure" class="underline decoration-stage-vermilion underline-offset-4 hover:text-stage-vermilion">
+        Axion Assure
+      </a>
+      , SlopCheck checks public GitHub repositories, local private ZIP archives and published web
+      URLs across engineering quality, interface design, copywriting and product simplicity. Run an
+      AI-generated code audit straight in your browser without creating an account.
     </p>
-    <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-rule pt-6">
+    <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-stage-vermilion/30 pt-6">
       <a
         href={slopcheck.url}
-        class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-orange-ink"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-stage-ink"
       >
         <span>Start free assessment</span>
         <IconArrow direction="up-right" />
@@ -89,9 +167,9 @@ const softwareJsonLd = {
   </PageHeader>
 
   {/* Who it serves */}
-  <section class="border-b border-obsidian bg-chalk-raised" aria-label="When to use SlopCheck">
+  <section class="border-b border-obsidian bg-assure-tint" aria-label="When to use SlopCheck">
     <div class="container-page py-12 md:py-16">
-      <div class="grid divide-y divide-rule border-y border-obsidian md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div class="grid divide-y divide-orange-ink/20 border-y border-obsidian md:grid-cols-3 md:divide-x md:divide-y-0">
         {
           situations.map((item) => (
             <div class="py-6 md:px-7 md:first:pl-0 md:last:pr-0">
@@ -129,13 +207,13 @@ const softwareJsonLd = {
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
-              <span>Generates local unified patches for high-confidence mechanical fixes.</span>
+              <span>Creates local patches for straightforward fixes it is confident about.</span>
             </li>
           </ul>
           <div class="mt-7">
             <a
               href={slopcheck.url}
-              class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-orange-ink"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
             >
               <span>Run free scan</span>
               <IconArrow direction="up-right" />
@@ -145,8 +223,8 @@ const softwareJsonLd = {
 
         <div class="md:col-span-7">
           <figure class="border border-obsidian bg-chalk-raised">
-            <div class="flex items-center justify-between border-b border-obsidian bg-chalk-ash px-4 py-2.5 font-mono text-[11px] text-ink-soft">
-              <span>slopcheck.axionventures.com.au</span>
+            <div class="flex items-center justify-between border-b border-obsidian bg-assure-surface px-4 py-2.5 font-mono text-[11px] text-assure-muted">
+              <span class="text-stage-ink">slopcheck.axionventures.com.au</span>
               <span>Sample findings · juice-shop/juice-shop</span>
             </div>
             <div class="overflow-hidden bg-chalk">
@@ -166,41 +244,41 @@ const softwareJsonLd = {
   </section>
 
   {/* Paid full-tree report demonstration */}
-  <section class="border-b border-obsidian bg-obsidian text-chalk" aria-labelledby="paid-demo-heading">
+  <section class="surface-dark surface-assure border-b border-obsidian bg-stage text-stage-ink" aria-labelledby="paid-demo-heading">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-10 md:grid-cols-12 md:items-start">
         <div class="md:col-span-5">
-          <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-cobalt-soft uppercase">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-stage-vermilion uppercase">
             02 · Full-tree report · A$79
           </p>
-          <h2 id="paid-demo-heading" class="display-md mt-3 text-chalk">
+          <h2 id="paid-demo-heading" class="display-md mt-3 text-stage-ink">
             An executive brief and ordered backlog you can hand straight to an engineer.
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-chalk/75">
-            When the browser file cap stops short, the full-tree report scans the whole repository,
-            maps module dependencies and produces an implementation-ready queue across engineering,
+          <p class="mt-4 text-sm leading-relaxed text-stage-muted">
+            When the free scan reaches its file limit, the paid report covers the whole repository,
+            maps how modules depend on each other and gives you a prioritised list of fixes across engineering,
             interface design, copy and product simplicity.
           </p>
-          <ul class="mt-6 space-y-2.5 border-t border-white/15 pt-5 text-sm leading-relaxed text-chalk/80">
+          <ul class="mt-6 space-y-2.5 border-t border-stage-vermilion/25 pt-5 text-sm leading-relaxed text-stage-ink/90">
             <li class="flex items-start gap-3">
-              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt-soft" aria-hidden="true" />
+              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
               <span>Executive summary showing condition across all four areas and module flow.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt-soft" aria-hidden="true" />
-              <span>Ordered ticket table sequenced from launch blockers to structural hardening.</span>
+              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
+              <span>Tickets ordered from launch blockers to longer-term fixes.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt-soft" aria-hidden="true" />
+              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
               <span>Delivered with a Markdown engineering backlog and machine-readable JSON evidence.</span>
             </li>
           </ul>
           <div class="mt-7 flex flex-wrap items-center gap-5">
             <a
               href={slopcheck.reportUrl}
-              class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-orange-signal hover:text-chalk"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
             >
-              <span>Order full-tree report (A$79)</span>
+              <span>Order the whole-repository report (A$79)</span>
               <IconArrow direction="up-right" />
             </a>
           </div>
@@ -208,7 +286,7 @@ const softwareJsonLd = {
 
         <div class="md:col-span-7">
           <div class="grid gap-5 sm:grid-cols-2">
-            <figure class="border border-white/15 bg-white">
+            <figure class="border border-stage-rule bg-chalk-raised">
               <Image
                 src={slopcheckReportSummary}
                 alt="Page 1 of the SlopCheck A$79 PDF report showing four-area condition ratings, module diagram, urgent actions and simplification candidates"
@@ -222,7 +300,7 @@ const softwareJsonLd = {
               </figcaption>
             </figure>
 
-            <figure class="border border-white/15 bg-white sm:mt-8">
+            <figure class="border border-stage-rule bg-chalk-raised sm:mt-8">
               <Image
                 src={slopcheckReportTickets}
                 alt="Page 7 of the SlopCheck A$79 PDF report showing circular module callouts and the ordered SLOP-01 to SLOP-17 implementation backlog with effort estimates"
@@ -282,7 +360,7 @@ const softwareJsonLd = {
   {/* Free vs Paid capabilities */}
   <section class="border-y border-obsidian bg-chalk-ash" aria-labelledby="tiers-heading">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Free scan and full-tree report.">
+      <SectionHeader title="Free scan and whole-repository report.">
         <a href={slopcheck.url} class="link-arrow">
           <span>Open SlopCheck</span>
           <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
@@ -291,41 +369,63 @@ const softwareJsonLd = {
 
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
-          slopCheckTiers.map((tier) => (
-            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7 md:p-9">
-              <div>
-                <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-                  <h3 class="display-md text-obsidian">{tier.title}</h3>
-                  <span class="font-mono text-sm font-semibold text-cobalt tabular">
-                    {tier.price}
-                  </span>
+          slopCheckTiers.map((tier, idx) => {
+            const isPaid = idx === 1;
+            return (
+              <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
+                <div>
+                  <div
+                    class:list={[
+                      'flex flex-wrap items-baseline justify-between gap-4 border-b border-obsidian px-7 py-5 md:px-9',
+                      isPaid ? 'bg-assure-surface text-stage-ink' : 'bg-assure-tint text-obsidian',
+                    ]}
+                  >
+                    <h3 class:list={['display-md', isPaid ? 'text-stage-ink' : 'text-obsidian']}>
+                      {tier.title}
+                    </h3>
+                    <span
+                      class:list={[
+                        'font-mono text-sm font-semibold tabular',
+                        isPaid ? 'text-stage-vermilion' : 'text-orange-ink',
+                      ]}
+                    >
+                      {tier.price}
+                    </span>
+                  </div>
+                  <div class="p-7 md:p-9">
+                    <p class="max-w-[48ch] text-sm leading-relaxed text-ink-mid">
+                      {tier.summary}
+                    </p>
+                    <ul class="mt-5 space-y-2.5 border-t border-rule pt-5">
+                      {tier.details.map((item) => (
+                        <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
+                          <span
+                            class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                  {tier.summary}
-                </p>
-                <ul class="mt-5 space-y-2.5 border-t border-rule pt-5">
-                  {tier.details.map((item) => (
-                    <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
-                      <span
-                        class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="mt-8 border-t border-rule pt-5">
-                <a
-                  href={tier.ctaHref}
-                  class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt"
-                >
-                  <span>{tier.ctaLabel}</span>
-                  <IconArrow direction="up-right" />
-                </a>
-              </div>
-            </article>
-          ))
+                <div class="border-t border-rule px-7 py-6 md:px-9">
+                  <a
+                    href={tier.ctaHref}
+                    class:list={[
+                      'inline-flex h-11 items-center gap-2 rounded-[4px] px-5 text-[14px] font-semibold transition-colors',
+                      isPaid
+                        ? 'bg-obsidian text-chalk-raised hover:bg-orange hover:text-obsidian'
+                        : 'bg-orange text-obsidian hover:bg-obsidian hover:text-chalk-raised',
+                    ]}
+                  >
+                    <span>{tier.ctaLabel}</span>
+                    <IconArrow direction="up-right" />
+                  </a>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
 
@@ -333,6 +433,37 @@ const softwareJsonLd = {
         SlopCheck analyses static repository files only. Production security assurance still
         requires runtime testing, access reviews and human inspection of business logic.
       </p>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-16 md:py-24" aria-labelledby="slopcheck-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="slopcheck-faq-heading" class="display-md text-obsidian">Questions before you scan</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What the free scan covers, what the A$79 full-tree report adds, and what static analysis
+          cannot establish.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -345,7 +476,8 @@ const softwareJsonLd = {
         </h2>
         <p class="body-copy mt-4 max-w-[54ch]">
           Every report stands on its own, so you can hand the tickets to your own engineers or coding
-          agent. When you want Axion to step in and harden the codebase directly, explore{' '}
+          agent. When you want Axion to step in and harden the codebase directly, explore our{' '}
+          <a href="/prototype-rescue">A$2,490 AI prototype rescue sprint</a>,{' '}
           <a href="/services">On-call Forward Deployed Engineering</a> or request an{' '}
           <a href="/assess">independent fixed-fee assessment</a>.
         </p>

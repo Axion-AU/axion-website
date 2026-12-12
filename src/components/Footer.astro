@@ -1,125 +1,146 @@
 ---
 import Logo from '@/components/Logo.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { site, footerNavigation } from '@/data/site';
+import NewsletterForm from '@/components/NewsletterForm.astro';
+import { navSections, site, type NavSection } from '@/data/site';
 
 const year = new Date().getFullYear();
+
+function columnShell(section: NavSection) {
+  if (section.accent === 'cobalt') {
+    return 'border-t-2 border-t-cobalt bg-engineering-surface p-6';
+  }
+  if (section.accent === 'orange') {
+    return 'border-t-2 border-t-stage-vermilion bg-assure-surface p-6';
+  }
+  return 'border-t border-stage-rule pt-6';
+}
+
+function headingColor(accent: NavSection['accent']) {
+  if (accent === 'cobalt') return 'text-stage-cobalt';
+  if (accent === 'orange') return 'text-stage-vermilion';
+  return 'text-stage-muted';
+}
+
+function hoverColor(accent: NavSection['accent']) {
+  if (accent === 'orange') return 'hover:text-stage-vermilion';
+  if (accent === 'cobalt') return 'hover:text-stage-cobalt';
+  return 'hover:text-stage-ink';
+}
 ---
 
-<footer class="border-t border-stage-rule bg-stage text-stage-ink">
+<footer class="border-t border-stage-rule-strong bg-stage text-stage-ink">
   <div class="container-page">
-    <div class="grid gap-12 py-16 md:grid-cols-12 md:py-20">
-      <div class="md:col-span-6">
+    <div class="grid gap-10 py-16 lg:grid-cols-12 lg:py-20">
+      <div class="lg:col-span-4">
         <a href="/" class="inline-flex items-center gap-3" aria-label="Axion Ventures, home">
-          <Logo class="h-8 w-8 text-stage-ink" />
+          <Logo dark class="h-8 w-8 text-stage-ink" />
           <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-stage-ink">
             {site.legalName}
           </span>
         </a>
-        <p class="mt-8 max-w-md text-3xl font-bold leading-[1.02] tracking-[-0.03em] text-stage-ink md:text-4xl">
-          Better businesses. Better outcomes.
+        <p class="mt-6 max-w-sm text-[15px] leading-relaxed text-stage-muted">
+          Independent software engineering and assurance from Melbourne. We build and rescue
+          production software, audit AI-built codebases and tender claims, and develop studio
+          ventures.
         </p>
-        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-stage-muted">
-          Melbourne engineering partner and purpose-led venture studio. On-call Forward Deployed
-          Engineering, SlopCheck software assessments and software built to last.
-        </p>
-        <div class="mt-7">
+        <div class="mt-6">
           <a
             href="/contact"
-            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
           >
             <span>Contact Axion</span>
             <IconArrow />
           </a>
         </div>
+        <div class="mt-6 flex flex-col gap-1.5 text-sm text-stage-muted">
+          <a
+            href={`mailto:${site.email}`}
+            class="w-fit break-all text-stage-ink/90 transition-colors hover:text-stage-cobalt"
+          >
+            {site.email}
+          </a>
+          <p>{site.location} · ABN {site.abn}</p>
+        </div>
+        <div class="mt-10 max-w-sm">
+          <h2 class="text-[15px] font-bold">Get the research, not the sales pitch.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-stage-muted">
+            Original findings, benchmarks and free tools, roughly once a month.
+          </p>
+          <div class="mt-4">
+            <NewsletterForm source="footer" variant="compact" />
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-6">
-        <div>
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
-            Practice
-          </p>
-          <nav class="mt-4 flex flex-col gap-2.5" aria-label="Footer">
-            {
-              footerNavigation.map((item) => (
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+        {
+          navSections.map((section) => {
+            const links = section.groups
+              .flatMap((group) => group.items)
+              .filter((item) => item.showInFooter !== false);
+            return (
+              <div class={columnShell(section)}>
                 <a
-                  href={item.href}
-                  class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
+                  href={section.href}
+                  class:list={[
+                    'font-mono text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:underline',
+                    headingColor(section.accent),
+                  ]}
                 >
-                  {item.label}
+                  {section.label}
                 </a>
-              ))
-            }
-          </nav>
-        </div>
-
-        <div class="col-span-2 sm:col-span-1">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
-            Direct
-          </p>
-          <div class="mt-4 flex flex-col gap-2.5">
-            <a
-              href={`mailto:${site.email}`}
-              class="break-all text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
-            >
-              {site.email}
-            </a>
-            <p class="text-sm text-stage-muted">{site.location}</p>
-            <p class="font-mono text-[11px] text-stage-muted">ABN {site.abn}</p>
-          </div>
-        </div>
-
-        <div>
-          <p class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-muted">
-            Commitments
-          </p>
-          <div class="mt-4 flex flex-col gap-2.5">
-            <a
-              href="/policies"
-              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
-            >
-              All 9 policies
-            </a>
-            <a
-              href="/policies/privacy"
-              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
-            >
-              Privacy policy
-            </a>
-            <a
-              href="/policies/ai"
-              class="text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
-            >
-              AI disclosure
-            </a>
-            {
-              site.socials.map((social) => (
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-sm text-stage-ink/90 transition-colors hover:text-stage-vermilion"
-                >
-                  <span>{social.label}</span>
-                  <IconArrow direction="up-right" class="h-3 w-3" />
-                </a>
-              ))
-            }
-          </div>
-        </div>
+                <nav class="mt-4 flex flex-col gap-2.5" aria-label={section.label}>
+                  {links.map((item) => (
+                    <a
+                      href={item.href}
+                      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      class:list={[
+                        'inline-flex items-center gap-1.5 text-sm transition-colors',
+                        section.tier === 'commercial' ? 'text-stage-ink' : 'text-stage-muted',
+                        hoverColor(section.accent),
+                      ]}
+                    >
+                      <span>{item.footerLabel ?? item.label}</span>
+                      {item.external && <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            );
+          })
+        }
       </div>
     </div>
 
-    <div class="flex flex-col gap-3 border-t border-stage-rule py-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-4 border-t border-stage-rule py-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="font-mono text-[11px] tracking-[0.02em] text-stage-muted">
-        © {year} {site.legalName} · Melbourne, Australia
+        © {year} {site.legalName} · ABN {site.abn} · {site.location}
       </p>
-      <a
-        href="/policies/privacy"
-        class="font-mono text-[11px] tracking-[0.02em] text-stage-muted underline-offset-4 hover:text-chalk-raised hover:underline"
-      >
-        Analytics and advertising disclosed in our privacy policy
-      </a>
+      <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] tracking-[0.02em] text-stage-muted">
+        <a href="/policies/privacy" class="transition-colors hover:text-stage-ink">
+          Privacy
+        </a>
+        <a href="/policies/security" class="transition-colors hover:text-stage-ink">
+          Security
+        </a>
+        <a href="/policies/ai" class="transition-colors hover:text-stage-ink">
+          AI disclosure
+        </a>
+        {
+          site.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 transition-colors hover:text-stage-ink"
+            >
+              <span>{social.label}</span>
+              <IconArrow direction="up-right" class="h-2.5 w-2.5" />
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 </footer>

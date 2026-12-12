@@ -49,7 +49,7 @@ export const fdeAreas: FdeArea[] = [
     slug: 'build',
     title: 'Build and ship',
     summary:
-      'Design and deliver web applications, APIs, data pipelines and internal tools in verified increments.',
+      'Design and deliver web applications, APIs, data pipelines and internal tools in small, tested steps.',
     body: 'Architecture, interface, data model, automated tests and deployment move together. Every increment ships working software with a clear single owner.',
     outcomes: [
       'Production software delivered in agreed increments',
@@ -75,7 +75,7 @@ export const fdeAreas: FdeArea[] = [
     slug: 'maintain',
     title: 'Maintain and evolve',
     summary:
-      'Keep critical software dependable after launch with ongoing technical stewardship on call.',
+      'Keep critical software dependable after launch with an engineer on call who knows the system.',
     body: 'Software degrades quickly without context. We stay available to ship targeted improvements, manage dependency and platform updates and support handover whenever your internal team grows.',
     outcomes: [
       'Steady maintenance without full-time hiring overhead',
@@ -97,25 +97,25 @@ export const slopCheckAreas: SlopCheckArea[] = [
     title: 'Engineering quality',
     question: 'Does the codebase hold together under change and real traffic?',
     detail:
-      'Checks architectural structure, error handling, silenced checks, test coverage, dependency hygiene and operational pitfalls across the repository.',
+      'Checks structure, error handling, disabled checks, test coverage, dependencies and common operational risks.',
   },
   {
     title: 'Interface design',
-    question: 'Are visual hierarchy, accessibility and component discipline intact?',
+    question: 'Is the layout clear, accessible and consistent?',
     detail:
-      'Evaluates layout consistency, contrast, responsive behaviour, accessible semantics and frontend structure without manual guesswork.',
+      'Checks layout consistency, contrast, responsive behaviour and accessible markup.',
   },
   {
     title: 'Copywriting',
-    question: 'Does public-facing copy communicate clearly without filler or leakage?',
+    question: 'Does your public copy say what you mean, in plain language?',
     detail:
-      'Flags vague marketing tropes, inconsistent claims and accidental leakage of internal technical terms or roadmap language.',
+      'Flags vague claims, inconsistencies and internal jargon that should not be public.',
   },
   {
     title: 'Product simplicity',
-    question: 'Does the product stay focused on core user workflows and keep scope disciplined?',
+    question: 'Does the product stay focused on what users need to do?',
     detail:
-      'Surfaces unnecessary complexity, redundant flows and ungrounded surfaces that slow down shipping and confuse buyers.',
+      'Finds unnecessary complexity and duplicate flows that slow delivery and confuse buyers.',
   },
 ];
 
@@ -150,11 +150,11 @@ export const slopCheckTiers: SlopCheckTier[] = [
       'One-time automated whole-tree assessment for a single repository or connected multi-repository system.',
     details: [
       'Up to 1,500 files (single repository) or 10 repositories / 2,500 files',
-      'Consolidated PDF report, prioritised remediation plan and Markdown ticket backlog',
+      'Consolidated PDF report, prioritised fix list and Markdown ticket backlog',
       'Structured JSON evidence and architecture diagrams',
       'Delivered by email (typically 30–90 minutes), with automatic refund on failed builds',
     ],
-    ctaLabel: 'View full-tree report',
+    ctaLabel: 'View the whole-repository report',
     ctaHref: 'https://slopcheck.axionventures.com.au/report/',
   },
 ];
@@ -223,7 +223,7 @@ export const engagementSteps = [
   {
     number: '02',
     title: 'Written scope',
-    body: 'Confirm whether to begin with SlopCheck, a fixed-fee advisory scope or direct On-call FDE delivery.',
+    body: 'Confirm whether to begin with SlopCheck, a fixed-fee advisory scope or on-call engineering.',
   },
   {
     number: '03',

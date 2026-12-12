@@ -8,7 +8,15 @@ import { ventures } from '@/data/ventures';
 const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
 ---
 
-<BaseLayout title={munchrun.name} description={munchrun.description}>
+<BaseLayout
+  title={`${munchrun.name} | Paused Delivery Concept`}
+  description={munchrun.description}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+    { name: munchrun.name, href: '/ventures/munchrun' },
+  ]}
+>
   <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
       <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-12">
