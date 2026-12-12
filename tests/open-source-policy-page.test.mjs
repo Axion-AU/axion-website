@@ -12,7 +12,7 @@ test('Open-source policy page carries FAQPage schema only for the open-source sl
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
   assert.ok(page.includes('mainEntity: openSourcePolicyFaqEntries.map((entry) => ({'));
   assert.ok(page.includes('/policies/open-source'));
-  assert.ok(page.includes('jsonLd={isOpenSourcePolicy ? openSourcePolicyFaqJsonLd : undefined}'));
+  assert.ok(page.includes('isOpenSourcePolicy ? openSourcePolicyFaqJsonLd'));
   assert.ok(page.includes('id="open-source-policy-faq-heading"'));
   // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));

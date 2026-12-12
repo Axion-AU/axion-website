@@ -1,0 +1,256 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+
+const faults = [
+  {
+    name: 'Tests that do not exist, or do not run',
+    cost: 'Every later change is a coin toss. You cannot refactor, because you cannot tell what you broke.',
+    check: 'Run the tests yourself and read the exit code, not the summary line. A suite that fails to load on a config problem can still read as passing.',
+  },
+  {
+    name: 'The type checker is switched off',
+    cost: 'Leaving strict mode off after launch removes the one tool that catches a change before your users do.',
+    check: 'Count @ts-ignore, @ts-expect-error and as any lines, then look at whether strict mode is on. Published command: grep -rn "@ts-ignore\\|@ts-expect-error\\|: any" src | wc -l.',
+  },
+  {
+    name: 'A committed .env file',
+    cost: 'A file named .env in the repository usually means a live key spent time in git history. Deleting the file is not the fix, because the history keeps it.',
+    check: 'Look for .env in the tree tonight. If a live key was committed, rotating the key is the fix.',
+  },
+  {
+    name: 'Build output in the tree',
+    cost: 'node_modules, dist, .next and build committed to git make every clone slow and every merge noisy, and hide which dependency was actually used.',
+    check: 'Look for committed build output, and check whether the lockfile went missing at the same time.',
+  },
+  {
+    name: 'No lockfile, or two of them',
+    cost: 'No lockfile means the next install can bring a different tree than the one that works. Two lockfiles means two package managers disagree about the current deploy.',
+    check: 'Confirm exactly one lockfile is committed. Both faults are cheap to fix now and expensive during an incident.',
+  },
+  {
+    name: 'One file that holds the app',
+    cost: 'When state, layout, data fetching and formatting live in one file, unrelated screens collide and every unit test has to mount the whole application.',
+    check: 'Sample for files over 900 lines. Typically a single component owns all of it.',
+  },
+  {
+    name: 'Raw HTML injection',
+    cost: 'dangerouslySetInnerHTML and direct innerHTML assignment are sometimes justified and often just a pasted string that worked.',
+    check: 'Trace where the string comes from. Whether it is a vulnerability depends on that source, and it is worth ten minutes.',
+  },
+  {
+    name: 'eval and new Function',
+    cost: 'It defeats bundling, breaks analysis tools, and turns any input that reaches it into executable code.',
+    check: 'Search for eval and new Function in production code. Rare in hand-written code, common in code generated to solve a parsing problem quickly.',
+  },
+  {
+    name: 'Screens that only work with the demo data',
+    cost: 'The dashboard is beautiful and every number is seeded. The empty state was never built, so the first real user sees a blank page or a crash.',
+    check: 'Sign up as a new user in an incognito window and go nowhere near the sample data. This fault survives review because reviewers run the demo.',
+  },
+  {
+    name: 'No path for a failure',
+    cost: 'Every fetch assumes success, so when a third party rate limits you the promise rejects and the screen stays on the spinner forever.',
+    check: 'Look for the loading and success states, and whether anything else exists. A user cannot tell a rejection from a slow network.',
+  },
+];
+
+const faultFaqEntries = [
+  {
+    question: 'What is this fault index?',
+    answer:
+      'A structured index of the ten faults Axion keeps finding when reading AI-assisted codebases, each with what it costs later and how to check for it yourself. It is the reference companion to the article What actually goes wrong in AI-built code.',
+  },
+  {
+    question: 'Where does the list come from?',
+    answer:
+      'Axion read an internal inventory of 145 repositories across its own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented in the article, so the claim is checkable.',
+  },
+  {
+    question: 'Is the order a frequency ranking?',
+    answer:
+      'No. The faults are listed roughly in the order they cost money, as published in the article. No per-fault occurrence counts are published, so this index does not claim any fault is the most common.',
+  },
+  {
+    question: 'Which of these can SlopCheck check on my repository?',
+    answer:
+      'The first seven. SlopCheck runs a free structural scan and shows the exact lines it found, with no account, reading only what you make public.',
+  },
+  {
+    question: 'What does a clean scan not prove?',
+    answer:
+      'The checklist reflects automated checks across a 40-file sample per repository, so it misses issues in unread files. Passing the sample tells you those 40 files were clean; a formal security assurance audit tests the full application at runtime.',
+  },
+  {
+    question: 'Which fault should I check first?',
+    answer:
+      'A committed .env file. A .env in the repository usually means a live key spent time in git history, and deleting the file is not the fix because the history keeps it. Rotating the key is the fix.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faultFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="AI-built code fault index"
+  description="Ten faults Axion keeps finding in AI-assisted codebases from a 145-repository read-only inventory: what each costs later, how to check for it yourself, and the limits of a 40-file sample scan."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'AI-built code fault index', href: '/research/ai-built-code-fault-index' },
+  ]}
+  jsonLd={faqJsonLd}
+>
+  <PageHeader eyebrow="Research index">
+    <a slot="meta" href="/research" class="link-arrow">
+      <span>All research</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+    <span slot="title">What goes wrong in AI-built code: fault index</span>
+    <p slot="intro">
+      Ten ordinary faults that recur in AI-assisted codebases, in roughly the order they cost
+      money — what each one costs later, and how to check for it yourself.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Source</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Read-only inventory of 145 repositories
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Sample limit</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Automated checks across a 40-file sample per repository
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Full write-up</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              <a href="/writing/what-goes-wrong-in-ai-built-code" class="link-arrow !no-underline">
+                <span>What actually goes wrong in AI-built code</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
+        <h2 class="!mt-0">The apps work. That is the first thing to understand</h2>
+        <p>
+          People ship AI-assisted software, it takes payments, it gets users, and nothing catches
+          fire. The problem shows up later, when the second year of changes costs three times what
+          the first year did. None of the faults below is exotic; they are ordinary neglect that
+          one person could fix, and that nobody fixes because the app still loads.
+        </p>
+        <p>
+          The list comes from an internal inventory of 145 repositories across Axion&rsquo;s own
+          ventures, a partner organisation and personal projects, alongside newer AI-assisted
+          builds. The reading was read-only. The faults are in roughly the order they cost money;
+          no per-fault occurrence counts are published, so this is not a frequency ranking.
+        </p>
+
+        <h2>The ten faults</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fault</th>
+              <th>What it costs later</th>
+              <th>How to check it yourself</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              faults.map((fault) => (
+                <tr>
+                  <td>{fault.name}</td>
+                  <td>{fault.cost}</td>
+                  <td>{fault.check}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+
+        <h2>What this list is not</h2>
+        <p>
+          The checklist reflects automated checks across a 40-file sample per repository, so it
+          misses issues in unread files. Passing the sample tells you those 40 files were clean,
+          whereas a formal security assurance audit tests the full application at runtime. The
+          expensive part is rarely a crash; it is the feature you keep postponing because touching
+          the code that would hold it feels risky.
+        </p>
+
+        <h2>Check the first seven on your own repository</h2>
+        <p>
+          SlopCheck runs a free structural scan of the first seven faults on this list and shows
+          you the exact lines it found. No account, and it reads only what you make public.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+          <a
+            href="/slopcheck"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Run the free SlopCheck scan</span>
+            <IconArrow />
+          </a>
+          <a href="/writing/what-goes-wrong-in-ai-built-code" class="link-arrow !no-underline">
+            <span>Read the full article</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/research" class="link-arrow !no-underline">
+            <span>All research</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="ai-fault-index-faq-heading">
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="ai-fault-index-faq-heading" class="display-md text-obsidian">
+          Questions about this index
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          Where the fault list comes from, what order it is in, which faults a free scan covers,
+          and what a clean sample does not prove.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faultFaqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
