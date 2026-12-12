@@ -79,7 +79,7 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'Simple, Lovable, Complete',
             href: '/slc',
             description:
-              'Product discipline for AI-generated software: cut scope bloat, refine UX, and finish end-to-end journeys.',
+              'Cut unnecessary scope from AI-generated software, tidy the user experience and finish the journeys that matter.',
           },
           {
             label: 'Fixed-Fee Technical Assessments',
@@ -130,7 +130,7 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'SlopCheck Code Audit',
             href: '/slopcheck',
             description:
-              'AI-generated code audit and web app quality scanner. Free in-browser scan or A$79 full-tree report.',
+              'AI-generated code audit and web app quality scanner. Free in-browser scan or A$79 whole-repository report.',
           },
           {
             label: 'Tender Check',
@@ -207,7 +207,7 @@ export const navSections: readonly NavSection[] = [
             label: 'Forge',
             href: '/ventures',
             description:
-              'Studio venture in active development on our shared adaptive coach foundation.',
+              'In development.',
             showInFooter: false,
           },
         ],
@@ -319,13 +319,13 @@ export const principles: Principle[] = [
   {
     number: '03',
     slug: 'evidentiary-allegiance',
-    title: 'Evidentiary Allegiance',
+    title: 'Evidence first',
     body: 'We test assumptions, separate evidence from intent and correct mistakes. When the evidence goes the other way, we change course or stop.',
   },
   {
     number: '04',
     slug: 'calibrated-effort',
-    title: 'Calibrated Effort',
+    title: 'Effort matched to the problem',
     body: 'We match the effort to the problem. We reuse existing tools where they work, start with the simplest useful test and build only what is missing.',
   },
 ];

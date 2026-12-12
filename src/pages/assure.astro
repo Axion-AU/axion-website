@@ -10,7 +10,7 @@ const jsonLd = [
     '@type': 'CollectionPage',
     name: 'Axion Assure',
     description:
-      'Independent software code audits, Australian tender claim checks, and deterministic AI verification tools.',
+      'Independent software code audits, Australian tender claim checks, and AI verification tools.',
     url: `${site.url}/assure`,
     mainEntity: {
       '@type': 'ItemList',
@@ -43,16 +43,16 @@ const products = [
   {
     name: 'SlopCheck',
     outcome: 'Know what an AI-built codebase will cost to own.',
-    detail: 'Free browser scan or a paid whole-tree report with evidence-linked findings and a prioritised backlog.',
+    detail: 'Free scan in your browser, or a paid report on the whole repository with findings linked to the files behind them.',
     price: 'Free · A$79 report',
     href: '/slopcheck',
-    cta: 'Explore SlopCheck',
+    cta: 'See SlopCheck',
     external: false,
   },
   {
     name: 'Bundlebound',
     outcome: 'Stop agent reports inventing their sources.',
-    detail: 'Offline CI checks that quoted text, figures, dates, links and totals in Markdown match the declared sources.',
+    detail: 'Checks in CI that quotes, figures, dates, links and totals in your Markdown match the sources you cite. Runs offline.',
     price: 'Free · MIT',
     href: 'https://github.com/Axion-AU/bundlebound',
     cta: 'See Bundlebound',
@@ -60,8 +60,8 @@ const products = [
   },
   {
     name: 'QuarantineCheck',
-    outcome: 'Keep untrusted agent output out of production paths.',
-    detail: 'Deterministic checks for agent-generated software and artefacts before they are promoted.',
+    outcome: 'Stop flaky tests blocking merges, without hiding them.',
+    detail: 'Proves a test is flaky from same-commit pass and fail results, then quarantines it with an owner and expiry date.',
     price: 'Free · MIT',
     href: 'https://github.com/Axion-AU/quarantinecheck',
     cta: 'See QuarantineCheck',
@@ -70,8 +70,8 @@ const products = [
   {
     name: 'MergeGate Audit',
     outcome: 'Know whether your required checks can actually block a merge.',
-    detail: 'Deterministic audit of GitHub required checks against what workflows produce. Five free manually produced audits during the demand test.',
-    price: 'Free audit · proposed A$29/mo',
+    detail: 'Checks whether your GitHub required checks can actually run and block a merge. Five free audits until 26 December 2026.',
+    price: 'Free audit · A$29/mo planned',
     href: '/mergegate',
     cta: 'Request a free audit',
     external: false,

@@ -5,7 +5,7 @@ export const topics = [
   ['tender-check', 'A$490 tender and grant claim check'],
   ['slopcheck', 'SlopCheck support or billing'],
   ['mergegate', 'MergeGate free audit'],
-  ['ai-remediation', 'AI-built app remediation'],
+  ['ai-remediation', 'Fixing an AI-built app'],
   ['rescue', 'Engineering rescue'],
   ['second-opinion', 'A$490 second opinion'],
   ['discovery', 'A$9,900 platform discovery'],
