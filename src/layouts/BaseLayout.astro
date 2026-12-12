@@ -24,6 +24,8 @@ interface Props {
   headerTheme?: 'light' | 'dark';
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -35,6 +37,8 @@ const {
   headerTheme = 'light',
   breadcrumbs,
   jsonLd,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 const canonicalPath = (pathname: string) => {
@@ -99,7 +103,18 @@ const breadcrumbSchema =
       }
     : null;
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.legalName,
+  url: site.url,
+  inLanguage: 'en-AU',
+  publisher: { '@id': `${site.url}/#organization` },
+};
+
 const extraSchemas = [
+  websiteSchema,
   ...(breadcrumbSchema ? [breadcrumbSchema] : []),
   ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
 ];
@@ -130,6 +145,14 @@ const extraSchemas = [
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Axion Ventures research and articles"
+      href="/rss.xml"
+    />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
@@ -206,6 +229,131 @@ const extraSchemas = [
         tag.async = true;
         tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5N4VZ5L7';
         (document.head || document.documentElement).appendChild(tag);
+      })();
+    </script>
+
+    <script is:inline>
+      // Conversion events for Umami and GTM. No personal data is sent:
+      // only the event name, page path, topic and campaign values.
+      (function () {
+        if (window.__axionConversionInit) return;
+        window.__axionConversionInit = true;
+        var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        var STORE_KEY = 'axion.attribution';
+
+        function optedOut() {
+          try {
+            if (localStorage.getItem('axion.analytics.exclude') === '1') return true;
+          } catch (e) {}
+          return (
+            navigator.doNotTrack === '1' ||
+            window.doNotTrack === '1' ||
+            navigator.msDoNotTrack === '1' ||
+            navigator.globalPrivacyControl === true
+          );
+        }
+
+        function attribution() {
+          var stored = {};
+          try {
+            stored = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}');
+          } catch (e) {}
+          var params = new URLSearchParams(window.location.search);
+          var found = false;
+          UTM_KEYS.forEach(function (key) {
+            var value = params.get(key);
+            if (value) {
+              stored[key] = value.slice(0, 120);
+              found = true;
+            }
+          });
+          if (found && !stored.landing_page) stored.landing_page = window.location.pathname;
+          if (found) {
+            try {
+              sessionStorage.setItem(STORE_KEY, JSON.stringify(stored));
+            } catch (e) {}
+          }
+          return stored;
+        }
+
+        function track(name, detail) {
+          if (optedOut()) return;
+          var data = Object.assign(
+            { page: window.location.pathname },
+            attribution(),
+            detail || {},
+          );
+          try {
+            if (window.umami && typeof window.umami.track === 'function') {
+              window.umami.track(name, data);
+            }
+          } catch (e) {}
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(Object.assign({ event: name }, data));
+          } catch (e) {}
+        }
+        window.axionTrack = track;
+        attribution();
+
+        document.addEventListener(
+          'click',
+          function (event) {
+            var link = event.target.closest ? event.target.closest('a[href]') : null;
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            var declared = link.getAttribute('data-conversion');
+            if (declared) track(declared, {});
+            if (href.indexOf('slopcheck.axionventures.com.au/report') !== -1) {
+              track('slopcheck_order_click', {});
+            } else if (
+              href.indexOf('mailto:') === 0 &&
+              /mergegate/i.test(decodeURIComponent(href))
+            ) {
+              track('free_audit_enquiry', { channel: 'email' });
+            } else if (/\/contact\?[^#]*topic=mergegate/.test(href)) {
+              track('free_audit_enquiry', { channel: 'contact_form' });
+            }
+          },
+          true,
+        );
+
+        document.addEventListener(
+          'submit',
+          function (event) {
+            var form = event.target;
+            if (!form || form.tagName !== 'FORM') return;
+            var action = form.getAttribute('action') || '';
+            var marker = (
+              action +
+              ' ' +
+              (form.id || '') +
+              ' ' +
+              (form.className || '') +
+              ' ' +
+              (form.getAttribute('data-conversion') || '')
+            ).toLowerCase();
+            // Pass campaign values to our own endpoints so a signup or
+            // enquiry can be tied back to the channel that sent it.
+            var values = attribution();
+            Object.keys(values).forEach(function (key) {
+              if (form.querySelector('input[name="' + key + '"]')) return;
+              var input = document.createElement('input');
+              input.type = 'hidden';
+              input.name = key;
+              input.value = values[key];
+              form.appendChild(input);
+            });
+            var topic = new URLSearchParams(window.location.search).get('topic');
+            if (marker.indexOf('newsletter') !== -1) {
+              track('newsletter_signup', {});
+            } else if (marker.indexOf('/api/contact') !== -1 || topic) {
+              track('contact_submit', topic ? { topic: topic } : {});
+              if (topic === 'mergegate') track('free_audit_enquiry', { channel: 'contact_form' });
+            }
+          },
+          true,
+        );
       })();
     </script>
     <ClientRouter />

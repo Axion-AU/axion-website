@@ -34,6 +34,9 @@ const articleJsonLd = {
   description: post.description,
   image: new URL('/og.png', site.url).toString(),
   datePublished: post.date,
+  dateModified: post.date,
+  inLanguage: 'en-AU',
+  isPartOf: { '@id': `${site.url}/#website` },
   author: {
     '@type': 'Person',
     name: 'Ethan Cornwill',
@@ -58,6 +61,8 @@ const articleJsonLd = {
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
   jsonLd={articleJsonLd}
+  publishedTime={post.date}
+  modifiedTime={post.date}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">
