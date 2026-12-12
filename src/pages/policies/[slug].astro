@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { policies } from '@/data/policies';
+import { site } from '@/data/site';
 
 export function getStaticPaths() {
   return policies.map((policy) => ({
@@ -14,6 +15,53 @@ export function getStaticPaths() {
 const { policy } = Astro.props;
 const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
+
+// Privacy policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments and aims).
+// Other policy pages are unchanged.
+const isPrivacy = policy.slug === 'privacy';
+const privacyFaqEntries = [
+  {
+    question: 'What does the Axion contact form collect?',
+    answer:
+      'The contact form asks for your name, email address, enquiry topic and message so we can respond. Cloudflare provides website infrastructure and the form uses Resend to deliver enquiries to our email inbox. Hosting and email providers may process technical and delivery information as part of those services.',
+  },
+  {
+    question: 'How is mailing-list information handled?',
+    answer:
+      'If you subscribe to the mailing list, Axion stores your email address and topic choices with Resend so it can send the research, benchmarks and product notes you asked for. You are only added after you confirm by email, every message carries a one-click unsubscribe, and Axion does not sell or share subscriber addresses.',
+  },
+  {
+    question: 'Does Axion sell personal information?',
+    answer:
+      'No. The policy states: “We do not sell personal information.” Client work and future ventures may use other service providers, including external AI providers, and relevant processors and uses are disclosed in the engagement or product information.',
+  },
+  {
+    question: 'What analytics and cookies does this website use?',
+    answer:
+      'This website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager (GTM-5N4VZ5L7). Google may process device and usage information and set cookies. SlopCheck may display advertising, and advertising providers may set cookies or use identifiers. You can disable analytics by adding ?analytics=off to an Axion URL, or by enabling Do Not Track or Global Privacy Control.',
+  },
+  {
+    question: 'How long is personal information kept?',
+    answer:
+      'Retention is limited to what is needed for the work, to handle follow-up or disputes, to honour opt-outs or to meet legal obligations.',
+  },
+  {
+    question: 'How do I make a privacy request?',
+    answer:
+      'Contact Axion to request access, correction, a copy or deletion. Axion will explain what it can provide, any information it needs to verify your identity and any reason it needs to keep particular records. As a stated aim, Axion favours local processing and storage where it gives people more control and fits the product, and aims to make privacy settings and exports easy to find and understand.',
+  },
+];
+const privacyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/privacy`,
+  mainEntity: privacyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -24,6 +72,7 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
+  jsonLd={isPrivacy ? privacyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -61,6 +110,38 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
             </div>
             <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
               <p>{policy.aims}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    isPrivacy && (
+      <section class="border-t border-rule" aria-labelledby="privacy-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="privacy-policy-faq-heading" class="display-md text-obsidian">Questions about privacy and your data</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {privacyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </div>
