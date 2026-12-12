@@ -29,6 +29,8 @@
 - [Contact](https://axionventures.com.au/contact): Self-service project brief or direct email at hello@axionventures.com.au.
 
 ## Research and articles
+- [Agent-ready repository census](https://axionventures.com.au/research/agent-ready-repositories): Census of 200 new, popular public GitHub repositories (12 December 2026). Repositories with agent instruction files were twice as likely to have both CI workflows and a root test directory (44% vs 22%). Dataset available as CSV and JSON from the page.
+- [Axion Research](https://axionventures.com.au/research): Original research with downloadable datasets and published methods.
 - [What actually goes wrong in AI-built code](https://axionventures.com.au/writing/what-goes-wrong-in-ai-built-code): Ten faults found when reading AI-assisted codebases, what each one costs later, and how to find them yourself.
 - [Why your app gets slower to change after launch](https://axionventures.com.au/writing/ai-app-slow-after-launch): Three numbers that measure change friction, and what a 145-repository read found.
 - [Production readiness checklist for AI-built apps](https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist): A pre-launch checklist for apps built with Lovable, Bolt, Replit or Cursor, with criteria for fixing or rebuilding.

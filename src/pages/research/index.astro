@@ -17,12 +17,37 @@ import IconArrow from '@/components/IconArrow.astro';
     <span slot="title">Measured, published, open to checking.</span>
     <p slot="intro">
       Original research with the dataset, method and limits published alongside each report, so
-      anyone can check or repeat the work.
+      anyone can check or repeat the work. Subscribe to get each new study by email.
     </p>
   </PageHeader>
 
   <section class="container-page py-14 md:py-20" aria-label="Published research">
     <div class="divide-y divide-rule border-y border-obsidian">
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census · 200 repositories</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/agent-ready-repositories"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Repositories with agent instructions are twice as likely to have CI and tests
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            Among 200 new, popular public GitHub projects, those shipping AGENTS.md, CLAUDE.md
+            or a similar file were twice as likely to have both CI workflows and a root test
+            directory: 44% against 22%. Dataset and analysis script included.
+          </p>
+          <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
+            <span>Read the census</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
           <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
