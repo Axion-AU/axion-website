@@ -4,8 +4,55 @@ import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
+import { site } from '@/data/site';
 
 const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
+
+// FAQPage optimisation grounded only in the facts published for MunchRun above
+// (src/data/ventures.ts and this page): paused concept, no delivery service,
+// living wages, zero restaurant commission, transparent pricing.
+const faqEntries = [
+  {
+    question: 'What is MunchRun?',
+    answer:
+      'MunchRun is a proposed food delivery business designed around living wages, commission-free restaurants and fair prices for customers. Page status: "Delivery concept · Paused" — a concept, not an operating delivery service.',
+  },
+  {
+    question: 'Can I order delivery from MunchRun?',
+    answer:
+      'No. Development is paused and MunchRun currently offers no delivery service. This page does not take orders, sign up restaurants or riders, or state a launch date or price.',
+  },
+  {
+    question: 'How would MunchRun treat restaurants differently?',
+    answer:
+      'The proposed model charges restaurants zero commission, instead of the high percentage commissions that force menu markups or thin margins in the default market comparison on this page.',
+  },
+  {
+    question: 'How would rider pay work?',
+    answer:
+      'MunchRun would aim to pay delivery workers a living wage, supported by dense local order batching — instead of piece-rate variability and unpredictable idle wait times. Its focus areas are dispatch routing, local batching and transparent pricing.',
+  },
+  {
+    question: 'What would customers pay?',
+    answer:
+      'The concept is one clear price for convenient delivery, instead of layered service fees, markups and opaque surcharges. No price is published: the service is paused and currently offering no delivery service.',
+  },
+  {
+    question: 'How would the business earn its margin?',
+    answer:
+      'By operating efficiently, with enough orders close together to cover labour and delivery costs at a fair price — so restaurants and riders should benefit as order volume grows. That is the stated concept; with development paused, no operating results are published here.',
+  },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/munchrun`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -16,6 +63,7 @@ const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
     { name: 'Ventures', href: '/ventures' },
     { name: munchrun.name, href: '/ventures/munchrun' },
   ]}
+  jsonLd={faqJsonLd}
 >
   <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
@@ -84,6 +132,26 @@ const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
 
         <h2>Current status</h2>
         <p>{munchrun.availability}</p>
+
+        <div aria-labelledby="munchrun-faq-heading">
+          <h2 id="munchrun-faq-heading">Questions about MunchRun</h2>
+          <div class="mt-5 border-t border-obsidian">
+            {faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
 
         <div class="mt-8">
           <a
