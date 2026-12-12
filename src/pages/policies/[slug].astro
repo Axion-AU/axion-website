@@ -107,6 +107,50 @@ const outreachPolicyFaqJsonLd = {
   })),
 };
 
+const isVentureDevelopmentPolicy = policy.slug === 'venture-development';
+const ventureDevelopmentPolicyFaqEntries = [
+  {
+    question: 'How does Axion decide what to build, test or pause?',
+    answer:
+      'Axion describes venture status accurately and qualifies proposed or untested outcomes. It considers the people affected, the shortcomings of existing solutions and evidence that people want an alternative.',
+  },
+  {
+    question: 'What is assessed before committing to a launch or expansion?',
+    answer:
+      'Before committing to a launch or expansion, Axion assesses costs, the capital and operations required, who benefits as the business grows and what harm could result.',
+  },
+  {
+    question: 'What can happen after that assessment?',
+    answer:
+      'Axion uses that evidence to proceed, revise the model or pause.',
+  },
+  {
+    question: 'Does Axion claim proposed or untested outcomes as proven?',
+    answer:
+      'No. Axion describes venture status accurately and qualifies proposed or untested outcomes.',
+  },
+  {
+    question: 'What does Axion aim for in venture development?',
+    answer:
+      'Axion seeks businesses where revenue grows because customers, workers and communities get better outcomes.',
+  },
+  {
+    question: 'Are venture aims the same as baseline contractual commitments?',
+    answer:
+      'No. The venture-development aims are stated aims, distinct from baseline contractual commitments.',
+  },
+];
+const ventureDevelopmentPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/venture-development`,
+  mainEntity: ventureDevelopmentPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -160,7 +204,7 @@ const productDesignPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -247,6 +291,37 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {outreachPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isVentureDevelopmentPolicy && (
+      <section class="border-t border-rule" aria-labelledby="venture-development-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="venture-development-policy-faq-heading" class="display-md text-obsidian">Questions about venture development</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {ventureDevelopmentPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
