@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+---
+
+<BaseLayout
+  title="Axion research: original data on software maintenance"
+  description="Original Axion research with downloadable datasets and methods you can check, starting with a census of 200 public GitHub repositories and how agent instructions relate to CI and tests."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+  ]}
+>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Research</span>
+    <span slot="title">Original data, with the method shown.</span>
+    <p slot="intro">
+      We measure things in the software we audit and the tools we build, then publish the
+      findings with the dataset so anyone can check our work. Subscribe to get each new study
+      by email.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-label="Published research">
+    <div class="divide-y divide-rule border-y border-obsidian">
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+            12 Dec 2026
+          </p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census · 200 repositories</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/agent-ready-repositories"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Repositories with agent instructions are twice as likely to have CI and tests
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            Among 200 new, popular public GitHub projects, those shipping AGENTS.md, CLAUDE.md
+            or a similar file were twice as likely to have both CI workflows and a root test
+            directory: 44% against 22%. Dataset and analysis script included.
+          </p>
+          <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
+            <span>Read the census</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

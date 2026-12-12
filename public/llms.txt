@@ -20,6 +20,10 @@
 ## Ventures
 - [Ventures Overview](https://axionventures.com.au/ventures): Independent studio ventures including [Transport Inequality Engine](https://axionventures.com.au/ventures/tie), [Nexus](https://axionventures.com.au/ventures/nexus), [Zetto](https://axionventures.com.au/ventures/zetto), and [Earlier Studio Projects](https://axionventures.com.au/work/archive).
 
+## Research
+- [Axion Research](https://axionventures.com.au/research): Original research with downloadable datasets and published methods.
+- [Agent-ready repository census](https://axionventures.com.au/research/agent-ready-repositories): Census of 200 new, popular public GitHub repositories (12 December 2026). Repositories with agent instruction files were twice as likely to have both CI workflows and a root test directory (44% vs 22%). Dataset available as CSV and JSON from the page.
+
 ## Company & Contact
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.
 - [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical notes on AI-built software faults, production readiness, and maintenance cost.

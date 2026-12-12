@@ -34,6 +34,24 @@ function formatDate(iso: string) {
   </PageHeader>
 
   <section class="container-page py-14 md:py-20" aria-label="Published articles">
+    <article class="mb-10 border border-obsidian bg-chalk-raised p-7 md:p-9">
+      <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+        Research · 12 Dec 2026
+      </p>
+      <h2 class="display-md mt-3 text-obsidian">
+        <a href="/research/agent-ready-repositories" class="transition-colors hover:text-cobalt">
+          Repositories with agent instructions are twice as likely to have CI and tests
+        </a>
+      </h2>
+      <p class="body-copy mt-3 max-w-[60ch]">
+        Our census of 200 new, popular public GitHub projects, with the dataset and method
+        published so anyone can check the numbers.
+      </p>
+      <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
+        <span>Read the census</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+    </article>
     <div class="divide-y divide-rule border-y border-obsidian">
       {
         posts.map((post) => (
