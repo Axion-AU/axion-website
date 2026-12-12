@@ -45,6 +45,35 @@ const securityPolicyFaqEntries = [
     question: 'How are suspected incidents handled?',
     answer:
       'Axion handles suspected incidents in line with applicable obligations and the responsibilities agreed for the service.',
+// Product-design policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments No.06).
+// Other policy pages are unchanged.
+const isProductDesignPolicy = policy.slug === 'product-design';
+const productDesignPolicyFaqEntries = [
+  {
+    question: 'How does Axion handle language for consequential choices?',
+    answer:
+      'Axion uses clear language for consequential choices.',
+  },
+  {
+    question: 'What design patterns does Axion avoid?',
+    answer:
+      'Axion avoids manipulative defaults, obstructive cancellation and artificial dependency.',
+  },
+  {
+    question: 'How are accessibility and privacy considered in product design?',
+    answer:
+      'Axion considers accessibility and privacy when designing and testing a product.',
+  },
+  {
+    question: 'What must be explained before launch about user data?',
+    answer:
+      'Before launch Axion explains how users can access or export their data and what limitations apply.',
+  },
+  {
+    question: 'Are interoperable formats and useful exports commitments or aims?',
+    answer:
+      'They are stated aims: Axion favours interoperable formats, useful exports, understandable interfaces and defaults that limit unnecessary data sharing.',
   },
   {
     question: 'Does this policy page publish a price, certification or outcome claim?',
@@ -57,6 +86,14 @@ const securityPolicyFaqJsonLd = {
   '@type': 'FAQPage',
   url: `${site.url}/policies/security`,
   mainEntity: securityPolicyFaqEntries.map((entry) => ({
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const productDesignPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/product-design`,
+  mainEntity: productDesignPolicyFaqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
     acceptedAnswer: { '@type': 'Answer', text: entry.answer },
@@ -72,7 +109,7 @@ const securityPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -129,6 +166,17 @@ const securityPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {securityPolicyFaqEntries.map((entry) => (
+  {
+    isProductDesignPolicy && (
+      <section class="border-t border-rule" aria-labelledby="product-design-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="product-design-policy-faq-heading" class="display-md text-obsidian">Questions about product design and user rights</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {productDesignPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">

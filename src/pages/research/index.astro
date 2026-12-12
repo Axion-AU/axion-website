@@ -2,6 +2,53 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+// FAQ grounded only in facts published on this page: the two studies listed here, what each
+// one checked, and the dataset/method/limits promise in the intro. One array drives both the
+// visible FAQ and the FAQPage JSON-LD so the two cannot drift.
+const faqEntries = [
+  {
+    question: 'What research does Axion Ventures publish here?',
+    answer:
+      'Original research with the dataset, method and limits published alongside each report, so anyone can check or repeat the work. Each study is listed on this page with its date and a summary of what was checked.',
+  },
+  {
+    question: 'What is the agent-ready repositories census?',
+    answer:
+      'A census dated 12 Dec 2026 of 200 new, popular public GitHub projects. Among them, projects shipping AGENTS.md, CLAUDE.md or a similar agent instruction file were twice as likely to have both CI workflows and a root test directory: 44% against 22%. The dataset and analysis script are included with the report.',
+  },
+  {
+    question: 'What does the MergeGate merge-protections report check?',
+    answer:
+      'It checks the workflow files and public rulesets of the 100 most-starred active projects on GitHub, and how strong their merge gates are. Its published finding is that risky patterns are common, and most required checks cannot be seen from outside.',
+  },
+  {
+    question: 'Can I check or repeat this work?',
+    answer:
+      'Yes — that is the point of publishing the dataset, method and limits alongside each report. The census includes its dataset and analysis script, and each report states its limits so the claims can be checked rather than taken on trust.',
+  },
+  {
+    question: 'How do I get each new study?',
+    answer:
+      'Subscribe to get each new study by email. This page lists the published studies, and new work is added here with its dataset, method and limits.',
+  },
+  {
+    question: 'When were the studies on this page published?',
+    answer:
+      'Both studies currently listed here are dated 12 Dec 2026: the 200-repository agent-ready census and the MergeGate report on the 100 most-starred active GitHub projects.',
+  },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/research`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -11,6 +58,7 @@ import IconArrow from '@/components/IconArrow.astro';
     { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
   ]}
+  jsonLd={faqJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Research</span>
@@ -23,6 +71,31 @@ import IconArrow from '@/components/IconArrow.astro';
 
   <section class="container-page py-14 md:py-20" aria-label="Published research">
     <div class="divide-y divide-rule border-y border-obsidian">
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">10 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">PTV GTFS dataset · 9 stations · 11 bus routes</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/melton-transport-accessibility-scores"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Melton transport accessibility scores
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            Accessibility scores (0–100) for 9 Melton corridor rail stations and 11 Melton LGA
+            bus routes, regenerated from December 2026 PTV GTFS timetables. Tables, methodology,
+            limits and CSV downloads included.
+          </p>
+          <a href="/research/melton-transport-accessibility-scores" class="link-arrow mt-5">
+            <span>Read the dataset</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
           <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
@@ -44,6 +117,32 @@ import IconArrow from '@/components/IconArrow.astro';
           </p>
           <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
             <span>Read the census</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census breakdown · By language</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/agent-ready-repositories-by-language"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Agent instructions by language: TypeScript and Rust lead, Python trails
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            The same 200-repository census, regrouped by language: TypeScript ships agent
+            instruction files in 62% of repositories and Python in 36%, while repositories with
+            instructions have both CI and a root test directory more often in every language.
+            Counts and dataset included.
+          </p>
+          <a href="/research/agent-ready-repositories-by-language" class="link-arrow mt-5">
+            <span>See the breakdown</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
@@ -73,6 +172,50 @@ import IconArrow from '@/components/IconArrow.astro';
           </a>
         </div>
       </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">MergeGate patterns · Dataset</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a href="/research/mergegate-patterns" class="transition-colors group-hover:text-cobalt">
+              Merge-gate patterns, one by one — and stacked in the same projects
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            A per-pattern regrouping of the same 100-project MergeGate dataset: path-filtered
+            workflows in 50 of 77 projects, conditional jobs in 46, skipped summary gates in 42 —
+            and 31 projects carrying three or more of the four risky patterns at once.
+          </p>
+          <a href="/research/mergegate-patterns" class="link-arrow mt-5">
+            <span>Read the breakdown</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-14" aria-labelledby="research-faq-heading">
+      <h2 id="research-faq-heading" class="display-md text-obsidian">Questions about this research</h2>
+      <div class="mt-5 border-t border-obsidian">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>
