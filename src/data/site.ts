@@ -33,6 +33,7 @@ export const footerNavigation = [
   { label: 'SLC', href: '/slc' },
   { label: 'Assessments', href: '/assess' },
   { label: 'Tender check', href: '/tender-check' },
+  { label: 'Axion Assure', href: '/assure' },
   { label: 'Tools', href: '/tools' },
   { label: 'Work', href: '/work' },
   { label: 'Writing', href: '/writing' },
