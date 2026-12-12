@@ -5,7 +5,36 @@ import IconArrow from '@/components/IconArrow.astro';
 import { site, slopcheck } from '@/data/site';
 import { assessmentTiers, assessmentNotes } from '@/data/services';
 
-const assessJsonLd = {
+const faqEntries = [
+  {
+    question: 'What does the A$490 second opinion cover?',
+    answer:
+      'One technical question: build versus buy, architecture direction, or checking a vendor quote. You receive a one-page written engineering assessment by email, with trade-offs weighed against your constraints and a clear recommendation, with no follow-on obligation.',
+  },
+  {
+    question: 'What do I need to send, and what access do you need?',
+    answer:
+      'For a second opinion, read-only repository access (GitHub or GitLab) plus a short note describing the decision and constraints. If you are reviewing a quote, include the proposed scope and the decision you need to make. Platform discovery also uses read-only access to repositories, hosting and deployment panels, plus brief conversations with people using the system.',
+  },
+  {
+    question: 'How long does it take, and when is the fee confirmed?',
+    answer:
+      'We reply within two business days and agree the fixed scope and fee in writing before starting. The A$490 second opinion is delivered within 3 working days from access; A$9,900 platform discovery takes 2 weeks from access. Fees are in Australian dollars, excluding GST.',
+  },
+  {
+    question: 'When is platform discovery instead of a second opinion?',
+    answer:
+      'When a slow, fragile or stalled system needs a full inventory before funding a rebuild, repair or partner handover. Platform discovery (A$9,900, 2 weeks from access) delivers a plain-English inventory of what exists and how access works, a prioritised issue list with effort estimates, and a portable costed brief for any build partner.',
+  },
+  {
+    question: 'Does an assessment certify my system as safe?',
+    answer:
+      'No. Assessments identify engineering issues and risks requiring attention; they do not certify a system as safe for live use. For an immediate automated codebase check instead, SlopCheck runs free in your browser or delivers an automated A$79 full-tree report without an enquiry step.',
+  },
+];
+
+const assessJsonLd = [
+  {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Independent Software Technical Assessment',
@@ -31,7 +60,28 @@ const assessJsonLd = {
       priceCurrency: 'AUD',
     },
   ],
-};
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Software Second Opinion', item: `${site.url}/assess` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
 
 const startSteps = [
   {
@@ -167,6 +217,37 @@ const startSteps = [
       <p class="max-w-[56ch] text-sm leading-relaxed text-ink-soft">
         {assessmentNotes.certification}
       </p>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-14 md:py-20" aria-labelledby="assess-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="assess-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What each fixed-fee assessment covers, what access it needs, and what an assessment does
+          not certify.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 

@@ -29,9 +29,45 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: 'Repair, refactor or rebuild', item: toolUrl },
   ],
 };
+const faqEntries = [
+  {
+    question: 'Should I repair, refactor or rebuild my app?',
+    answer:
+      'If core workflows work and a failure sits in one bounded area, repair that area first. If customers rely on the app but you cannot test, back up or roll back a release, stabilise before adding features. Refactor when connected parts are hard to change but the main journey works. A rebuild fits only when agreed requirements are blocked across the app, core journeys fail, and a verified technical constraint prevents the needed change.',
+  },
+  {
+    question: 'Does this tool inspect my code?',
+    answer:
+      'No. This tool does not inspect your code, and it cannot replace an engineering review. You answer six questions about user impact, problem scope, release safety, requirements and technical constraints; your choices stay in this page unless you choose to include the resulting brief in an Axion enquiry. A source scan cannot test live user journeys or deployment safety.',
+  },
+  {
+    question: 'What should I check before committing to a rebuild?',
+    answer:
+      'Inventory the behaviour, data and integrations first, then compare full replacement with staged migration and the cost of maintaining the current system. Keep working behaviour and domain rules visible while you compare repair, staged replacement and a full rebuild.',
+  },
+  {
+    question: 'What if the scope or release path is unclear?',
+    answer:
+      'Assess before choosing: collect examples of what fails and map the code, data and operations. A written assessment can help compare realistic options and cost the next step. The A$490 engineering second opinion covers one technical question in 3 working days from access, fees excluding GST, and it does not certify a system as safe for live use.',
+  },
+  {
+    question: 'My app was built with an AI coding tool. Where do I start?',
+    answer:
+      'You can scan its source with SlopCheck, the free in-browser checker on this site. That scan checks the source only; it cannot test live user journeys or deployment safety, so use it alongside the release-safety questions in this tool.',
+  },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[toolSchema, breadcrumbSchema]}>
+<BaseLayout title={title} description={description} jsonLd={[toolSchema, breadcrumbSchema, faqSchema]}>
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Free decision tool</span>
     <span slot="title">Should you fix, refactor or rebuild your app?</span>
@@ -206,6 +242,35 @@ const breadcrumbSchema = {
       <p class="border-t border-rule pt-6 text-sm leading-relaxed text-ink-mid">
         <a class="text-cobalt underline underline-offset-4" href="/writing/vibe-coded-app-production-readiness-checklist">Read the production-readiness checklist for AI-built apps</a> for a more detailed launch review.
       </p>
+    </div>
+  </section>
+  <section class="container-page py-14 md:py-20" aria-labelledby="repair-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="repair-faq-heading" class="display-md text-obsidian">Questions before you decide</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          How to choose between repair, refactor and rebuild, what this tool can and cannot check,
+          and what to do when the scope is still unclear.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

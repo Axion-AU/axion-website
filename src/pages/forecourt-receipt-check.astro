@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { site } from '@/data/site';
+import checkerDocument from '../lib/forecourt-receipt-check.html?raw';
+
+const subject = encodeURIComponent('Forecourt receipt check — A$99 setup enquiry');
+const body = encodeURIComponent([
+  'Hi Axion,',
+  '',
+  'I’m interested in the A$99 forecourt receipt check setup.',
+  'Number of sites:',
+  'How we track receipts now:',
+  '',
+  'Please confirm whether this would fit our workflow. I’m not including receipt data in this enquiry.',
+].join('\n'));
+---
+
+<BaseLayout
+  title="Forecourt receipt check for multi-site fuel operators"
+  description="Compare expected site and fuel rows with recorded receipts. Try the browser demo, then enquire about a one-off A$99 spreadsheet setup."
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Axion Ventures · Victorian forecourt pilot</span>
+    <span slot="title">Which fuel price receipts are missing?</span>
+    <p slot="intro">If you check receipts across several sites by hand, compare what you expected against what your team recorded. See missing and pending rows in one place.</p>
+  </PageHeader>
+
+  <section class="container-page grid gap-8 py-12 md:grid-cols-3" aria-label="Forecourt receipt checker and setup offer">
+    <div class="md:col-span-2">
+      <h2 class="display-md mb-4">Try it with fictional data</h2>
+      <p class="mb-5 max-w-[65ch] text-sm leading-relaxed text-ink-mid">The sample has one pending and one missing receipt. Edit the lists in the demo to see how the results change. The checker runs in an isolated frame and does not upload or store pasted rows.</p>
+      <iframe title="Interactive forecourt receipt check demo" srcdoc={checkerDocument} sandbox="allow-scripts" referrerpolicy="no-referrer" class="h-[48rem] w-full border border-obsidian bg-chalk-raised"></iframe>
+    </div>
+    <aside class="self-start border border-obsidian bg-chalk-raised p-6">
+      <h2 class="display-md">A$99 one-off setup</h2>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">We’ll prepare one reusable spreadsheet template for your site and fuel list and walk you through a sample check. No subscription.</p>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">This pilot is for teams already recording receipt status. No POS integration, portal access, submission, or compliance sign-off. If your existing system already flags the gaps, you may not need it.</p>
+      <a data-forecourt-enquiry href={`mailto:${site.email}?subject=${subject}&body=${body}`} class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline">Enquire about A$99 setup</a>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">No payment now. We confirm fit and terms before invoicing. Please don’t send receipts or credentials in your first email.</p>
+    </aside>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackSafeEvent } from '@/lib/attribution';
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-forecourt-enquiry]')) {
+      trackSafeEvent('forecourt_setup_enquiry_clicked', { price_aud: 99, rail: 'email' });
+    }
+  });
+</script>
