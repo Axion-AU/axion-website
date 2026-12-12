@@ -1,0 +1,29 @@
+<!doctype html><html lang="en-AU"><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width, initial-scale=1"><title>Forecourt receipt check</title>
+<style>body{font:1rem/1.5 system-ui;margin:auto;padding:2rem 1rem;max-width:47rem;color:#17252c;background:#f6faf9} h1,p{margin-top:0}label{font-weight:650;display:block;margin:1em 0 .25em}textarea{box-sizing:border-box;width:100%;min-height:7em;padding:.7em;font:1rem monospace}button{background:#17473d;color:white;border:0;padding:.8em 1.2em;margin-top:1em;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:white}</style>
+<main><h1>Which forecourt receipts are missing?</h1><p>Paste the site-and-fuel rows you expect and the receipt statuses you recorded for one reporting period. If prices changed more than once, check each batch separately. This checks the lists you supply, not the reporting portal.</p>
+<label for="targets">Expected rows (tab-separated: site, fuel)</label><textarea id="targets" spellcheck=false autocomplete=off maxlength=100000>North	U91
+North	Diesel
+Central	U91
+Central	Diesel
+South	U91
+South	Diesel</textarea>
+<label for="receipts">Recorded receipts (tab-separated: site, fuel, confirmed or pending)</label><textarea id="receipts" spellcheck=false autocomplete=off maxlength=100000>North	U91	confirmed
+North	Diesel	confirmed
+Central	U91	confirmed
+Central	Diesel	pending
+South	U91	confirmed</textarea>
+<button id="run" type=button>Check receipts</button><pre id="out" role=status aria-live=polite></pre><p>Sample rows are fictional. The checker does not upload or store pasted rows. Use site nicknames; do not paste credentials, customer details or prices.</p></main>
+<script>const check=(expected,confirmed)=>{
+ const lines=s=>s.split(/\r?\n/).filter(l=>l.trim());
+ const seen=new Map(), targets=new Map(), out=[];
+ const parts=l=>l.split('\t').map(x=>x.trim());
+ const key=(s,g)=>JSON.stringify([s.toLowerCase(),g.toLowerCase()]);
+ for(const l of lines(expected)){const [s,g,...extra]=parts(l);if(!s||!g||extra.length){out.push(["Invalid expected row",l]);continue;}const k=key(s,g);if(targets.has(k))out.push(["Duplicate expected row",s,g]); targets.set(k,[s,g]);}
+ for(const l of lines(confirmed)){const [s,g,status,...extra]=parts(l);if(!s||!g||!status||extra.length||!["confirmed","pending"].includes(status.toLowerCase())){out.push(["Invalid receipt row",l]);continue;}const k=key(s,g);if(seen.has(k))out.push(["Duplicate receipt",s,g]);seen.set(k,(seen.get(k)??false)||status.toLowerCase()==="confirmed");if(!targets.has(k))out.push(["Unexpected receipt",s,g]);}
+ for(const [k,[s,g]] of targets)if(!seen.has(k))out.push(["Missing receipt",s,g]);else if(!seen.get(k))out.push(["Pending receipt",s,g]);
+ return {expected:targets.size,confirmed:[...targets.keys()].filter(k=>seen.get(k)===true).length,exceptions:out};
+};
+const byId=id=>document.getElementById(id);
+byId('run').onclick=()=>{const r=check(byId('targets').value,byId('receipts').value);byId('out').textContent=(r.expected===0?'Add at least one valid expected row.':r.confirmed+' of '+r.expected+' expected rows marked confirmed.')+'\n'+(r.exceptions.length?r.exceptions.map(x=>x.join(' · ')).join('\n'):r.expected?'No exceptions in the supplied lists.':'');};byId('run').click();</script></html>
