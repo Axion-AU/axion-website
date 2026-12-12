@@ -1,21 +1,25 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /contact/thanks
 
 Sitemap: https://axionventures.com.au/sitemap-index.xml

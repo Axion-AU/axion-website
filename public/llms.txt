@@ -25,10 +25,11 @@
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.
 - [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical notes on AI-built software faults, production readiness, and maintenance cost. RSS feed: https://axionventures.com.au/rss.xml
 
+- [Public Policies](https://axionventures.com.au/policies): Operating commitments covering commercial terms, security, AI disclosure, ethics, open source, and privacy.
+- [Contact](https://axionventures.com.au/contact): Self-service project brief or direct email at hello@axionventures.com.au.
+
 ## Research and articles
 - [What actually goes wrong in AI-built code](https://axionventures.com.au/writing/what-goes-wrong-in-ai-built-code): Ten faults found when reading AI-assisted codebases, what each one costs later, and how to find them yourself.
 - [Why your app gets slower to change after launch](https://axionventures.com.au/writing/ai-app-slow-after-launch): Three numbers that measure change friction, and what a 145-repository read found.
 - [Production readiness checklist for AI-built apps](https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist): A pre-launch checklist for apps built with Lovable, Bolt, Replit or Cursor, with criteria for fixing or rebuilding.
 - [SlopCheck benchmark evidence](https://axionventures.com.au/writing/slopcheck-worked-codebase-evidence): Calibration and held-out validation results for SlopCheck across 1,230 Python cases, JS/TS security suites and open-source apps.
-- [Public Policies](https://axionventures.com.au/policies): Operating commitments covering commercial terms, security, AI disclosure, ethics, open source, and privacy.
-- [Contact](https://axionventures.com.au/contact): Self-service project brief or direct email at hello@axionventures.com.au.
