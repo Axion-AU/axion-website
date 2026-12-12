@@ -1,0 +1,325 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const reportUrl = `${site.url}/research/mergegate-merge-protections`;
+const dataBase = '/research/mergegate-merge-protections';
+
+const patterns = [
+  ['At least one pull-request workflow filtered by changed paths', '50 of 77', '65%'],
+  ['At least one job that only runs when a condition is met', '46 of 77', '60%'],
+  ['At least one summary job that waits on other jobs', '45 of 77', '58%'],
+  ['At least one summary job that is skipped when a job it waits on fails', '42 of 77', '55%'],
+  ['The same check name produced by more than one job', '19 of 77', '25%'],
+  ['Any workflow set up for merge queues (merge_group)', '9 of 77', '12%'],
+];
+
+const downloads = [
+  {
+    href: `${dataBase}/dataset.csv`,
+    label: 'Dataset (CSV)',
+    detail: 'One row per project, with the workflow and ruleset counts behind this report.',
+  },
+  {
+    href: `${dataBase}/findings.json`,
+    label: 'Findings (JSON)',
+    detail: 'The detailed findings, including the required checks flagged for a closer look.',
+  },
+  {
+    href: `${dataBase}/collect.py`,
+    label: 'Collection script (Python)',
+    detail: 'Downloads workflow files and public rulesets for the sampled projects.',
+  },
+  {
+    href: `${dataBase}/analyze.py`,
+    label: 'Analysis script (Python)',
+    detail: 'Turns the collected files into the dataset and findings above.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'How strong are GitHub merge gates in popular open-source projects?',
+    description:
+      'We checked the workflow files and public rulesets of the 100 most-starred active projects on GitHub. Risky merge-gate patterns are common, and most required checks cannot be seen from outside.',
+    image: new URL('/og.png', site.url).toString(),
+    datePublished: '2026-12-12',
+    author: {
+      '@type': 'Organization',
+      name: 'Axion Ventures',
+      url: site.url,
+    },
+    publisher: {
+      '@id': `${site.url}/#organization`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': reportUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'GitHub merge-gate patterns in 100 popular open-source projects',
+    description:
+      'Workflow and public ruleset measurements for the 100 most-starred active GitHub repositories on 12 December 2026, with collection and analysis scripts.',
+    url: reportUrl,
+    datePublished: '2026-12-12',
+    creator: {
+      '@type': 'Organization',
+      name: 'Axion Ventures',
+      url: site.url,
+    },
+    distribution: downloads.map((file) => ({
+      '@type': 'DataDownload',
+      name: file.label,
+      contentUrl: new URL(file.href, site.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="How strong are GitHub merge gates in popular open-source projects?"
+  description="We checked the workflow files and public rulesets of the 100 most-starred active projects on GitHub. Risky merge-gate patterns are common, and most required checks cannot be seen from outside."
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'GitHub merge gates', href: '/research/mergegate-merge-protections' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Research · 12 December 2026 · 6 min read</span>
+    <span slot="title">How strong are GitHub merge gates in popular open-source projects?</span>
+    <p slot="intro">
+      Most teams set required status checks once and rarely look at them again. We checked what
+      can be seen from outside: the workflow files and repository rulesets of the 100 most-starred
+      active projects on GitHub.
+    </p>
+  </PageHeader>
+
+  <article class="container-page py-14 md:py-20">
+    <div class="article mx-auto max-w-[68ch]">
+      <p>
+        The short answer: the risky patterns are common, outright broken gates are hard to prove
+        from outside, and most required checks cannot be seen at all without admin access.
+      </p>
+
+      <h2>What we found</h2>
+      <p>
+        Of the 100 projects, 83 had GitHub Actions workflows and 77 had workflows that run on pull
+        requests. The figures below use those 77 projects.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pattern</th>
+            <th>Projects</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            patterns.map(([pattern, projects, share]) => (
+              <tr>
+                <td>{pattern}</td>
+                <td>{projects}</td>
+                <td>{share}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <p>
+        None of these patterns is automatically a problem. Path filters save computing time.
+        Conditional jobs avoid work that does not need doing. The risk appears when one of these
+        jobs is also a required check:
+      </p>
+      <ul>
+        <li>
+          A required check from a path-filtered workflow may never report on a pull request that
+          does not touch those paths. The pull request sits waiting.
+        </li>
+        <li>
+          A required summary job that is skipped after a failure can be treated as passing, so the
+          merge button opens even though a test job failed.
+        </li>
+        <li>
+          When two jobs share a check name, a pass from the wrong job can satisfy the requirement.
+        </li>
+        <li>
+          A required check with no <code>merge_group</code> trigger will not report inside a merge
+          queue.
+        </li>
+      </ul>
+      <p>
+        One pattern we expected to find was rare. Only 1 of the 77 projects had a summary job that
+        always runs and never looks at whether the jobs it waits on passed. The popular projects in
+        this sample mostly get that part right.
+      </p>
+
+      <h2>The checks we could actually see</h2>
+      <p>
+        Half the sample (50 of 100) had an active branch ruleset, and 27 projects listed required
+        checks in a ruleset that applies to the default branch. That gave us 91 required checks we
+        could test against the workflow files.
+      </p>
+      <p>
+        We flagged 33 of those 91 checks (36%) for a closer look, across 16 of the 27 projects:
+      </p>
+      <ul>
+        <li>
+          21 had no matching job in the project's workflows. Six looked like external services such
+          as CLA or coverage tools, five matched the naming pattern of reusable workflows, and 10
+          had no clear explanation from outside. An external service reporting the check is the
+          most likely explanation for many of these. It is not proof of a broken gate.
+        </li>
+        <li>
+          8 came from jobs that only run when a condition is met, so some pull requests may never
+          produce them.
+        </li>
+        <li>4 were summary jobs that are skipped when a job they wait on fails.</li>
+      </ul>
+      <p>
+        Five projects used a merge queue rule. In the required checks we could see, none was
+        missing the <code>merge_group</code> trigger it would need in the queue.
+      </p>
+
+      <h2>The bigger finding: most gates are invisible</h2>
+      <p>
+        Required checks set through classic branch protection cannot be read from outside a
+        repository. The GitHub API returns an authentication error, and even signed-in users
+        normally need admin access. Rulesets are public, which is why we could see required checks
+        for only 27 of the 100 projects.
+      </p>
+      <p>
+        That means an outside audit, including this one, can find risk patterns but cannot confirm
+        most merge gates. The reliable check has to run with the project's own access, comparing
+        its required checks against what its workflows can produce.
+      </p>
+
+      <h2>How we did this</h2>
+      <p>
+        On 12 December 2026 we took the 100 most-starred repositories on GitHub that were not forks
+        or archived, had more than 20,000 stars and had been pushed to in the previous six months.
+        About 1,886 repositories matched those filters. For each project we downloaded the workflow
+        files from its default branch and read its public rulesets. In total we analysed 1,605
+        workflow files, 578 of which run on pull requests.
+      </p>
+      <p>
+        We then checked, for each project, whether pull-request workflows were filtered by path,
+        whether summary jobs inspected the results they waited on, whether check names were
+        duplicated, whether jobs were conditional, and whether workflows supported merge queues.
+        Where a ruleset listed required checks, we matched each required name against the jobs that
+        could produce it, including common matrix naming.
+      </p>
+      <p>
+        The dataset, collection script and analysis script are published with this report so anyone
+        can repeat the work.
+      </p>
+
+      <h2>Limits of this research</h2>
+      <ul>
+        <li>
+          This is an elite sample. The most-starred projects include curated lists, books and
+          learning material, not just software, and popular projects likely have better engineering
+          support than most. Treat the figures as a picture of this sample, not of GitHub as a
+          whole.
+        </li>
+        <li>
+          Classic branch protection is invisible, as explained above, so required checks are
+          undercounted.
+        </li>
+        <li>
+          A required check with no matching workflow job is often reported by an external service.
+          We separated the obvious cases, but only maintainers can confirm the rest.
+        </li>
+        <li>
+          Job names built from expressions and some matrix combinations cannot be resolved from the
+          workflow file alone. We counted those separately rather than treating them as missing.
+        </li>
+        <li>
+          Organisation-level required workflows and checks produced from other branches are outside
+          this pass.
+        </li>
+        <li>
+          Percentages from 77 projects carry wide margins. For example, 65% for path-filtered
+          workflows has a 95% confidence interval of about 54% to 75%, and the sample was not
+          drawn at random, so even that interval is optimistic.
+        </li>
+      </ul>
+
+      <h2>What to check in your own repository</h2>
+      <ol>
+        <li>
+          List your required checks and confirm each one is produced by a current workflow job with
+          exactly that name.
+        </li>
+        <li>
+          Make sure required checks are not produced only by path-filtered workflows, or add an
+          always-running summary job that reports either way.
+        </li>
+        <li>
+          If a summary job is required, make it run after failures and fail when any job it waits
+          on has failed.
+        </li>
+        <li>
+          If you use a merge queue, add the <code>merge_group</code> trigger to every workflow that
+          produces a required check.
+        </li>
+        <li>
+          Repeat the check after renaming jobs or workflows. Required checks are names, and GitHub
+          does not update them for you.
+        </li>
+      </ol>
+
+      <h2>Download the data and scripts</h2>
+      <ul>
+        {
+          downloads.map((file) => (
+            <li>
+              <a href={file.href} download>
+                {file.label}
+              </a>
+              : {file.detail}
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        Findings are reported in aggregate. The dataset records measurements per project so the
+        work can be checked and repeated, not to rank or shame individual maintainers.
+      </p>
+    </div>
+  </article>
+
+  <section class="border-t border-obsidian bg-chalk-ash" aria-label="Free MergeGate audit">
+    <div class="container-page grid gap-6 py-12 md:grid-cols-12 md:items-center">
+      <div class="md:col-span-8">
+        <h2 class="display-md text-obsidian">Five free MergeGate audits until 26 December 2026</h2>
+        <p class="body-copy mt-3 max-w-[60ch]">
+          We compare your required checks with your workflows and send you the findings. Each audit
+          is prepared manually while we finish building MergeGate.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 md:col-span-4 md:justify-end">
+        <a href="/mergegate" class="link-arrow">
+          <span>Request a free audit</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/research" class="link-arrow">
+          <span>All research</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
