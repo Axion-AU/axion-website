@@ -25,41 +25,109 @@ const situations = [
   },
 ];
 
-const softwareJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'SlopCheck',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Web',
-  url: slopcheck.url,
-  description:
-    'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
-  provider: {
-    '@id': `${site.url}/#organization`,
+const faqEntries = [
+  {
+    question: 'Is my AI-built code production ready?',
+    answer:
+      'A working demo is not evidence of production readiness. SlopCheck checks four areas separately — engineering quality, interface design, copywriting and product simplicity — so a codebase can look finished while still carrying structural, accessibility or scope problems that only surface under change and real traffic.',
   },
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'SlopCheck Free In-Browser Scan',
-      price: '0',
-      priceCurrency: 'AUD',
-      url: slopcheck.url,
+  {
+    question: 'Does the free scan upload my private code?',
+    answer:
+      'No. A local private ZIP archive is analysed inside your own browser tab and never leaves your device. The free scan covers up to 250 prioritised public GitHub files (3 MB) or 500 local ZIP files (6 MB), with no account required.',
+  },
+  {
+    question: 'What is the difference between the free scan and the A$79 full-tree report?',
+    answer:
+      'The free scan is capped by the browser file limits above. The A$79 full-tree report scans the whole repository (up to 1,500 files for a single repository, or 10 repositories / 2,500 files) and delivers a consolidated PDF, a prioritised remediation plan, a Markdown ticket backlog and structured JSON evidence, typically by email within 30–90 minutes.',
+  },
+  {
+    question: 'Can SlopCheck run in CI on pull requests?',
+    answer:
+      'Yes. The free SlopCheck GitHub Action (Axion-AU/slopcheck-action) checks pull requests so findings land where the code changes, not weeks later in a one-off audit.',
+  },
+  {
+    question: 'What does SlopCheck not check?',
+    answer:
+      'SlopCheck analyses static repository files only. Production security assurance still requires runtime testing, access reviews and human inspection of business logic — treat a clean scan as evidence about the codebase, not as a guarantee about a running system.',
+  },
+];
+
+const slopcheckJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SlopCheck',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: slopcheck.url,
+    description:
+      'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
+    provider: {
+      '@id': `${site.url}/#organization`,
     },
-    {
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'SlopCheck Free In-Browser Scan',
+        price: '0',
+        priceCurrency: 'AUD',
+        url: slopcheck.url,
+      },
+      {
+        '@type': 'Offer',
+        name: 'SlopCheck Full-Tree Report',
+        price: '79',
+        priceCurrency: 'AUD',
+        url: slopcheck.reportUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'SlopCheck Full-Tree Report',
+    serviceType: 'AI-Generated Codebase Quality Assessment',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: slopcheck.reportUrl,
+    description:
+      'One-time A$79 whole-repository assessment across engineering quality, interface design, copywriting and product simplicity, delivered as a PDF report with a Markdown ticket backlog and structured JSON evidence for one repository.',
+    offers: {
       '@type': 'Offer',
       name: 'SlopCheck Full-Tree Report',
       price: '79',
       priceCurrency: 'AUD',
-      url: slopcheck.reportUrl,
     },
-  ],
-};
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Decision Tools', item: `${site.url}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'SlopCheck', item: `${site.url}/slopcheck` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="SlopCheck: Software & AI Code Quality Assessment"
   description="Free in-browser code quality scanner and paid A$79 full-tree report. Evaluate public GitHub repositories, private ZIP archives or live web URLs across engineering, interface design, copy and simplicity."
-  jsonLd={softwareJsonLd}
+  jsonLd={slopcheckJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Self-service assessment</span>
@@ -333,6 +401,37 @@ const softwareJsonLd = {
         SlopCheck analyses static repository files only. Production security assurance still
         requires runtime testing, access reviews and human inspection of business logic.
       </p>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="container-page py-16 md:py-24" aria-labelledby="slopcheck-faq-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="slopcheck-faq-heading" class="display-md text-obsidian">Questions before you scan</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What the free scan covers, what the A$79 full-tree report adds, and what static analysis
+          cannot establish.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 
