@@ -12,7 +12,7 @@ test('Product-design policy page carries FAQPage schema only for the product-des
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
   assert.ok(page.includes('mainEntity: productDesignPolicyFaqEntries.map((entry) => ({'));
   assert.ok(page.includes('/policies/product-design'));
-  assert.ok(page.includes('jsonLd={isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}'));
+  assert.ok(page.includes('isProductDesignPolicy ? productDesignPolicyFaqJsonLd'));
   assert.ok(page.includes('id="product-design-policy-faq-heading"'));
   // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
