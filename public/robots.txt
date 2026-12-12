@@ -15,5 +15,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /contact/thanks
 
 Sitemap: https://axionventures.com.au/sitemap-index.xml
