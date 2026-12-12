@@ -1,0 +1,478 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { site } from '@/data/site';
+import {
+  SAMPLE_ADM_SYSTEMS,
+  SAMPLE_PRIVACY_POLICY,
+  checkPolicyDisclosures,
+  evaluateAdmSystem,
+} from '@/lib/adm-disclosure-check';
+
+const initialEvaluated = SAMPLE_ADM_SYSTEMS.map(evaluateAdmSystem);
+const initialReport = checkPolicyDisclosures(SAMPLE_PRIVACY_POLICY, SAMPLE_ADM_SYSTEMS);
+
+const auditSubject = encodeURIComponent('APP 1.7–1.9 Technical ADM Inventory Pack — A$149 enquiry');
+const auditBody = encodeURIComponent(
+  [
+    'Hi Axion,',
+    '',
+    'I’m interested in the A$149 (ex GST) Technical ADM Pipeline Audit & Disclosure Evidence Pack.',
+    'Organisation type (e.g. SaaS, fintech, healthcare, HR, agency):',
+    'Approximate number of AI / automated decision pipelines to inventory (up to 5 included):',
+    'Primary tech stack or repository type:',
+    'Target date for legal counsel review:',
+    '',
+    'I understand this is a technical systems audit for our lawyer to review (not legal advice). Please confirm scope and delivery date before invoicing.',
+  ].join('\n'),
+);
+---
+
+<BaseLayout
+  title="APP 1.7–1.9 Automated Decision-Making Disclosure Checker | Axion Ventures"
+  description="Free browser-side checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making privacy policy rules, plus a A$149 technical pipeline audit pack."
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Axion Ventures · Australian Privacy Act APP 1.7–1.9 (in force 10 Dec 2026)</span>
+    <span slot="title">Check which AI &amp; automated systems trigger APP 1.7–1.9 privacy disclosures.</span>
+    <p slot="intro">
+      From 10 December 2026, Australian APP entities must disclose automated decision-making in their privacy
+      policies under APP 1.7–1.9 (enforceable via OAIC compliance and infringement notices under s 13K).
+      Inventory your automated pipelines and scan your current policy text locally in your browser — nothing is uploaded.
+    </p>
+  </PageHeader>
+
+  <section class="container-page grid gap-8 py-12 lg:grid-cols-3" aria-label="APP 1.7-1.9 ADM disclosure checker and technical audit offer">
+    <div class="space-y-8 lg:col-span-2">
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="display-md">1. Automated systems inventory (APP 1.7 &amp; 1.9)</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="adm-add-system"
+              class="min-h-10 rounded border border-obsidian bg-chalk px-3 py-1.5 text-xs font-semibold text-obsidian hover:bg-obsidian hover:text-chalk"
+            >
+              + Add system
+            </button>
+            <button
+              type="button"
+              id="adm-reset-sample"
+              class="min-h-10 rounded border border-obsidian/40 bg-chalk px-3 py-1.5 text-xs font-medium text-ink-mid hover:border-obsidian hover:text-obsidian"
+            >
+              Reset fictional sample
+            </button>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+          Pre-loaded with a fictional Australian lender sample (4 systems). Toggle inputs or add your own
+          automated scoring, AI prompt, eligibility, fraud, or routing pipelines to see which ones trigger APP 1.7.
+        </p>
+
+        <div id="adm-systems-list" class="mt-5 space-y-4">
+          {initialEvaluated.map((sys) => (
+            <div class="border border-obsidian/30 bg-chalk p-4" data-system-id={sys.id}>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="text-sm font-semibold text-obsidian">{sys.name}</strong>
+                <span
+                  class={`rounded px-2 py-0.5 font-mono text-xs font-semibold ${
+                    sys.inScope ? 'bg-orange text-obsidian' : 'bg-obsidian/10 text-ink-mid'
+                  }`}
+                >
+                  {sys.inScope ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}` : 'OUT OF SCOPE'}
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-ink-mid">
+                <strong>Personal info:</strong> {sys.personalInfoKinds} · <strong>Decision:</strong> {sys.decisionKind}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="display-md">2. Privacy policy text check (APP 1.8)</h2>
+          <span class="label-mono text-ink-soft">100% client-side · zero upload</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+          Paste your current privacy policy text below (or test with the pre-loaded fictional sample). The checker
+          deterministically scans for the three mandatory APP 1.8 disclosure elements and APP 1.9 refusal language.
+        </p>
+        <label for="adm-policy-text" class="sr-only">Privacy policy text</label>
+        <textarea
+          id="adm-policy-text"
+          rows="7"
+          class="mt-4 w-full border border-obsidian bg-chalk p-3 font-mono text-xs leading-relaxed text-obsidian"
+        >{SAMPLE_PRIVACY_POLICY}</textarea>
+
+        <div id="adm-report-summary" class="mt-5 grid gap-3 sm:grid-cols-4">
+          <div class="border border-obsidian/25 bg-chalk p-3">
+            <div class="font-mono text-xs text-ink-soft">In-scope systems</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="inScope">{initialReport.inScopeCount}</div>
+          </div>
+          <div class="border border-obsidian/25 bg-chalk p-3">
+            <div class="font-mono text-xs text-ink-soft">Solely automated</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="solely">{initialReport.solelyAutomatedCount}</div>
+          </div>
+          <div class="border border-obsidian/25 bg-chalk p-3">
+            <div class="font-mono text-xs text-ink-soft">Subst. assisted</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="assisted">{initialReport.substantiallyAssistedCount}</div>
+          </div>
+          <div class="border border-obsidian/25 bg-chalk p-3">
+            <div class="font-mono text-xs text-ink-soft">APP 1.8 gaps</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="gaps">{initialReport.gapCount}</div>
+          </div>
+        </div>
+
+        <div id="adm-report-items" class="mt-5 space-y-3" aria-live="polite">
+          {initialReport.items.map((item) => (
+            <div class="border border-obsidian/25 bg-chalk p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-obsidian">
+                  <span class="font-mono">{item.clause}</span> — {item.title}
+                </span>
+                <span
+                  class={`rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${
+                    item.status === 'gap'
+                      ? 'bg-orange text-obsidian'
+                      : item.status === 'present'
+                        ? 'bg-obsidian text-chalk'
+                        : 'bg-obsidian/10 text-ink-mid'
+                  }`}
+                >
+                  {item.status.replace('_', ' ')}
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">{item.summary}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="adm-download-md"
+            class="min-h-11 rounded border border-obsidian bg-obsidian px-4 py-2 text-sm font-semibold text-chalk hover:underline"
+          >
+            Download Markdown draft for legal review
+          </button>
+          <span class="text-xs text-ink-soft">
+            Heuristic engineering check only — confirm final policy wording with qualified Australian privacy counsel.
+          </span>
+        </div>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <h2 class="display-md">Statutory boundary — what this checks and what it does not</h2>
+        <div class="mt-4 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">What Axion covers</h3>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
+              <li>Codebase and workflow discovery: finding hidden LLM calls, scoring rules, third-party vendor APIs, and automated holds that touch personal information.</li>
+              <li>Mapping each pipeline against the APP 1.7 trigger criteria and APP 1.9 refusal/drop-off cases.</li>
+              <li>Structured technical evidence table and plain-English engineering summary for your lawyer to turn into APP 1.8 wording.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">What we do not do</h3>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
+              <li>We do <strong>not</strong> provide legal advice, compliance certification, or statutory interpretation.</li>
+              <li>We do not store, upload, or log text pasted into the browser checker above.</li>
+              <li>No production deployment or policy edits without your team and legal counsel sign-off.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6 self-start">
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <span class="label-mono text-ink-soft">Fixed-scope technical audit</span>
+        <h2 class="display-md mt-2">Technical ADM Inventory Pack — A$149</h2>
+        <p class="mt-1 font-mono text-xs text-ink-soft">Fixed fee, ex GST · Delivered in 2 working days</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Most privacy teams stall on APP 1.7–1.9 because engineering cannot list every prompt, scoring rule,
+          and third-party webhook touching personal data. We audit one nominated repository or workflow stack
+          (up to 5 automated pipelines) and hand you a clean technical inventory + APP 1.8 gap table ready
+          for your privacy lawyer to sign off.
+        </p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-mid">
+          <li>Up to 5 automated / AI decision workflows traced end-to-end</li>
+          <li>Personal-information input map per pipeline (APP 1.8(a))</li>
+          <li>Solely automated vs substantially-assisted split (APP 1.8(b)/(c))</li>
+          <li>Refusal, hold &amp; silent drop-off flags (APP 1.9)</li>
+        </ul>
+        <a
+          data-adm-enquiry="technical_inventory_pack"
+          data-price-aud="149"
+          href={`mailto:${site.email}?subject=${auditSubject}&body=${auditBody}`}
+          class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline"
+        >
+          Enquire about A$149 audit pack
+        </a>
+        <p class="mt-3 text-xs leading-relaxed text-ink-mid">
+          No payment now. We confirm scope, NDA/access boundaries and delivery date before invoicing.
+          Technical engineering audit only — not legal advice.
+        </p>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <span class="label-mono text-ink-soft">Broader pre-launch engineering assurance</span>
+        <h2 class="display-md mt-2">Axion Assure — from A$990</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Shipping an AI-assisted product or major release? Pair ADM pipeline verification with full codebase
+          risk review, auth/data-boundary checks, and launch-readiness sign-off.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="/assure"
+            class="inline-flex min-h-10 items-center rounded border border-obsidian bg-chalk px-3 py-1.5 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-chalk"
+          >
+            See Axion Assure
+          </a>
+          <a
+            href="/tender-check"
+            class="inline-flex min-h-10 items-center text-sm font-medium text-ink-mid underline hover:text-obsidian"
+          >
+            Tender Check (A$490)
+          </a>
+        </div>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackSafeEvent } from '@/lib/attribution';
+  import {
+    SAMPLE_ADM_SYSTEMS,
+    SAMPLE_PRIVACY_POLICY,
+    checkPolicyDisclosures,
+    evaluateAdmSystem,
+    renderEvidenceMarkdown,
+    type AdmSystemInput,
+    type AutomationRole,
+  } from '@/lib/adm-disclosure-check';
+
+  let systems: AdmSystemInput[] = SAMPLE_ADM_SYSTEMS.map((s) => ({ ...s }));
+  const systemsContainer = document.getElementById('adm-systems-list');
+  const policyTextarea = document.getElementById('adm-policy-text') as HTMLTextAreaElement | null;
+  const itemsContainer = document.getElementById('adm-report-items');
+  const addButton = document.getElementById('adm-add-system');
+  const resetButton = document.getElementById('adm-reset-sample');
+  const downloadButton = document.getElementById('adm-download-md');
+
+  function escapeHtml(value: string): string {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function renderAll(): void {
+    if (!systemsContainer || !policyTextarea || !itemsContainer) return;
+
+    const evaluated = systems.map(evaluateAdmSystem);
+    systemsContainer.innerHTML = evaluated
+      .map((sys, idx) => {
+        const badgeClass = sys.inScope
+          ? 'bg-orange text-obsidian'
+          : 'bg-obsidian/10 text-ink-mid';
+        const badgeText = sys.inScope
+          ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}`
+          : 'OUT OF SCOPE';
+
+        return `
+          <div class="border border-obsidian/30 bg-chalk p-4 space-y-3" data-idx="${idx}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input
+                type="text"
+                data-field="name"
+                value="${escapeHtml(sys.name)}"
+                aria-label="System name"
+                class="min-w-[14rem] flex-1 border border-obsidian/30 bg-chalk-raised px-2 py-1 text-sm font-semibold text-obsidian"
+              />
+              <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold ${badgeClass}">${badgeText}</span>
+              <button
+                type="button"
+                data-remove="${idx}"
+                class="text-xs font-mono text-ink-soft underline hover:text-obsidian"
+              >
+                Remove
+              </button>
+            </div>
+            <div class="grid gap-2 md:grid-cols-2">
+              <label class="block text-xs text-ink-mid">
+                <span class="font-semibold text-obsidian">Personal info kinds</span>
+                <input
+                  type="text"
+                  data-field="personalInfoKinds"
+                  value="${escapeHtml(sys.personalInfoKinds)}"
+                  class="mt-1 w-full border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian"
+                />
+              </label>
+              <label class="block text-xs text-ink-mid">
+                <span class="font-semibold text-obsidian">Decision kind</span>
+                <input
+                  type="text"
+                  data-field="decisionKind"
+                  value="${escapeHtml(sys.decisionKind)}"
+                  class="mt-1 w-full border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian"
+                />
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-ink-mid">
+              <label class="inline-flex items-center gap-1.5">
+                <span class="font-semibold text-obsidian">Role:</span>
+                <select data-field="role" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">
+                  <option value="solely_automated" ${sys.role === 'solely_automated' ? 'selected' : ''}>Solely automated (APP 1.8(b))</option>
+                  <option value="substantially_assisted" ${sys.role === 'substantially_assisted' ? 'selected' : ''}>Substantially &amp; directly assists (APP 1.8(c))</option>
+                  <option value="support_only" ${sys.role === 'support_only' ? 'selected' : ''}>Support only / no decision</option>
+                </select>
+              </label>
+              <label class="inline-flex items-center gap-1.5">
+                <input type="checkbox" data-field="usesPersonalInfo" ${sys.usesPersonalInfo ? 'checked' : ''} />
+                <span>Uses personal info</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5">
+                <input type="checkbox" data-field="significantEffect" ${sys.significantEffect ? 'checked' : ''} />
+                <span>Significant effect on rights/interests</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5">
+                <input type="checkbox" data-field="includesRefusal" ${sys.includesRefusal ? 'checked' : ''} />
+                <span>Can refuse / hold / drop off (APP 1.9)</span>
+              </label>
+            </div>
+            <p class="text-xs text-ink-soft">${escapeHtml(sys.reasons.join(' '))}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    const report = checkPolicyDisclosures(policyTextarea.value, systems);
+
+    const setStat = (key: string, val: number) => {
+      const el = document.querySelector(`[data-stat="${key}"]`);
+      if (el) el.textContent = String(val);
+    };
+    setStat('inScope', report.inScopeCount);
+    setStat('solely', report.solelyAutomatedCount);
+    setStat('assisted', report.substantiallyAssistedCount);
+    setStat('gaps', report.gapCount);
+
+    itemsContainer.innerHTML = report.items
+      .map((item) => {
+        const badgeClass =
+          item.status === 'gap'
+            ? 'bg-orange text-obsidian'
+            : item.status === 'present'
+              ? 'bg-obsidian text-chalk'
+              : 'bg-obsidian/10 text-ink-mid';
+        return `
+          <div class="border border-obsidian/25 bg-chalk p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-obsidian">
+                <span class="font-mono">${escapeHtml(item.clause)}</span> — ${escapeHtml(item.title)}
+              </span>
+              <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${badgeClass}">
+                ${escapeHtml(item.status.replace('_', ' '))}
+              </span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">${escapeHtml(item.summary)}</p>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  systemsContainer?.addEventListener('input', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) return;
+    const card = target.closest('[data-idx]');
+    if (!card) return;
+    const idx = Number(card.getAttribute('data-idx'));
+    const field = target.getAttribute('data-field');
+    if (!Number.isInteger(idx) || !systems[idx] || !field) return;
+
+    if (target instanceof HTMLInputElement && target.type === 'checkbox') {
+      if (field === 'usesPersonalInfo') systems[idx].usesPersonalInfo = target.checked;
+      if (field === 'significantEffect') systems[idx].significantEffect = target.checked;
+      if (field === 'includesRefusal') systems[idx].includesRefusal = target.checked;
+      renderAll();
+    } else if (target instanceof HTMLSelectElement && field === 'role') {
+      systems[idx].role = target.value as AutomationRole;
+      renderAll();
+    } else if (target instanceof HTMLInputElement) {
+      if (field === 'name') systems[idx].name = target.value;
+      if (field === 'personalInfoKinds') systems[idx].personalInfoKinds = target.value;
+      if (field === 'decisionKind') systems[idx].decisionKind = target.value;
+      // Re-run policy summary without stealing focus on text inputs
+      if (policyTextarea && itemsContainer) {
+        const report = checkPolicyDisclosures(policyTextarea.value, systems);
+        const el = document.querySelector('[data-stat="gaps"]');
+        if (el) el.textContent = String(report.gapCount);
+      }
+    }
+  });
+
+  systemsContainer?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const removeBtn = target.closest('[data-remove]');
+    if (!removeBtn) return;
+    const idx = Number(removeBtn.getAttribute('data-remove'));
+    if (Number.isInteger(idx) && systems[idx]) {
+      systems.splice(idx, 1);
+      renderAll();
+    }
+  });
+
+  policyTextarea?.addEventListener('input', () => renderAll());
+
+  addButton?.addEventListener('click', () => {
+    systems.push({
+      id: `custom-${Date.now()}`,
+      name: `Automated Workflow #${systems.length + 1}`,
+      personalInfoKinds: 'Account details, usage history',
+      decisionKind: 'Eligibility or pricing tier assignment',
+      usesPersonalInfo: true,
+      role: 'substantially_assisted',
+      significantEffect: true,
+      includesRefusal: false,
+    });
+    renderAll();
+  });
+
+  resetButton?.addEventListener('click', () => {
+    systems = SAMPLE_ADM_SYSTEMS.map((s) => ({ ...s }));
+    if (policyTextarea) policyTextarea.value = SAMPLE_PRIVACY_POLICY;
+    renderAll();
+  });
+
+  downloadButton?.addEventListener('click', () => {
+    if (!policyTextarea) return;
+    const report = checkPolicyDisclosures(policyTextarea.value, systems);
+    const md = renderEvidenceMarkdown(systems, report);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'adm-technical-inventory-draft.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    trackSafeEvent('adm_draft_downloaded', { in_scope_count: report.inScopeCount, gap_count: report.gapCount });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-adm-enquiry]')) {
+      trackSafeEvent('adm_audit_enquiry_clicked', { price_aud: 149, rail: 'email' });
+    }
+  });
+
+  renderAll();
+</script>
