@@ -4,8 +4,8 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const title = 'Free software decision tools';
-const description = 'Practical, browser-based tools from Axion Ventures to help founders make clearer software and engineering decisions — plus free CI tools that prove which tests are flaky.';
+const title = 'Free software & verification tools';
+const description = 'Practical software decision and evidence-verification tools from Axion Ventures for clearer engineering decisions and auditable AI-generated reports — plus free CI tools that prove which tests are flaky.';
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -15,6 +15,7 @@ const collectionSchema = {
   hasPart: [
     { '@type': 'WebApplication', name: 'Repair, refactor or rebuild decision tool', url: `${site.url}/tools/repair-or-rebuild` },
     { '@type': 'SoftwareApplication', name: 'QuarantineCheck flaky test quarantine', url: `${site.url}/quarantine-check` },
+    { '@type': 'SoftwareApplication', name: 'Bundlebound evidence integrity verification', url: `${site.url}/bundlebound` },
     { '@type': 'WebApplication', name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker', url: `${site.url}/adm-check` },
   ],
 };
@@ -24,7 +25,7 @@ const collectionSchema = {
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Axion tools</span>
     <span slot="title">Make the next engineering decision with better evidence.</span>
-    <p slot="intro">Free, focused tools for software founders and teams. They work in your browser and give you useful next steps without an account.</p>
+    <p slot="intro">Free, focused tools for software founders and teams. Make a decision in your browser or run local evidence checks without sending report documents to an external AI service.</p>
   </PageHeader>
 
   <section class="container-page py-12 md:py-16" aria-labelledby="available-tools">
@@ -50,6 +51,17 @@ const collectionSchema = {
       </a>
     </article>
 
+
+    <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Open-source CLI, GitHub Action &amp; Python API</p>
+        <h2 class="display-md mt-3 text-obsidian">Verify AI report claims against source documents</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Use Bundlebound for deterministic citation, numeric and table verification with versioned evidence, explicit abstentions and fail-closed CI policy. Review the measured FinQA and SciFact results—including the current supported-claim coverage limit.</p>
+      </div>
+      <a href="/bundlebound" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Inspect Bundlebound</span><IconArrow />
+      </a>
+    </article>
 
     <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
