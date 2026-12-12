@@ -1,6 +1,7 @@
 export const topics = [
   ['fde', 'On-call Forward Deployed Engineering'],
   ['slopcheck', 'SlopCheck support or billing'],
+  ['mergegate', 'MergeGate free audit'],
   ['ai-remediation', 'AI-built app remediation'],
   ['rescue', 'Engineering rescue'],
   ['second-opinion', 'A$490 second opinion'],
