@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+---
+
+<BaseLayout
+  title="Research"
+  description="Original research from Axion Ventures, with published datasets, methods and limits so anyone can check or repeat the work."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+  ]}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Research</span>
+    <span slot="title">Measured, published, open to checking.</span>
+    <p slot="intro">
+      Original research with the dataset, method and limits published alongside each report, so
+      anyone can check or repeat the work.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-label="Published research">
+    <div class="divide-y divide-rule border-y border-obsidian">
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">MergeGate · 6 min read</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/mergegate-merge-protections"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              How strong are GitHub merge gates in popular open-source projects?
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            We checked the workflow files and public rulesets of the 100 most-starred active
+            projects on GitHub. Risky patterns are common, and most required checks cannot be seen
+            from outside.
+          </p>
+          <a href="/research/mergegate-merge-protections" class="link-arrow mt-5">
+            <span>Read the report</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
