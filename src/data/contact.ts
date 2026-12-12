@@ -4,6 +4,7 @@ export const topics = [
   ['assure', 'Axion Assure / A$990 launch-readiness pass'],
   ['tender-check', 'A$490 tender and grant claim check'],
   ['slopcheck', 'SlopCheck support or billing'],
+  ['mergegate', 'MergeGate free audit'],
   ['ai-remediation', 'AI-built app remediation'],
   ['rescue', 'Engineering rescue'],
   ['second-opinion', 'A$490 second opinion'],

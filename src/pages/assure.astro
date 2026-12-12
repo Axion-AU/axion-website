@@ -19,8 +19,9 @@ const jsonLd = [
         { '@type': 'ListItem', position: 1, name: 'SlopCheck', url: `${site.url}/slopcheck` },
         { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
         { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
-        { '@type': 'ListItem', position: 4, name: 'Tender Check', url: `${site.url}/tender-check` },
-        { '@type': 'ListItem', position: 5, name: 'Second Opinion', url: `${site.url}/assess#second-opinion` },
+        { '@type': 'ListItem', position: 4, name: 'MergeGate Audit', url: `${site.url}/mergegate` },
+        { '@type': 'ListItem', position: 5, name: 'Tender Check', url: `${site.url}/tender-check` },
+        { '@type': 'ListItem', position: 6, name: 'Second Opinion', url: `${site.url}/assess#second-opinion` },
       ],
     },
   },
@@ -67,6 +68,15 @@ const products = [
     external: true,
   },
   {
+    name: 'MergeGate Audit',
+    outcome: 'Know whether your required checks can actually block a merge.',
+    detail: 'Deterministic audit of GitHub required checks against what workflows produce. Five free manually produced audits during the demand test.',
+    price: 'Free audit · proposed A$29/mo',
+    href: '/mergegate',
+    cta: 'Request a free audit',
+    external: false,
+  },
+  {
     name: 'Second Opinion',
     outcome: 'Decide one technical question with evidence.',
     detail: 'A one-page, lead-engineer-reviewed recommendation on a build/buy, architecture, or vendor-quote decision. 50% on booking, 50% on delivery; one revision round included.',
@@ -89,7 +99,7 @@ const products = [
 
 <BaseLayout
   title="Axion Assure | AI Code Audit & Tender Verification"
-  description="Independent assurance for AI-built software, tender claims, and agent outputs in Australia: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, and the A$990 launch pass."
+  description="Independent assurance for AI-built software, tender claims, and agent outputs in Australia: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, MergeGate Audit, and the A$990 launch pass."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -162,7 +172,6 @@ const products = [
           One codebase + one document set · Lead-engineer reviewed
         </p>
       </div>
-
       <div class="flex flex-col justify-between border-t border-obsidian bg-orange p-7 text-obsidian md:col-span-5 md:border-l md:border-t-0 md:p-9">
         <div>
           <p class="label-mono text-orange-ink-dark">Fixed fee ex GST · Three working days</p>
