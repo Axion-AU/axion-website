@@ -239,6 +239,50 @@ const aiPolicyFaqJsonLd = {
   })),
 };
 
+const isCommercialPolicy = policy.slug === 'commercial';
+const commercialPolicyFaqEntries = [
+  {
+    question: 'Are prices and charges disclosed before purchase?',
+    answer:
+      'Yes. Axion discloses prices, applicable charges, renewal terms and cancellation conditions before purchase or agreement.',
+  },
+  {
+    question: 'Is the scope and price agreed in writing?',
+    answer:
+      'Yes. Axion agrees the scope and price for client work in writing, and agrees changes before charging for them.',
+  },
+  {
+    question: 'Does Axion use hidden charges or obstructive cancellation?',
+    answer:
+      'No. Axion avoids hidden charges and cancellation processes designed to deter people from leaving. For subscriptions, Axion explains the ongoing service customers pay for.',
+  },
+  {
+    question: 'What is agreed up front for project work?',
+    answer:
+      'For project work, Axion agrees access, ownership, handover and any third-party licensing terms up front.',
+  },
+  {
+    question: 'Can a smaller scope be arranged?',
+    answer:
+      'Axion considers smaller scopes or different commercial arrangements when they fit the work and both parties can meet the terms.',
+  },
+  {
+    question: 'Does this policy page publish specific prices?',
+    answer:
+      'No. This policy states the commitments above and publishes no specific price.',
+  },
+];
+const commercialPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/commercial`,
+  mainEntity: commercialPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -292,7 +336,7 @@ const productDesignPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : isPrivacy ? privacyFaqJsonLd : isAiPolicy ? aiPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : isPrivacy ? privacyFaqJsonLd : isAiPolicy ? aiPolicyFaqJsonLd : isCommercialPolicy ? commercialPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -472,6 +516,37 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {aiPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isCommercialPolicy && (
+      <section class="border-t border-rule" aria-labelledby="commercial-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="commercial-policy-faq-heading" class="display-md text-obsidian">Questions about pricing and terms</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {commercialPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
