@@ -4,6 +4,69 @@ import PageHeader from '@/components/PageHeader.astro';
 import { site } from '@/data/site';
 import checkerDocument from '../lib/forecourt-receipt-check.html?raw';
 
+const faqEntries = [
+  {
+    question: 'What does the forecourt receipt check compare?',
+    answer:
+      'It compares the site and fuel rows you expect against the receipt statuses your team recorded, for one reporting period, and lists missing and pending rows in one place. Paste tab-separated expected rows (site, fuel) and recorded receipts (site, fuel, confirmed or pending); if prices changed more than once, check each batch separately. It checks the lists you supply, not the reporting portal.',
+  },
+  {
+    question: 'How does the browser demo work, and is my data uploaded?',
+    answer:
+      'The demo uses fictional sample data with one pending and one missing receipt, and you can edit the lists to see how the results change. It runs in an isolated frame and does not upload or store pasted rows. Use site nicknames; do not paste credentials, customer details or prices.',
+  },
+  {
+    question: 'What counts as missing, pending or confirmed?',
+    answer:
+      'A row is confirmed when a recorded receipt for that site and fuel is marked confirmed, pending when it is recorded as pending, and missing when no recorded receipt matches it. Matching is case-insensitive, and duplicate, unexpected or malformed rows are flagged rather than counted as confirmations, so duplicates do not inflate coverage.',
+  },
+  {
+    question: 'What does the A$99 setup include?',
+    answer:
+      'A one-off A$99 setup: we prepare one reusable spreadsheet template for your site and fuel list and walk you through a sample check. There is no subscription.',
+  },
+  {
+    question: 'Who is this pilot for, and what is excluded?',
+    answer:
+      'The pilot is for multi-site fuel teams already recording receipt status by hand. It excludes POS integration, portal access, submission and compliance sign-off — it checks your supplied lists, not the reporting portal. If your existing system already flags the gaps, you may not need it.',
+  },
+  {
+    question: 'How do I enquire, and do I pay upfront?',
+    answer:
+      'Enquire by email with your number of sites and how you track receipts now; no payment is taken now and we confirm fit and terms before invoicing. Please do not send receipts or credentials in your first email.',
+  },
+];
+
+const forecourtJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Forecourt receipt check setup',
+    url: `${site.url}/forecourt-receipt-check`,
+    description:
+      'One-off A$99 spreadsheet setup for multi-site fuel operators: compare expected site and fuel rows with recorded receipts and see missing and pending rows in one place.',
+    provider: { '@id': `${site.url}/#organization` },
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Forecourt receipt check setup',
+        price: '99',
+        priceCurrency: 'AUD',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${site.url}/forecourt-receipt-check`,
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
+
 const subject = encodeURIComponent('Forecourt receipt check — A$99 setup enquiry');
 const body = encodeURIComponent([
   'Hi Axion,',
@@ -19,6 +82,11 @@ const body = encodeURIComponent([
 <BaseLayout
   title="Forecourt receipt check for multi-site fuel operators"
   description="Compare expected site and fuel rows with recorded receipts. Try the browser demo, then enquire about a one-off A$99 spreadsheet setup."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Forecourt Receipt Check', href: '/forecourt-receipt-check' },
+  ]}
+  jsonLd={forecourtJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono">Axion Ventures · Victorian forecourt pilot</span>
@@ -39,6 +107,30 @@ const body = encodeURIComponent([
       <a data-forecourt-enquiry href={`mailto:${site.email}?subject=${subject}&body=${body}`} class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline">Enquire about A$99 setup</a>
       <p class="mt-3 text-sm leading-relaxed text-ink-mid">No payment now. We confirm fit and terms before invoicing. Please don’t send receipts or credentials in your first email.</p>
     </aside>
+  </section>
+
+  <section class="container-page pb-12">
+    <div class="border border-obsidian bg-chalk-raised p-6" aria-labelledby="forecourt-faq-heading">
+      <h2 id="forecourt-faq-heading" class="display-md">Questions about the forecourt receipt check</h2>
+      <div class="mt-5 border-t border-obsidian">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
