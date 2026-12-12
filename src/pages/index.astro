@@ -21,9 +21,55 @@ const homeJsonLd = {
     '@id': `${site.url}/#organization`,
   },
 };
+
+const faqEntries = [
+  {
+    question: 'What is Axion Ventures?',
+    answer:
+      'Axion Ventures is a Melbourne software engineering studio and assurance practice offering On-call Forward Deployed Engineering, AI prototype rescue, and Axion Assure. Alongside client engineering and assessments, it is an independent venture studio in Melbourne building Nexus, Forge and Zetto.',
+  },
+  {
+    question: 'What does On-call Forward Deployed Engineering cover?',
+    answer:
+      'Engineering capacity that stays in context: Axion works alongside your team as a technical partner, learns how your organisation operates, and helps decide what is worth building. The published areas are deciding what to build, building and shipping, hardening and rescue, and maintaining and evolving software — continuity without full-time hiring overhead, from five-day AI prototype rescue sprints and SLC product scope reviews to fixed-fee technical assessments.',
+  },
+  {
+    question: 'How does SlopCheck work, and what does it cost?',
+    answer:
+      'SlopCheck is a self-service software assessment and part of Axion Assure. Run a free in-browser scan on a public GitHub repository or a private local ZIP archive, or order an A$79 whole-repository report directly.',
+  },
+  {
+    question: 'What does SlopCheck check?',
+    answer:
+      'Four areas: engineering quality — does the codebase hold together under change and real traffic? Interface design — is the layout clear, accessible and consistent? Copywriting — does your public copy say what you mean, in plain language? And product simplicity — does the product stay focused on what users need to do?',
+  },
+  {
+    question: 'What production systems has Axion built?',
+    answer:
+      'Fusion Engage is a production participation and policy platform where proposal wording, member ballots and ratified policy are kept as separate records. Fusion Signal provides editorial intake, verification and controlled publishing infrastructure. The Transport Inequality Engine provides live public accessibility scoring across Melbourne\u2019s PTV GTFS network.',
+  },
+  {
+    question: 'What ventures is Axion building alongside client work?',
+    answer:
+      'Nexus, Forge and Zetto. Nexus is shared financial planning and saving for individuals and couples. Forge is in active development. Zetto is Japanese language learning through reading, writing and speech. All three share the adaptive coach foundation.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
 ---
 
-<BaseLayout title={site.legalName} description={site.description} headerTheme="dark" jsonLd={homeJsonLd}>
+<BaseLayout title={site.legalName} description={site.description} headerTheme="dark" jsonLd={[homeJsonLd, faqJsonLd]}>
   {/* 1. Interactive Obsidian Stage Hero */}
   <AxionHeroStage client:load />
 
@@ -267,6 +313,38 @@ const homeJsonLd = {
           ))
         }
       </ul>
+    </div>
+  </section>
+  {/* FAQ */}
+  <section class="border-t border-obsidian" aria-labelledby="home-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="home-faq-heading" class="display-md text-obsidian">Questions about Axion</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            What the studio does, how SlopCheck works, and what it is building alongside client
+            work.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

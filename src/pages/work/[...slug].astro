@@ -37,6 +37,61 @@ const caseStudyJsonLd = {
     '@id': `${site.url}/work/${entry.id}`,
   },
 };
+
+// FAQPage optimisation scoped to Fusion Engage only — every answer is grounded
+// in facts published in src/content/work/fusion-engage.mdx. Other case studies
+// are unchanged.
+const engageFaqEntries =
+  entry.id === 'fusion-engage'
+    ? [
+        {
+          question: 'What is Fusion Engage?',
+          answer:
+            'A participation platform for Fusion Party Australia, in production in 2026, built by Axion Ventures in an architecture, engineering and deployment role. Members discuss and amend proposals, vote in ballots and publish policy, while the wording, the vote and the published policy are kept as separate records so the organisation can show afterwards exactly what was voted on.',
+        },
+        {
+          question: 'How does a proposal become published policy?',
+          answer:
+            'A verified member creates a proposal with versioned wording from the start. Members discuss it and can submit structured amendments; an accepted amendment produces a new version. An officer opens a ballot tied to one exact version, eligible members vote approve, abstain or reject, the result is certified, and ratification and publication are separate steps.',
+        },
+        {
+          question: 'How is it proven that a vote applied to the wording people saw?',
+          answer:
+            'Every version of a proposal is hashed, and each version records the version it came from. A ballot is bound to one hash: if the wording changes before anyone votes, the binding is cleared and remade; once a vote exists, the system refuses substantive edits. Retries are idempotent, so a repeated request cannot create a second binding, and votes recorded against other wording are not reassigned to a new version.',
+        },
+        {
+          question: 'Who can comment, amend and vote?',
+          answer:
+            'Verified members can comment, take a position on a proposal, submit an amendment and vote when a ballot opens; party officers use an administrative workspace to manage the process and record the result. One eligibility function drives proposal lists, digest emails, vote casting and notification audiences. National ballots are open to any verified member; branch ballots require a recognised branch and active membership.',
+        },
+        {
+          question: 'What technology does Fusion Engage run on?',
+          answer:
+            'A server-rendered Astro application with React islands, running as a Node server in Docker on Coolify, with MongoDB accessed through the Node driver and Better Auth providing email magic links, optional Google sign-in and passkeys. The repository contains about 425 source files and 126,000 lines of TypeScript and Astro, 54 documented collections, 74 API route files and 109 handlers, and a 108-file test suite; CI runs type checks, documentation link checks, a build, a MongoDB 8 replica set and five Playwright journeys.',
+        },
+        {
+          question: 'What is not finished on Fusion Engage?',
+          answer:
+            'On a fresh install the policy registry is empty — the 78 seeded records are proposals, not adopted policy. Role-based access control is partly enforced, the notification outbox is not yet driven by a production scheduler, and there is no eligibility snapshot at ballot open, so a historical roll cannot be reconstructed. Vote secrecy depends on configuration, and accessibility is a written requirement rather than an audited result.',
+        },
+      ]
+    : [];
+
+const engageFaqJsonLd =
+  engageFaqEntries.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: engageFaqEntries.map((entry) => ({
+          '@type': 'Question',
+          name: entry.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: entry.answer,
+          },
+        })),
+      }
+    : null;
 ---
 
 <BaseLayout
@@ -50,7 +105,7 @@ const caseStudyJsonLd = {
     { name: 'Selected Work', href: '/work' },
     { name: entry.data.title, href: `/work/${entry.id}` },
   ]}
-  jsonLd={caseStudyJsonLd}
+  jsonLd={engageFaqJsonLd ? [caseStudyJsonLd, engageFaqJsonLd] : caseStudyJsonLd}
 >
   <header class="surface-dark engineering-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-cobalt text-stage-ink">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
@@ -116,6 +171,31 @@ const caseStudyJsonLd = {
         <div class="article mt-12 max-w-[68ch]">
           <Content />
         </div>
+        {
+          engageFaqEntries.length > 0 && (
+            <section class="mt-14 max-w-[68ch] border-t border-obsidian pt-10" aria-labelledby="fusion-engage-faq-heading">
+              <h2 id="fusion-engage-faq-heading" class="display-md text-obsidian">
+                Questions about Fusion Engage
+              </h2>
+              <div class="mt-6">
+                {engageFaqEntries.map((faq) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {faq.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
       </div>
     </div>
   </div>

@@ -212,7 +212,7 @@ export const navSections: readonly NavSection[] = [
           },
           {
             label: 'Forge',
-            href: '/ventures',
+            href: '/ventures/forge',
             description:
               'In development.',
             showInFooter: false,
