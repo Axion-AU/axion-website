@@ -14,7 +14,8 @@ const jsonLd = {
     { '@type': 'ListItem', position: 1, name: 'SlopCheck', url: 'https://slopcheck.axionventures.com.au/' },
     { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
     { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
-    { '@type': 'ListItem', position: 4, name: 'Tender Check', url: `${site.url}/tender-check` },
+    { '@type': 'ListItem', position: 4, name: 'MergeGate Audit', url: `${site.url}/mergegate` },
+    { '@type': 'ListItem', position: 5, name: 'Tender Check', url: `${site.url}/tender-check` },
   ],
 };
 
@@ -45,6 +46,15 @@ const products = [
     href: 'https://github.com/Axion-AU/quarantinecheck',
     cta: 'See QuarantineCheck',
     external: true,
+  },
+  {
+    name: 'MergeGate Audit',
+    outcome: 'Know whether your required checks can actually block a merge.',
+    detail: 'Deterministic audit of GitHub required checks against what workflows produce. Five free manually produced audits during the demand test.',
+    price: 'Free audit · proposed A$29/mo',
+    href: '/mergegate',
+    cta: 'Request a free audit',
+    external: false,
   },
   {
     name: 'Tender Check',
