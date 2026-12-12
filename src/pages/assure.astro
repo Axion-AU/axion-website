@@ -15,6 +15,7 @@ const jsonLd = {
     { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
     { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
     { '@type': 'ListItem', position: 4, name: 'Tender Check', url: `${site.url}/tender-check` },
+    { '@type': 'ListItem', position: 5, name: 'Second Opinion', url: `${site.url}/assess#second-opinion` },
   ],
 };
 
@@ -45,6 +46,15 @@ const products = [
     href: 'https://github.com/Axion-AU/quarantinecheck',
     cta: 'See QuarantineCheck',
     external: true,
+  },
+  {
+    name: 'Second Opinion',
+    outcome: 'Decide one technical question with evidence.',
+    detail: 'A one-page, lead-engineer-reviewed recommendation on a build/buy, architecture, or vendor-quote decision. 50% on booking, 50% on delivery; one revision round included.',
+    price: 'A$490 ex GST',
+    href: '/contact?topic=second-opinion',
+    cta: 'Book a second opinion',
+    external: false,
   },
   {
     name: 'Tender Check',
