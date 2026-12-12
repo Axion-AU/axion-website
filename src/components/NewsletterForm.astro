@@ -105,7 +105,7 @@ const id = `newsletter-${source.replace(/[^a-z0-9-]/gi, '-')}`;
             website: data.get('website'),
           }),
         });
-        const result = await response.json().catch(() => ({}));
+        const result = (await response.json().catch(() => ({}))) as { message?: string };
         if (status instanceof HTMLElement) {
           status.textContent =
             result.message ?? 'Something went wrong. Please try again.';
