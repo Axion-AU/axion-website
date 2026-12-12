@@ -67,7 +67,7 @@ const collectionSchema = {
       <div class="md:col-span-8">
         <p class="label-mono text-orange-ink">Free MIT GitHub Action &amp; CLI</p>
         <h2 class="display-md mt-3 text-obsidian">Quarantine flaky tests with proof, an owner and an expiry</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">QuarantineCheck calls a test flaky only on same-commit pass+fail evidence from your JUnit XML, suppresses it behind an owned, expiring manifest entry, and blocks merges only on real failures. No test data leaves CI.</p>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">QuarantineCheck uses same-commit pass and fail evidence from your JUnit XML to identify flakes. Review them alongside your required test job and track exceptions with an owner and expiry. No test data leaves CI.</p>
       </div>
       <a href="/quarantine-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Inspect QuarantineCheck</span><IconArrow />
