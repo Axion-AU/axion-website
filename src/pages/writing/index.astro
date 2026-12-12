@@ -25,6 +25,52 @@ const itemListJsonLd = {
     name: post.title,
   })),
 };
+
+// FAQ grounded only in facts published on this page: what the writing is, the topics and
+// articles listed here, the linked open-dataset research, and how to subscribe. One array
+// drives both the visible FAQ and the FAQPage JSON-LD so the two cannot drift.
+const faqEntries = [
+  {
+    question: 'What is Axion Ventures writing?',
+    answer:
+      'Short reports from the work — field notes titled “What we find, and what it costs.” There are no launch announcements and no thought leadership: where a number appears, it comes from something we read or measured.',
+  },
+  {
+    question: 'What topics does the writing cover?',
+    answer:
+      'Notes from reading AI-generated codebases and production systems in Australia: common faults, maintenance slowdowns, launch readiness, and benchmark evidence. The articles listed here cover what goes wrong in AI-built code, why an app gets slower to change after launch, production readiness for AI-built apps, and independent benchmark calibration for SlopCheck.',
+  },
+  {
+    question: 'How many articles are published, and how are they presented?',
+    answer:
+      'This page lists the published articles under Published articles, each with its date, category, reading time, title and description, linking to the full article. Categories shown include Engineering, Research and Guides.',
+  },
+  {
+    question: 'Where is the original research with open datasets?',
+    answer:
+      'Original research is published separately from the articles. This page links to the study of whether repositories with agent instructions have stronger CI and tests, the study of how strong GitHub merge gates are in popular open-source projects, and the full research index.',
+  },
+  {
+    question: 'How can I subscribe to Axion writing?',
+    answer:
+      'By RSS from the link at the top of this page, or by email: new research, benchmarks and free tools are emailed roughly once a month, with no sales sequences and unsubscribe in one click.',
+  },
+  {
+    question: 'Is Axion writing marketing or launch announcements?',
+    answer:
+      'No. The stated editorial rule on this page is short reports from the work, with no launch announcements and no thought leadership, and numbers only from something read or measured.',
+  },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/writing`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -36,7 +82,7 @@ const itemListJsonLd = {
     { name: 'Company', href: '/about' },
     { name: 'Writing', href: '/writing' },
   ]}
-  jsonLd={itemListJsonLd}
+  jsonLd={[itemListJsonLd, faqJsonLd]}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Engineering notes</span>
@@ -94,6 +140,28 @@ const itemListJsonLd = {
       }
     </div>
   </section>
+
+  <div class="container-page pb-4 md:pb-6" aria-labelledby="writing-faq-heading">
+    <h2 id="writing-faq-heading" class="display-md text-obsidian">Questions about this writing</h2>
+    <div class="mt-5 border-t border-obsidian">
+      {
+        faqEntries.map((entry) => (
+          <details class="group border-b border-rule">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                {entry.question}
+              </h3>
+              <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                <span class="group-open:hidden">+</span>
+                <span class="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
 
   <section class="container-page pb-14 md:pb-20" aria-label="Subscribe">
     <div class="grid gap-8 border border-obsidian p-6 md:grid-cols-12 md:p-10">
