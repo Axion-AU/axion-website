@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import NewsletterForm from '@/components/NewsletterForm.astro';
+---
+
+<BaseLayout
+  title="Axion research and product notes"
+  description="Subscribe for original Axion research, software benchmarks and free tools. Roughly monthly, with the method shown so you can check our work."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Newsletter', href: '/newsletter' },
+  ]}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Mailing list</span>
+    <span slot="title">Get the research, not the sales pitch.</span>
+    <p slot="intro">
+      We publish original findings from the software we audit and the tools we build: how often
+      GitHub merge protections are broken, what AI-built codebases actually get wrong, and
+      benchmarks with the method shown so you can check our work.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <h2 class="display-md">What lands in your inbox</h2>
+        <ul class="body-copy mt-6 flex list-disc flex-col gap-3 pl-5">
+          <li>
+            <strong>Research first.</strong> Quantified findings from SlopCheck, Bundlebound,
+            QuarantineCheck and MergeGate, with data and methods you can reproduce.
+          </li>
+          <li>
+            <strong>Free tools when they are ready.</strong> Small utilities that answer a real
+            question, free to use without an account.
+          </li>
+          <li>
+            <strong>Occasional product news.</strong> New Axion products and pricing changes,
+            clearly labelled as such.
+          </li>
+        </ul>
+        <p class="body-copy mt-6">
+          Roughly once a month, and only when we have something worth your time. Choose the topics
+          you care about and we will stick to them. Every email identifies Axion, says why you are
+          receiving it and carries a one-click unsubscribe.
+        </p>
+      </div>
+      <div class="md:col-span-5">
+        <div class="border border-obsidian p-6 md:p-8">
+          <h2 class="text-lg font-bold">Subscribe</h2>
+          <p class="mt-2 text-sm leading-relaxed opacity-80">
+            We will email you a confirmation link. You are only on the list once you confirm, and
+            we never sell or share your address.
+          </p>
+          <div class="mt-6">
+            <NewsletterForm source="newsletter-page" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
