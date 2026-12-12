@@ -2,11 +2,16 @@
 
 > Independent software engineering studio and AI assurance practice in Melbourne, Australia (ABN 31 279 957 127).
 
-## Engineering
-- [On-call Forward Deployed Engineering](https://axionventures.com.au/services): Senior engineering partner embedded on demand to scope, build, harden, and maintain production software across Australia.
+## Primary Offerings
+- [On-call Forward Deployed Engineering](https://axionventures.com.au/services): Senior engineering partner embedded on demand to help organisations decide what to build, deliver new software, stabilise AI-built or brittle systems, and maintain production applications across Australia.
+- [Fixed-Fee Engineering Assessments](https://axionventures.com.au/assess): Independent codebase and architecture assessments in Australia: A$490 Second Opinion (3 working days) and A$9,900 Platform Discovery (2 weeks).
+- [SlopCheck](https://axionventures.com.au/slopcheck): Self-service AI-built and conventional codebase quality scanner at https://slopcheck.axionventures.com.au. Free in-browser scan for public GitHub repositories and local private ZIP archives; optional A$79 AUD full-tree automated PDF and Markdown backlog report.
+- [Bundlebound](https://axionventures.com.au/bundlebound): MIT-licensed deterministic claim, citation, numeric and table verification for AI-generated reports against supplied source versions; fail-closed CLI/GitHub Action policy, SQLite evidence history, verified FinQA/SciFact benchmarks and explicit abstention limits.
+- [APP 1.7–1.9 ADM Disclosure Checker](https://axionventures.com.au/adm-check): Free browser-side checker for Australia’s 10 December 2026 Privacy Act automated decision-making rules (APP 1.7–1.9), plus an optional A$149 ex GST technical systems inventory pack for legal review (not legal advice).
+
+- [QuarantineCheck](https://axionventures.com.au/quarantine-check): Free MIT GitHub Action and dependency-free Python CLI that proves flaky tests from same-commit JUnit pass/fail evidence, quarantines them with a required owner, reason and expiry date, blocks merges only on real failures, and uploads nothing.
 - [AI Prototype Rescue Sprint](https://axionventures.com.au/prototype-rescue): Fixed-scope A$2,490 ex GST five-day sprint to take one critical workflow in an AI-built prototype (Lovable, Bolt, Replit, Cursor, Claude Code) from demo to working software.
 - [Simple, Lovable, Complete](https://axionventures.com.au/slc): Product framework applied to AI-generated software: cut scope bloat, refine user experience, and finish end-to-end journeys.
-- [Fixed-Fee Technical Assessments](https://axionventures.com.au/assess): Independent codebase and architecture reviews in Australia: A$490 ex GST Engineering Second Opinion (3 working days) and A$9,900 ex GST Platform Discovery (2 weeks).
 - [Selected Engineering Work](https://axionventures.com.au/work): Production case studies including [Fusion Engage](https://axionventures.com.au/work/fusion-engage) and [Fusion Signal](https://axionventures.com.au/work/fusion-signal), documenting architecture and known gaps.
 - [Repair, Refactor or Rebuild Tool](https://axionventures.com.au/tools/repair-or-rebuild): Free six-question diagnostic to compare targeted repair, refactoring, and a staged rebuild.
 

@@ -4,8 +4,8 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const title = 'Free Software & Code Audit Decision Tools';
-const description = 'Free browser-based tools from Axion Ventures: decide whether to repair, refactor or rebuild an app, or run an instant SlopCheck code quality audit.';
+const title = 'Free software & verification tools';
+const description = 'Practical software decision and evidence-verification tools from Axion Ventures for clearer engineering decisions and auditable AI-generated reports — plus free CI tools that prove which tests are flaky. Run a free SlopCheck code quality audit in your browser.';
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -14,7 +14,10 @@ const collectionSchema = {
   description,
   hasPart: [
     { '@type': 'WebApplication', name: 'Repair, refactor or rebuild decision tool', url: `${site.url}/tools/repair-or-rebuild` },
-    { '@type': 'SoftwareApplication', name: 'SlopCheck Free', url: `${site.url}/slopcheck` },
+    { '@type': 'WebApplication', name: 'SlopCheck free code quality scan', url: `${site.url}/slopcheck` },
+    { '@type': 'SoftwareApplication', name: 'QuarantineCheck flaky test quarantine', url: `${site.url}/quarantine-check` },
+    { '@type': 'SoftwareApplication', name: 'Bundlebound evidence integrity verification', url: `${site.url}/bundlebound` },
+    { '@type': 'WebApplication', name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker', url: `${site.url}/adm-check` },
   ],
 };
 ---
@@ -33,7 +36,7 @@ const collectionSchema = {
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Free browser tools</span>
     <span slot="title">Make the next engineering decision with better evidence.</span>
-    <p slot="intro">Free, focused tools for software founders and teams. They work in your browser and give you useful next steps without an account.</p>
+    <p slot="intro">Free, focused tools for software founders and teams. Make a decision in your browser or run local evidence checks without sending report documents to an external AI service.</p>
   </PageHeader>
 
   <section class="container-page space-y-6 py-12 md:py-16" aria-labelledby="available-tools">
@@ -48,15 +51,49 @@ const collectionSchema = {
         <span>Use the decision tool</span><IconArrow />
       </a>
     </article>
-
     <article class="grid gap-8 border border-obsidian bg-assure-tint p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
         <p class="label-mono text-orange-ink">Axion Assure · Free browser code audit</p>
         <h2 class="display-md mt-3 text-obsidian">SlopCheck Free</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Scan a public GitHub repository, private local ZIP archive or live web URL directly in your browser across engineering quality, interface design, copy and product simplicity.</p>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Scan a public GitHub repository, private local ZIP archive or live web URL directly in your browser across engineering quality, interface design, copy and product simplicity. Optional A$79 full-tree report for the whole repository.</p>
       </div>
-      <a href="/slopcheck" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
-        <span>Explore SlopCheck</span><IconArrow />
+      <a href="/slopcheck" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Explore SlopCheck</span>
+        <IconArrow />
+      </a>
+    </article>
+
+    <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Free MIT GitHub Action &amp; CLI</p>
+        <h2 class="display-md mt-3 text-obsidian">Quarantine flaky tests with proof, an owner and an expiry</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">QuarantineCheck calls a test flaky only on same-commit pass+fail evidence from your JUnit XML, suppresses it behind an owned, expiring manifest entry, and blocks merges only on real failures. No test data leaves CI.</p>
+      </div>
+      <a href="/quarantine-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Inspect QuarantineCheck</span><IconArrow />
+      </a>
+    </article>
+
+
+    <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Open-source CLI, GitHub Action &amp; Python API</p>
+        <h2 class="display-md mt-3 text-obsidian">Verify AI report claims against source documents</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Use Bundlebound for deterministic citation, numeric and table verification with versioned evidence, explicit abstentions and fail-closed CI policy. Review the measured FinQA and SciFact results—including the current supported-claim coverage limit.</p>
+      </div>
+      <a href="/bundlebound" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Inspect Bundlebound</span><IconArrow />
+      </a>
+    </article>
+
+    <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Australian Privacy Act · APP 1.7–1.9 (10 Dec 2026)</p>
+        <h2 class="display-md mt-3 text-obsidian">APP 1.7–1.9 ADM Disclosure Checker</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Inventory AI and automated decision workflows, scan your current privacy policy text locally in your browser for APP 1.8(a)–(c) and APP 1.9 gaps, and export a Markdown brief for legal counsel.</p>
+      </div>
+      <a href="/adm-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Run the ADM checker</span><IconArrow />
       </a>
     </article>
   </section>
