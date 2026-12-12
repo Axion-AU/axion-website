@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { policies } from '@/data/policies';
+import { site } from '@/data/site';
 
 export function getStaticPaths() {
   return policies.map((policy) => ({
@@ -14,6 +15,53 @@ export function getStaticPaths() {
 const { policy } = Astro.props;
 const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
+
+// Security policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments No.07).
+// Other policy pages are unchanged.
+const isSecurityPolicy = policy.slug === 'security';
+const securityPolicyFaqEntries = [
+  {
+    question: 'What does Axion assess before matching security controls?',
+    answer:
+      'Axion assesses foreseeable harm, the sensitivity of the information involved and its ability to operate or support what it delivers, and matches access controls, testing and verification to that assessment.',
+  },
+  {
+    question: 'When are responsibilities for sensitive information agreed?',
+    answer:
+      'Axion agrees responsibilities for sensitive information, maintenance and escalation before work starts.',
+  },
+  {
+    question: 'When does Axion decline work on security grounds?',
+    answer:
+      'Axion declines work when the risk exceeds its capacity or where necessary insurance, professional support or other safeguards cannot be arranged.',
+  },
+  {
+    question: 'How are material limitations communicated?',
+    answer:
+      'Axion communicates material limitations in its work.',
+  },
+  {
+    question: 'How are suspected incidents handled?',
+    answer:
+      'Axion handles suspected incidents in line with applicable obligations and the responsibilities agreed for the service.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const securityPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/security`,
+  mainEntity: securityPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -24,6 +72,7 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -61,6 +110,39 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
             </div>
             <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
               <p>{policy.aims}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+
+  {
+    isSecurityPolicy && (
+      <section class="border-t border-rule" aria-labelledby="security-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="security-policy-faq-heading" class="display-md text-obsidian">Questions about security, reliability and responsibility</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {securityPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </div>
