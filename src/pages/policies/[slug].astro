@@ -283,6 +283,50 @@ const commercialPolicyFaqJsonLd = {
   })),
 };
 
+const isEthicsPolicy = policy.slug === 'ethics';
+const ethicsPolicyFaqEntries = [
+  {
+    question: 'What kinds of work does Axion decline?',
+    answer:
+      'Axion declines work and business models that depend on deception, exploitation or keeping people dependent on a problem Axion claims to solve.',
+  },
+  {
+    question: 'How is compensation agreed with people who do paid work for Axion?',
+    answer:
+      'Axion agrees compensation and responsibilities clearly with the people who do paid work for Axion.',
+  },
+  {
+    question: 'What wider effects does Axion consider?',
+    answer:
+      'Axion considers how pricing and operating decisions affect customers, workers and the communities in which it operates.',
+  },
+  {
+    question: 'Are the aims on this page the same as the commitments?',
+    answer:
+      'No. The page presents the aims as stated aims distinct from baseline contractual commitments.',
+  },
+  {
+    question: 'What does Axion aim to do with its returns?',
+    answer:
+      'Axion aims to use the returns to sustain livelihoods, invest in better products and take on work that benefits more people, seeking better customer and worker outcomes to support stronger businesses.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const ethicsPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/ethics`,
+  mainEntity: ethicsPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -336,7 +380,7 @@ const productDesignPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : isPrivacy ? privacyFaqJsonLd : isAiPolicy ? aiPolicyFaqJsonLd : isCommercialPolicy ? commercialPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : isPrivacy ? privacyFaqJsonLd : isAiPolicy ? aiPolicyFaqJsonLd : isCommercialPolicy ? commercialPolicyFaqJsonLd : isEthicsPolicy ? ethicsPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -547,6 +591,37 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {commercialPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isEthicsPolicy && (
+      <section class="border-t border-rule" aria-labelledby="ethics-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="ethics-policy-faq-heading" class="display-md text-obsidian">Questions about ethics and responsibility</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {ethicsPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
