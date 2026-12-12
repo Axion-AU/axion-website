@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Axion Assure',
+  description: 'Independent assurance products for AI-built software, documents and delivery claims.',
+  url: `${site.url}/assure`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'SlopCheck', url: 'https://slopcheck.axionventures.com.au/' },
+    { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
+    { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
+    { '@type': 'ListItem', position: 4, name: 'Tender Check', url: `${site.url}/tender-check` },
+  ],
+};
+
+const products = [
+  {
+    name: 'SlopCheck',
+    outcome: 'Know what an AI-built codebase will cost to own.',
+    detail: 'Free browser scan or a paid whole-tree report with evidence-linked findings and a prioritised backlog.',
+    price: 'Free · A$79 report',
+    href: 'https://slopcheck.axionventures.com.au/',
+    cta: 'Open SlopCheck',
+    external: true,
+  },
+  {
+    name: 'Bundlebound',
+    outcome: 'Stop agent reports inventing their sources.',
+    detail: 'Offline CI checks that quoted text, figures, dates, links and totals in Markdown match the declared sources.',
+    price: 'Free · MIT',
+    href: 'https://github.com/Axion-AU/bundlebound',
+    cta: 'See Bundlebound',
+    external: true,
+  },
+  {
+    name: 'QuarantineCheck',
+    outcome: 'Keep untrusted agent output out of production paths.',
+    detail: 'Deterministic checks for agent-generated software and artefacts before they are promoted.',
+    price: 'Free · MIT',
+    href: 'https://github.com/Axion-AU/quarantinecheck',
+    cta: 'See QuarantineCheck',
+    external: true,
+  },
+  {
+    name: 'Tender Check',
+    outcome: 'Submit tender claims you can support.',
+    detail: 'A fixed-fee, lead-engineer-reviewed check of material quotes, figures and dates against your sources.',
+    price: 'A$490 ex GST',
+    href: '/tender-check',
+    cta: 'Book a claim check',
+    external: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Axion Assure"
+  description="Independent assurance for AI-built software, documents and delivery claims: SlopCheck, Bundlebound, QuarantineCheck and Tender Check."
+  jsonLd={jsonLd}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono text-ink-soft">Axion Assure · Independent checks for AI-built work</span>
+    <span slot="title">Evidence before you ship, sign, or submit.</span>
+    <p slot="intro">
+      Axion Assure brings our assurance products together under one roof. Each product keeps its
+      own identity and job: check the code, check the documents, or check the claims — then fix
+      what the evidence actually supports.
+    </p>
+    <a slot="intro" href="/contact?topic=assure" class="link-arrow mt-5 inline-flex">
+      <span>Talk to Axion Assure</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+  </PageHeader>
+
+  <section class="container-page py-12 md:py-16" aria-label="Axion Assure products">
+    <div class="grid gap-6 md:grid-cols-2">
+      {products.map((product) => (
+        <article class="border border-obsidian bg-chalk-raised p-7 md:p-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+            <h2 class="display-md text-obsidian">{product.name}</h2>
+            <span class="font-mono text-[11px] font-medium text-ink-soft tabular">{product.price}</span>
+          </div>
+          <p class="mt-4 text-base font-bold tracking-[-0.015em] text-obsidian">{product.outcome}</p>
+          <p class="mt-2 max-w-[52ch] text-sm leading-relaxed text-ink-mid">{product.detail}</p>
+          <a
+            href={product.href}
+            {...(product.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="link-arrow mt-6 inline-flex"
+          >
+            <span>{product.cta}</span>
+            <IconArrow direction={product.external ? 'up-right' : 'right'} class="arrow h-3.5 w-3.5" />
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 border-t border-rule pt-6">
+      <p class="max-w-[64ch] text-sm leading-relaxed text-ink-soft">
+        Need a combined check? Start with the outcome you are accountable for — a launch, a handover,
+        a tender submission, or a production promotion — and we will scope the smallest useful pass.
+      </p>
+      <a href="/contact?topic=assure" class="link-arrow mt-4 inline-flex">
+        <span>Scope a combined assurance pass</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
