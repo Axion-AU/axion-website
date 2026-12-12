@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { policies } from '@/data/policies';
+import { site } from '@/data/site';
 
 export function getStaticPaths() {
   return policies.map((policy) => ({
@@ -14,6 +15,53 @@ export function getStaticPaths() {
 const { policy } = Astro.props;
 const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
+
+// Product-design policy only: FAQPage optimisation grounded in the facts published
+// for this policy in src/data/policies.ts (commitments No.06).
+// Other policy pages are unchanged.
+const isProductDesignPolicy = policy.slug === 'product-design';
+const productDesignPolicyFaqEntries = [
+  {
+    question: 'How does Axion handle language for consequential choices?',
+    answer:
+      'Axion uses clear language for consequential choices.',
+  },
+  {
+    question: 'What design patterns does Axion avoid?',
+    answer:
+      'Axion avoids manipulative defaults, obstructive cancellation and artificial dependency.',
+  },
+  {
+    question: 'How are accessibility and privacy considered in product design?',
+    answer:
+      'Axion considers accessibility and privacy when designing and testing a product.',
+  },
+  {
+    question: 'What must be explained before launch about user data?',
+    answer:
+      'Before launch Axion explains how users can access or export their data and what limitations apply.',
+  },
+  {
+    question: 'Are interoperable formats and useful exports commitments or aims?',
+    answer:
+      'They are stated aims: Axion favours interoperable formats, useful exports, understandable interfaces and defaults that limit unnecessary data sharing.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const productDesignPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/product-design`,
+  mainEntity: productDesignPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -24,6 +72,7 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
+  jsonLd={isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -61,6 +110,38 @@ const nextPolicy = policies[(currentIndex + 1) % policies.length];
             </div>
             <div class="article max-w-[66ch] md:col-span-7 md:col-start-6">
               <p>{policy.aims}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    isProductDesignPolicy && (
+      <section class="border-t border-rule" aria-labelledby="product-design-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="product-design-policy-faq-heading" class="display-md text-obsidian">Questions about product design and user rights</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {productDesignPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </div>
