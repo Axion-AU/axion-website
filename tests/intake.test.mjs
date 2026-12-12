@@ -17,7 +17,10 @@ test('deterministic branching covers all 7 needs and adaptive URL/SlopCheck rule
   assert.equal(NEED_OPTIONS.length, 7);
   assert.equal(topicToNeed('fde'), 'fractional-support');
   assert.equal(topicToNeed('ai-remediation'), 'ai-remediation');
+  assert.equal(topicToNeed('prototype-rescue'), 'ai-remediation');
   assert.equal(topicToNeed('second-opinion'), 'assessment');
+  assert.equal(topicToNeed('assure'), 'assessment');
+  assert.equal(topicToNeed('tender-check'), 'assessment');
   assert.equal(topicToNeed('unknown-topic'), 'unsure');
 
   assert.equal(shouldShowProjectUrl({ need: 'new-product', maturity: 'idea' }), false);

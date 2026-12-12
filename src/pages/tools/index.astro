@@ -4,35 +4,59 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const title = 'Free software decision tools';
-const description = 'Practical, browser-based tools from Axion Ventures to help founders make clearer software and engineering decisions.';
+const title = 'Free Software & Code Audit Decision Tools';
+const description = 'Free browser-based tools from Axion Ventures: decide whether to repair, refactor or rebuild an app, or run an instant SlopCheck code quality audit.';
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: title,
   url: `${site.url}/tools`,
   description,
-  hasPart: [{ '@type': 'WebApplication', name: 'Repair, refactor or rebuild decision tool', url: `${site.url}/tools/repair-or-rebuild` }],
+  hasPart: [
+    { '@type': 'WebApplication', name: 'Repair, refactor or rebuild decision tool', url: `${site.url}/tools/repair-or-rebuild` },
+    { '@type': 'SoftwareApplication', name: 'SlopCheck Free', url: `${site.url}/slopcheck` },
+  ],
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={collectionSchema}>
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Axion tools</span>
+<BaseLayout
+  title={title}
+  description={description}
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Company', href: '/about' },
+    { name: 'Decision Tools', href: '/tools' },
+  ]}
+  jsonLd={collectionSchema}
+>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Company · Free browser tools</span>
     <span slot="title">Make the next engineering decision with better evidence.</span>
     <p slot="intro">Free, focused tools for software founders and teams. They work in your browser and give you useful next steps without an account.</p>
   </PageHeader>
 
-  <section class="container-page py-12 md:py-16" aria-labelledby="available-tools">
+  <section class="container-page space-y-6 py-12 md:py-16" aria-labelledby="available-tools">
     <h2 id="available-tools" class="sr-only">Available tools</h2>
-    <article class="grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+    <article class="grid gap-8 border border-obsidian bg-engineering-tint p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
-        <p class="label-mono text-orange-ink">Free decision tool</p>
+        <p class="label-mono text-cobalt-deep">Engineering · Free decision tool</p>
         <h2 class="display-md mt-3 text-obsidian">Repair, refactor or rebuild?</h2>
         <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Answer six questions about user impact, the scope of the problem, release safety and technical constraints. Get a recommendation, the reasons behind it and an action plan you can copy for your coding agent.</p>
       </div>
-      <a href="/tools/repair-or-rebuild" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian md:col-span-4">
+      <a href="/tools/repair-or-rebuild" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-cobalt px-5 py-3 text-sm font-semibold text-chalk-raised transition-colors hover:bg-obsidian md:col-span-4">
         <span>Use the decision tool</span><IconArrow />
+      </a>
+    </article>
+
+    <article class="grid gap-8 border border-obsidian bg-assure-tint p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Axion Assure · Free browser code audit</p>
+        <h2 class="display-md mt-3 text-obsidian">SlopCheck Free</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Scan a public GitHub repository, private local ZIP archive or live web URL directly in your browser across engineering quality, interface design, copy and product simplicity.</p>
+      </div>
+      <a href="/slopcheck" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>Explore SlopCheck</span><IconArrow />
       </a>
     </article>
   </section>

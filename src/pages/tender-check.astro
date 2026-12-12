@@ -8,11 +8,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Tender and Grant Claim Check',
-  serviceType: 'Document Fact-Checking',
+  serviceType: 'Tender and Grant Claim Verification',
   provider: { '@id': `${site.url}/#organization` },
   areaServed: 'Australia',
   url: `${site.url}/tender-check`,
-  description: 'Fixed-fee check that quotes, figures and delivery claims in a tender or grant response are supported by the supplied sources.',
+  description:
+    'Fixed-fee Australian tender, RFT, and grant submission review verifying that quotes, figures and delivery claims match your source documents.',
   offers: { '@type': 'Offer', name: 'Tender and Grant Claim Check', price: '490', priceCurrency: 'AUD' },
 };
 
@@ -25,17 +26,24 @@ const deliverables = [
 ---
 
 <BaseLayout
-  title="Tender and Grant Claim Check"
-  description="Fixed-fee A$490 ex GST check that tender and grant claims are supported by your sources. Delivered in three working days."
+  title="Australian Tender & Grant Claim Review Service (A$490)"
+  description="Independent Australian tender, RFT and grant claim verification against your source documents. Fixed-fee A$490 ex GST, reviewed by a lead engineer in three working days."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Axion Assure', href: '/assure' },
+    { name: 'Tender Check', href: '/tender-check' },
+  ]}
   jsonLd={jsonLd}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Fixed-fee document check · A$490 ex GST · 3 working days</span>
+  <PageHeader tone="assure">
+    <span slot="meta" class="label-mono">Axion Assure · Document check · A$490 ex GST · 3 working days</span>
     <span slot="title">Submit tender claims you can support.</span>
     <p slot="intro">
-      Evaluators penalise unsupported figures, borrowed credentials and dates that do not line up.
-      Send us one tender or grant response and the sources behind it. We check the material claims
-      against those sources and return a practical correction list before you submit.
+      Evaluators penalise unsupported figures, borrowed credentials and dates that do not line up in
+      Australian tender, RFT and grant submissions. Send us one response and the sources behind it.
+      We verify the material claims against those sources and return a practical correction list
+      before you submit.
     </p>
     <a slot="intro" href="/contact?topic=tender-check" class="link-arrow mt-5 inline-flex">
       <span>Start a claim check</span>
@@ -45,66 +53,81 @@ const deliverables = [
 
   <section class="container-page py-12 md:py-16" aria-label="What the check covers">
     <div class="grid gap-6 md:grid-cols-2">
-      <article class="border border-obsidian bg-chalk-raised p-7 md:p-9">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-          <h2 class="display-md text-obsidian">Claim check</h2>
-          <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-cobalt tabular">A$490</span>
+      <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
+        <div>
+          <div class="border-b border-obsidian bg-orange px-7 py-6 text-obsidian md:px-9">
+            <div class="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 class="display-md text-obsidian">Claim check</h2>
+              <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-obsidian tabular">A$490</span>
+            </div>
+            <p class="mt-2 font-mono text-[11px] font-medium text-orange-ink-dark tabular">
+              Fixed fee ex GST · One response · Three working days
+            </p>
+          </div>
+          <div class="space-y-5 p-7 md:p-9">
+            <div>
+              <p class="label-mono text-ink-soft">What you receive</p>
+              <ul class="mt-2.5 space-y-2">
+                {deliverables.map((item) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
+                    <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p class="label-mono text-ink-soft">What to send</p>
+              <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
+                The draft response, the brief or criteria, and the source documents you rely on.
+                We work from the files you supply; no account access is needed.
+              </p>
+            </div>
+            <div>
+              <p class="label-mono text-ink-soft">Boundaries</p>
+              <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
+                This is a fact and consistency check, not bid writing, legal advice, or a guarantee
+                of award. Sensitive material stays within the engagement and is not reused.
+              </p>
+              <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
+                50% on booking, 50% on delivery. Includes one consolidated revision round within the
+                original scope. No production changes are made without your approval.
+              </p>
+            </div>
+          </div>
         </div>
-        <p class="mt-3 font-mono text-[11px] font-medium text-ink-soft tabular">Fixed fee ex GST · One response · Three working days</p>
-        <div class="mt-5 space-y-5 border-t border-rule pt-5">
-          <div>
-            <p class="label-mono text-ink-soft">What you receive</p>
-            <ul class="mt-2.5 space-y-2">
-              {deliverables.map((item) => (
-                <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-mid">
-                  <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-cobalt" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p class="label-mono text-ink-soft">What to send</p>
-            <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-              The draft response, the brief or criteria, and the source documents you rely on.
-              We work from the files you supply; no account access is needed.
-            </p>
-          </div>
-          <div>
-            <p class="label-mono text-ink-soft">Boundaries</p>
-            <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-              This is a fact and consistency check, not bid writing, legal advice, or a guarantee
-              of award. Sensitive material stays within the engagement and is not reused.
-            </p>
-            <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-              50% on booking, 50% on delivery. Includes one consolidated revision round within the
-              original scope. No production changes are made without your approval.
-            </p>
-          </div>
-        </div>
-        <div class="mt-8 border-t border-rule pt-5">
-          <a href="/contact?topic=tender-check" class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian">
+        <div class="border-t border-rule px-7 py-6 md:px-9">
+          <a href="/contact?topic=tender-check" class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised">
             <span>Book the A$490 claim check</span>
             <IconArrow />
           </a>
         </div>
       </article>
 
-      <article class="border border-rule bg-chalk-ash p-7 md:p-9">
-        <h2 class="display-md text-obsidian">Why source-check it?</h2>
-        <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-          AI drafting makes it easy to produce a polished response with a figure, date or credential
-          that came from nowhere. We use deterministic checks plus engineering review to separate
-          supported claims from wording that needs evidence or removal.
-        </p>
-        <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-          Bundlebound, our open-source checker, powers the mechanical pass. Your documents are
-          reviewed by our lead engineer before delivery.
-        </p>
-        <a href="https://github.com/Axion-AU/bundlebound" class="link-arrow mt-6 inline-flex">
-          <span>See Bundlebound on GitHub</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
-        </a>
+      <article class="flex flex-col justify-between border border-obsidian bg-assure-tint p-7 md:p-9">
+        <div>
+          <p class="label-mono text-orange-ink">Deterministic + human review</p>
+          <h2 class="display-md mt-3 text-obsidian">Why source-check it?</h2>
+          <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
+            AI drafting makes it easy to produce a polished response with a figure, date or credential
+            that came from nowhere. We use deterministic checks plus engineering review to separate
+            supported claims from wording that needs evidence or removal.
+          </p>
+          <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
+            Bundlebound, our open-source checker, powers the mechanical pass. Your documents are
+            reviewed by our lead engineer before delivery.
+          </p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-5 border-t border-orange-ink/20 pt-5">
+          <a href="https://github.com/Axion-AU/bundlebound" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            <span>See Bundlebound on GitHub</span>
+            <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/assure#launch-readiness" class="link-arrow">
+            <span>Need code + tender check? Launch pass</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
       </article>
     </div>
   </section>

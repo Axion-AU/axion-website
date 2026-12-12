@@ -112,7 +112,7 @@ export default function ClientIntakeFlow() {
       } catch {
         // Continue without the optional browser-local brief.
       }
-      if (modeParam === 'direct' || topic === 'policy' || topic === 'slopcheck') {
+      if (modeParam === 'direct' || topic === 'policy' || topic === 'slopcheck' || topic === 'tender-check') {
         setMode('direct');
       }
       if (topic) {
@@ -320,7 +320,7 @@ export default function ClientIntakeFlow() {
               href={confirmation.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex h-10 items-center gap-2 rounded-[3px] bg-cobalt px-4 text-sm font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+              className="mt-4 inline-flex h-10 items-center gap-2 rounded-[4px] bg-cobalt px-4 text-sm font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
             >
               <span>Schedule a discovery call</span>
               <ArrowRightSvg />
@@ -428,18 +428,22 @@ export default function ClientIntakeFlow() {
               aria-label="Project brief progress"
             >
               <div
-                className="h-full bg-cobalt transition-[width] duration-250 ease-out"
-                style={{ width: `${step * 25}%` }}
+                className="h-full w-full origin-left bg-cobalt transition-transform duration-200 ease-out"
+                style={{ transform: `scaleX(${step / 4})` }}
               />
             </div>
           </div>
 
           {serverError && (
             <p
-              className="rounded-[4px] border border-orange-ink bg-orange-wash px-4 py-3 text-sm font-medium text-obsidian"
+              className="flex items-start gap-2.5 rounded-[4px] border border-orange-ink bg-orange-wash px-4 py-3 text-sm font-medium text-obsidian"
               role="alert"
             >
-              {serverError}
+              <svg viewBox="0 0 16 16" fill="none" className="mt-0.5 h-4 w-4 shrink-0 text-orange-ink" aria-hidden="true">
+                <path d="M8 2L14.5 13.5H1.5L8 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+                <path d="M8 6.2V9.4M8 11.4V11.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+              </svg>
+              <span>{serverError}</span>
             </p>
           )}
 
@@ -455,7 +459,7 @@ export default function ClientIntakeFlow() {
                         key={option.value}
                         className={`flex cursor-pointer items-start gap-3 border p-3.5 transition-colors ${
                           selected
-                            ? 'border-obsidian bg-chalk ring-1 ring-obsidian'
+                            ? 'border-cobalt bg-cobalt-wash ring-1 ring-cobalt'
                             : 'border-rule-strong bg-chalk-raised hover:border-cobalt'
                         }`}
                       >
@@ -509,10 +513,11 @@ export default function ClientIntakeFlow() {
                     placeholder="Example: get our prototype ready for paying customers, add a client portal, or review a contractor codebase before handover."
                     rows={3}
                     aria-invalid={Boolean(errors.desiredOutcome)}
+                    aria-describedby={errors.desiredOutcome ? 'desiredOutcome-error' : undefined}
                     className="mt-2 min-h-[100px]"
                   />
                   {errors.desiredOutcome && (
-                    <p className="mt-2 text-xs font-medium text-orange-ink">
+                    <p id="desiredOutcome-error" className="mt-2 text-xs font-medium text-orange-ink">
                       {errors.desiredOutcome}
                     </p>
                   )}
@@ -547,7 +552,7 @@ export default function ClientIntakeFlow() {
                           key={item.value}
                           className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2.5 text-xs transition-colors ${
                             checked
-                              ? 'border-cobalt bg-chalk text-obsidian'
+                              ? 'border-cobalt bg-cobalt-wash text-obsidian'
                               : 'border-rule bg-chalk-raised text-ink-mid hover:border-rule-strong'
                           }`}
                         >
@@ -705,10 +710,11 @@ export default function ClientIntakeFlow() {
                       value={form.name}
                       onChange={(e) => updateField('name', e.target.value)}
                       aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'intake-name-error' : undefined}
                       className="mt-2"
                     />
                     {errors.name && (
-                      <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.name}</p>
+                      <p id="intake-name-error" className="mt-1.5 text-xs font-medium text-orange-ink">{errors.name}</p>
                     )}
                   </div>
 
@@ -724,10 +730,11 @@ export default function ClientIntakeFlow() {
                       value={form.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'intake-email-error' : undefined}
                       className="mt-2"
                     />
                     {errors.email && (
-                      <p className="mt-1.5 text-xs font-medium text-orange-ink">{errors.email}</p>
+                      <p id="intake-email-error" className="mt-1.5 text-xs font-medium text-orange-ink">{errors.email}</p>
                     )}
                   </div>
                 </div>

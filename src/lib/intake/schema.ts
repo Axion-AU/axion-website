@@ -252,6 +252,7 @@ export function topicToNeed(topic: string | null | undefined): ClientNeed {
     case 'client':
       return 'fractional-support';
     case 'ai-remediation':
+    case 'prototype-rescue':
     case 'slopcheck':
     case 'deslop':
       return 'ai-remediation';
@@ -260,6 +261,8 @@ export function topicToNeed(topic: string | null | undefined): ClientNeed {
     case 'second-opinion':
     case 'discovery':
     case 'assessment':
+    case 'assure':
+    case 'tender-check':
       return 'assessment';
     case 'new-product':
       return 'new-product';

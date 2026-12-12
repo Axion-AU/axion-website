@@ -10,6 +10,7 @@ const slcJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Simple. Lovable. Complete.',
+  image: new URL('/og.png', site.url).toString(),
   description:
     'How Axion applies Jason Cohen’s SLC framework to software built with AI: remove unnecessary scope, design for people, and finish the whole product.',
   author: { '@type': 'Person', name: 'Ethan Cornwill' },
@@ -24,8 +25,14 @@ const slcJsonLd = {
 ---
 
 <BaseLayout
-  title="Simple. Lovable. Complete. — Axion"
-  description="Axion applies Simple, Lovable, Complete to AI-generated software: less scope, better experience, and a product that actually works end to end."
+  title="Simple, Lovable, Complete (SLC) for AI-Built Software"
+  description="How Axion applies Simple, Lovable, Complete to AI-generated software in Australia: cut scope bloat, refine user experience, and finish products end to end."
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Engineering', href: '/services' },
+    { name: 'Simple, Lovable, Complete', href: '/slc' },
+  ]}
   jsonLd={slcJsonLd}
   headerTheme="dark"
 >
@@ -74,7 +81,7 @@ const slcJsonLd = {
     </div>
   </section>
 
-  <section id="lovable" class="border-b border-obsidian bg-chalk-ash" data-slc-section>
+  <section id="lovable" class="border-b border-obsidian bg-engineering-tint" data-slc-section>
     <div class="container-page py-20 md:py-28">
       <h2 class="slc-word slc-word-lovable text-right text-obsidian">Lovable.</h2>
       <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
@@ -96,7 +103,7 @@ const slcJsonLd = {
     </div>
   </section>
 
-  <section id="complete" class="border-b border-obsidian bg-chalk-raised" data-slc-section>
+  <section id="complete" class="border-b border-obsidian bg-chalk-ash" data-slc-section>
     <div class="container-page py-20 md:py-28">
       <h2 class="slc-word slc-word-complete text-obsidian">Complete.</h2>
       <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
@@ -119,34 +126,45 @@ const slcJsonLd = {
     </div>
   </section>
 
-  <section class="bg-obsidian text-chalk-raised">
+  <section class="bg-stage text-stage-ink">
     <div class="container-page py-20 md:py-28">
       <div class="grid gap-10 md:grid-cols-12 md:gap-10">
         <div class="md:col-span-8">
-          <h2 class="display-xl text-chalk-raised">
+          <h2 class="display-xl text-stage-ink">
             AI made building software easy. Building good software still takes judgement.
           </h2>
         </div>
         <div class="md:col-span-4 md:pt-3">
-          <p class="text-sm leading-relaxed text-chalk-raised/80">
+          <p class="text-sm leading-relaxed text-stage-muted">
             Axion applies SLC to products built with Claude Code, Codex, Cursor, Lovable, Bolt,
             Replit and GitHub Copilot. The assessment covers scope, design, copy, customer journeys
             and engineering, with an explicit launch-readiness verdict.
           </p>
           <div class="mt-8 flex flex-wrap gap-5">
             <a
-              href="/assess"
-              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-orange"
+              href="/prototype-rescue"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage-ink hover:text-stage"
             >
-              <span>Explore product assessments</span>
+              <span>Book A$2,490 prototype rescue</span>
               <IconArrow />
             </a>
             <a
-              href="/contact?topic=ai-remediation"
-              class="group inline-flex items-center gap-2 text-sm font-semibold text-chalk-raised transition-colors hover:text-orange"
+              href="/assess"
+              class="group inline-flex items-center gap-2 text-sm font-semibold text-stage-ink transition-colors hover:text-stage-cobalt"
             >
-              <span class="border-b border-chalk-raised/40 pb-1 group-hover:border-orange">
-                Discuss remediation
+              <span class="border-b border-stage-rule-strong pb-1 group-hover:border-stage-cobalt">
+                Fixed-fee assessments
+              </span>
+              <IconArrow
+                class="arrow h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </a>
+            <a
+              href="/slopcheck"
+              class="group inline-flex items-center gap-2 text-sm font-semibold text-stage-ink transition-colors hover:text-stage-vermilion"
+            >
+              <span class="border-b border-stage-rule-strong pb-1 group-hover:border-stage-vermilion">
+                Try SlopCheck free
               </span>
               <IconArrow
                 class="arrow h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"

@@ -1,29 +1,68 @@
 ---
 interface Props {
   eyebrow?: string;
+  tone?: 'neutral' | 'dark' | 'engineering' | 'assure';
 }
 
-const { eyebrow } = Astro.props;
+const { eyebrow, tone = 'neutral' } = Astro.props;
+
+const headerClasses = {
+  neutral: 'swiss-grid-bg border-b border-obsidian bg-chalk text-obsidian',
+  dark: 'surface-dark stage-grid-bg border-b border-stage-rule-strong bg-stage text-stage-ink',
+  engineering:
+    'surface-dark engineering-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-cobalt text-stage-ink',
+  assure:
+    'surface-dark surface-assure assure-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-stage-vermilion text-stage-ink',
+}[tone];
+
+const titleClass = tone === 'neutral' ? 'text-obsidian' : 'text-stage-ink';
+const metaBorderClass = {
+  neutral: 'border-rule',
+  dark: 'border-stage-rule',
+  engineering: 'border-stage-cobalt/30',
+  assure: 'border-stage-vermilion/30',
+}[tone];
+const eyebrowClass = {
+  neutral: 'text-ink-soft',
+  dark: 'text-stage-muted',
+  engineering: 'text-stage-cobalt',
+  assure: 'text-stage-vermilion',
+}[tone];
+const introClass = {
+  neutral: 'lede',
+  dark: 'lede !text-stage-muted [&_a:not(.link-arrow)]:text-stage-ink',
+  engineering: 'lede !text-engineering-muted [&_a:not(.link-arrow)]:text-stage-ink',
+  assure: 'lede !text-assure-muted [&_a:not(.link-arrow)]:text-stage-ink',
+}[tone];
 ---
 
-<header class="swiss-grid-bg border-b border-obsidian bg-chalk">
+<header class={headerClasses}>
   <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
     <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
       <div class="md:col-span-7">
-        <h1 class="display-xl text-obsidian">
+        <h1 class:list={['display-xl', titleClass]}>
           <slot name="title" />
         </h1>
       </div>
       <div class="md:col-span-5">
         {
           (eyebrow || Astro.slots.has('meta')) && (
-            <div class="mb-4 flex flex-wrap items-center gap-3 border-b border-rule pb-3">
-              {eyebrow && <span class="label-mono text-ink-soft">{eyebrow}</span>}
+            <div
+              class:list={[
+                'mb-4 flex flex-wrap items-center gap-3 border-b pb-3',
+                metaBorderClass,
+                tone !== 'neutral'
+                  ? '[&_.label-mono]:!text-current'
+                  : '',
+                eyebrowClass,
+              ]}
+            >
+              {eyebrow && <span class:list={['label-mono', eyebrowClass]}>{eyebrow}</span>}
               <slot name="meta" />
             </div>
           )
         }
-        <div class="lede">
+        <div class={introClass}>
           <slot name="intro" />
         </div>
       </div>

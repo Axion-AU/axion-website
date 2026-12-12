@@ -11,11 +11,17 @@ const featuredArchive = archive.slice(0, 5);
 ---
 
 <BaseLayout
-  title="Work"
-  description="Selected Axion engineering work: Fusion Engage, a participation platform, and Fusion Signal, an editorial intelligence system."
+  title="Production Software Engineering Case Studies"
+  description="Selected production software systems built by Axion Ventures in Melbourne: Fusion Engage (voting and policy governance) and Fusion Signal (editorial publishing infrastructure)."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Engineering', href: '/services' },
+    { name: 'Selected Work', href: '/work' },
+  ]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Production systems</span>
+  <PageHeader tone="engineering">
+    <span slot="meta" class="label-mono">Engineering · Production systems</span>
     <span slot="title">Selected engineering work.</span>
     <p slot="intro">
       Two production systems built for Fusion Party Australia: a participation and policy platform,
@@ -29,24 +35,26 @@ const featuredArchive = archive.slice(0, 5);
       {
         work.map((entry, idx) => (
           <article class="group grid gap-8 py-12 md:grid-cols-12 md:items-start md:gap-10">
-            <div class="border border-obsidian bg-cobalt p-6 text-chalk-raised md:col-span-4">
-              <div class="flex items-center justify-between border-b border-chalk-raised/25 pb-3">
-                <span class="font-mono text-[11px] font-semibold text-chalk-raised/90 tabular">
+            <div class="border border-obsidian bg-engineering-surface text-stage-ink md:col-span-4">
+              <div class="flex items-center justify-between border-b border-obsidian bg-cobalt px-6 py-3.5 text-chalk-raised">
+                <span class="font-mono text-[11px] font-semibold text-chalk-raised tabular">
                   0{idx + 1} · {entry.data.client}
                 </span>
-                <span class="font-mono text-[11px] text-chalk-raised/85 tabular">
+                <span class="font-mono text-[11px] text-cobalt-ink-soft tabular">
                   {entry.data.year}
                 </span>
               </div>
-              <p class="mt-4 font-mono text-[12px] font-medium text-chalk-raised">
-                {entry.data.role}
-              </p>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                {entry.data.stack.map((tech) => (
-                  <span class="rounded-[2px] border border-chalk-raised/30 bg-cobalt-deep/60 px-2 py-0.5 font-mono text-[11px] text-chalk-raised">
-                    {tech}
-                  </span>
-                ))}
+              <div class="p-6">
+                <p class="font-mono text-[12px] font-medium text-stage-ink">
+                  {entry.data.role}
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {entry.data.stack.map((tech) => (
+                    <span class="rounded-[2px] border border-stage-cobalt/30 bg-engineering-surface-raised px-2 py-0.5 font-mono text-[11px] text-engineering-muted">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -77,7 +85,7 @@ const featuredArchive = archive.slice(0, 5);
     </div>
   </section>
 
-  <section class="border-t border-obsidian bg-chalk-raised">
+  <section class="border-t border-obsidian bg-chalk-ash">
     <div class="container-page py-14 md:py-20">
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
@@ -125,7 +133,7 @@ const featuredArchive = archive.slice(0, 5);
         <div class="flex flex-wrap items-center gap-5">
           <a
             href="/contact?topic=fde"
-            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
             <span>Discuss On-call FDE</span>
             <IconArrow />

@@ -15,11 +15,17 @@ function formatDate(iso: string) {
 ---
 
 <BaseLayout
-  title="Writing"
-  description="Notes on building software with AI: what breaks, what it costs, and what we do about it at Axion Ventures."
+  title="Engineering Notes on AI-Built Software"
+  description="Field notes from reading AI-generated codebases and production systems in Australia: common faults, maintenance slowdowns, launch readiness, and benchmark evidence."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Company', href: '/about' },
+    { name: 'Writing', href: '/writing' },
+  ]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Engineering notes</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Company · Engineering notes</span>
     <span slot="title">What we find, and what it costs.</span>
     <p slot="intro">
       Short reports from the work. No launch announcements, no thought leadership. Where a number

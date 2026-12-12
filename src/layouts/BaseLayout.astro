@@ -10,6 +10,11 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { site } from '@/data/site';
 
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -17,6 +22,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   headerTheme?: 'light' | 'dark';
+  breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -27,6 +33,7 @@ const {
   type = 'website',
   noindex = false,
   headerTheme = 'light',
+  breadcrumbs,
   jsonLd,
 } = Astro.props;
 
@@ -40,8 +47,12 @@ const canonicalPath = (pathname: string) => {
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 const pageTitle =
   title === site.name || title === site.legalName
-    ? `${site.legalName} | On-call Engineering, SlopCheck & Venture Studio`
-    : `${title} | ${site.legalName}`;
+    ? `${site.legalName} | Software Engineering & AI Assurance Australia`
+    : /\baxion\b/i.test(title)
+      ? title
+      : title.length > 46
+        ? `${title} | ${site.name}`
+        : `${title} | ${site.legalName}`;
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -50,6 +61,7 @@ const organisation = {
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
+  logo: new URL('/images/axion-logo.png', site.url).toString(),
   email: site.email,
   description: site.description,
   areaServed: 'Australia',
@@ -59,6 +71,13 @@ const organisation = {
     addressRegion: 'VIC',
     addressCountry: 'AU',
   },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.email,
+    areaServed: 'AU',
+    availableLanguage: 'en-AU',
+  },
   founder: {
     '@type': 'Person',
     name: 'Ethan Cornwill',
@@ -66,7 +85,24 @@ const organisation = {
   sameAs: site.socials.map((social) => social.href),
 };
 
-const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.href, site.url).toString(),
+        })),
+      }
+    : null;
+
+const extraSchemas = [
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
 ---
 
 <!doctype html>

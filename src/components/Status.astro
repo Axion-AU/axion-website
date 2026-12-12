@@ -6,20 +6,25 @@ interface Props {
 
 const { status, tone = 'active' } = Astro.props;
 
-const textClass = {
-  active: 'text-cobalt',
-  hold: 'text-orange-ink',
-  archive: 'text-ink-soft',
+const pillClass = {
+  active: 'border-cobalt/35 bg-cobalt-wash text-cobalt',
+  hold: 'border-dashed border-rule-strong bg-chalk-ash text-ink-mid',
+  archive: 'border-rule bg-chalk text-ink-soft',
 }[tone];
 
-const dotClass = {
-  active: 'bg-cobalt',
-  hold: 'bg-orange-ink',
-  archive: 'bg-ink-faint',
+const indicatorClass = {
+  active: 'h-1.5 w-1.5 rounded-full bg-cobalt',
+  hold: 'h-2 w-2 rounded-full border-[1.5px] border-orange-ink bg-transparent',
+  archive: 'h-[2px] w-2 bg-ink-faint',
 }[tone];
 ---
 
-<span class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.02em]">
-  <span class:list={['inline-block h-1.5 w-1.5 shrink-0', dotClass]} aria-hidden="true"></span>
-  <span class={textClass}>{status}</span>
+<span
+  class:list={[
+    'inline-flex items-center gap-2 rounded-[2px] border px-2 py-0.5 font-mono text-[11px] font-semibold tracking-[0.02em]',
+    pillClass,
+  ]}
+>
+  <span class:list={['inline-block shrink-0', indicatorClass]} aria-hidden="true"></span>
+  <span>{status}</span>
 </span>

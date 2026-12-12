@@ -167,8 +167,8 @@ export default function AxionHeroStage() {
       const bracketThickness = clamp(unit * 0.095, 4, 10);
       ctx!.fillStyle =
         slopBlend > 0.35 && !assemblyVerified
-          ? `rgba(255, 90, 51, ${(0.88 * att).toFixed(3)})`
-          : `rgba(94, 135, 255, ${((0.68 + fdeBlend * 0.28) * att).toFixed(3)})`;
+          ? `rgba(255, 90, 51, ${(0.92 * att).toFixed(3)})`
+          : `rgba(94, 135, 255, ${((0.84 + fdeBlend * 0.14) * att).toFixed(3)})`;
       ctx!.fillRect(outer - bracketArm, outer - bracketThickness, bracketArm, bracketThickness);
       ctx!.fillRect(outer - bracketThickness, outer - bracketArm, bracketThickness, bracketArm);
 
@@ -176,8 +176,8 @@ export default function AxionHeroStage() {
       const tick = clamp(unit * 0.14, 8, 16);
       ctx!.strokeStyle =
         slopBlend > 0.25
-          ? `rgba(255, 90, 51, ${(0.84 * att).toFixed(3)})`
-          : `rgba(94, 135, 255, ${(0.82 * att).toFixed(3)})`;
+          ? `rgba(255, 90, 51, ${(0.92 * att).toFixed(3)})`
+          : `rgba(94, 135, 255, ${(0.9 * att).toFixed(3)})`;
       ctx!.lineWidth = 1.5;
       const corners = [
         [-outer, -outer, 1, 1],
@@ -712,89 +712,89 @@ export default function AxionHeroStage() {
               <span className={mode === 'slopcheck' ? 'text-stage-vermilion' : ''}>.</span>
             </span>
           </h1>
-          <p className="mt-7 max-w-[42ch] text-[17px] leading-relaxed text-stage-muted md:text-[19px]">
-            Engineering partnership and software assessment from Melbourne.
+          <p className="mt-7 max-w-[44ch] text-[17px] leading-relaxed text-stage-muted md:text-[19px]">
+            Software engineering partnership and independent AI assurance from Melbourne.
           </p>
         </div>
       </div>
 
       {/* Two Customer Journeys */}
-      <div className="relative z-10 border-t border-stage-rule bg-stage/92 backdrop-blur-[2px]">
-        <div className="container-page grid md:grid-cols-2">
-          <a
-            href="/services"
-            onMouseEnter={() => setMode('fde')}
-            onMouseLeave={() => setMode('equilibrium')}
-            onFocus={() => setMode('fde')}
-            onBlur={() => setMode('equilibrium')}
-            className="group flex flex-col justify-between border-b border-stage-rule py-7 transition-colors hover:bg-stage-surface/80 focus-visible:bg-stage-surface md:border-b-0 md:border-r md:py-9 md:pr-10"
-          >
-            <div>
-              <p className="font-mono text-[12px] text-stage-muted">
-                Need help building, improving or maintaining software?
-              </p>
-              <div className="mt-3 flex items-baseline justify-between gap-4">
-                <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-cobalt sm:text-2xl">
-                  On-call Forward Deployed Engineering
-                </h2>
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="h-4 w-4 shrink-0 text-stage-cobalt transition-transform duration-150 group-hover:translate-x-1"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                </svg>
-              </div>
-              <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-stage-muted">
-                An engineering partner that learns your organisation, helps decide what to build
-                and delivers as required.
-              </p>
+      <div className="relative z-10 grid md:grid-cols-2">
+        <a
+          href="/services"
+          onMouseEnter={() => setMode('fde')}
+          onMouseLeave={() => setMode('equilibrium')}
+          onFocus={() => setMode('fde')}
+          onBlur={() => setMode('equilibrium')}
+          className="group flex flex-col justify-between border-b border-stage-rule border-t-2 border-t-cobalt bg-engineering-surface/95 px-5 py-7 transition-colors hover:bg-engineering-surface-raised focus-visible:bg-engineering-surface-raised md:border-b-0 md:border-r md:py-9 md:pl-[max(2rem,calc((100vw-90rem)/2+3rem))] md:pr-10"
+        >
+          <div>
+            <p className="flex items-center gap-2 font-mono text-[12px] text-stage-cobalt">
+              <span className="inline-block h-2 w-2 shrink-0 bg-cobalt" aria-hidden="true" />
+              <span>Engineering · Fractional leadership, rescue &amp; delivery</span>
+            </p>
+            <div className="mt-3 flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-cobalt sm:text-2xl">
+                On-call Forward Deployed Engineering
+              </h2>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                className="h-4 w-4 shrink-0 text-stage-cobalt transition-transform duration-150 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="square"
+                />
+              </svg>
             </div>
-          </a>
+            <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-engineering-muted">
+              Senior engineering partner to decide what to build, rescue fragile AI-built
+              prototypes, and keep production software dependable.
+            </p>
+          </div>
+        </a>
 
-          <a
-            href="/slopcheck"
-            onMouseEnter={() => setMode('slopcheck')}
-            onMouseLeave={() => setMode('equilibrium')}
-            onFocus={() => setMode('slopcheck')}
-            onBlur={() => setMode('equilibrium')}
-            className="group flex flex-col justify-between py-7 transition-colors hover:bg-stage-surface/80 focus-visible:bg-stage-surface md:py-9 md:pl-10"
-          >
-            <div>
-              <p className="font-mono text-[12px] text-stage-muted">
-                Need to know whether your existing software is any good?
-              </p>
-              <div className="mt-3 flex items-baseline justify-between gap-4">
-                <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-vermilion sm:text-2xl">
-                  SlopCheck
-                </h2>
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="h-4 w-4 shrink-0 text-stage-vermilion transition-transform duration-150 group-hover:translate-x-1"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                </svg>
-              </div>
-              <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-stage-muted">
-                Free in-browser scan across engineering, design, copy and simplicity. Upgrade to
-                an A$79 full-tree report when you need deeper checks.
-              </p>
+        <a
+          href="/assure"
+          onMouseEnter={() => setMode('slopcheck')}
+          onMouseLeave={() => setMode('equilibrium')}
+          onFocus={() => setMode('slopcheck')}
+          onBlur={() => setMode('equilibrium')}
+          className="group flex flex-col justify-between border-t-2 border-t-stage-vermilion bg-assure-surface/95 px-5 py-7 transition-colors hover:bg-assure-surface-raised focus-visible:bg-assure-surface-raised md:py-9 md:pl-10 md:pr-[max(2rem,calc((100vw-90rem)/2+3rem))]"
+        >
+          <div>
+            <p className="flex items-center gap-2 font-mono text-[12px] text-stage-vermilion">
+              <span className="inline-block h-2 w-2 shrink-0 bg-stage-vermilion" aria-hidden="true" />
+              <span>Axion Assure · Code audits, claim checks &amp; verification</span>
+            </p>
+            <div className="mt-3 flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-vermilion sm:text-2xl">
+                Axion Assure &amp; SlopCheck
+              </h2>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                className="h-4 w-4 shrink-0 text-stage-vermilion transition-transform duration-150 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="square"
+                />
+              </svg>
             </div>
-          </a>
-        </div>
+            <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-assure-muted">
+              SlopCheck AI-generated code audits, Australian tender claim checks, and
+              deterministic verification before you ship or submit.
+            </p>
+          </div>
+        </a>
       </div>
     </section>
   );
