@@ -6,11 +6,16 @@ import { site, availability } from '@/data/site';
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Contact Axion Ventures about On-call Forward Deployed Engineering, SlopCheck software assessments, fixed-fee reviews or ventures."
+  title="Contact Axion | Software Engineering & Assurance Enquiries"
+  description="Start an enquiry with Axion Ventures in Melbourne for On-call Engineering, AI prototype rescue, SlopCheck, tender claim checks, or fixed-fee assessments."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Contact', href: '/contact' },
+  ]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">{availability.label}</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">{availability.label}</span>
     <span slot="title">Tell us what you&rsquo;re deciding or building.</span>
     <p slot="intro">
       Complete a short project brief, send a direct message or email us about On-call Forward

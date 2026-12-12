@@ -13,11 +13,16 @@ const archivedVentures = pastVentures.filter(
 ---
 
 <BaseLayout
-  title="Ventures"
-  description="Current Axion ventures Nexus, Forge and Zetto, built on a shared adaptive coach, alongside the live Transport Inequality Engine and earlier studio work."
+  title="Software Ventures & Civic Tech"
+  description="Independent software ventures built by Axion in Melbourne: Nexus, Forge and Zetto on our adaptive coach foundation, plus the live Transport Inequality Engine."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+  ]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Studio ventures</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Ventures · Studio portfolio</span>
     <span slot="title">Better alternatives for everyday systems.</span>
     <p slot="intro">
       Alongside commercial engineering and assessments, Axion builds products designed so
@@ -81,18 +86,25 @@ const archivedVentures = pastVentures.filter(
 
       <div class="mt-10 grid gap-8 md:grid-cols-3">
         {
-          currentWork.map((item) => (
-            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-8">
+          currentWork.map((item, idx) => (
+            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
               <div>
-                <h3 class="display-md text-obsidian">{item.name}</h3>
-                <p class="body-copy mt-4 max-w-[42ch]">{item.note}</p>
-                {item.availability && (
-                  <p class="mt-3 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
-                )}
+                <div class="flex items-center justify-between border-b border-obsidian bg-stage-surface px-7 py-3.5 text-stage-ink">
+                  <span class="font-mono text-[11px] font-semibold text-stage-muted tabular">
+                    0{idx + 1} · Studio venture
+                  </span>
+                </div>
+                <div class="p-7">
+                  <h3 class="display-md text-obsidian">{item.name}</h3>
+                  <p class="body-copy mt-4 max-w-[42ch]">{item.note}</p>
+                  {item.availability && (
+                    <p class="mt-3 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
+                  )}
+                </div>
               </div>
               {
                 item.href && (
-                  <div class="mt-8 border-t border-rule pt-5">
+                  <div class="border-t border-rule px-7 py-5">
                     <a href={item.href} class="link-arrow">
                       <span>About {item.name}</span>
                       <IconArrow class="arrow h-3.5 w-3.5" />

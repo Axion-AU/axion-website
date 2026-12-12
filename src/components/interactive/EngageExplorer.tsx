@@ -80,13 +80,13 @@ export default function EngageExplorer() {
                 setEditAttempted(false);
               }}
               aria-pressed={active}
-              className={`flex flex-col items-start justify-between border-b border-rule p-4 text-left transition-colors md:border-b-0 md:border-r md:last:border-r-0 ${
+              className={`flex cursor-pointer flex-col items-start justify-between border-b border-rule p-4 text-left transition-colors md:border-b-0 md:border-r md:last:border-r-0 ${
                 active ? 'bg-cobalt text-chalk-raised' : 'bg-chalk-raised text-obsidian hover:bg-chalk-ash'
               }`}
             >
               <span
                 className={`font-mono text-[11px] font-semibold tabular ${
-                  active ? 'text-cobalt-glow' : 'text-orange-ink'
+                  active ? 'text-chalk-raised/90' : 'text-orange-ink'
                 }`}
               >
                 {item.index}
@@ -134,14 +134,14 @@ export default function EngageExplorer() {
                 setVoteCast((v) => !v);
                 setEditAttempted(false);
               }}
-              className="rounded-[4px] border border-obsidian bg-chalk px-3 py-2 font-mono text-[11px] font-medium text-obsidian transition-colors hover:bg-chalk-ash"
+              className="cursor-pointer rounded-[4px] border border-obsidian bg-chalk px-3 py-2 font-mono text-[11px] font-medium text-obsidian transition-colors hover:bg-chalk-ash"
             >
               Votes recorded: {voteCast ? 'Yes (1+)' : 'None (0)'}
             </button>
             <button
               type="button"
               onClick={() => setEditAttempted(true)}
-              className="rounded-[4px] bg-obsidian px-3 py-2 font-mono text-[11px] font-medium text-chalk-raised transition-colors hover:bg-cobalt"
+              className="cursor-pointer rounded-[4px] bg-obsidian px-3 py-2 font-mono text-[11px] font-medium text-chalk-raised transition-colors hover:bg-cobalt"
             >
               Attempt wording edit
             </button>
@@ -149,13 +149,16 @@ export default function EngageExplorer() {
           {editAttempted && (
             <p
               role="status"
-              className={`mt-3 border-t pt-2.5 font-mono text-[11px] ${
-                voteCast ? 'border-orange-ink text-orange-ink' : 'border-cobalt text-cobalt'
+              className={`mt-3 border px-3 py-2 font-mono text-[11px] text-obsidian ${
+                voteCast ? 'border-orange-ink bg-orange-wash' : 'border-cobalt bg-cobalt-wash'
               }`}
             >
+              <span className={`font-semibold ${voteCast ? 'text-orange-ink' : 'text-cobalt'}`}>
+                {voteCast ? '409 REFUSED:' : 'ALLOWED (0 votes):'}
+              </span>{' '}
               {voteCast
-                ? '409 REFUSED: Ballot bound to rev 2 (4f2a) has recorded votes. Edit blocked.'
-                : 'ALLOWED (0 votes): Binding cleared and regenerated for rev 3.'}
+                ? 'Ballot bound to rev 2 (4f2a) has recorded votes. Edit blocked.'
+                : 'Binding cleared and regenerated for rev 3.'}
             </p>
           )}
         </div>

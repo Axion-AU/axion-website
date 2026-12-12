@@ -4,6 +4,11 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { posts } from './src/data/writing/index.ts';
+
+const writingLastmod = new Map(
+  posts.map((post) => [`https://axionventures.com.au/writing/${post.slug}`, post.date]),
+);
 
 export default defineConfig({
   site: 'https://axionventures.com.au',
@@ -20,7 +25,15 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (page) => !page.includes('/contact/thanks') && !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/contact/thanks') &&
+        !page.includes('/404') &&
+        !page.includes('/rss.xml') &&
+        !page.includes('/newsletter/confirm'),
+      serialize: (item) => {
+        const lastmod = writingLastmod.get(item.url.replace(/\/$/, ''));
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
   vite: {

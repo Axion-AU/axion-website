@@ -4,14 +4,30 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { principles, site } from '@/data/site';
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Axion Ventures',
+  url: `${site.url}/about`,
+  description:
+    'Melbourne software engineering studio and venture builder founded by Ethan Cornwill: commercial engineering, Axion Assure, and operating principles.',
+  mainEntity: { '@id': `${site.url}/#organization` },
+};
 ---
 
 <BaseLayout
-  title="About Axion"
-  description="Why Axion builds purpose-led ventures alongside On-call Forward Deployed Engineering and SlopCheck, and the principles guiding our decisions."
+  title="About Axion Ventures | Melbourne Engineering Studio"
+  description="Melbourne software engineering studio and venture builder founded by Ethan Cornwill. How we partner on production engineering, Axion Assure and ventures."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Company', href: '/about' },
+  ]}
+  jsonLd={aboutJsonLd}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Melbourne · Independent</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Company · Melbourne · Independent</span>
     <span slot="title">Build what makes systems hold together.</span>
     <p slot="intro">
       Axion Ventures is an independent venture studio and engineering practice founded by Ethan
@@ -32,8 +48,11 @@ import { principles, site } from '@/data/site';
           </p>
           <p>
             Commercially, we partner with organisations through{' '}
-            <a href="/services">On-call Forward Deployed Engineering</a> and independent{' '}
-            <a href="/slopcheck">SlopCheck</a> assessments. Alongside client work, we develop
+            <a href="/services">On-call Forward Deployed Engineering</a>,{' '}
+            <a href="/prototype-rescue">AI prototype rescue sprints</a>, and{' '}
+            <a href="/assure">Axion Assure</a> (including{' '}
+            <a href="/slopcheck">SlopCheck</a> code audits and{' '}
+            <a href="/tender-check">tender claim checks</a>). Alongside client work, we develop
             our own ventures where better outcomes for users and workers sustain the business.
           </p>
         </div>
@@ -41,7 +60,7 @@ import { principles, site } from '@/data/site';
     </div>
   </section>
 
-  <section class="border-y border-obsidian bg-chalk-raised">
+  <section class="border-y border-obsidian bg-chalk-ash">
     <div class="container-page py-16 md:py-24">
       <SectionHeader title="The principles we work by.">
         <a href="/policies" class="link-arrow">
@@ -50,12 +69,14 @@ import { principles, site } from '@/data/site';
         </a>
       </SectionHeader>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-2">
         {
           principles.map((principle) => (
-            <div class="border-t border-rule pt-5">
-              <h3 class="flex items-baseline gap-2.5 text-2xl font-bold tracking-[-0.02em] text-obsidian">
-                <span class="index-condensed text-base text-orange-ink">{principle.number}</span>
+            <div class="bg-chalk-raised p-7 md:p-8">
+              <h3 class="flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] text-obsidian">
+                <span class="index-condensed inline-flex h-7 w-7 shrink-0 items-center justify-center bg-obsidian text-sm text-chalk-raised">
+                  {principle.number}
+                </span>
                 <span>{principle.title}</span>
               </h3>
               <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-mid">{principle.body}</p>
@@ -95,20 +116,20 @@ import { principles, site } from '@/data/site';
     </div>
   </section>
 
-  <section class="border-y border-obsidian bg-cobalt text-chalk-raised">
+  <section class="surface-dark border-y border-stage-rule-strong bg-stage-surface text-stage-ink">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
-          <span class="font-mono text-[11px] font-semibold text-chalk-raised/80">
+          <span class="font-mono text-[11px] font-semibold text-stage-cobalt">
             The name
           </span>
         </div>
         <div class="md:col-span-7 md:col-start-6">
-          <p class="text-[clamp(1.5rem,3vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-chalk-raised">
+          <p class="text-[clamp(1.5rem,3vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-stage-ink">
             An axion is a hypothetical particle proposed to explain why physical structure holds
             together. It also sounds like axis, and like action.
           </p>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-chalk-raised/85">
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-stage-muted">
             That is the role we aim for: practical underlying engineering that helps real projects
             and businesses hold together.
           </p>
@@ -130,7 +151,7 @@ import { principles, site } from '@/data/site';
         <div class="mt-6 flex flex-wrap items-center gap-5">
           <a
             href="/contact"
-            class="inline-flex h-11 items-center gap-2 rounded-[3px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
             <span>Contact Axion</span>
             <IconArrow />

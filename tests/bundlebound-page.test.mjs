@@ -46,7 +46,7 @@ test('built Bundlebound page has the expected title, benchmark numbers and JSON-
   }
 
   const html = await readFile(htmlPath, 'utf8');
-  assert.match(html, /<title>Verify AI report claims against source documents \| Axion Ventures<\/title>/);
+  assert.match(html, /<title>Verify AI report claims against source documents \| Axion<\/title>/);
   assert.match(html, /<meta name="description" content="Deterministic citation verification for AI reports:/);
   for (const evidence of requiredBenchmarkEvidence) {
     assert.ok(html.includes(evidence), `built page missing verified evidence: ${evidence}`);

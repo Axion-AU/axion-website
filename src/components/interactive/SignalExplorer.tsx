@@ -74,13 +74,13 @@ export default function SignalExplorer() {
               type="button"
               onClick={() => setSelectedStage(idx)}
               aria-pressed={active}
-              className={`flex flex-col items-start justify-between border-b border-r border-rule p-4 text-left transition-colors lg:border-b-0 lg:last:border-r-0 ${
+              className={`flex cursor-pointer flex-col items-start justify-between border-b border-r border-rule p-4 text-left transition-colors lg:border-b-0 lg:last:border-r-0 ${
                 active ? 'bg-cobalt text-chalk-raised' : 'bg-chalk-raised text-obsidian hover:bg-chalk-ash'
               }`}
             >
               <span
                 className={`font-mono text-[11px] font-semibold tabular ${
-                  active ? 'text-cobalt-glow' : 'text-orange-ink'
+                  active ? 'text-chalk-raised/90' : 'text-orange-ink'
                 }`}
               >
                 {item.index}
@@ -119,7 +119,7 @@ export default function SignalExplorer() {
               type="button"
               onClick={() => setGenLowRisk((v) => !v)}
               aria-pressed={genLowRisk}
-              className={`rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
+              className={`cursor-pointer rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
                 genLowRisk
                   ? 'border-obsidian bg-chalk text-obsidian'
                   : 'border-orange-ink bg-orange-wash text-obsidian'
@@ -131,7 +131,7 @@ export default function SignalExplorer() {
               type="button"
               onClick={() => setKeywordPass((v) => !v)}
               aria-pressed={keywordPass}
-              className={`rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
+              className={`cursor-pointer rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
                 keywordPass
                   ? 'border-obsidian bg-chalk text-obsidian'
                   : 'border-orange-ink bg-orange-wash text-obsidian'
@@ -143,7 +143,7 @@ export default function SignalExplorer() {
               type="button"
               onClick={() => setVerifierOk((v) => !v)}
               aria-pressed={verifierOk}
-              className={`rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
+              className={`cursor-pointer rounded-[4px] border px-3 py-2 font-mono text-[11px] font-medium transition-colors ${
                 verifierOk
                   ? 'border-obsidian bg-chalk text-obsidian'
                   : 'border-orange-ink bg-orange-wash text-obsidian'
@@ -154,13 +154,16 @@ export default function SignalExplorer() {
           </div>
           <p
             role="status"
-            className={`mt-3 border-t pt-2.5 font-mono text-[11px] ${
-              allThreeAgree ? 'border-cobalt text-cobalt' : 'border-orange-ink text-orange-ink'
+            className={`mt-3 border px-3 py-2 font-mono text-[11px] text-obsidian ${
+              allThreeAgree ? 'border-cobalt bg-cobalt-wash' : 'border-orange-ink bg-orange-wash'
             }`}
           >
+            <span className={`font-semibold ${allThreeAgree ? 'text-cobalt' : 'text-orange-ink'}`}>
+              {allThreeAgree ? 'ELIGIBLE:' : 'HELD FOR HUMAN REVIEW:'}
+            </span>{' '}
             {allThreeAgree
-              ? 'ELIGIBLE: All 3 independent signals concur (still requires explicit auto-approve flag).'
-              : 'HELD FOR HUMAN REVIEW: Disagreement, keyword hit or verifier outage blocks release.'}
+              ? 'All 3 independent signals concur (still requires explicit auto-approve flag).'
+              : 'Disagreement, keyword hit or verifier outage blocks release.'}
           </p>
         </div>
       </div>

@@ -1,0 +1,192 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Axion Assure',
+    description:
+      'Independent software code audits, Australian tender claim checks, and AI verification tools.',
+    url: `${site.url}/assure`,
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Axion Assure products',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'SlopCheck', url: `${site.url}/slopcheck` },
+        { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
+        { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
+        { '@type': 'ListItem', position: 4, name: 'MergeGate Audit', url: `${site.url}/mergegate` },
+        { '@type': 'ListItem', position: 5, name: 'Tender Check', url: `${site.url}/tender-check` },
+        { '@type': 'ListItem', position: 6, name: 'Second Opinion', url: `${site.url}/assess#second-opinion` },
+      ],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Axion Assure Launch-Readiness Pass',
+    serviceType: 'Codebase Audit and Document Claim Verification',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: `${site.url}/assure#launch-readiness`,
+    description:
+      'Fixed-fee A$990 ex GST combined codebase check and document claim check returned within three working days.',
+    offers: { '@type': 'Offer', name: 'Launch-readiness pass', price: '990', priceCurrency: 'AUD' },
+  },
+];
+
+const products = [
+  {
+    name: 'SlopCheck',
+    outcome: 'Know what an AI-built codebase will cost to own.',
+    detail: 'Free scan in your browser, or a paid report on the whole repository with findings linked to the files behind them.',
+    price: 'Free · A$79 report',
+    href: '/slopcheck',
+    cta: 'See SlopCheck',
+    external: false,
+  },
+  {
+    name: 'Bundlebound',
+    outcome: 'Stop agent reports inventing their sources.',
+    detail: 'Checks in CI that quotes, figures, dates, links and totals in your Markdown match the sources you cite. Runs offline.',
+    price: 'Free · MIT',
+    href: 'https://github.com/Axion-AU/bundlebound',
+    cta: 'See Bundlebound',
+    external: true,
+  },
+  {
+    name: 'QuarantineCheck',
+    outcome: 'Stop flaky tests blocking merges, without hiding them.',
+    detail: 'Proves a test is flaky from same-commit pass and fail results, then quarantines it with an owner and expiry date.',
+    price: 'Free · MIT',
+    href: 'https://github.com/Axion-AU/quarantinecheck',
+    cta: 'See QuarantineCheck',
+    external: true,
+  },
+  {
+    name: 'MergeGate Audit',
+    outcome: 'Know whether your required checks can actually block a merge.',
+    detail: 'Checks whether your GitHub required checks can actually run and block a merge. Five free audits until 26 December 2026.',
+    price: 'Free audit · A$29/mo planned',
+    href: '/mergegate',
+    cta: 'Request a free audit',
+    external: false,
+  },
+  {
+    name: 'Second Opinion',
+    outcome: 'Decide one technical question with evidence.',
+    detail: 'A one-page, lead-engineer-reviewed recommendation on a build/buy, architecture, or vendor-quote decision. 50% on booking, 50% on delivery; one revision round included.',
+    price: 'A$490 ex GST',
+    href: '/contact?topic=second-opinion',
+    cta: 'Book a second opinion',
+    external: false,
+  },
+  {
+    name: 'Tender Check',
+    outcome: 'Submit tender claims you can support.',
+    detail: 'A fixed-fee, lead-engineer-reviewed check of material quotes, figures and dates against your sources.',
+    price: 'A$490 ex GST',
+    href: '/tender-check',
+    cta: 'Book a claim check',
+    external: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Axion Assure | AI Code Audit & Tender Verification"
+  description="Independent assurance for AI-built software, tender claims, and agent outputs in Australia: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, MergeGate Audit, and the A$990 launch pass."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Axion Assure', href: '/assure' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <PageHeader tone="assure">
+    <span slot="meta" class="label-mono">Axion Assure · Independent checks for AI-built work</span>
+    <span slot="title">Evidence before you ship, sign, or submit.</span>
+    <p slot="intro">
+      Axion Assure brings our assurance products together under one roof. Each product keeps its
+      own identity and job: check the code, check the documents, or check the claims — then fix
+      what the evidence actually supports.
+    </p>
+    <a slot="intro" href="/contact?topic=assure" class="link-arrow mt-5 inline-flex">
+      <span>Talk to Axion Assure</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+  </PageHeader>
+
+  <section class="container-page py-12 md:py-16" aria-label="Axion Assure products">
+    <div class="grid gap-6 md:grid-cols-2">
+      {products.map((product) => (
+        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-obsidian bg-assure-tint px-7 py-5 md:px-9">
+              <h2 class="display-md text-obsidian">{product.name}</h2>
+              <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">{product.price}</span>
+            </div>
+            <div class="p-7 md:p-9">
+              <p class="text-base font-bold tracking-[-0.015em] text-obsidian">{product.outcome}</p>
+              <p class="mt-2 max-w-[52ch] text-sm leading-relaxed text-ink-mid">{product.detail}</p>
+            </div>
+          </div>
+          <div class="border-t border-rule px-7 py-5 md:px-9">
+            <a
+              href={product.href}
+              {...(product.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              class="link-arrow inline-flex hover:text-orange-ink"
+            >
+              <span>{product.cta}</span>
+              <IconArrow direction={product.external ? 'up-right' : 'right'} class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div
+      id="launch-readiness"
+      class="mt-8 grid scroll-mt-24 border border-obsidian md:grid-cols-12"
+    >
+      <div class="surface-dark surface-assure flex flex-col justify-between bg-assure-surface p-7 text-stage-ink md:col-span-7 md:p-9">
+        <div>
+          <p class="label-mono text-stage-vermilion">Combined assurance bundle</p>
+          <h2 class="display-md mt-3 text-stage-ink">Launch-readiness pass</h2>
+          <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
+            For a launch, handover or tender submission: we run the codebase check, verify the
+            material document claims against their sources, and return one lead-engineer-reviewed
+            action list in priority order.
+          </p>
+          <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
+            50% on booking, 50% on delivery. Includes one consolidated revision round within the
+            original scope. Unrelated follow-on fixes are quoted separately; no production changes
+            are made without your approval.
+          </p>
+        </div>
+        <p class="mt-6 border-t border-stage-vermilion/25 pt-4 font-mono text-[11px] font-medium text-assure-muted tabular">
+          One codebase + one document set · Lead-engineer reviewed
+        </p>
+      </div>
+      <div class="flex flex-col justify-between border-t border-obsidian bg-orange p-7 text-obsidian md:col-span-5 md:border-l md:border-t-0 md:p-9">
+        <div>
+          <p class="label-mono text-orange-ink-dark">Fixed fee ex GST · Three working days</p>
+          <p class="mt-3 font-sans text-4xl font-extrabold tracking-[-0.03em] text-obsidian tabular md:text-5xl">
+            A$990
+          </p>
+        </div>
+        <a
+          href="/contact?topic=assure"
+          class="mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage"
+        >
+          <span>Book the A$990 launch-readiness pass</span>
+          <IconArrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -193,10 +193,14 @@ export default function ContactForm({
 
       {formError && (
         <p
-          className="rounded-[4px] border border-orange-ink bg-orange-wash px-4 py-3 text-sm font-medium text-obsidian"
+          className="flex items-start gap-2.5 rounded-[4px] border border-orange-ink bg-orange-wash px-4 py-3 text-sm font-medium text-obsidian"
           role="alert"
         >
-          {formError}
+          <svg viewBox="0 0 16 16" fill="none" className="mt-0.5 h-4 w-4 shrink-0 text-orange-ink" aria-hidden="true">
+            <path d="M8 2L14.5 13.5H1.5L8 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+            <path d="M8 6.2V9.4M8 11.4V11.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+          </svg>
+          <span>{formError}</span>
         </p>
       )}
 

@@ -16,7 +16,15 @@ const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
 const nextPolicy = policies[(currentIndex + 1) % policies.length];
 ---
 
-<BaseLayout title={policy.title} description={policy.summary}>
+<BaseLayout
+  title={`${policy.title} Policy`}
+  description={policy.summary}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Public Policies', href: '/policies' },
+    { name: policy.title, href: `/policies/${policy.slug}` },
+  ]}
+>
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
       <span>All policies</span>
