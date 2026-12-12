@@ -90,3 +90,20 @@ test('markdown evidence export includes statutory non-legal-advice disclaimer an
   assert.match(md, /Instant Credit-Limit Hold Engine/);
   assert.match(md, /APP 1\.8\(b\)/);
 });
+
+test('rendered ADM page includes WebApplication, Service, BreadcrumbList and FAQPage JSON-LD without duplicate brand title', async (t) => {
+  const { access, readFile } = await import('node:fs/promises');
+  const htmlPath = new URL('../dist/client/adm-check.html', import.meta.url);
+  try {
+    await access(htmlPath);
+  } catch {
+    t.skip('dist/client/adm-check.html not built yet (CI runs npm test before npm run build)');
+    return;
+  }
+  const html = await readFile(htmlPath, 'utf8');
+  assert.match(html, /"@type":"WebApplication"/);
+  assert.match(html, /"@type":"Service"/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /"@type":"FAQPage"/);
+  assert.doesNotMatch(html, /Axion Ventures \| Axion Ventures/);
+});

@@ -12,6 +12,91 @@ import {
 const initialEvaluated = SAMPLE_ADM_SYSTEMS.map(evaluateAdmSystem);
 const initialReport = checkPolicyDisclosures(SAMPLE_PRIVACY_POLICY, SAMPLE_ADM_SYSTEMS);
 
+const toolUrl = `${site.url}/adm-check`;
+
+const faqEntries = [
+  {
+    question: 'When did Australian Privacy Act APP 1.7–1.9 take effect?',
+    answer:
+      'Australian Privacy Principle (APP) 1.7, 1.8 and 1.9 commenced on 10 December 2026 under the Privacy and Other Legislation Amendment Act 2024 (Cth). They apply to APP entities updating or maintaining privacy policies for computer programs that make or substantially and directly assist decisions affecting individuals.',
+  },
+  {
+    question: 'What must an Australian privacy policy disclose under APP 1.8?',
+    answer:
+      'Where APP 1.7 applies, APP 1.8 requires your privacy policy to state: (a) the kinds of personal information used in operating those computer programs, (b) the kinds of decisions made solely by the operation of those programs, and (c) the kinds of decisions for which a computer program does a thing that is substantially and directly related to making the decision.',
+  },
+  {
+    question: 'Does APP 1.7–1.9 apply if a human reviews an AI score before rejecting someone?',
+    answer:
+      'Potentially yes. Even when a human approves the final decision, APP 1.8(c) covers computer programs that do a thing substantially and directly related to making a decision (such as shortlisting, eligibility scoring, or risk flagging), and APP 1.9 specifies that making a decision includes refusing or failing to make a decision.',
+  },
+  {
+    question: 'Does this APP 1.7–1.9 checker upload our privacy policy or code?',
+    answer:
+      'No. Both the automated systems inventory and the privacy policy text scan run locally in your browser. Nothing you paste or edit is sent to Axion servers.',
+  },
+  {
+    question: 'What is included in the A$149 Technical ADM Inventory Pack?',
+    answer:
+      'An engineer traces up to five AI or automated decision workflows in one nominated repository or workflow stack and produces a structured APP 1.7–1.9 technical evidence pack (inputs, decision roles, refusal/hold paths, and policy gap summary) within two working days for your Australian privacy lawyer to review. It is a technical audit, not legal advice.',
+  },
+];
+
+const admJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any modern browser',
+    browserRequirements: 'JavaScript enabled',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
+    url: toolUrl,
+    description:
+      'Free browser-side checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making privacy policy rules.',
+    provider: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Technical ADM Systems Inventory & Disclosure Evidence Pack',
+    serviceType: 'Automated Decision-Making Technical Pipeline Audit',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'Australia',
+    url: toolUrl,
+    description:
+      'Fixed-fee A$149 ex GST technical codebase and workflow inventory of up to five automated or AI decision pipelines for Australian privacy counsel review under APP 1.7–1.9 (not legal advice).',
+    offers: {
+      '@type': 'Offer',
+      name: 'Technical ADM Inventory Pack',
+      price: '149',
+      priceCurrency: 'AUD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Decision Tools', item: `${site.url}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'APP 1.7–1.9 ADM Checker', item: toolUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  },
+];
+
 const auditSubject = encodeURIComponent('APP 1.7–1.9 Technical ADM Inventory Pack — A$149 enquiry');
 const auditBody = encodeURIComponent(
   [
@@ -29,8 +114,9 @@ const auditBody = encodeURIComponent(
 ---
 
 <BaseLayout
-  title="APP 1.7–1.9 Automated Decision-Making Disclosure Checker | Axion Ventures"
+  title="APP 1.7–1.9 Automated Decision-Making Disclosure Checker (Australia)"
   description="Free browser-side checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making privacy policy rules, plus a A$149 technical pipeline audit pack."
+  jsonLd={admJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono">Axion Ventures · Australian Privacy Act APP 1.7–1.9 (in force 10 Dec 2026)</span>
@@ -183,6 +269,22 @@ const auditBody = encodeURIComponent(
             </ul>
           </div>
         </div>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <h2 class="display-md">APP 1.7–1.9 quick reference &amp; FAQ</h2>
+        <p class="mt-2 text-xs text-ink-soft">
+          Reference: <em>Privacy Act 1988</em> (Cth) Schedule 1, APP 1.7–1.9 (inserted by the{' '}
+          <em>Privacy and Other Legislation Amendment Act 2024</em> (Cth), commenced 10 December 2026).
+        </p>
+        <dl class="mt-5 space-y-5">
+          {faqEntries.map((entry) => (
+            <div class="border-t border-obsidian/20 pt-4 first:border-t-0 first:pt-0">
+              <dt class="text-sm font-semibold text-obsidian">{entry.question}</dt>
+              <dd class="mt-1.5 text-sm leading-relaxed text-ink-mid">{entry.answer}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
 
