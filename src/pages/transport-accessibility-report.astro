@@ -36,11 +36,86 @@ const lgaBody = encodeURIComponent(
     'Please confirm scope and delivery date before invoicing.',
   ].join('\n'),
 );
+
+const faqEntries = [
+  {
+    question: 'How is public transport accessibility scored?',
+    answer:
+      'It is not scored by counting nearby stops alone. Scores are regenerated from published Public Transport Victoria GTFS timetables: per-direction headways scored on a 0–100 headway curve (60% weekday peak 07:00–09:00 and 16:00–18:00, 25% weekday off-peak 09:00–16:00 and 18:00–22:00, 15% Saturday 07:00–22:00), weighted 60% with weekday service span and 7-day service consistency (40%).',
+  },
+  {
+    question: 'Which data sources are used?',
+    answer:
+      'Public Transport Victoria GTFS timetables (data.ptv.vic.gov.au/downloads/gtfs.zip), regenerated fresh for each brief, plus PTV Annual Metropolitan Train Station Entries for FY 2024–25 where available. Every brief carries a reproducible methodology appendix naming its sources and dates.',
+  },
+  {
+    question: 'What does the A$79 suburb or site brief include?',
+    answer:
+      'A stop-by-stop timetable audit for one Victorian suburb or address radius, at a fixed fee of A$79 ex GST delivered in 2 working days. It includes a route inventory, peak, off-peak and Saturday headways, and a side-by-side comparison against two benchmark suburbs, stations or corridors, delivered as clean CSV tables plus a neutral, citable brief.',
+  },
+  {
+    question: 'What does the A$490 LGA transport data pack include?',
+    answer:
+      'Full local government area stop and route scoring regenerated from current PTV GTFS at a fixed fee of A$490 ex GST delivered in 3 working days. It includes published station entries, a worst-served suburb and bus-route breakdown, and a reproducible methodology appendix ready to cite in council submissions or grant cases.',
+  },
+  {
+    question: 'How do I order, and do I pay upfront?',
+    answer:
+      'Enquire by email with the suburb or Victorian address (or council, LGA or corridor), any benchmarks to compare against, and your intended use. No payment is taken now: we confirm coverage, benchmark or boundary selection and the delivery date in writing before invoicing.',
+  },
+  {
+    question: 'What is excluded from a brief?',
+    answer:
+      'Real-time vehicle delay tracking, unverified private patronage forecasts, certified traffic engineering, statutory planning sign-off and legal advice are all excluded, as is partisan campaigning material. Axion briefs are neutral, independently owned evidence.',
+  },
+];
+
+const transportJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Victorian Public Transport Accessibility Briefs',
+    url: `${site.url}/transport-accessibility-report`,
+    description:
+      'Reproducible suburb, site and LGA public transport accessibility briefs regenerated from published PTV GTFS timetables, with per-direction peak, off-peak and Saturday headways, weekday span and 7-day consistency.',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: { '@type': 'State', name: 'Victoria' },
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Suburb or Site Transport Accessibility Brief',
+        price: '79',
+        priceCurrency: 'AUD',
+      },
+      {
+        '@type': 'Offer',
+        name: 'LGA / Growth-Corridor Transport Data Pack',
+        price: '490',
+        priceCurrency: 'AUD',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${site.url}/transport-accessibility-report`,
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="Victorian Public Transport Accessibility Briefs | Axion Ventures"
   description="Reproducible suburb, site and LGA public transport accessibility briefs regenerated from published PTV GTFS timetables. Fixed fees from A$79 ex GST."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Transport Accessibility Report', href: '/transport-accessibility-report' },
+  ]}
+  jsonLd={transportJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono">Axion Ventures · Independent Victorian transport data</span>
@@ -175,6 +250,28 @@ const lgaBody = encodeURIComponent(
               <li>Partisan campaigning material — all Axion briefs are neutral and independently owned.</li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6" aria-labelledby="transport-faq-heading">
+        <h2 id="transport-faq-heading" class="display-md">Questions about transport accessibility briefs</h2>
+        <div class="mt-5 border-t border-obsidian">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>
