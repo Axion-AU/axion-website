@@ -1,0 +1,260 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { site } from '@/data/site';
+import {
+  formatEntries,
+  meltonBusSampleRows,
+  railSampleRows,
+  transportSampleMeta,
+} from '@/data/transport-accessibility-sample';
+
+const suburbSubject = encodeURIComponent('Transport accessibility brief — A$79 suburb or site enquiry');
+const suburbBody = encodeURIComponent(
+  [
+    'Hi Axion,',
+    '',
+    'I’m interested in the A$79 (ex GST) Suburb or Site Transport Accessibility Brief.',
+    'Suburb or Victorian address:',
+    'Two benchmark suburbs or stations to compare against (optional):',
+    'Intended use (planning, property, research, community):',
+    '',
+    'Please confirm scope and delivery date before invoicing.',
+  ].join('\n'),
+);
+
+const lgaSubject = encodeURIComponent('LGA transport advocacy data pack — A$490 enquiry');
+const lgaBody = encodeURIComponent(
+  [
+    'Hi Axion,',
+    '',
+    'I’m interested in the A$490 (ex GST) LGA / Growth-Corridor Transport Data Pack.',
+    'Council, LGA or corridor:',
+    'Key stations, bus routes or growth suburbs to highlight:',
+    'Submission or briefing deadline (if any):',
+    '',
+    'Please confirm scope and delivery date before invoicing.',
+  ].join('\n'),
+);
+---
+
+<BaseLayout
+  title="Victorian Public Transport Accessibility Briefs | Axion Ventures"
+  description="Reproducible suburb, site and LGA public transport accessibility briefs regenerated from published PTV GTFS timetables. Fixed fees from A$79 ex GST."
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Axion Ventures · Independent Victorian transport data</span>
+    <span slot="title">Reproducible public transport evidence for Victorian suburbs and councils.</span>
+    <p slot="intro">
+      Most area summaries count nearby stops without showing how long people actually wait. We regenerate
+      stop-by-stop peak, off-peak and weekend headways directly from published Public Transport Victoria
+      GTFS timetables and package citable briefs in 2–3 working days.
+    </p>
+  </PageHeader>
+
+  <section class="container-page grid gap-8 py-12 lg:grid-cols-3" aria-label="Live GTFS sample and fixed-fee offers">
+    <div class="space-y-8 lg:col-span-2">
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="display-md">Live sample: Melton LGA &amp; Western rail corridor</h2>
+          <span class="label-mono text-ink-soft">PTV GTFS modified {transportSampleMeta.gtfsModified}</span>
+        </div>
+        <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-mid">
+          Regenerated independently by Axion Ventures from official PTV timetable data for the representative
+          week of {transportSampleMeta.representativeWeek}. Toggle between rail stations and Melton local bus
+          routes to inspect the exact numbers we include in a brief.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Sample dataset view">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-rail"
+            data-sample-tab="rail"
+            class="min-h-11 rounded border border-obsidian bg-obsidian px-4 py-2 text-sm font-semibold text-chalk"
+          >
+            Rail corridor ({railSampleRows.length} stations)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-bus"
+            data-sample-tab="bus"
+            class="min-h-11 rounded border border-obsidian bg-chalk-raised px-4 py-2 text-sm font-semibold text-obsidian"
+          >
+            Melton LGA local buses ({meltonBusSampleRows.length} routes)
+          </button>
+        </div>
+
+        <div id="panel-rail" role="tabpanel" data-sample-panel="rail" class="mt-4 overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Station</th>
+                <th class="px-3 py-2.5 font-semibold">Network</th>
+                <th class="px-3 py-2.5 font-semibold">Peak headway</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday</th>
+                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">FY24–25 entries</th>
+                <th class="px-3 py-2.5 font-semibold">Score /100</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {railSampleRows.map((row) => (
+                <tr>
+                  <td class="px-3 py-2 font-medium text-obsidian">{row.name}</td>
+                  <td class="px-3 py-2 text-ink-mid">{row.network}</td>
+                  <td class="px-3 py-2 font-mono">{row.peakHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.offpeakHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.satHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.weekdaySpanHrs.toFixed(1)}h</td>
+                  <td class="px-3 py-2 text-ink-mid">{formatEntries(row.fy2425Entries)}</td>
+                  <td class="px-3 py-2 font-mono font-semibold">{row.score.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div id="panel-bus" role="tabpanel" data-sample-panel="bus" hidden class="mt-4 overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Route</th>
+                <th class="px-3 py-2.5 font-semibold">Corridor</th>
+                <th class="px-3 py-2.5 font-semibold">Stops</th>
+                <th class="px-3 py-2.5 font-semibold">Peak</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday</th>
+                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">Score /100</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {meltonBusSampleRows.map((row) => (
+                <tr>
+                  <td class="px-3 py-2 font-mono font-semibold text-obsidian">{row.route}</td>
+                  <td class="px-3 py-2 text-ink-mid">{row.description}</td>
+                  <td class="px-3 py-2 font-mono">{row.stops}</td>
+                  <td class="px-3 py-2 font-mono">{row.medianPeakHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.medianOffpeakHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.medianSatHeadwayMin.toFixed(1)}m</td>
+                  <td class="px-3 py-2 font-mono">{row.medianSpanHrs.toFixed(1)}h</td>
+                  <td class="px-3 py-2 font-mono font-semibold">{row.medianScore.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-3 text-xs leading-relaxed text-ink-soft">
+          <strong>Methodology:</strong> {transportSampleMeta.methodology} Sources: {transportSampleMeta.gtfsSource}; {transportSampleMeta.patronageSource}.
+        </p>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <h2 class="display-md">What this covers — and what it does not</h2>
+        <div class="mt-4 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">Included</h3>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
+              <li>Fresh regeneration from current published PTV GTFS timetables across rail, tram and bus.</li>
+              <li>Per-direction peak, off-peak and Saturday headways, weekday span and 7-day consistency.</li>
+              <li>Published FY24–25 metropolitan station entries where available.</li>
+              <li>Clean CSV tables plus a neutral, citable brief and reproducible methodology appendix.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">Excluded</h3>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
+              <li>Real-time vehicle delay tracking or unverified private patronage forecasts.</li>
+              <li>Certified traffic engineering, statutory planning sign-off or legal advice.</li>
+              <li>Partisan campaigning material — all Axion briefs are neutral and independently owned.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6 self-start">
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <span class="label-mono text-ink-soft">For planners, researchers &amp; site reviews</span>
+        <h2 class="display-md mt-2">Suburb or site brief — A$79</h2>
+        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Delivered in 2 working days</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Stop-by-stop timetable audit for one Victorian suburb or address radius, route inventory,
+          peak/off-peak/Saturday headways, and side-by-side comparison against two benchmark corridors.
+          Delivered as CSV + citable brief.
+        </p>
+        <a
+          data-transport-enquiry="suburb_brief"
+          data-price-aud="79"
+          href={`mailto:${site.email}?subject=${suburbSubject}&body=${suburbBody}`}
+          class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline"
+        >
+          Enquire about A$79 brief
+        </a>
+        <p class="mt-3 text-xs leading-relaxed text-ink-mid">
+          No payment now. We confirm coverage, benchmark selection and delivery date before invoicing.
+        </p>
+      </div>
+
+      <div class="border border-obsidian bg-chalk-raised p-6">
+        <span class="label-mono text-ink-soft">For councils &amp; growth-area advocacy</span>
+        <h2 class="display-md mt-2">LGA advocacy data pack — A$490</h2>
+        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Delivered in 3 working days</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Full local government area stop and route scoring regenerated from current PTV GTFS, published
+          station entries, worst-served suburb and bus-route breakdown, and a reproducible methodology
+          appendix ready to cite in council submissions or grant cases.
+        </p>
+        <a
+          data-transport-enquiry="lga_pack"
+          data-price-aud="490"
+          href={`mailto:${site.email}?subject=${lgaSubject}&body=${lgaBody}`}
+          class="mt-5 inline-flex min-h-11 items-center rounded border border-obsidian bg-obsidian px-4 py-2 text-sm font-semibold text-chalk hover:underline"
+        >
+          Enquire about A$490 LGA pack
+        </a>
+        <p class="mt-3 text-xs leading-relaxed text-ink-mid">
+          No payment now. We confirm LGA boundaries, source dates and terms before invoicing.
+        </p>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackSafeEvent } from '@/lib/attribution';
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sample-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-sample-panel]'));
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sampleTab;
+      for (const t of tabs) {
+        const active = t.dataset.sampleTab === target;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-obsidian', active);
+        t.classList.toggle('text-chalk', active);
+        t.classList.toggle('bg-chalk-raised', !active);
+        t.classList.toggle('text-obsidian', !active);
+      }
+      for (const p of panels) {
+        p.hidden = p.dataset.samplePanel !== target;
+      }
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-transport-enquiry]') : null;
+    if (!link) return;
+    const tier = link.dataset.transportEnquiry || 'suburb_brief';
+    const priceAud = Number(link.dataset.priceAud || 79);
+    trackSafeEvent('transport_brief_enquiry_clicked', { tier, price_aud: priceAud, rail: 'email' });
+  });
+</script>
