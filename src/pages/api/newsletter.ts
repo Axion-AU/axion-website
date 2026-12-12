@@ -15,6 +15,11 @@ export const prerender = false;
 const recentRequests = new Map<string, number[]>();
 function rateLimited(key: string): boolean {
   const now = Date.now();
+  if (recentRequests.size > 1000) {
+    for (const [k, v] of recentRequests) {
+      if (v.every((t) => now - t >= 60 * 60 * 1000)) recentRequests.delete(k);
+    }
+  }
   const hits = (recentRequests.get(key) ?? []).filter((t) => now - t < 60 * 60 * 1000);
   if (hits.length >= 5) {
     recentRequests.set(key, hits);
