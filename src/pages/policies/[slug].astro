@@ -63,6 +63,50 @@ const securityPolicyFaqJsonLd = {
   })),
 };
 
+const isOutreachPolicy = policy.slug === 'outreach';
+const outreachPolicyFaqEntries = [
+  {
+    question: 'When does Axion send commercial messages?',
+    answer:
+      'Axion sends commercial messages only when it has a lawful basis and the message is relevant to the recipient.',
+  },
+  {
+    question: 'How does Axion identify itself in outreach?',
+    answer:
+      'Axion identifies itself, explains why it is writing and provides a working way to opt out.',
+  },
+  {
+    question: 'Does Axion use fabricated claims, credentials or relationships?',
+    answer:
+      'No. Axion does not use fabricated claims, credentials or relationships.',
+  },
+  {
+    question: 'How are opt-outs respected?',
+    answer:
+      'Axion respects opt-outs and retains the minimum information needed to honour them.',
+  },
+  {
+    question: 'Do the same rules apply to opt-in newsletters and product updates?',
+    answer:
+      'Yes. Opt-in newsletters and product updates are covered by the same rules on identification, consent and unsubscribing.',
+  },
+  {
+    question: 'How can someone raise a concern or stop outreach?',
+    answer:
+      'To raise a concern or stop outreach, reply to the message or contact Axion directly.',
+  },
+];
+const outreachPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/outreach`,
+  mainEntity: outreachPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -116,7 +160,7 @@ const productDesignPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -172,6 +216,37 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {securityPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isOutreachPolicy && (
+      <section class="border-t border-rule" aria-labelledby="outreach-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="outreach-policy-faq-heading" class="display-md text-obsidian">Questions about responsible communications</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {outreachPolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
