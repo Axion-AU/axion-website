@@ -1,0 +1,184 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+
+const forgeFaqEntries = [
+  {
+    question: 'What is Forge?',
+    answer:
+      'Forge is an Axion venture in active development. Its public repository describes it as building a personal training programme that adapts to a person\u2019s goal, equipment, experience and available days. Alongside Nexus and Zetto, Forge shares Axion\u2019s adaptive coach as a foundation.',
+  },
+  {
+    question: 'What does a Forge training programme adapt to?',
+    answer:
+      'The profile Forge is built around: the goal, the equipment available, the person\u2019s experience, and the days per week they have available for training. The published repository describes the consumer web application as accounts, private training profiles and onboarding built around that profile shape.',
+  },
+  {
+    question: 'How does Forge relate to Nexus and Zetto?',
+    answer:
+      'All three ventures share the adaptive coach as a foundation. Nexus is shared financial planning and saving for individuals and couples, Zetto is Japanese language learning through reading, writing and speech, and Forge is the personal training programme. The ventures are otherwise separate products.',
+  },
+  {
+    question: 'What stays in Forge, and what is shared with other ventures?',
+    answer:
+      'Forge keeps its fitness policies, exercise content and UX. Progression and decision machinery shared with other ventures belongs in the Adaptive Coach; the published Forge repository states that this slice does not call it yet, and only depends on the profile shape — goal, equipment, experience and days per week — that the coach will consume.',
+  },
+  {
+    question: 'How does Forge describe handling training profile data?',
+    answer:
+      'The public repository describes one profile per user, owned by that user, with reads scoped to the session\u2019s user id. The profile stores only goal, experience, equipment and days per week, an optional display name and consent time, and a user can export their data or delete their account and all associated data.',
+  },
+  {
+    question: 'Is Forge available to join, and what does it cost?',
+    answer:
+      'No availability or price for Forge is published. Axion lists Forge as in active development and publishes no price, enrolment or general availability for it on this site.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: forgeFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="Forge"
+  description="Forge is an Axion venture in active development: a personal training programme that adapts to a person's goal, equipment, experience and available days, sharing the adaptive coach foundation with Nexus and Zetto."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Ventures', href: '/ventures' },
+    { name: 'Forge', href: '/ventures/forge' },
+  ]}
+  jsonLd={faqJsonLd}
+>
+  <PageHeader eyebrow="Current venture">
+    <a slot="meta" href="/ventures" class="link-arrow">
+      <span>All ventures</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+    <span slot="title">Forge</span>
+    <p slot="intro">
+      A personal training programme in active development that adapts to a person&rsquo;s goal,
+      equipment, experience and available days.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Status</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">In active development</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Foundation</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Shared adaptive coach, with Nexus and Zetto
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Availability</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              No price or enrolment is published
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
+        <h2 class="!mt-0">Built around the constraints a programme has to fit</h2>
+        <p>
+          Forge builds a personal training programme that adapts to a person&rsquo;s goal,
+          equipment, experience and available days. Its public repository is the consumer web
+          application: accounts, private training profiles and onboarding.
+        </p>
+        <p>
+          The profile that shapes the programme is deliberately small: goal, experience,
+          equipment and days per week, with an optional display name. Everything the programme
+          adapts to starts from what a person actually has available, rather than a fixed plan
+          they have to fit themselves into.
+        </p>
+
+        <h2>Private profiles, described in the open</h2>
+        <p>
+          The published repository describes one profile per user, owned by that user, with reads
+          scoped to the session&rsquo;s user id. A user can export their data and delete their
+          account and all associated data. The profile stores only goal, experience, equipment
+          and days per week, an optional display name and consent time.
+        </p>
+
+        <h2>One coach foundation, three ventures</h2>
+        <p>
+          Nexus, Forge and Zetto all share Axion&rsquo;s adaptive coach as a foundation. Forge
+          keeps its fitness policies, exercise content and UX, while progression and decision
+          machinery shared with other ventures belongs in the Adaptive Coach. The published
+          repository states that the current Forge slice does not call the coach yet; it depends
+          on the profile shape the coach will consume.
+        </p>
+        <p>
+          Forge is in active development, and this site publishes no price, enrolment or general
+          availability for it.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+          <a
+            href="/contact"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Get in touch</span>
+            <IconArrow />
+          </a>
+          <a href="/ventures" class="link-arrow !no-underline">
+            <span>All ventures</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/work" class="link-arrow !no-underline">
+            <span>Client work</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/about" class="link-arrow !no-underline">
+            <span>About Axion</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="forge-faq-heading">
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          What Forge is, what a programme adapts to, how it relates to Nexus and Zetto, and what
+          is — and is not — published about availability.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          forgeFaqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
