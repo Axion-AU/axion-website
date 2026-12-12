@@ -20,6 +20,52 @@ const collectionSchema = {
     { '@type': 'WebApplication', name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker', url: `${site.url}/adm-check` },
   ],
 };
+
+const faqEntries = [
+  {
+    question: 'What free tools does Axion Ventures offer on this page?',
+    answer:
+      'Five free tools are listed above: the Repair, refactor or rebuild decision tool, SlopCheck Free, QuarantineCheck, Bundlebound, and the APP 1.7–1.9 ADM Disclosure Checker. They are designed to make a decision in your browser or run local evidence checks without sending report documents to an external AI service.',
+  },
+  {
+    question: 'Which tool helps decide whether to repair, refactor or rebuild?',
+    answer:
+      'Use Repair, refactor or rebuild? Answer six questions about user impact, the scope of the problem, release safety and technical constraints. You get a recommendation, the reasons behind it and an action plan you can copy for your coding agent.',
+  },
+  {
+    question: 'What can SlopCheck Free scan, and what is paid?',
+    answer:
+      'SlopCheck Free scans a public GitHub repository, a private local ZIP archive or a live web URL directly in your browser, across engineering quality, interface design, copy and product simplicity. The optional A$79 full-tree report covers the whole repository.',
+  },
+  {
+    question: 'How does QuarantineCheck decide that a test is flaky?',
+    answer:
+      'QuarantineCheck calls a test flaky only on same-commit pass+fail evidence from your JUnit XML. It suppresses that test behind an owned, expiring manifest entry and blocks merges only on real failures. It is a free MIT GitHub Action and CLI, and no test data leaves CI.',
+  },
+  {
+    question: 'What does Bundlebound verify in AI-generated reports?',
+    answer:
+      'Bundlebound verifies AI report claims against source documents: deterministic citation, numeric and table verification with versioned evidence, explicit abstentions and fail-closed CI policy. It is an open-source CLI, GitHub Action and Python API, and this page links the measured FinQA and SciFact results, including the current supported-claim coverage limit.',
+  },
+  {
+    question: 'What does the APP 1.7–1.9 ADM Disclosure Checker do?',
+    answer:
+      'It inventories AI and automated decision workflows and scans your current privacy policy text locally in your browser for APP 1.8(a)–(c) and APP 1.9 gaps under APP 1.7–1.9, then exports a Markdown brief for legal counsel.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/tools`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const toolsJsonLd = [collectionSchema, faqSchema];
 ---
 
 <BaseLayout
@@ -31,7 +77,7 @@ const collectionSchema = {
     { name: 'Company', href: '/about' },
     { name: 'Decision Tools', href: '/tools' },
   ]}
-  jsonLd={collectionSchema}
+  jsonLd={toolsJsonLd}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Free browser tools</span>
@@ -96,5 +142,29 @@ const collectionSchema = {
         <span>Run the ADM checker</span><IconArrow />
       </a>
     </article>
+  </section>
+
+  <section class="container-page pb-12 md:pb-16" aria-labelledby="tools-faq-heading">
+    <div class="border border-obsidian bg-chalk-raised p-6" >
+      <h2 id="tools-faq-heading" class="display-md">Questions about the free tools</h2>
+      <div class="mt-5 border-t border-obsidian">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
   </section>
 </BaseLayout>
