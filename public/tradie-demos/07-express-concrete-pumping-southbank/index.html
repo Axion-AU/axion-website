@@ -8,10 +8,10 @@
 <meta property="og:title" content="Express Concrete Pumping | Southbank">
 <meta property="og:description" content="Concrete pumping for Southbank builds. Call 0488 850 930.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323272B'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F1F5A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
@@ -32,37 +32,23 @@
 </script>
 <style>
 :root{color-scheme:light;
---background:#EDEDEA;--foreground:#1A1D20;--surface:#FFFFFF;--surface-foreground:#1A1D20;
---surface-alt:#23272B;--surface-alt-foreground:#FFFFFF;--primary:#23272B;--primary-foreground:#FFFFFF;
---primary-hover:#171A1D;--secondary:#E0E1DC;--secondary-foreground:#1A1D20;--secondary-hover:#E0E1DC;
---muted:#E0E1DC;--muted-foreground:#46505A;--accent:#9E3D08;--accent-foreground:#FFFFFF;
---border:rgba(20,24,29,.16);--border-strong:rgba(20,24,29,.32);--ring:#23272B;
---font-display:"Oswald",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
+--background:#F4F4F0;--foreground:#14142B;--surface:#FFFFFF;--surface-foreground:#14142B;
+--surface-alt:#1F1F5A;--surface-alt-foreground:#FFFFFF;--primary:#1F1F5A;--primary-foreground:#FFFFFF;
+--primary-hover:#151540;--secondary:#E4E4D6;--secondary-foreground:#14142B;--secondary-hover:#D8D8C6;
+--muted:#E4E4D6;--muted-foreground:#3E3E52;--accent:#B01F45;--accent-foreground:#FFFFFF;
+--border:rgba(20,24,60,.16);--border-strong:rgba(20,24,60,.32);--ring:#1F1F5A;
+--font-display:"Archivo",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif}
 
 .topbar{border-bottom:1px solid var(--border);background:var(--surface)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:4rem}
 .brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;min-width:0}
-.brand img{height:2.75rem;width:auto;object-fit:contain}
-.topbar-meta{display:flex;align-items:center;gap:var(--space-4)}
-.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--accent)}
-.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent)}
+.brand img{height:3.25rem;width:auto;object-fit:contain}
+.brand .brand-name{line-height:1.15}
+.topbar-meta{display:flex;align-items:center;gap:var(--space-4);min-width:0}
+.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--primary)}
+.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent);flex-shrink:0}
 @media(min-width:640px){.avail-note{display:inline-flex}}
-.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border)}
-@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
-.hero-grid{display:grid;gap:var(--space-8);align-items:start}
-@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}}
-.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:var(--space-4)}
-.hero.lede-band{background:var(--surface-alt);color:var(--surface-alt-foreground)}
-.hero.lede-band h1{color:var(--surface-alt-foreground)}
-.hero-centre{max-width:44rem;margin-inline:auto;text-align:center}
-.hero-centre .lede{margin-inline:auto}
-.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:44ch;margin-bottom:var(--space-6)}
-.hero.lede-band .lede{color:var(--surface-alt-foreground)}
-.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
-.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
-.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
-.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:46ch;margin:0 0 var(--space-6)}
 .btn-accent{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent)}
 .btn-accent:hover{filter:brightness(.92)}
 section.blk{padding-block:var(--space-12)}
@@ -72,9 +58,15 @@ section.blk{padding-block:var(--space-12)}
 .svc-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
 @media(min-width:720px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.svc{border-top:3px solid var(--primary);padding-top:var(--space-5)}
+.svc{border-top:3px solid var(--primary);padding-top:var(--space-5);min-width:0}
 .svc h3{font-size:1.125rem;margin-bottom:var(--space-2)}
 .svc p{color:var(--muted-foreground);font-size:.9375rem;margin:0}
+.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
+.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
+.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.panel p{color:inherit}
 .band{background:var(--muted);border-block:1px solid var(--border);padding-block:var(--space-10)}
 .band h2{letter-spacing:-.02em;margin-bottom:var(--space-3)}
 .band p{color:var(--muted-foreground);max-width:56ch}
@@ -86,6 +78,36 @@ section.blk{padding-block:var(--space-12)}
 .contact-actions .copy-btn{border-color:var(--border-strong);color:inherit}
 .social-link{font-weight:600}
 form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
+.hero{border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 var(--space-4);text-wrap:balance}
+
+.hero{background:var(--surface-alt);color:var(--surface-alt-foreground);padding-block:var(--space-10);border-bottom:4px solid var(--accent)}
+@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
+.hero h1{color:var(--surface-alt-foreground);text-transform:uppercase;font-weight:900}
+.hero .lede{color:var(--surface-alt-foreground)}
+.hero-grid{display:grid;gap:var(--space-8);align-items:start}
+@media(min-width:840px){.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr)}}
+.logo-card{background:var(--surface);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-md)}
+.logo-card img{width:100%;height:auto}
+.logo-card p{color:var(--muted-foreground);font-size:.875rem;margin:var(--space-3) 0 0}
+.work-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
+@media(min-width:720px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.work-photo{margin:0;min-width:0}
+.work-photo a{display:block;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border)}
+.work-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.work-photo figcaption{font-size:.9375rem;color:var(--muted-foreground);margin-top:var(--space-3)}
+.work-photo figcaption a{font-weight:600}
+.feat-grid{display:grid;gap:var(--space-6);list-style:none;margin:0 0 var(--space-8);padding:0}
+@media(min-width:760px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);min-width:0}
+.feat img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.feat-body{padding:var(--space-5)}
+.feat h3{font-size:1.375rem;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:var(--space-2)}
+.feat p{color:var(--muted-foreground);margin:0;font-size:.9375rem}
+.safe-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.safe-list li{padding:var(--space-3) var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--surface-foreground);font-weight:600;font-size:.9375rem}
+.two-col{display:grid;gap:var(--space-6)}
+@media(min-width:760px){.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -93,7 +115,7 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="#main-content"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 12 4l8 16" stroke="#23272B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16" r="1.6" fill="#9E3D08"/></svg><span>Express Concrete Pumping</span></a>
+    <a class="brand" href="#main-content" aria-label="Express Concrete Pumping"><img src="./assets/logo.jpg" width="720" height="720" alt="Express Concrete Pumping"></a>
     <div class="topbar-meta">
       <span class="avail-note"><span class="avail-dot" aria-hidden="true"></span>Open 24 hours</span>
       <a class="btn btn-primary btn-sm tel-num" href="tel:+61488850930">Call 0488 850 930</a>
@@ -101,52 +123,97 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
   </div>
 </header>
 <main id="main-content">
-  <section class="hero">
+<section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>Concrete pumping for Southbank builds.</h1>
-        <p class="lede">On-site pumping services with online estimates, for residential foundations and commercial work that needs precise placement.</p>
+        <h1>Boom pump and line pump services in Southbank.</h1>
+        <p class="lede">Concrete pumping for residential foundations and commercial expansions. Precision placement on site, with online estimates before the pour.</p>
         <div class="cta-group">
           <a class="btn btn-accent btn-lg tel-num" href="tel:+61488850930">Call 0488 850 930</a>
           <button type="button" class="copy-btn js-only" data-copy-phone="0488 850 930" data-label="Copy number" data-status-id="copy-status"><span data-copy-label>Copy number</span></button>
         </div>
         <span id="copy-status" class="sr-only" aria-live="polite"></span>
+        <p style="margin-top:var(--space-5)"><a class="social-link" href="https://www.instagram.com/expressconcretepumping_/">Express Concrete Pumping on Instagram</a></p>
       </div>
-      <aside class="panel" aria-label="Business details">
-        <h2 class="panel-title">Express Concrete Pumping</h2>
-        <ul class="panel-list">
-          <li><span>Based in</span><strong>Southbank</strong></li>
-          <li><span>Availability</span><strong>Open 24 hours</strong></li>
-          <li><span>Phone</span><strong>0488 850 930</strong></li>
-        </ul>
-        <div class="cta-group" style="margin-top:var(--space-5)">
-          <a class="btn btn-accent tel-num" href="tel:+61488850930">Call 0488 850 930</a>
-        </div>
-      </aside></div>
+      <div class="logo-card">
+        <img src="./assets/logo.jpg" width="720" height="720" alt="Express Concrete Pumping logo: a boom pump truck in navy">
+        <p>Bookings open 24 hours. Based in Southbank, servicing north, west and north-west of the Melbourne CBD.</p>
+      </div>
+    </div>
   </section>
-  <section class="blk" aria-labelledby="services-heading">
+  <section class="blk" aria-labelledby="work-heading">
     <div class="container">
       <div class="sec-head">
-        <h2 id="services-heading">Services in Southbank</h2>
-        <p>Recent pumping work is on Instagram. Estimates are available online or by phone.</p>
+        <h2 id="work-heading">On site with the pumps</h2>
+        <p>Photographs published on the Express Concrete Pumping website. Follow the pumps day to day on Instagram.</p>
       </div>
-      <ul class="svc-grid">
-        <li class="svc"><h3>Concrete pumping</h3><p>Pumping concrete to where it needs to go, with precise placement.</p></li>
-        <li class="svc"><h3>On-site services</h3><p>On-site pumping services for builds in Southbank and surrounds.</p></li>
-        <li class="svc"><h3>Online estimates</h3><p>Request an estimate online using the form below, or call to talk it through.</p></li>
-        <li class="svc"><h3>Residential foundations</h3><p>Concrete pumping for residential foundation work.</p></li>
-        <li class="svc"><h3>Commercial expansions</h3><p>Concrete pumping for commercial expansion projects.</p></li>
+      <ul class="work-grid">
+        <li><figure class="work-photo">
+          <a href="https://www.instagram.com/expressconcretepumping_/" aria-label="Instagram profile of Express Concrete Pumping"><img src="./assets/work-boom-site.jpg" width="500" height="500" alt="Boom pump truck with its long boom raised over a fenced building slab"></a>
+          <figcaption>Boom pump reaching over a fenced slab with steel mesh laid ready to pour.</figcaption>
+        </figure></li>
+        <li><figure class="work-photo">
+          <a href="https://www.instagram.com/expressconcretepumping_/" aria-label="Instagram profile of Express Concrete Pumping"><img src="./assets/work-line-pour.jpg" width="500" height="500" alt="Line pump hose pouring concrete onto steel reinforcing mesh"></a>
+          <figcaption>Line pump hose placing concrete onto reinforcing mesh at a house slab.</figcaption>
+        </figure></li>
+        <li><figure class="work-photo">
+          <a href="https://www.instagram.com/expressconcretepumping_/" aria-label="Instagram profile of Express Concrete Pumping"><img src="./assets/work-boom-truck.jpg" width="630" height="760" alt="Boom pump truck set up on outriggers beside a residential street"></a>
+          <figcaption>The boom pump truck set up on outriggers, ready for the pour.</figcaption>
+        </figure></li>
       </ul>
     </div>
   </section>
-
-  <section class="band" aria-labelledby="quote-heading">
+  <section class="blk" aria-labelledby="services-heading" style="padding-top:0">
     <div class="container">
-      <h2 id="quote-heading">Request an estimate</h2>
-      <p>Fill this in and your email app will open with the details ready to send to Express Concrete Pumping. No account needed.</p>
+      <div class="sec-head">
+        <h2 id="services-heading">Pump services in Southbank</h2>
+        <p>Two ways to place concrete, plus on-site service and online estimates for Southbank builds.</p>
+      </div>
+      <ul class="feat-grid">
+        <li class="feat"><img src="./assets/work-line-pour.jpg" width="500" height="500" alt="Line pump hose pouring concrete onto steel reinforcing mesh">
+          <div class="feat-body"><h3>Line Pump</h3><p>Controlled, accurate flow for residential, commercial and civil work. The line pump service is the precision option for placement where the concrete needs to land exactly.</p></div></li>
+        <li class="feat"><img src="./assets/work-boom-site.jpg" width="500" height="500" alt="Boom pump truck with its long boom raised over a fenced building slab">
+          <div class="feat-body"><h3>Boom Pump</h3><p>Vertical and horizontal reach for larger construction sites. The boom pump puts the hose where scaffolding, fences and finished work would otherwise get in the way.</p></div></li>
+      </ul>
+      <ul class="svc-grid">
+        <li class="svc"><h3>On-site services</h3><p>Pumping carried out on site for Southbank projects.</p></li>
+        <li class="svc"><h3>Online estimates</h3><p>Send the job details by email and get an estimate started before anyone visits site.</p></li>
+        <li class="svc"><h3>Residential foundations</h3><p>Concrete placement for residential foundations.</p></li>
+        <li class="svc"><h3>Commercial expansions</h3><p>Concrete placement for commercial expansion work.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="safety-heading">
+    <div class="container two-col">
+      <div>
+        <h2 id="safety-heading">Site safety</h2>
+        <p>Risk management and continuous improvement sit behind the pumping work. The safety commitments published by Express Concrete Pumping:</p>
+        <ul class="safe-list">
+          <li>Management accountability</li>
+          <li>Identification and management of risks</li>
+          <li>Continuous improvement</li>
+          <li>Training and systems implementation</li>
+          <li>Proactive communication</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Serviced area</h2>
+        <p>Based at Southbank and working north of the Melbourne CBD, west of the Melbourne CBD, and north-west of the Melbourne CBD.</p>
+        <div class="cta-group" style="margin-top:var(--space-5)">
+          <a class="btn btn-accent tel-num" href="tel:+61488850930">Call 0488 850 930</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="blk" aria-labelledby="estimate-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="estimate-heading">Request an estimate</h2>
+        <p>Online estimates are part of the listed service. Tell us the suburb and the pour, and we will reply by email.</p>
+      </div>
       <form class="quote-form" data-mailto-form data-mailto-email="joshcoku@gmail.com" data-business-name="Express Concrete Pumping" novalidate>
         <div class="field"><label for="q-service">Service</label>
-          <select class="select" id="q-service" name="service"><option>Concrete pumping</option><option>On-site services</option><option>Online estimates</option><option>Residential foundations</option><option>Commercial expansions</option></select></div>
+          <select class="select" id="q-service" name="service"><option>Line Pump</option><option>Boom Pump</option><option>Concrete pumping</option><option>On-site services</option><option>Online estimates</option><option>Residential foundations</option><option>Commercial expansions</option></select></div>
         <div class="field"><label for="q-suburb">Suburb</label>
           <input class="input" id="q-suburb" name="suburb" type="text" autocomplete="address-level2" required></div>
         <div class="field"><label for="q-details">Job details</label>

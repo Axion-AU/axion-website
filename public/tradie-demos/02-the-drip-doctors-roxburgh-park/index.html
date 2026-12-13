@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314507E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
@@ -32,37 +32,23 @@
 </script>
 <style>
 :root{color-scheme:light;
---background:#F6F9FB;--foreground:#12232E;--surface:#FFFFFF;--surface-foreground:#12232E;
+--background:#F2F8FB;--foreground:#12232E;--surface:#FFFFFF;--surface-foreground:#12232E;
 --surface-alt:#0F3D5C;--surface-alt-foreground:#EAF3F9;--primary:#14507E;--primary-foreground:#FFFFFF;
---primary-hover:#0E3D61;--secondary:#E8F0F4;--secondary-foreground:#12232E;--secondary-hover:#E8F0F4;
---muted:#E8F0F4;--muted-foreground:#3D5566;--accent:#9A3B12;--accent-foreground:#FFFFFF;
---border:rgba(20,24,29,.16);--border-strong:rgba(20,24,29,.32);--ring:#14507E;
---font-display:"Bricolage Grotesque",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
+--primary-hover:#0E3D61;--secondary:#E8F0F4;--secondary-foreground:#12232E;--secondary-hover:#D8E4EC;
+--muted:#E8F0F4;--muted-foreground:#3D5566;--accent:#A8321F;--accent-foreground:#FFFFFF;
+--border:rgba(18,35,46,.16);--border-strong:rgba(18,35,46,.32);--ring:#14507E;
+--font-display:"Epilogue",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
 
 .topbar{border-bottom:1px solid var(--border);background:var(--surface)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:4rem}
 .brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;min-width:0}
-.brand img{height:2.75rem;width:auto;object-fit:contain}
-.topbar-meta{display:flex;align-items:center;gap:var(--space-4)}
-.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--accent)}
-.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent)}
+.brand img{height:3.25rem;width:auto;object-fit:contain}
+.brand .brand-name{line-height:1.15}
+.topbar-meta{display:flex;align-items:center;gap:var(--space-4);min-width:0}
+.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--primary)}
+.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent);flex-shrink:0}
 @media(min-width:640px){.avail-note{display:inline-flex}}
-.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border)}
-@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
-.hero-grid{display:grid;gap:var(--space-8);align-items:start}
-@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}}
-.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:var(--space-4)}
-.hero.lede-band{background:var(--surface-alt);color:var(--surface-alt-foreground)}
-.hero.lede-band h1{color:var(--surface-alt-foreground)}
-.hero-centre{max-width:44rem;margin-inline:auto;text-align:center}
-.hero-centre .lede{margin-inline:auto}
-.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:44ch;margin-bottom:var(--space-6)}
-.hero.lede-band .lede{color:var(--surface-alt-foreground)}
-.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
-.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
-.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
-.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:46ch;margin:0 0 var(--space-6)}
 .btn-accent{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent)}
 .btn-accent:hover{filter:brightness(.92)}
 section.blk{padding-block:var(--space-12)}
@@ -72,9 +58,15 @@ section.blk{padding-block:var(--space-12)}
 .svc-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
 @media(min-width:720px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.svc{border-top:3px solid var(--primary);padding-top:var(--space-5)}
+.svc{border-top:3px solid var(--primary);padding-top:var(--space-5);min-width:0}
 .svc h3{font-size:1.125rem;margin-bottom:var(--space-2)}
 .svc p{color:var(--muted-foreground);font-size:.9375rem;margin:0}
+.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
+.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
+.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.panel p{color:inherit}
 .band{background:var(--muted);border-block:1px solid var(--border);padding-block:var(--space-10)}
 .band h2{letter-spacing:-.02em;margin-bottom:var(--space-3)}
 .band p{color:var(--muted-foreground);max-width:56ch}
@@ -86,6 +78,21 @@ section.blk{padding-block:var(--space-12)}
 .contact-actions .copy-btn{border-color:var(--border-strong);color:inherit}
 .social-link{font-weight:600}
 form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
+.hero{border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 var(--space-4);text-wrap:balance}
+
+.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border)}
+@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
+.hero-grid{display:grid;gap:var(--space-8);align-items:start}
+@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}}
+.path-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
+@media(min-width:760px){.path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.path{border-radius:var(--radius-lg);padding:var(--space-6);background:var(--surface);border:1px solid var(--border);min-width:0}
+.path.hot{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent)}
+.path h3{font-size:1.25rem;margin-bottom:var(--space-2)}
+.path p{margin:0;font-size:.9375rem;opacity:.94}
+.path .path-link{display:inline-block;margin-top:var(--space-4);font-weight:700}
+.hours-big{font-family:var(--font-display);font-size:2.5rem;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 var(--space-2)}
 
 </style>
 </head>
@@ -101,11 +108,11 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
   </div>
 </header>
 <main id="main-content">
-  <section class="hero">
+<section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>Plumbing in Roxburgh Park, including emergency callouts.</h1>
-        <p class="lede">Blocked drains, burst pipes and hot water work in Roxburgh Park, with tap to call any hour and your phone number on every screen.</p>
+        <h1>A plumber in Roxburgh Park, day or night.</h1>
+        <p class="lede">Blocked drains, burst pipes and hot water faults, with a mobile service covering Roxburgh Park and tap to call any hour.</p>
         <div class="cta-group">
           <a class="btn btn-accent btn-lg tel-num" href="tel:+61403769865">Call 0403 769 865</a>
           <button type="button" class="copy-btn js-only" data-copy-phone="0403 769 865" data-label="Copy number" data-status-id="copy-status"><span data-copy-label>Copy number</span></button>
@@ -113,39 +120,43 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
         <span id="copy-status" class="sr-only" aria-live="polite"></span>
       </div>
       <aside class="panel" aria-label="Business details">
-        <h2 class="panel-title">The Drip Doctors</h2>
+        <p class="hours-big">Open<br>24 hours</p>
         <ul class="panel-list">
           <li><span>Based in</span><strong>Roxburgh Park</strong></li>
-          <li><span>Work</span><strong>Drains, burst pipes, hot water</strong></li>
+          <li><span>Service</span><strong>Mobile, after-hours emergency</strong></li>
           <li><span>Phone</span><strong>0403 769 865</strong></li>
         </ul>
         <div class="cta-group" style="margin-top:var(--space-5)">
           <a class="btn btn-accent tel-num" href="tel:+61403769865">Call 0403 769 865</a>
         </div>
-      </aside></div>
+      </aside>
+    </div>
   </section>
-  <section class="blk" aria-labelledby="services-heading">
+  <section class="blk" aria-labelledby="path-heading">
     <div class="container">
       <div class="sec-head">
-        <h2 id="services-heading">Services in Roxburgh Park</h2>
-        <p>After-hours emergency service and a mobile service are listed for this business. Call 0403 769 865.</p>
+        <h2 id="path-heading">What needs attention?</h2>
+        <p>Start with the symptom. The three paths below cover most of what this Roxburgh Park plumber is called for.</p>
       </div>
-      <ul class="svc-grid">
-        <li class="svc"><h3>Blocked drains</h3><p>Blocked drain work for Roxburgh Park homes.</p></li>
-        <li class="svc"><h3>Burst pipes</h3><p>Burst pipe repairs when water is escaping.</p></li>
-        <li class="svc"><h3>Emergency plumbing</h3><p>Emergency plumbing work for faults that cannot wait.</p></li>
-        <li class="svc"><h3>Gas repairs</h3><p>Gas repair work listed for Roxburgh Park properties.</p></li>
-        <li class="svc"><h3>Leaking taps</h3><p>Leaking tap repairs for homes in Roxburgh Park.</p></li>
-        <li class="svc"><h3>Tap repairs</h3><p>Tap repairs listed alongside the leaking tap work.</p></li>
-        <li class="svc"><h3>Toilet repairs</h3><p>Toilet repairs for local homes and workplaces.</p></li>
-        <li class="svc"><h3>Hot water system installations</h3><p>Hot water system installations for Roxburgh Park households.</p></li>
-        <li class="svc"><h3>Hot water system repairs</h3><p>Hot water system repairs and replacements.</p></li>
-        <li class="svc"><h3>Hot water system servicing</h3><p>Hot water system servicing listed for this business.</p></li>
-        <li class="svc"><h3>LPG system replacements</h3><p>LPG system replacement work listed for Roxburgh Park.</p></li>
+      <ul class="path-grid">
+        <li class="path hot"><h3>Water escaping now</h3><p>Burst pipes and faults that cannot wait. After-hours emergency service is listed for this business, so call now rather than waiting for morning.</p>
+          <a class="path-link tel-num" href="tel:+61403769865">Call 0403 769 865</a></li>
+        <li class="path"><h3>Drains, taps and toilets</h3><p>Blocked drains, leaking taps, tap repairs and toilet repairs for homes and workplaces in Roxburgh Park.</p></li>
+        <li class="path"><h3>Hot water and gas</h3><p>Hot water system installations, repairs, servicing and replacements, plus gas repairs and LPG system replacements.</p></li>
       </ul>
     </div>
   </section>
-
+  <section class="blk" aria-labelledby="services-heading" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="services-heading">Plumbing services in Roxburgh Park</h2>
+        <p>After-hours emergency service and a mobile service are listed for this business. Call 0403 769 865.</p>
+      </div>
+      <ul class="svc-grid">
+        <li class="svc"><h3>Blocked drains</h3><p>Blocked drain work for Roxburgh Park homes.</p></li><li class="svc"><h3>Burst pipes</h3><p>Burst pipe repairs when water is escaping.</p></li><li class="svc"><h3>Emergency plumbing</h3><p>Emergency plumbing work for faults that cannot wait.</p></li><li class="svc"><h3>Gas repairs</h3><p>Gas repair work listed for Roxburgh Park properties.</p></li><li class="svc"><h3>Leaking taps</h3><p>Leaking tap repairs for homes in Roxburgh Park.</p></li><li class="svc"><h3>Tap repairs</h3><p>Tap repairs listed alongside the leaking tap work.</p></li><li class="svc"><h3>Toilet repairs</h3><p>Toilet repairs for local homes and workplaces.</p></li><li class="svc"><h3>Hot water system installations</h3><p>Hot water system installations for Roxburgh Park households.</p></li><li class="svc"><h3>Hot water system repairs</h3><p>Hot water system repairs and replacements.</p></li><li class="svc"><h3>Hot water system servicing</h3><p>Hot water system servicing listed for this business.</p></li><li class="svc"><h3>LPG system replacements</h3><p>LPG system replacement work listed for Roxburgh Park.</p></li>
+      </ul>
+    </div>
+  </section>
   <section class="blk" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-box">

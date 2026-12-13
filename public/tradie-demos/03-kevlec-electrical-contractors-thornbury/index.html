@@ -8,10 +8,10 @@
 <meta property="og:title" content="Kevlec Electrical Contractors | Thornbury">
 <meta property="og:description" content="Electrical work in Thornbury for homes and workplaces. Call (03) 7014 6342.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E4634'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23006E73'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
@@ -32,37 +32,23 @@
 </script>
 <style>
 :root{color-scheme:light;
---background:#F5F6F4;--foreground:#171B1A;--surface:#FFFFFF;--surface-foreground:#171B1A;
---surface-alt:#1E2A26;--surface-alt-foreground:#EDF3EF;--primary:#1E4634;--primary-foreground:#FFFFFF;
---primary-hover:#143325;--secondary:#E9EDE9;--secondary-foreground:#171B1A;--secondary-hover:#E9EDE9;
---muted:#E9EDE9;--muted-foreground:#44554C;--accent:#9A3B12;--accent-foreground:#FFFFFF;
---border:rgba(20,24,29,.16);--border-strong:rgba(20,24,29,.32);--ring:#1E4634;
---font-display:"Schibsted Grotesk",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
+--background:#EEF5F3;--foreground:#14211F;--surface:#FFFFFF;--surface-foreground:#14211F;
+--surface-alt:#0B3D40;--surface-alt-foreground:#E6F2F0;--primary:#006E73;--primary-foreground:#FFFFFF;
+--primary-hover:#00585C;--secondary:#DCE9E5;--secondary-foreground:#14211F;--secondary-hover:#C9DCD4;
+--muted:#DCE9E5;--muted-foreground:#33514F;--accent:#8F5700;--accent-foreground:#FFFFFF;
+--border:rgba(20,33,31,.16);--border-strong:rgba(20,33,31,.32);--ring:#006E73;
+--font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,sans-serif}
 
 .topbar{border-bottom:1px solid var(--border);background:var(--surface)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:4rem}
 .brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;min-width:0}
-.brand img{height:2.75rem;width:auto;object-fit:contain}
-.topbar-meta{display:flex;align-items:center;gap:var(--space-4)}
-.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--accent)}
-.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent)}
+.brand img{height:3.25rem;width:auto;object-fit:contain}
+.brand .brand-name{line-height:1.15}
+.topbar-meta{display:flex;align-items:center;gap:var(--space-4);min-width:0}
+.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--primary)}
+.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent);flex-shrink:0}
 @media(min-width:640px){.avail-note{display:inline-flex}}
-.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border)}
-@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
-.hero-grid{display:grid;gap:var(--space-8);align-items:start}
-@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}}
-.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:var(--space-4)}
-.hero.lede-band{background:var(--surface-alt);color:var(--surface-alt-foreground)}
-.hero.lede-band h1{color:var(--surface-alt-foreground)}
-.hero-centre{max-width:44rem;margin-inline:auto;text-align:center}
-.hero-centre .lede{margin-inline:auto}
-.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:44ch;margin-bottom:var(--space-6)}
-.hero.lede-band .lede{color:var(--surface-alt-foreground)}
-.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
-.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
-.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
-.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:46ch;margin:0 0 var(--space-6)}
 .btn-accent{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent)}
 .btn-accent:hover{filter:brightness(.92)}
 section.blk{padding-block:var(--space-12)}
@@ -72,9 +58,15 @@ section.blk{padding-block:var(--space-12)}
 .svc-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
 @media(min-width:720px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.svc{border-top:3px solid var(--primary);padding-top:var(--space-5)}
+.svc{border-top:3px solid var(--primary);padding-top:var(--space-5);min-width:0}
 .svc h3{font-size:1.125rem;margin-bottom:var(--space-2)}
 .svc p{color:var(--muted-foreground);font-size:.9375rem;margin:0}
+.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
+.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
+.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.panel p{color:inherit}
 .band{background:var(--muted);border-block:1px solid var(--border);padding-block:var(--space-10)}
 .band h2{letter-spacing:-.02em;margin-bottom:var(--space-3)}
 .band p{color:var(--muted-foreground);max-width:56ch}
@@ -86,6 +78,23 @@ section.blk{padding-block:var(--space-12)}
 .contact-actions .copy-btn{border-color:var(--border-strong);color:inherit}
 .social-link{font-weight:600}
 form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
+.hero{border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 var(--space-4);text-wrap:balance}
+
+.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border);background:var(--surface)}
+@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
+.hero-grid{display:grid;gap:var(--space-8);align-items:start}
+@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}}
+.check-card{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+.check-card h2{color:var(--surface-alt-foreground);font-size:1.375rem;margin-bottom:var(--space-4)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.check-list li{display:flex;gap:var(--space-3);align-items:flex-start;font-size:.9375rem}
+.check-list li::before{content:"";width:.65rem;height:.65rem;border-radius:2px;background:var(--accent);flex-shrink:0;margin-top:.35rem}
+.aud-grid{display:grid;gap:var(--space-4);list-style:none;margin:0;padding:0}
+@media(min-width:720px){.aud-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.aud{border:1px solid var(--border-strong);border-radius:var(--radius);padding:var(--space-5);background:var(--surface);min-width:0}
+.aud h3{font-size:1.0625rem;margin-bottom:var(--space-2)}
+.aud p{color:var(--muted-foreground);font-size:.9375rem;margin:0}
 
 </style>
 </head>
@@ -93,7 +102,7 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="#main-content"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 12 4l8 16" stroke="#1E4634" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16" r="1.6" fill="#9A3B12"/></svg><span>Kevlec Electrical Contractors</span></a>
+    <a class="brand" href="#main-content" aria-label="Kevlec Electrical Contractors"><img src="./assets/logo.png" width="366" height="476" alt="Kevlec Electrical Contractors"><span class="brand-name">Kevlec Electrical Contractors</span></a>
     <div class="topbar-meta">
       
       <a class="btn btn-primary btn-sm tel-num" href="tel:+61370146342">Call (03) 7014 6342</a>
@@ -101,33 +110,55 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
   </div>
 </header>
 <main id="main-content">
-  <section class="hero lede-band">
-    <div class="container">
+<section class="hero">
+    <div class="container hero-grid">
       <div>
         <h1>Electrical work in Thornbury for homes and workplaces.</h1>
-        <p class="lede">Residential and commercial electrical work across Thornbury, from routine maintenance to larger installations. Call to talk through your job.</p>
+        <p class="lede">Residential and commercial electrical work, from routine maintenance to complex installations. Electrical safety checks for rental properties are a core part of the service.</p>
         <div class="cta-group">
-          <a class="btn btn-accent btn-lg tel-num" href="tel:+61370146342">Call (03) 7014 6342</a>
+          <a class="btn btn-primary btn-lg tel-num" href="tel:+61370146342">Call (03) 7014 6342</a>
           <button type="button" class="copy-btn js-only" data-copy-phone="(03) 7014 6342" data-label="Copy number" data-status-id="copy-status"><span data-copy-label>Copy number</span></button>
         </div>
         <span id="copy-status" class="sr-only" aria-live="polite"></span>
-      </div></div>
+      </div>
+      <aside class="check-card" aria-label="Rental property safety checks">
+        <h2>Rental property safety checks</h2>
+        <ul class="check-list">
+          <li>Electrical safety checks for rental properties</li>
+          <li>Switchboard upgrades for rental compliance work</li>
+          <li>Service for property managers, landlords and body corporate teams</li>
+        </ul>
+        <div class="cta-group" style="margin-top:var(--space-5)">
+          <a class="btn btn-accent tel-num" href="tel:+61370146342">Call (03) 7014 6342</a>
+        </div>
+      </aside>
+    </div>
   </section>
-  <section class="blk" aria-labelledby="services-heading">
+  <section class="blk" aria-labelledby="who-heading">
     <div class="container">
       <div class="sec-head">
-        <h2 id="services-heading">Services in Thornbury</h2>
-        <p>Tell us what you need done and we will talk it through on the phone. Call (03) 7014 6342.</p>
+        <h2 id="who-heading">Who Kevlec works for</h2>
+        <p>The services on the Kevlec website are organised around managed and owner-occupied properties as well as individual homes.</p>
       </div>
-      <ul class="svc-grid">
-        <li class="svc"><h3>Residential electrical work</h3><p>Electrical work for homes in Thornbury.</p></li>
-        <li class="svc"><h3>Commercial electrical work</h3><p>Electrical work for commercial premises in Thornbury.</p></li>
-        <li class="svc"><h3>Routine maintenance</h3><p>Routine maintenance work listed for Thornbury properties.</p></li>
-        <li class="svc"><h3>Installations</h3><p>Installation work, from routine jobs to more complex installs.</p></li>
+      <ul class="aud-grid">
+        <li class="aud"><h3>Property managers</h3><p>Safety checks, maintenance and repairs across managed rentals.</p></li>
+        <li class="aud"><h3>Property owners and landlords</h3><p>Rental safety checks and switchboard work for investment properties.</p></li>
+        <li class="aud"><h3>Body corporate management</h3><p>Electrical services for strata and body corporate properties.</p></li>
+        <li class="aud"><h3>Homes and workplaces</h3><p>Residential and commercial electrical work in Thornbury.</p></li>
       </ul>
     </div>
   </section>
-
+  <section class="blk" aria-labelledby="services-heading" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="services-heading">Services in Thornbury</h2>
+        <p>Residential and commercial electrical work throughout Thornbury, from routine maintenance to complex installations.</p>
+      </div>
+      <ul class="svc-grid">
+        <li class="svc"><h3>Residential electrical work</h3><p>Electrical work for homes in Thornbury and the surrounding inner north.</p></li><li class="svc"><h3>Commercial electrical work</h3><p>Electrical work for commercial properties, from routine maintenance to complex installations.</p></li><li class="svc"><h3>Routine maintenance</h3><p>Routine electrical maintenance for homes, workplaces and managed properties.</p></li><li class="svc"><h3>Electrical safety checks</h3><p>Electrical safety check services for rental properties, run to the safety standards the regulations expect.</p></li><li class="svc"><h3>Switchboard upgrades</h3><p>Switchboard work for rental properties being brought up to current safety requirements.</p></li><li class="svc"><h3>Air conditioning</h3><p>Air conditioning listed among the services on the Kevlec website.</p></li>
+      </ul>
+    </div>
+  </section>
   <section class="blk" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-box">

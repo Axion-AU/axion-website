@@ -8,10 +8,10 @@
 <meta property="og:title" content="TAG Roofing | Ringwood">
 <meta property="og:description" content="Roofing in Ringwood: installations, repairs and maintenance. Call (03) 9870 7751.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322384F'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F2A37'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
@@ -32,37 +32,23 @@
 </script>
 <style>
 :root{color-scheme:light;
---background:#F4F5F3;--foreground:#1B2430;--surface:#FFFFFF;--surface-foreground:#1B2430;
---surface-alt:#22384F;--surface-alt-foreground:#EAF1F7;--primary:#22384F;--primary-foreground:#FFFFFF;
---primary-hover:#182A3E;--secondary:#E7ECEF;--secondary-foreground:#1B2430;--secondary-hover:#E7ECEF;
---muted:#E7ECEF;--muted-foreground:#43586B;--accent:#9A3B12;--accent-foreground:#FFFFFF;
---border:rgba(20,24,29,.16);--border-strong:rgba(20,24,29,.32);--ring:#22384F;
---font-display:"Oswald",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
+--background:#F3F4F1;--foreground:#1B2430;--surface:#FFFFFF;--surface-foreground:#1B2430;
+--surface-alt:#1F2A37;--surface-alt-foreground:#EDF1F5;--primary:#1F2A37;--primary-foreground:#FFFFFF;
+--primary-hover:#131C26;--secondary:#E7ECEF;--secondary-foreground:#1B2430;--secondary-hover:#D8DFE4;
+--muted:#E7ECEF;--muted-foreground:#45525E;--accent:#9A3B12;--accent-foreground:#FFFFFF;
+--border:rgba(27,36,48,.16);--border-strong:rgba(27,36,48,.32);--ring:#1F2A37;
+--font-display:"Barlow Condensed",system-ui,sans-serif;--font-body:"Public Sans",system-ui,sans-serif}
 
 .topbar{border-bottom:1px solid var(--border);background:var(--surface)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:4rem}
 .brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;min-width:0}
-.brand img{height:2.75rem;width:auto;object-fit:contain}
-.topbar-meta{display:flex;align-items:center;gap:var(--space-4)}
-.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--accent)}
-.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent)}
+.brand img{height:3.25rem;width:auto;object-fit:contain}
+.brand .brand-name{line-height:1.15}
+.topbar-meta{display:flex;align-items:center;gap:var(--space-4);min-width:0}
+.avail-note{display:none;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:600;color:var(--primary)}
+.avail-dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--accent);flex-shrink:0}
 @media(min-width:640px){.avail-note{display:inline-flex}}
-.hero{padding-block:var(--space-10);border-bottom:1px solid var(--border)}
-@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
-.hero-grid{display:grid;gap:var(--space-8);align-items:start}
-@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}}
-.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:var(--space-4)}
-.hero.lede-band{background:var(--surface-alt);color:var(--surface-alt-foreground)}
-.hero.lede-band h1{color:var(--surface-alt-foreground)}
-.hero-centre{max-width:44rem;margin-inline:auto;text-align:center}
-.hero-centre .lede{margin-inline:auto}
-.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:44ch;margin-bottom:var(--space-6)}
-.hero.lede-band .lede{color:var(--surface-alt-foreground)}
-.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
-.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
-.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
-.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.lede{font-size:1.125rem;line-height:1.55;color:var(--muted-foreground);max-width:46ch;margin:0 0 var(--space-6)}
 .btn-accent{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent)}
 .btn-accent:hover{filter:brightness(.92)}
 section.blk{padding-block:var(--space-12)}
@@ -72,9 +58,15 @@ section.blk{padding-block:var(--space-12)}
 .svc-grid{display:grid;gap:var(--space-6);list-style:none;margin:0;padding:0}
 @media(min-width:720px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.svc{border-top:3px solid var(--primary);padding-top:var(--space-5)}
+.svc{border-top:3px solid var(--primary);padding-top:var(--space-5);min-width:0}
 .svc h3{font-size:1.125rem;margin-bottom:var(--space-2)}
 .svc p{color:var(--muted-foreground);font-size:.9375rem;margin:0}
+.panel{background:var(--surface-alt);color:var(--surface-alt-foreground);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+.panel-title{font-size:1.125rem;font-weight:700;margin-bottom:var(--space-4)}
+.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.panel-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:.9375rem}
+.panel-list span{opacity:.85}.panel-list strong{text-align:right}
+.panel p{color:inherit}
 .band{background:var(--muted);border-block:1px solid var(--border);padding-block:var(--space-10)}
 .band h2{letter-spacing:-.02em;margin-bottom:var(--space-3)}
 .band p{color:var(--muted-foreground);max-width:56ch}
@@ -86,6 +78,25 @@ section.blk{padding-block:var(--space-12)}
 .contact-actions .copy-btn{border-color:var(--border-strong);color:inherit}
 .social-link{font-weight:600}
 form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
+.hero{border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(2.125rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 var(--space-4);text-wrap:balance}
+
+.tag-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:var(--primary-foreground);font-family:var(--font-display);font-size:1.375rem;font-weight:700;letter-spacing:.08em;padding:.15em .5em;border-radius:2px;line-height:1}
+.hero{padding-block:var(--space-12);border-bottom:1px solid var(--border)}
+@media(min-width:768px){.hero{padding-block:var(--space-16) var(--space-12)}}
+.hero-grid{display:grid;gap:var(--space-8);align-items:start}
+@media(min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}}
+.hero h1{text-transform:uppercase;font-weight:700}
+.giant-tag{font-family:var(--font-display);font-size:clamp(5rem,16vw,10rem);font-weight:700;line-height:.9;letter-spacing:-.01em;color:var(--primary);margin:0 0 var(--space-2)}
+.giant-tag em{font-style:normal;color:var(--accent)}
+.trio{display:grid;gap:var(--space-5);list-style:none;margin:0;padding:0;counter-reset:trio}
+@media(min-width:760px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio li{background:var(--primary);color:var(--primary-foreground);border-radius:var(--radius-lg);padding:var(--space-6);min-width:0}
+.trio li:nth-child(2){background:var(--surface);color:var(--surface-foreground);border:1px solid var(--border-strong)}
+.trio li:nth-child(3){background:var(--accent);color:var(--accent-foreground)}
+.trio .n{font-family:var(--font-display);font-size:2.25rem;font-weight:700;line-height:1;display:block;margin-bottom:var(--space-3)}
+.trio h3{font-family:var(--font-display);font-size:1.625rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:var(--space-2)}
+.trio p{margin:0;font-size:.9375rem;opacity:.93}
 
 </style>
 </head>
@@ -93,7 +104,7 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="#main-content"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 12 4l8 16" stroke="#22384F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16" r="1.6" fill="#9A3B12"/></svg><span>TAG Roofing</span></a>
+    <a class="brand" href="#main-content" aria-label="TAG Roofing"><span class="tag-badge" aria-hidden="true">TAG</span><span class="brand-name">TAG Roofing</span></a>
     <div class="topbar-meta">
       
       <a class="btn btn-primary btn-sm tel-num" href="tel:+61398707751">Call (03) 9870 7751</a>
@@ -101,11 +112,12 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
   </div>
 </header>
 <main id="main-content">
-  <section class="hero">
+<section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>Roofing in Ringwood: installations, repairs and maintenance.</h1>
-        <p class="lede">Roof installations, repairs and maintenance in Ringwood, with a local phone number you can tap straight from this page.</p>
+        <p class="giant-tag" aria-hidden="true">TA<em>G</em></p>
+        <h1>Ringwood roofing for installations, repairs and maintenance.</h1>
+        <p class="lede">Ringwood based roofing contractors protecting homes from the elements, with workmanship and attention to detail on every job.</p>
         <div class="cta-group">
           <a class="btn btn-accent btn-lg tel-num" href="tel:+61398707751">Call (03) 9870 7751</a>
           <button type="button" class="copy-btn js-only" data-copy-phone="(03) 9870 7751" data-label="Copy number" data-status-id="copy-status"><span data-copy-label>Copy number</span></button>
@@ -122,29 +134,29 @@ form.quote-form{display:grid;gap:var(--space-5);max-width:36rem}
         <div class="cta-group" style="margin-top:var(--space-5)">
           <a class="btn btn-accent tel-num" href="tel:+61398707751">Call (03) 9870 7751</a>
         </div>
-      </aside></div>
+      </aside>
+    </div>
   </section>
   <section class="blk" aria-labelledby="services-heading">
     <div class="container">
       <div class="sec-head">
         <h2 id="services-heading">Services in Ringwood</h2>
-        <p>Call (03) 9870 7751 to talk through your roof. Ringwood based and contactable by phone and email.</p>
+        <p>Roof installations, repairs and maintenance from a Ringwood based roofing team.</p>
       </div>
-      <ul class="svc-grid">
-        <li class="svc"><h3>Roof installations</h3><p>Roof installation work for homes in Ringwood.</p></li>
-        <li class="svc"><h3>Roof repairs</h3><p>Roof repairs to protect your home from the elements.</p></li>
-        <li class="svc"><h3>Roof maintenance</h3><p>Roof maintenance work listed for Ringwood properties.</p></li>
+      <ul class="trio">
+        <li><span class="n" aria-hidden="true">01</span><h3>Roof installations</h3><p>New roof installations for homes that need a roof built to last.</p></li>
+        <li><span class="n" aria-hidden="true">02</span><h3>Roof repairs</h3><p>Repairs that stop leaks and protect the home underneath.</p></li>
+        <li><span class="n" aria-hidden="true">03</span><h3>Roof maintenance</h3><p>Ongoing maintenance to keep the roof doing its job season after season.</p></li>
       </ul>
     </div>
   </section>
-
   <section class="blk" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-box">
         <div>
           <h2 id="contact-heading">Call TAG Roofing</h2>
           <p>Phone <span class="tel-num">(03) 9870 7751</span> for work in Ringwood. Email admin@tagroofing.com.au if you would rather write first.</p>
-          
+          <p>Office landline.</p>
         </div>
         <div class="contact-actions">
           <a class="btn btn-lg tel-num" style="background:var(--surface);color:var(--surface-alt)" href="tel:+61398707751">Call (03) 9870 7751</a>
