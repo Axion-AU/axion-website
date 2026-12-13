@@ -10,7 +10,7 @@ const page = readFileSync(
 test('Fusion Signal FAQPage schema is scoped to the fusion-signal slug only', () => {
   assert.ok(page.includes("entry.id === 'fusion-signal'"));
   assert.ok(page.includes("'@type': 'FAQPage'"));
-  assert.ok(page.includes('signalFaqJsonLd ? [caseStudyJsonLd, signalFaqJsonLd] : caseStudyJsonLd'));
+  assert.ok(page.includes('signalFaqJsonLd ? [signalFaqJsonLd]'));
   assert.ok(page.includes('id="fusion-signal-faq-heading"'));
   // Existing Article case-study schema is preserved for every work page.
   assert.ok(page.includes('const caseStudyJsonLd'));
