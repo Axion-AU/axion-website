@@ -33,7 +33,7 @@ test('ai-crawler-census page carries FAQPage + Dataset schema generated from the
   assert.ok(llms.includes('/research/ai-crawler-census'));
 });
 
-test('census answers stay grounded in the published absolutes and limits', () => {
+test('census answers stay grounded in the published absolutes, periods and limits', () => {
   // Dashboard snapshot absolutes.
   assert.ok(page.includes('1,107'));
   assert.ok(page.includes('888'));
@@ -43,21 +43,32 @@ test('census answers stay grounded in the published absolutes and limits', () =>
   assert.ok(page.includes('356'));
   assert.ok(page.includes('163'));
   assert.ok(page.includes('121'));
-  // Small-base discipline: percentage on a base of one is called out.
+  // Small-base discipline: the percentage is shown with its base count.
   assert.ok(page.includes('request becoming 113'));
   assert.ok(dataset.includes('derived') || dataset.includes('Derived'));
-  // Weekly SQL series.
-  assert.ok(page.includes('31'));
-  assert.ok(page.includes('127'));
-  assert.ok(page.includes('404'));
-  assert.ok(page.includes('2,056'));
-  // Unsuccessful investigation: 499s attributed, favicon fix, live UA probes.
+  // Weekly SQL series on Monday-Sunday weeks (corrected edition).
+  assert.ok(page.includes('Monday-Sunday'));
+  assert.ok(page.includes('16-22 Nov 2026'));
+  assert.ok(page.includes('no rows returned'));
+  assert.ok(page.includes('55'));
+  assert.ok(page.includes('138'));
+  assert.ok(page.includes('654'));
+  assert.ok(page.includes('640'));
+  assert.ok(page.includes('254'));
+  assert.ok(dataset.includes('2026-11-30 to 2026-12-06'));
+  assert.ok(dataset.includes('dashboard_reported_pct_change'));
+  // Unsuccessful investigation: statuses, attribution, favicon fix.
   assert.ok(page.includes('499'));
   assert.ok(page.includes('Cloudflare-AI-Search-External'));
   assert.ok(page.includes('/favicon-32.png'));
-  // No causation claim; arrivals are not citations.
-  assert.ok(page.includes('preceded the growth'));
-  assert.ok(page.includes('not a citation'));
+  // No causation claim; fetch vs recommendation kept separate.
+  assert.ok(page.includes('cannot separate these'));
+  assert.ok(page.includes('measured separately'));
+  assert.ok(page.includes('not independent measurements'));
+  // No internal identifiers in public copy.
+  assert.ok(!page.includes('6eb655c'));
+  assert.ok(!page.includes('pre-registered'));
+  assert.ok(!page.includes('pre-register'));
   // Dataset links and method present.
   assert.ok(page.includes('/research/ai-crawler-census-2026.csv'));
   assert.ok(page.includes('/research/ai-crawler-census-2026.json'));
