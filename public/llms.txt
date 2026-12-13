@@ -29,6 +29,8 @@
 
 ## Company & Contact
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.
+- [Careers](https://axionventures.com.au/careers): Working culture, honest hiring status (currently no salaried vacancies), specialist contracting, formal student placements, venture collaboration, and expressions of interest.
+- [Axion Contributors](https://axionventures.com.au/contributors): Voluntary open-source community program across Bundlebound, QuarantineCheck, Slopcheck Action, and published engineering research datasets.
 - [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical notes on AI-built software faults, production readiness, and maintenance cost. RSS feed: https://axionventures.com.au/rss.xml
 
 - [Public Policies](https://axionventures.com.au/policies): Operating commitments covering commercial terms, security, AI disclosure, ethics, open source, and privacy.

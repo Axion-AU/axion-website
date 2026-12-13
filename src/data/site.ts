@@ -242,7 +242,7 @@ export const navSections: readonly NavSection[] = [
     accent: 'neutral',
     summary:
       'An independent software engineering studio and venture builder based in Melbourne, Australia.',
-    matchPrefixes: ['/about', '/writing', '/policies'],
+    matchPrefixes: ['/about', '/writing', '/policies', '/careers', '/contributors'],
     groups: [
       {
         heading: 'Studio & notes',
@@ -252,6 +252,18 @@ export const navSections: readonly NavSection[] = [
             href: '/about',
             description:
               'How we work, our operating principles, and the engineering background behind the studio.',
+          },
+          {
+            label: 'Careers',
+            href: '/careers',
+            description:
+              'Working culture, hiring status, contracting, student placements, and expressions of interest.',
+          },
+          {
+            label: 'Axion Contributors',
+            href: '/contributors',
+            description:
+              'Voluntary open-source verification tools, open research replication, and community guidelines.',
           },
           {
             label: 'Engineering Writing',
