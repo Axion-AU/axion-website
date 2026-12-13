@@ -21,3 +21,8 @@ test('Services FAQ answers stay grounded in published areas, steps and terms', (
   assert.ok(page.includes('do not certify a system as safe for live use'));
   assert.ok(page.includes('id="services-faq-heading"'));
 });
+
+test('Services links Bundlebound and QuarantineCheck from the open-source card (internal-linking audit)', () => {
+  assert.ok(page.includes('<a href="/bundlebound">Bundlebound</a>'));
+  assert.ok(page.includes('<a href="/quarantine-check">QuarantineCheck</a>'));
+});
