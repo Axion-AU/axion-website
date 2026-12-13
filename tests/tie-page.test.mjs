@@ -7,6 +7,8 @@ const page = readFileSync(
   'utf8',
 );
 
+const venturesData = readFileSync(new URL('../src/data/ventures.ts', import.meta.url), 'utf8');
+
 test('Transport Inequality Engine page carries FAQPage schema only for the tie slug', () => {
   assert.ok(page.includes("item.slug === 'tie'"), 'missing tie-only condition');
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
@@ -33,4 +35,9 @@ test('Transport Inequality Engine FAQ answers stay grounded in the published ven
   assert.ok(page.includes('Rust, TypeScript, Leaflet and PTV GTFS open data'));
   // No price invented — this venture page publishes none.
   assert.ok(!page.includes('A$'), 'no price may be invented for the Transport Inequality Engine');
+});
+
+test('Transport Inequality Engine links the Victorian transport accessibility briefs page (internal-linking audit)', () => {
+  assert.ok(venturesData.includes("href: '/transport-accessibility-report'"));
+  assert.ok(venturesData.includes("label: 'Victorian Public Transport Accessibility Briefs'"));
 });
