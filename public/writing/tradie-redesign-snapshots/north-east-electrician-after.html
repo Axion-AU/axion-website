@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merri Electrical | Electrician in Melbourne's North-East</title>
+<meta name="description" content="Merri Electrical provides residential and commercial electrical work across Melbourne's north-eastern suburbs: safety checks, lighting, switchboards, solar and CCTV. Call 0400 000 103.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316228F'/%3E%3Cpath d='M18 5L9 17h6l-1 10 9-12h-6l1-10z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_shared/foundation.css">
+<script defer src="_shared/site.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --background: #F5F7FB;
+  --foreground: #121722;
+  --surface: #FFFFFF;
+  --surface-foreground: #121722;
+  --surface-alt: #121722;
+  --surface-alt-foreground: #F5F7FB;
+  --primary: #16228F;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #0F186B;
+  --secondary: #E3E8F2;
+  --secondary-foreground: #121722;
+  --secondary-hover: #D3DBE9;
+  --muted: #EAEFF7;
+  --muted-foreground: #445064;
+  --accent: #2541C8;
+  --accent-foreground: #FFFFFF;
+  --border: rgba(18, 23, 34, 0.14);
+  --border-strong: rgba(18, 23, 34, 0.28);
+  --ring: #16228F;
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+}
+
+.site-header {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.5rem;
+  padding-block: var(--space-2);
+}
+
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted-foreground);
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+@media (min-width: 720px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.hero-charcoal {
+  background-color: var(--surface-alt);
+  color: #F5F7FB;
+  border-bottom: 4px solid #2541C8;
+  padding-block: var(--space-12) var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .hero-charcoal {
+    padding-block: var(--space-16) var(--space-16);
+  }
+}
+
+.hero-charcoal h1 {
+  font-size: clamp(2.125rem, 5vw, 3.375rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+  margin-bottom: var(--space-4);
+  color: #FFFFFF;
+}
+
+.hero-charcoal p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #CFD6E3;
+  max-width: 52ch;
+  margin-bottom: var(--space-6);
+}
+
+.btn-on-dark {
+  background-color: #FFFFFF;
+  color: #16228F;
+  border-color: #FFFFFF;
+}
+
+.btn-on-dark:hover {
+  background-color: #E8ECF7;
+  border-color: #E8ECF7;
+}
+
+.btn-dark-outline {
+  background-color: transparent;
+  color: #F5F7FB;
+  border-color: rgba(245, 247, 251, 0.45);
+}
+
+.btn-dark-outline:hover {
+  background-color: rgba(245, 247, 251, 0.12);
+}
+
+.directory-section {
+  padding-block: var(--space-12);
+}
+
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.section-intro h2 {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.section-intro p {
+  color: var(--muted-foreground);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.directory-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+@media (min-width: 720px) {
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+  }
+}
+
+.directory-row {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.directory-row h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-2);
+  color: var(--foreground);
+}
+
+.directory-row p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.96875rem;
+}
+
+.specs-band {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--space-10);
+}
+
+.specs-band h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-6);
+}
+
+.specs-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 720px) {
+  .specs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.spec-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: var(--space-1);
+}
+
+.spec-value {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: var(--space-1);
+}
+
+.spec-note {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.quote-band {
+  padding-block: var(--space-12);
+}
+
+.quote-panel {
+  background-color: var(--surface-alt);
+  color: #F5F7FB;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .quote-panel {
+    grid-template-columns: minmax(0, 1.3fr) auto;
+    align-items: center;
+  }
+}
+
+.quote-panel h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #FFFFFF;
+  margin-bottom: var(--space-2);
+}
+
+.quote-panel p {
+  color: #CFD6E3;
+  max-width: 48ch;
+  margin: 0;
+}
+
+.quote-panel .copy-btn {
+  border-color: rgba(245, 247, 251, 0.45);
+  color: #F5F7FB;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-logo-link" href="#main-content">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#16228F"/>
+        <path d="M18 6L9 17h6l-1 9 9-11h-6l1-9z" fill="#FFFFFF"/>
+      </svg>
+      <span>Merri Electrical</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#details">Details</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm tel-num" href="tel:+61400000103">Call 0400 000 103</a>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero-charcoal">
+    <div class="container">
+      <h1>Electrical work across Melbourne's north-east.</h1>
+      <p>Mobile residential and commercial electrician servicing Melbourne's north-eastern suburbs, from installing a new power point or LED downlight to full switchboard upgrades and solar maintenance.</p>
+      <div class="cta-group">
+        <a class="btn btn-on-dark btn-lg tel-num" href="tel:+61400000103">Call 0400 000 103</a>
+        <a class="btn btn-dark-outline btn-lg" href="#details">Practical details</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="directory-section" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-intro">
+        <h2 id="services-heading">Electrical services directory</h2>
+        <p>Domestic and commercial jobs covered across Melbourne's north-eastern suburbs. Call to discuss your job and arrange a visit.</p>
+      </div>
+
+      <ul class="directory-grid">
+        <li class="directory-row">
+          <h3>Safety checks and fault finding</h3>
+          <p>Electrical testing, fault finding, and repairs to keep homes and workplaces safe and compliant.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Lighting installations and repairs</h3>
+          <p>LED downlights, outdoor lighting, and general indoor and exterior lighting maintenance.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Switchboards and wiring</h3>
+          <p>Switchboard design, upgrades, wiring repairs, and old circuit replacements.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Power, USB, and data points</h3>
+          <p>Power sockets, USB outlets, data points, data cabling, and phone line connections.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Fans, heaters, and appliances</h3>
+          <p>Ceiling fans, exhaust fans, bathroom heaters, electric cooktops, and oven connections.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Solar and CCTV systems</h3>
+          <p>Solar installation, servicing, and repairs alongside residential and commercial CCTV setups.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Smoke alarms and test and tag</h3>
+          <p>Smoke detector installations and routine electrical test and tagging for workplaces.</p>
+        </li>
+        <li class="directory-row">
+          <h3>Intercoms and maintenance</h3>
+          <p>Audio and video intercom installations as well as ongoing residential and commercial maintenance.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="details" class="specs-band" aria-labelledby="details-heading">
+    <div class="container">
+      <h2 id="details-heading">Practical details</h2>
+      <div class="specs-grid">
+        <div>
+          <div class="spec-label">Service model</div>
+          <div class="spec-value">Mobile service</div>
+          <p class="spec-note">We come directly to your home or business across Melbourne's north-east.</p>
+        </div>
+        <div>
+          <div class="spec-label">Payment options</div>
+          <div class="spec-value">Cash, card, and EFT</div>
+          <p class="spec-note">Straightforward payment options available once the job is done.</p>
+        </div>
+        <div>
+          <div class="spec-label">Contact reliability</div>
+          <div class="spec-value">Phone-first booking</div>
+          <p class="spec-note">Unverified email domain removed so customer enquiries never bounce silently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="quote-band" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="quote-panel">
+        <div>
+          <h2 id="contact-heading">Book an electrician or ask for a quote</h2>
+          <p>Call 0400 000 103 to talk through what needs doing across Melbourne's north-east.</p>
+        </div>
+        <div class="cta-group">
+          <a class="btn btn-on-dark btn-lg tel-num" href="tel:+61400000103">Call 0400 000 103</a>
+          <button type="button" class="copy-btn js-only" data-copy-phone="0400 000 103" data-label="Copy number" data-status-id="copy-status-ne">
+            <span data-copy-label>Copy number</span>
+          </button>
+        </div>
+        <span id="copy-status-ne" class="sr-only" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="preview-footer">
+  <div class="container">
+    <p>Anonymised v3 reference snapshot for case-study comparison.</p>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="btn btn-primary tel-num" href="tel:+61400000103">Call 0400 000 103</a>
+</div>
+</body>
+</html>

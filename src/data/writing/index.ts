@@ -3,9 +3,11 @@ import whatGoesWrong from './posts/what-goes-wrong-in-ai-built-code';
 import aiAppSlow from './posts/ai-app-slow-after-launch';
 import productionReadiness from './posts/vibe-coded-app-production-readiness-checklist';
 import workedEvidence from './posts/slopcheck-worked-codebase-evidence';
+import tradieRedesignCaseStudy from './posts/blind-ai-prompting-vs-software-engineering-ten-site-redesign';
 
 // New posts are added here. One import per post, sorted newest first below.
 export const posts: Post[] = [
+  tradieRedesignCaseStudy,
   whatGoesWrong,
   aiAppSlow,
   productionReadiness,
