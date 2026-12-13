@@ -15,13 +15,13 @@ test('Research index carries FAQPage and ItemList schema driven by visible faqEn
 });
 
 test('Research FAQ answers stay grounded in the facts published on the page', () => {
-  assert.ok(page.includes('44% against 22%'));
+  assert.ok(page.includes('45 of 102') && page.includes('22 of 98'));
   assert.ok(page.includes('200'));
   assert.ok(page.includes('100'));
   assert.ok(page.includes('12 Dec 2026'));
   assert.ok(page.includes('Subscribe'));
-  assert.ok(page.includes('The AI crawler census'));
-  assert.ok(page.includes('13 Dec 2026'));
+  assert.ok(page.includes('AI crawler census'));
+  assert.ok(page.includes('13 Dec 2026') || page.includes('13 December 2026'));
   assert.ok(page.includes('/research/ai-crawler-census'));
   assert.ok(!page.includes('A$'), 'no price invented for the research index');
 });

@@ -23,10 +23,10 @@ test('Transport Inequality Engine page carries FAQPage schema only for the tie s
 test('Transport Inequality Engine FAQ answers stay grounded in the published venture facts', () => {
   assert.ok(tie);
   assert.equal(tie.status, 'Live in production');
-  assert.ok(tie.summary.includes('PTV GTFS dataset'));
-  assert.ok(page.includes('residential land use'));
-  assert.ok(page.includes('orbital and cross-suburb bus and rail connections'));
-  assert.ok(page.includes('OpenStreetMap Nominatim without saving user addresses'));
+  assert.ok(tie.summary.includes('Public Transport Victoria (PTV) timetable data'));
+  assert.ok(venturesData.includes('residential land use'));
+  assert.ok(venturesData.includes('orbital connections'));
+  assert.ok(venturesData.includes('OpenStreetMap Nominatim'));
   assert.ok(!page.includes('A$'), 'no price invented for the Transport Inequality Engine');
 });
 

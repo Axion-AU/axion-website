@@ -11,21 +11,19 @@ const mdx = readFileSync(
   'utf8',
 );
 
-test('Fusion Signal FAQPage schema is scoped to the fusion-signal slug only', () => {
-  assert.ok(page.includes("entry.id === 'fusion-signal'"));
-  assert.ok(page.includes("'@type': 'FAQPage'"));
-  assert.ok(page.includes('signalFaqEntries'));
-  assert.ok(page.includes("'fusion-signal-faq-heading'"));
-  assert.ok(page.includes('const caseStudyJsonLd'));
+test('Fusion Signal case study renders Article schema and verified worker facts without invented FAQs', () => {
   assert.ok(page.includes("'@type': 'Article'"));
+  assert.ok(page.includes("entry.data.diagram === 'signal'"));
+  assert.ok(!page.includes("'@type': 'FAQPage'"));
+  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Fusion Signal FAQ answers stay grounded in the published case study', () => {
+test('Fusion Signal copy stays grounded in the published case study', () => {
   assert.ok(mdx.includes('Fusion Party Australia'));
   assert.ok(mdx.includes('43 migrations'));
-  assert.ok(page.includes('Cloudflare Worker'));
-  assert.ok(page.includes('Cloudflare D1'));
-  assert.ok(page.includes('operator quarantine'));
-  assert.ok(page.includes('automated reply monitoring is paused'));
-  assert.ok(!page.includes('A$'));
+  assert.ok(mdx.includes('Cloudflare Worker'));
+  assert.ok(mdx.includes('D1'));
+  assert.ok(mdx.includes('quarantined for an operator'));
+  assert.ok(mdx.includes('Automated mention polling has been retired'));
+  assert.ok(!mdx.includes('A$'));
 });

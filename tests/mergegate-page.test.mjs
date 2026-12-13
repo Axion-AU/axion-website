@@ -4,8 +4,8 @@ import test from 'node:test';
 
 const page = readFileSync(new URL('../src/pages/mergegate.astro', import.meta.url), 'utf8');
 
-test('MergeGate page carries SoftwareApplication and FAQPage schema', () => {
-  for (const type of ["'@type': 'SoftwareApplication'", "'@type': 'FAQPage'"]) {
+test('MergeGate page carries Service and FAQPage schema aligned with the engineer-reviewed audit', () => {
+  for (const type of ["'@type': 'Service'", "'@type': 'FAQPage'"]) {
     assert.ok(page.includes(type), `missing ${type}`);
   }
   assert.ok(page.includes("name: 'MergeGate Audit'"));
@@ -14,7 +14,7 @@ test('MergeGate page carries SoftwareApplication and FAQPage schema', () => {
 
 test('MergeGate FAQ answers stay grounded in the published failure modes and planned pricing', () => {
   assert.ok(page.includes('merge_group'));
-  assert.ok(page.includes('zero findings') || page.includes('no findings'));
+  assert.ok(page.includes('Zero findings means'));
   assert.ok(page.includes('export your branch rulesets and workflow YAML files'));
   assert.ok(page.includes('MIT licence'));
   assert.ok(page.includes('A$29/month ex GST'));

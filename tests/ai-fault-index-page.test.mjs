@@ -21,7 +21,7 @@ test('AI fault index page carries FAQPage schema generated from the same entries
 test('AI fault index answers stay grounded in the published article facts', () => {
   assert.ok(page.includes('145 repositories'));
   assert.ok(page.includes('/writing/what-goes-wrong-in-ai-built-code'));
-  assert.ok(page.includes('Rotating the key is the fix') || page.includes('rotating the key is the fix'));
+  assert.ok(page.includes('rotate any exposed keys'));
   assert.ok(page.includes('Tests that do not exist, or do not run'));
   assert.ok(page.includes('No path for a failure'));
   assert.ok(page.includes('SlopCheck Free'));

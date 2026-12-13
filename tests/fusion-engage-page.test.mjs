@@ -11,20 +11,17 @@ const mdx = readFileSync(
   'utf8',
 );
 
-test('Fusion Engage FAQPage schema is scoped to the fusion-engage slug only', () => {
-  assert.ok(page.includes("entry.id === 'fusion-engage'"));
-  assert.ok(page.includes("'@type': 'FAQPage'"));
-  assert.ok(page.includes("const faqHeading = entry.id === 'fusion-signal'"));
-  assert.ok(page.includes("const faqSectionId = entry.id === 'fusion-signal' ? 'fusion-signal-faq-heading' : 'fusion-engage-faq-heading'"));
-  assert.ok(page.includes('const caseStudyJsonLd'));
+test('Fusion Engage case study renders Article schema and verified governance facts without invented FAQs', () => {
   assert.ok(page.includes("'@type': 'Article'"));
+  assert.ok(page.includes("entry.id === 'fusion-engage'"));
+  assert.ok(!page.includes("'@type': 'FAQPage'"));
+  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Fusion Engage FAQ answers stay grounded in the published case study', () => {
+test('Fusion Engage copy stays grounded in the published case study', () => {
   assert.ok(mdx.includes('Fusion Party Australia'));
-  assert.ok(mdx.includes('126,000'));
-  assert.ok(page.includes('78 seeded items'));
-  assert.ok(page.includes('accessibility is a written requirement'));
-  assert.ok(page.includes('content fingerprint'));
-  assert.ok(!page.includes('A$'));
+  assert.ok(mdx.includes('78 seeded records'));
+  assert.ok(mdx.includes('Accessibility is a written requirement, not an audited result'));
+  assert.ok(mdx.includes('short fingerprint of the content'));
+  assert.ok(!mdx.includes('A$'));
 });

@@ -161,14 +161,14 @@ export const pastVentures: PastVenture[] = [
     year: '2026',
     status: 'In progress',
     summary: 'A Japanese language learning product built around reading, writing and speech.',
-    seoDescription: 'A Japanese language learning product currently in progress at Axion Ventures.',
+    seoDescription: 'Zetto is a Japanese language learning product in development at Axion Ventures, focused on reading, writing and speaking.',
     evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
     sections: [
       {
         heading: 'Practise producing Japanese',
         body: [
-          'Recognising a word in a multiple-choice quiz and recalling it mid-conversation are different skills. Zetto centres on reading, writing, and live speech production so learners practise retrieving Japanese under real conversational prompts.',
-          'The planned experience is intended for people learning Japanese who want to practise reading, writing and speaking.',
+          'Recognising a word in a multiple-choice quiz and recalling it mid-conversation are different skills. Zetto centres on reading, writing and live speech production so learners practise retrieving Japanese under real conversational prompts.',
+          'The planned experience is intended for people learning Japanese who want to practise reading, writing and speaking. Get in touch via Contact if you would like to hear when early access opens.',
         ],
       },
     ],
@@ -176,21 +176,27 @@ export const pastVentures: PastVenture[] = [
   {
     slug: 'magnetlab',
     routeSlug: 'magnetlab',
-    name: 'MagnetLab',
-    label: "Founder's experience · Before Axion",
+    name: 'Ethan Cornwill’s background at MagnetLab',
+    label: 'Founder’s prior employment',
     year: 'Before Axion',
     status: 'Prior professional experience',
     summary:
-      'Several years of software engineering and technical leadership before Ethan Cornwill founded Axion Ventures.',
+      'MagnetLab is a technology company where Ethan Cornwill worked in software engineering and technical leadership roles before founding Axion Ventures.',
     seoDescription:
-      'Ethan Cornwill’s software engineering and technical leadership background prior to founding Axion Ventures.',
+      'Ethan Cornwill’s software engineering and technical leadership background at MagnetLab before founding Axion Ventures.',
     evidence: ['Software engineering', 'Technical leadership'],
     sections: [
       {
-        heading: 'Engineering background before Axion',
+        heading: 'Prior employment before Axion',
         body: [
-          'Before founding Axion Ventures, Ethan Cornwill spent several years at MagnetLab in software engineering and technical leadership roles.',
-          'His work covered software engineering and technical leadership.',
+          'MagnetLab is not an Axion Ventures product or client engagement. Before founding Axion Ventures, Ethan Cornwill worked at MagnetLab in software engineering and technical leadership roles.',
+          'Specific employment dates and internal project details remain private. Read About Axion for how the studio works today.',
+        ],
+        links: [
+          {
+            label: 'About Axion Ventures',
+            href: '/about',
+          },
         ],
       },
     ],
@@ -215,7 +221,7 @@ export const pastVentures: PastVenture[] = [
       {
         heading: 'What it taught',
         body: [
-          'The project showed that clear ownership and deliverables help a remote team coordinate its work.',
+          'Looking back, the team’s account suggests that clear ownership and deliverables helped the remote team coordinate its work; this was not formally measured.',
         ],
       },
     ],
@@ -241,9 +247,9 @@ export const archive: ArchiveEntry[] = [
     name: 'Transport Inequality Engine',
     year: '2026',
     summary:
-      'A public tool that scores every public transport stop in Victoria for access, frequency and connectivity. It uses the state’s GTFS data and publishes its method so the results can be checked.',
+      'A public tool that scores every public transport stop in Victoria for access, frequency and connectivity. It uses the state’s General Transit Feed Specification (GTFS) timetable data and publishes its method so the results can be checked.',
     status: 'Live',
-    evidence: ['Rust', 'TypeScript', 'Leaflet', 'GTFS open data'],
+    evidence: ['Rust', 'TypeScript', 'Leaflet', 'General Transit Feed Specification (GTFS) open data'],
     href: 'https://transportscore.fusionparty.org.au',
     linkLabel: 'transportscore.fusionparty.org.au',
   },

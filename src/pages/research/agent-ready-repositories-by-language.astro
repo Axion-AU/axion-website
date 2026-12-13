@@ -147,11 +147,11 @@ const datasetJsonLd = {
         <h2 class="!mt-0">How to read this table</h2>
         <p>
           Each language is split by whether the repository ships an agent instruction file
-          (AGENTS.md, CLAUDE.md or similar) at its root. “Both” means the repository has CI
-          workflows <em>and</em> a root test directory. The average maintenance score counts nine
-          basic maintenance signals recorded in the study. Counts sit next to every percentage:
-          with 18 to 32 repositories per subgroup, one repository is worth roughly 3 to 6
-          percentage points.
+          (AGENTS.md, CLAUDE.md or similar) at its root. “CI and root test dir” means the
+          repository has CI workflows <em>and</em> a root test directory. The average maintenance
+          score counts nine basic maintenance signals recorded in the study. Counts sit next to
+          every percentage: with 18 to 32 repositories per subgroup, one repository is worth roughly
+          3 to 6 percentage points.
         </p>
 
         <h2>CI, tests and maintenance by language and agent file</h2>
@@ -163,7 +163,7 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Repositories</th>
                 <th class="px-3 py-2.5 font-semibold">CI workflows</th>
                 <th class="px-3 py-2.5 font-semibold">Root test directory</th>
-                <th class="px-3 py-2.5 font-semibold">CI and a root test directory</th>
+                <th class="px-3 py-2.5 font-semibold">CI and root test dir</th>
                 <th class="px-3 py-2.5 font-semibold">Mean maintenance score (out of 9)</th>
               </tr>
             </thead>
@@ -211,8 +211,9 @@ const datasetJsonLd = {
         <h2>Which instruction files?</h2>
         <p>
           AGENTS.md appears in 89 of the 200 repositories and CLAUDE.md in 55, with overlap. By
-          language, Rust (14 of 50) and Go (11 of 50) are the most likely to carry both files
-          together, while TypeScript has the lowest paired rate at 8 of 50 despite leading overall adoption.
+          language, Rust (14 of 50) and Go (11 of 50) are the most likely to carry AGENTS.md and
+          CLAUDE.md together, while TypeScript has the lowest paired rate at 8 of 50 despite leading
+          overall adoption.
         </p>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
           <table class="w-full border-collapse text-left text-sm">
@@ -221,7 +222,7 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Language</th>
                 <th class="px-3 py-2.5 font-semibold">AGENTS.md present</th>
                 <th class="px-3 py-2.5 font-semibold">CLAUDE.md present</th>
-                <th class="px-3 py-2.5 font-semibold">Both files</th>
+                <th class="px-3 py-2.5 font-semibold">AGENTS.md + CLAUDE.md</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-obsidian/15">

@@ -18,7 +18,7 @@ import {
   signAttestationRecord,
   verifyAttestationRecordSignature,
 } from './reviewer/independent-review.mjs';
-import { RUBRIC_VERSION, evaluateRubricResult } from './reviewer/rubric.mjs';
+import { RUBRIC_VERSION, evaluateRubricResult, validateReviewOutput } from './reviewer/rubric.mjs';
 
 export {
   loadGateConfig,

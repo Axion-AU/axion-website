@@ -23,10 +23,11 @@ test('Agent-ready FAQ answers stay grounded in the published census, method and 
   assert.ok(page.includes('89'));
   assert.ok(page.includes('55'));
   assert.ok(page.includes('44% against 22%'));
-  assert.ok(page.includes('7.2'));
-  assert.ok(page.includes('5.6'));
+  assert.ok(page.includes('7.15'));
+  assert.ok(page.includes('5.62'));
   assert.ok(page.includes('4,300'));
   assert.ok(page.includes('cannot show causation') || page.includes('not causation'));
   assert.ok(page.includes('CSV') && page.includes('JSON'));
+  assert.ok(page.includes('agent-ready-repositories-analysis.py'));
   assert.ok(!page.includes('A$'), 'no price invented for census');
 });

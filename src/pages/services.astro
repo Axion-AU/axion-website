@@ -13,14 +13,14 @@ const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'On-call Software Engineering',
-  serviceType: 'Fractional Technical Leadership and Software Engineering',
+  serviceType: 'Ongoing Senior Software Engineering and Technical Advisory',
   provider: {
     '@id': `${site.url}/#organization`,
   },
   areaServed: 'Australia',
   url: `${site.url}/services`,
   description:
-    'Melbourne-based fractional engineering partner helping organisations decide what to build, deliver new software, rescue AI-built prototypes, and maintain production systems.',
+    'Melbourne-based senior engineering partner helping organisations scope software, build new systems, rescue AI-built prototypes, and maintain live applications.',
 };
 
 const faqEntries = [
@@ -49,11 +49,6 @@ const faqEntries = [
     answer:
       'No. Technical assessments identify engineering issues, security gaps, and operational risks requiring attention; they do not certify a platform as compliant or safe for live operation.',
   },
-  {
-    question: 'Will a small-business website guarantee top rankings in Google or AI answers?',
-    answer:
-      'No studio can honestly guarantee specific rankings or AI assistant mentions. We build fast, accessible pages with accurate structured data and clear service details under your own domain so search engines and AI tools can read and verify your business without ongoing ad spend.',
-  },
 ];
 
 const faqSchema = {
@@ -70,7 +65,7 @@ const faqSchema = {
 
 <BaseLayout
   title="On-call Software Engineering in Melbourne"
-  description="Fractional technical leadership and senior software engineering from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep systems reliable."
+  description="Senior software engineering and technical advisory from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep live systems reliable."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -79,14 +74,23 @@ const faqSchema = {
   jsonLd={[serviceJsonLd, faqSchema]}
 >
   <PageHeader tone="engineering">
-    <span slot="meta" class="label-mono">Engineering · Fractional &amp; On-call</span>
+    <span slot="meta" class="label-mono">Engineering · Ongoing &amp; On-call</span>
     <span slot="title">On-call Software Engineering.</span>
     <p slot="intro">
-      A fractional technical partner that learns your organisation, helps decide what should be
-      built, and steps in with senior engineering across Australia. Often called forward deployed
-      engineering, this model gives you embedded senior engineers for new builds, AI prototype
-      rescue, and ongoing reliability.
+      Work directly with a senior engineer who learns your system, joins agreed engineering blocks or weekly cadences, and stays available during Melbourne business hours (with out-of-hours incident cover agreed in writing where needed). We help scope new builds, rescue AI-built prototypes, and maintain live applications across Australia.
     </p>
+    <div class="mt-7 flex flex-wrap gap-4">
+      <a
+        href="/contact?topic=fde"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+      >
+        <span>Discuss engineering support</span>
+        <IconArrow />
+      </a>
+      <a href="/assess" class="inline-flex h-11 items-center rounded-[4px] border border-stage-rule-strong px-5 text-[14px] font-semibold text-stage-ink transition-colors hover:border-stage-cobalt hover:text-stage-cobalt">
+        Compare fixed-fee assessments
+      </a>
+    </div>
   </PageHeader>
 
   {/* Continuity, Flexibility, Practical expertise */}
@@ -217,9 +221,9 @@ const faqSchema = {
   </section>
 
   {/* Local business websites: search and AI discoverability */}
-  <section class="border-b border-obsidian bg-chalk-raised" aria-label="Websites people and AI assistants can find">
+  <section class="border-b border-obsidian bg-chalk-raised" aria-label="Custom one-page websites for Australian small businesses">
     <div class="container-page py-16 md:py-20">
-      <SectionHeader title="Websites people, Google, and AI assistants can find.">
+      <SectionHeader title="Custom one-page websites for local businesses.">
         <a href="https://axion-au.github.io/tradie-previews/" class="link-arrow">
           <span>See live starter previews</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
@@ -228,20 +232,13 @@ const faqSchema = {
 
       <div class="mt-6 max-w-[68ch]">
         <p class="text-base leading-relaxed text-ink-mid">
-          Axion builds fast, custom one-page websites for Australian tradies and local service
-          businesses, structured for search engines, Answer Engine Optimisation (AEO), and
-          Generative Engine Optimisation (GEO) so AI assistants can read your services, suburbs,
-          and tap-to-call number clearly on mobile.
+          Alongside client engineering, Axion builds custom one-page websites for Australian tradies and local service businesses, structured for search engines and AI assistants (Answer Engine Optimisation, AEO, and Generative Engine Optimisation, GEO) so visitors and automated tools can read your services, service areas, and tap-to-call number clearly on mobile.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink-mid">
-          More customers now ask ChatGPT or Google AI for a local trade recommendation instead of
-          scrolling directories. Those tools recommend businesses whose websites publish accurate,
-          up-to-date details under their own domain, with A$0 in ongoing advertising spend required.
+          Every build uses verified business details and accurate structured data under your own domain. No studio can guarantee specific search rankings or AI assistant mentions, and paid advertising remains optional and separate from the site build.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink-mid">
-          Plans start from A$39/month ex GST or A$199/year ex GST, with the domain registered in
-          your name, no lock-in, and small text updates handled by email. Each build begins with a
-          preview using your verified public business details.
+          Both billing options include the custom page build, hosting, domain registration in your name, and small text updates by email: A$39/month ex GST (A$42.90 incl. GST, billed monthly and cancellable before the next month) or A$199/year ex GST (A$218.90 incl. GST, billed annually; cancellation stops renewal).
         </p>
       </div>
 
@@ -308,11 +305,11 @@ const faqSchema = {
 
         <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
           <div>
-            <h3 class="display-md text-obsidian">Automated accessibility and quality checks</h3>
+            <h3 class="display-md text-obsidian">Automated pre-release quality checks</h3>
             <p class="body-copy mt-3 max-w-[52ch]">
-              Every site we ship is checked automatically against WCAG AA contrast, semantic
-              landmarks, structured data integrity, Australian English copy rules, and responsive
-              rendering down to 320px width before release.
+              Before release, automated checks verify colour-contrast tokens, semantic landmarks,
+              JSON-LD structured data, Australian English spelling rules, and responsive layout down
+              to 320px width. Manual accessibility testing is scoped separately where needed.
             </p>
           </div>
           <a href="/research" class="link-arrow mt-6"><span>See the research index</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
@@ -417,15 +414,15 @@ const faqSchema = {
             <IconArrow />
           </a>
           <a href="/prototype-rescue" class="link-arrow">
-            <span>A$2,490 ex GST AI prototype rescue</span>
+            <span>Five-day AI prototype rescue sprint (A$2,490 ex GST)</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slc" class="link-arrow">
-            <span>How we scope with Simple, Lovable, Complete</span>
+            <span>How we trim scope to ship (Simple, Lovable, Complete)</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slopcheck" class="link-arrow">
-            <span>Explore SlopCheck</span>
+            <span>SlopCheck: free browser scan for code, UI and copy issues</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

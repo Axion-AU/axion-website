@@ -44,7 +44,7 @@ test('transport scores answers stay grounded in the published GTFS sample facts'
   assert.ok(page.includes('85.0'));
   assert.ok(page.includes('50.0'));
   assert.ok(page.includes('Not in metro file (V/Line)'));
-  assert.ok(page.includes('real-time delays'));
+  assert.ok(page.includes('real-time delay tracking'));
   assert.ok(!page.includes('A$2,490'), 'no unrelated price may be invented for this dataset');
 });
 

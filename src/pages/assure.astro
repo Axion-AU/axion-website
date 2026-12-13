@@ -8,7 +8,7 @@ const faqEntries = [
   {
     question: 'Can I book a tender review without sharing my code?',
     answer:
-      'Yes. Choose Tender Check at A$490 ex GST if your only question is whether the claims in a submission match the source documents. It has the same three-working-day turnaround as the combined pass.',
+      'Yes. Choose Tender Check at A$490 ex GST if your only question is whether the claims in a submission match the source documents. It has the same three-working-day turnaround as the Launch-Readiness Pass.',
   },
   {
     question: 'Does Axion Assure include fixing the issues it finds?',
@@ -18,7 +18,7 @@ const faqEntries = [
   {
     question: 'Are the open-source tools free to run on private company repositories?',
     answer:
-      'Yes. The MIT licence allows both tools to run in private commercial repositories. The core checks run in your own environment. Review your runner’s artefact and logging settings before sharing any output.',
+      'Yes. The MIT licence allows both tools to run in private commercial repositories. The core checks run in your own environment; check whether your continuous integration (CI) logs or artefacts are visible to other users before storing sensitive excerpts.',
   },
   {
     question: 'Do you sign an NDA before reviewing private code or tender drafts?',
@@ -106,7 +106,7 @@ const products = [
   {
     name: 'QuarantineCheck',
     outcome: 'Track flaky tests with owners and expiry dates.',
-    detail: 'Identifies flaky tests from same-commit pass and fail results and tracks exceptions in CI without hiding broken required checks.',
+    detail: 'Identifies flaky tests from same-commit pass and fail results and tracks exceptions in continuous integration (CI) without hiding broken required status checks.',
     price: 'Free (MIT) · Optional support',
     href: '/quarantine-check',
     cta: 'See QuarantineCheck',
@@ -114,8 +114,8 @@ const products = [
   {
     name: 'MergeGate Audit',
     outcome: 'Find gaps in your GitHub merge rules.',
-    detail: 'An engineer checks whether branch rules match your workflow jobs. Five free audits until 26 December 2026.',
-    price: '5 free audits · A$29/month ex GST hosted monitoring planned',
+    detail: 'An engineer checks whether GitHub branch protection rules match your workflow jobs. Five free audits until 26 December 2026; hosted monitoring is not yet live.',
+    price: '5 free audits · Planned monitoring A$29/month ex GST',
     href: '/mergegate',
     cta: 'Request a free audit',
   },
@@ -195,8 +195,8 @@ const products = [
     >
       <div class="surface-dark surface-assure flex flex-col justify-between bg-assure-surface p-7 text-stage-ink md:col-span-7 md:p-9">
         <div>
-          <p class="label-mono text-stage-vermilion">Combined assurance pass</p>
-          <h2 class="display-md mt-3 text-stage-ink">Launch-readiness pass</h2>
+          <p class="label-mono text-stage-vermilion">Combined codebase &amp; document review</p>
+          <h2 class="display-md mt-3 text-stage-ink">Launch-Readiness Pass</h2>
           <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
             Built for product launches, contractor handovers, or major submissions: we audit one
             codebase, verify one supporting document set against your source records, and return a
@@ -223,7 +223,7 @@ const products = [
           href="/contact?topic=assure"
           class="mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage"
         >
-          <span>Book the A$990 launch-readiness pass</span>
+          <span>Book the A$990 Launch-Readiness Pass</span>
           <IconArrow />
         </a>
       </div>

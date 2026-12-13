@@ -23,10 +23,10 @@ test('Forge page carries FAQPage schema generated from the same entries as the v
 });
 
 test('Forge page FAQ answers stay grounded in the published venture facts', () => {
-  assert.ok(page.includes('adaptive personal training'));
-  assert.ok(page.includes('goal, available equipment, training experience, and weekly schedule'));
-  assert.ok(page.includes('Nexus focuses on shared financial planning and Zetto teaches Japanese reading, writing, and speech'));
-  assert.ok(page.includes('export their records or delete their account'));
+  assert.ok(page.includes('personal training program'));
+  assert.ok(page.includes('goal, available') && page.includes('equipment, training experience, and weekly schedule'));
+  assert.ok(page.includes('not yet open for sign-up'));
+  assert.ok(page.includes('Data export and account deletion are planned'));
   assert.ok(!page.includes('A$'), 'no price may be invented for Forge');
 });
 

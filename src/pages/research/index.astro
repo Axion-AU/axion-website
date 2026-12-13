@@ -45,7 +45,7 @@ const faqEntries = [
   {
     question: 'What does the AI crawler census measure?',
     answer:
-      'It measures crawler requests to axionventures.com.au from Cloudflare edge logs: a dashboard snapshot from 13 December 2026 (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and a weekly Analytics SQL series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler: no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138, 459, across four Monday-Sunday weeks). Crawler fetches do not show whether pages were indexed, cited or referred visitors.',
+      'It counts crawler requests to axionventures.com.au from Cloudflare edge logs, combining the 13 December 2026 dashboard snapshot (1,107 requests; window length undocumented) with weekly edge query totals across Monday-Sunday weeks by bot category. Crawler fetches do not show whether pages were indexed, cited or referred visitors.',
   },
 ];
 const faqJsonLd = {
@@ -92,11 +92,11 @@ const faqJsonLd = {
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
-            Cloudflare edge counts for our own site: a dashboard snapshot from 13 December 2026
-            (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and
-            a weekly series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler:
-            no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138,
-            459, across four Monday-Sunday weeks). Dataset and method included.
+            Cloudflare edge counts for our own site: a 13 December 2026 dashboard snapshot (1,107
+            crawler requests, 888 allowed; window length undocumented) beside three recorded
+            Monday-Sunday weeks (23–29 Nov, 30 Nov–6 Dec, 7–13 Dec: AI Search 4, 654, 2,407; AI
+            Crawler 55, 138, 438; Search Engine Crawler 64, 138, 459; week of 16–22 Nov had no
+            recorded rows). Dataset and method included.
           </p>
           <a href="/research/ai-crawler-census" class="link-arrow mt-5">
             <span>Read the census</span>

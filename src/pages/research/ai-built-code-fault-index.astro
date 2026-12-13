@@ -16,8 +16,8 @@ const faults = [
   },
   {
     name: 'A committed .env file',
-    cost: 'A file named .env in the repository usually means a live key spent time in git history. Deleting the file is not the fix, because the history keeps it.',
-    check: 'Look for .env in the tree tonight. If a live key was committed, rotating the key is the fix.',
+    cost: 'A committed .env file may have exposed credentials in git history. Deleting the file only removes it from the latest commit, leaving earlier commits readable.',
+    check: 'Check whether the committed file or git history contains credentials and rotate any exposed keys immediately.',
   },
   {
     name: 'Build output in the tree',
@@ -25,9 +25,9 @@ const faults = [
     check: 'Look for committed build output, and check whether the lockfile went missing at the same time.',
   },
   {
-    name: 'No lockfile, or two of them',
-    cost: 'No lockfile means the next install can bring a different tree than the one that works. Two lockfiles means two package managers disagree about the current deploy.',
-    check: 'Confirm exactly one lockfile is committed. Both faults are cheap to fix now and expensive during an incident.',
+    name: 'No lockfile, or mismatched lockfiles',
+    cost: 'Without a lockfile, the next install can resolve different package versions than those tested. Competing lockfiles in the same package can cause local and deployment installs to diverge.',
+    check: 'Confirm each independently managed project commits the single lockfile used by its package manager and deployment pipeline.',
   },
   {
     name: 'One file that holds the app',
@@ -58,19 +58,19 @@ const faults = [
 
 const faultFaqEntries = [
   {
-    question: 'Why does the order rank faults by repair cost rather than occurrence count?',
+    question: 'Which checks from this index should a team run first before release?',
     answer:
-      'Axion did not log per-fault percentage frequencies across all 145 repositories. Listing faults roughly by operational and refactoring cost shows teams which defects make future changes slowest first.',
+      'Start with runnable tests, committed credentials in git history, and lockfile consistency because those failures block safe deployment or expose data immediately. Architectural refactors such as splitting oversized components can be sequenced afterwards.',
   },
   {
-    question: 'What did the 145-repository reading cover?',
+    question: 'How should we test for demo-only screens and unhandled API failures?',
     answer:
-      'A read-only inventory across studio ventures, a partner organisation, and early experiments alongside newer AI-assisted builds, establishing practical checks you can verify yourself.',
+      'Sign up with a fresh account that has no seeded rows and verify every dashboard view renders an explicit empty state. Then simulate a network error or 429 rate-limit response in browser devtools to confirm loaders clear and show a recovery message.',
   },
   {
     question: 'Which faults on this list can SlopCheck inspect automatically?',
     answer:
-      'Static scanning inside SlopCheck Free detects structural issues, committed secrets, missing lockfiles, oversized components, and unsafe evaluation patterns directly in browser sessions. Runtime UX gaps such as blank data states or unhandled API rejections still require live user-flow verification.',
+      'SlopCheck statically inspects structural faults across the repository, including disabled type checks, committed .env patterns, committed build output, lockfile issues, oversized files, raw HTML injection, and eval or new Function usage. Runtime UX gaps such as blank empty states and unhandled API rejections require live testing.',
   },
 ];
 
@@ -119,7 +119,7 @@ const faqJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Free scan budget</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Up to 250 public GitHub files or 500 private local ZIP files in browser
+              Up to 250 public GitHub files or 500 files inside a private local ZIP archive
             </dd>
           </div>
           <div class="border-b border-rule py-4">
@@ -137,15 +137,15 @@ const faqJsonLd = {
         <h2 class="!mt-0">The apps work. That is the first thing to understand</h2>
         <p>
           People ship AI-assisted software, it takes payments, it gets users, and nothing catches
-          fire. The problem shows up later, when the second year of changes costs three times what
-          the first year did. None of the faults below is exotic; they are ordinary neglect that
-          one person could fix, and that nobody fixes because the app still loads.
+          fire. The problem shows up later, when brittle structure and missing tests make routine
+          changes slower and riskier to verify. None of the faults below is exotic; they are ordinary
+          neglect that one person could fix, and that nobody fixes because the app still loads.
         </p>
         <p>
-          The list comes from an internal inventory of 145 repositories across Axion&rsquo;s own
-          ventures, a partner organisation and personal projects, alongside newer AI-assisted
-          builds. The reading was read-only. The faults are in roughly the order they cost money;
-          no per-fault occurrence counts are published, so this is not a frequency ranking.
+          The list comes from a read-only inventory of 145 repositories spanning Axion&rsquo;s software
+          ventures, a partner organisation, and AI-assisted builds. The faults are ordered by typical
+          maintenance impact; no per-fault occurrence counts are published, so this is not a frequency
+          ranking.
         </p>
 
         <h2>The ten faults</h2>
@@ -170,17 +170,19 @@ const faqJsonLd = {
           </tbody>
         </table>
 
-        <h2>What this list is not</h2>
+        <h2>What a static scan can check</h2>
         <p>
           Static repository checks inspect files within explicit file budgets and cannot execute live
           user flows or test runtime permissions. The costly slowdown is rarely an immediate crash;
           it is every planned change teams defer because touching brittle code feels too risky.
         </p>
 
-        <h2>Check the first seven on your own repository</h2>
+        <h2>Check static codebase faults in your browser</h2>
         <p>
-          SlopCheck Free inspects up to 250 public GitHub files or 500 private local ZIP files in
-          your browser with no account required, surfacing the exact files and lines matching these checks.
+          SlopCheck Free inspects up to 250 public GitHub files or 500 files inside a private local
+          ZIP archive in your browser with no account required, surfacing the files and lines matching
+          its static codebase checks (including disabled type checks, committed secrets, build output,
+          lockfiles, oversized components, raw HTML injection, and eval or new Function usage).
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">

@@ -25,8 +25,8 @@ test('Merge-gate research FAQ answers stay grounded in the published census, met
   assert.ok(page.includes('46 of 77') && page.includes('60%'));
   assert.ok(page.includes('42 of 77') && page.includes('55%'));
   assert.ok(page.includes('33 of those 91 checks (36%)'));
-  assert.ok(page.includes('only 27 of the 100 projects'));
+  assert.ok(page.includes('27 of the 100 projects'));
   assert.ok(page.includes('not proof'));
-  assert.ok(page.includes('54% to 75%'));
+  assert.ok(!page.includes('confidence interval'));
   assert.ok(!page.includes('A$'), 'no price invented for study');
 });

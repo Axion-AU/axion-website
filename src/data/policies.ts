@@ -85,12 +85,12 @@ export const policies: Policy[] = [
       {
         question: 'How can I disable website analytics tracking on axionventures.com.au?',
         answer:
-          'On axionventures.com.au and www.axionventures.com.au, Do Not Track and Global Privacy Control prevent the Umami and Google Tag Manager scripts loading. You can also add ?analytics=off to a page URL. If browser storage is available, the opt-out remains on that domain until you clear site storage or visit with ?analytics=on. These controls do not describe SlopCheck advertising settings.',
+          'On axionventures.com.au and www.axionventures.com.au, Do Not Track and Global Privacy Control prevent the Umami and Google Tag Manager scripts loading. You can also add ?analytics=off to a page URL. If browser storage is available, the opt-out remains on that domain until you clear site storage or visit with ?analytics=on. These controls do not describe SlopCheck advertising settings; use your browser or ad provider controls directly for SlopCheck ads.',
       },
       {
         question: 'Does Axion store or read files tested inside local browser tools?',
         answer:
-          'The free SlopCheck local ZIP scan processes the archive in your browser. Paid full-tree orders upload the nominated snapshot to generate the report. Check each tool’s description for how it handles inputs.',
+          'The free SlopCheck local ZIP scan processes the archive in your browser without sending source files to Axion. Paid full-tree orders upload the nominated snapshot temporarily to generate and email the report, then purge working copies after delivery.',
       },
       {
         question: 'How do I request access, correction, or deletion of personal information?',
@@ -120,7 +120,7 @@ export const policies: Policy[] = [
       {
         question: 'What happens to source code and hosting accounts if an engagement ends?',
         answer:
-          'Ownership of custom repositories and accounts, access to them and handover are agreed in the written scope. The agreement sets out what Axion will hand over and what happens to Axion-managed access when the engagement ends.',
+          'By default, custom repositories, infrastructure and domain accounts created for your project remain registered in your organisation’s name, and Axion-managed access is removed on handover. Any shared or third-party licence terms and specific handover items are confirmed in the written scope.',
       },
     ],
   },
@@ -240,7 +240,7 @@ export const policies: Policy[] = [
       {
         question: 'Why are paused or archived ventures like MunchRun and PoliCRM still documented publicly?',
         answer:
-          'MunchRun is paused and offers no delivery service. PoliCRM was delivered and has since been retired. Their records remain available on the MunchRun venture page and the work archive.',
+          'We keep paused and retired records visible so customers and partners can see what was built, what shipped, and what is no longer active. MunchRun is paused and offers no delivery service, documented on its MunchRun venture page, and PoliCRM is retired, documented in our work archive.',
       },
       {
         question: 'What determines whether a venture moves from exploration to active commercial launch?',

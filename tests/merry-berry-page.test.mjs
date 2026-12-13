@@ -20,8 +20,8 @@ test('Merry Berry venture entry stays grounded in published archived student-pro
   assert.equal(merryBerry.year, '2023');
   assert.equal(merryBerry.status, 'Archived');
   const combined = `${merryBerry.summary} ${merryBerry.sections.flatMap((s) => s.body).join(' ')}`;
-  assert.match(combined, /student engineering project/i);
+  assert.match(combined, /university project/i);
   assert.match(combined, /remote/i);
-  assert.match(combined, /aligned incentives/i);
+  assert.match(combined, /clear ownership and deliverables/i);
   assert.doesNotMatch(combined, /A\$/);
 });

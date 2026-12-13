@@ -57,7 +57,7 @@ Reject and rewrite sentences matching these structural AI patterns:
 ## 5. Genuine, Non-Repetitive FAQs
 
 1. Every FAQ item must answer a genuine question a prospective customer, evaluator, or reader actually asks before acting (e.g., eligibility, confidentiality/NDAs, file formats, turnaround under deadlines, exclusions, ownership, edge cases, comparisons).
-2. **Never copy-paste or lightly paraphrase the body copy above into an FAQ.** Deterministic checks fail if an FAQ answer shares a verbatim >= 12-word passage with non-FAQ body text, exceeds the token-containment threshold against body text, or simply repeats its own question tautologically.
+2. **Never copy-paste or lightly paraphrase the body copy above into an FAQ.** Deterministic checks fail if an FAQ answer shares a verbatim >= 12-word passage with non-FAQ body text, heavily duplicates another FAQ on the same page, or simply repeats its own question tautologically. Independent rubric review also checks that every FAQ adds genuine value for readers.
 3. Omit FAQs entirely on archival, biographical, or purely historical pages where no buyer decision exists.
 
 ---

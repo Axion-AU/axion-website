@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'ai-app-slow-after-launch',
   title: 'Why your app gets slower to change after launch',
   description:
-    'Learn why app changes can take longer after launch, what to measure this week, and what Axion found in a review of 145 repositories.',
+    'Learn how change friction builds up after launch, what to time this week, and what Axion observed in a structural review of 145 repositories.',
   date: '2026-12-06',
   category: 'Engineering',
   readingMinutes: 6,
@@ -17,7 +17,7 @@ const post: Post = {
       {
         question: 'How can I compare changes of different sizes?',
         answer:
-          'Compare changes of similar scope and record time spent finding the code, making the edit, and verifying it. Note differences in complexity and team familiarity before drawing conclusions.',
+          'Keep a log of comparable change types (for example, adding a form field or updating an API route), record scope before starting, and compare median elapsed hours across four to six changes rather than single diffs.',
       },
       {
         question: 'How can I tell if the test suite actually loaded?',
@@ -27,7 +27,7 @@ const post: Post = {
       {
         question: 'Can a static scan diagnose why changes take longer?',
         answer:
-          'A static scan can flag structural patterns for inspection. Review each finding in context and compare frequently changed files with recorded time spent locating, editing and verifying changes.',
+          'A static scan such as SlopCheck cannot measure delivery time, but it flags structural risks such as missing test suites, disabled type checks, and oversized files so you know where to inspect.',
       },
     ],
   },
@@ -66,10 +66,10 @@ const post: Post = {
       type: 'p',
       text: 'Record comparable changes over several weeks and look for a trend. A single change can be misleading when its scope or complexity differs from the others.',
     },
-    { type: 'h2', text: 'What the reading turned up' },
+    { type: 'h2', text: 'What a structural review turned up' },
     {
       type: 'p',
-      text: 'On 3 December we inspected 145 repositories across internal software builds, a partner organisation, and early studio experiments. Six met a baseline bar: the code builds cleanly, automated tests execute and pass, and the codebase models a real domain behind the user interface.',
+      text: 'On 3 December we inspected 145 repositories across internal software builds, a partner organisation, and early studio experiments. This was a convenience sample inspecting build health, test execution, and codebase structure rather than elapsed delivery times. Six met a baseline bar: the code builds cleanly, automated tests execute and pass, and the codebase models a real domain behind the user interface.',
     },
     {
       type: 'p',
@@ -90,7 +90,7 @@ const post: Post = {
     { type: 'h2', text: 'Why fast-built code arrives here early' },
     {
       type: 'p',
-      text: 'Features added without checking existing helpers can duplicate rules, such as currency formatting. AI-assisted work is one way a team may add code quickly enough for those overlaps to go unnoticed.',
+      text: 'Features added without checking existing helpers can duplicate rules, such as currency formatting. When teams generate or paste code quickly without reviewing shared modules, those overlaps can accumulate unnoticed.',
     },
     {
       type: 'p',

@@ -34,12 +34,12 @@ const faqEntries = [
   {
     question: 'Why does the guide recommend staging replacement over an all-at-once rewrite?',
     answer:
-      'An all-at-once rewrite discards working business rules and edge-case fixes before the new app matches production reality. Mapping live data schemas, authentication, and third-party webhooks first lets you migrate high-risk slices incrementally instead of gambling on one big cutover.',
+      'An all-at-once rewrite can miss working business rules and edge-case fixes unless the team documents and tests them before switching over. Mapping live data schemas, authentication, and third-party webhooks first lets you migrate high-risk slices incrementally instead of gambling on one big cutover.',
   },
   {
     question: 'Do our answers leave the browser?',
     answer:
-      'No. Selection logic runs in browser JavaScript. Nothing is sent to Axion unless you tick the optional brief checkbox and follow the contact link, which passes your generated summary via session storage into the enquiry form.',
+      'No. Selection logic runs in browser JavaScript. Ticking the optional brief checkbox stores the generated summary in browser session storage to prefill the contact form, and Axion receives it only if you submit that enquiry.',
   },
 ];
 const faqSchema = {
@@ -79,8 +79,7 @@ const faqSchema = {
           What is happening with the app?
         </h2>
         <p class="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-mid">
-          Choose the closest answer. This tool does not inspect your code. Your choices stay in this
-          page unless you choose to include the resulting brief in an Axion enquiry.
+          Choose the closest answer for your current system. Your selections remain in browser storage unless you choose to include the summary when submitting an enquiry.
         </p>
 
         <form id="repair-decision-form" class="mt-8 space-y-8">
@@ -187,7 +186,7 @@ const faqSchema = {
             </div>
           </div>
           <p class="border-t border-rule px-6 py-5 text-xs leading-relaxed text-ink-soft md:px-9">
-            This is a decision aid, not a code review. Check the code, data, user workflows and release setup before committing to a change. A rebuild is appropriate when the evidence supports its scope and cost.
+            Check the codebase, database schema, user workflows and deployment setup before committing to a change. A full rebuild is appropriate when the evidence supports its scope and cost.
           </p>
         </section>
       </div>

@@ -237,9 +237,9 @@ export const projectsInPreparation: readonly ProjectInPreparation[] = [
     status: 'Licence & tracker review',
     siteHref: '/ventures/tie',
     reason:
-      'The public TransportMap repository does not yet carry an explicit open-source licence file and mixes civic transit scoring with site funnel tasks.',
+      'Not yet open to external pull requests while its open-source licence and public scope are finalised.',
     openNow:
-      'Our Melton public transport dataset and methodology are open for inspection while we add an explicit licence and clean contributor issues.',
+      'Our Melton public transport dataset and methodology are open for inspection in the meantime.',
     openNowHref: '/research/melton-transport-accessibility-scores',
     openNowLabel: 'Inspect the Melton transport dataset',
   },

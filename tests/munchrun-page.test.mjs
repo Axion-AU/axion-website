@@ -21,8 +21,8 @@ test('MunchRun venture page carries FAQPage schema only on its own page', () => 
 test('MunchRun FAQ answers stay grounded in the published venture facts', () => {
   assert.ok(munchrun);
   assert.equal(munchrun.status, 'Delivery concept · Paused');
-  assert.ok(page.includes('zero-commission delivery model') || page.includes('commission'));
-  assert.ok(page.includes('local route batching'));
-  assert.ok(page.includes('currently operates no delivery marketplace'));
+  assert.ok(munchrun.problem.includes('commission') || munchrun.proposal.includes('no commission'));
+  assert.ok(page.includes('Grouping nearby orders'));
+  assert.ok(munchrun.availability.includes('offers no delivery service'));
   assert.ok(!page.includes('A$'), 'no price invented for a paused venture');
 });

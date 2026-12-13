@@ -44,8 +44,7 @@ test('pattern answers stay grounded in the published dataset cells', () => {
   assert.ok(page.includes('18 of 25'));
   assert.ok(page.includes('11 of 25'));
   assert.ok(parent.includes('33 of those 91 checks (36%)'));
-  assert.ok(page.includes('54% to 75%'));
-  assert.ok(parent.includes('54% to 75%'));
+  assert.ok(!page.includes('confidence interval'), 'no unjustified confidence interval on selected sample');
   assert.ok(page.includes('/research/mergegate-merge-protections/dataset.csv'));
   assert.ok(page.includes('findings.json'));
   assert.ok(page.includes('classic branch protection'));

@@ -22,7 +22,7 @@ test('Zetto FAQ answers stay grounded in the published venture facts', () => {
   assert.ok(zetto);
   assert.equal(zetto.status, 'In progress');
   assert.ok(zetto.summary.includes('reading, writing and speech'));
-  assert.ok(page.includes('spoken and written recall'));
-  assert.ok(page.includes('Nexus and Forge'));
+  assert.ok(zetto.sections.some((s) => s.body.some((p) => p.includes('live speech production'))));
+  assert.ok(page.includes('not yet available for public use'));
   assert.ok(!page.includes('A$'), 'no price invented for an in-progress venture');
 });

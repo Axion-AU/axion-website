@@ -30,7 +30,7 @@ function sha256(text) {
  * Review the complete payload, including separately labelled site chrome and
  * structured data. Preserve block boundaries and copy in public artefacts.
  */
-export function getRouteReviewPayload(page) {
+export function getRouteReviewPayload(page, { normalizeCopyrightYear = false } = {}) {
   return {
     route: page.route,
     title: page.title ?? '',
@@ -44,7 +44,9 @@ export function getRouteReviewPayload(page) {
       : (page.nonFaqText ?? page.visibleText ?? page.fullVisibleText ?? ''),
     faqItems: page.faqItems ?? [],
     // The copyright year is generated at build time and changes automatically.
-    sharedChrome: (page.chromeText ?? '').replace(/©\s*20\d{2}\b/g, '© YEAR'),
+    sharedChrome: normalizeCopyrightYear
+      ? (page.chromeText ?? '').replace(/©\s*20\d{2}\b/g, '© YEAR')
+      : (page.chromeText ?? ''),
     accessibilityText: page.accessibilityText ?? [],
     images: (page.images ?? []).map(({ src, alt, hasAlt }) => ({ src, alt, hasAlt })),
     links: page.linkDetails ?? page.links ?? [],
@@ -55,7 +57,7 @@ export function getRouteReviewPayload(page) {
 }
 
 export function computeRouteContentHash(routeData) {
-  return sha256(stableJson(getRouteReviewPayload(routeData)));
+  return sha256(stableJson(getRouteReviewPayload(routeData, { normalizeCopyrightYear: true })));
 }
 
 export function computeTextContentHash(text) {

@@ -51,7 +51,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'We achieved distinct visual identities across all ten demonstrations without relying on synthetic AI stock photography, which risks implying completed trade work the operator never performed. Instead, we paired structured typography, disciplined 60-30-10 colour balance, lightweight vector icons, and existing public logos for the four businesses that had uploaded marks available, keeping every layout authentic until a business supplies its own project photos.',
+      text: 'We achieved distinct visual identities across all ten demonstrations without relying on synthetic AI stock photography, which risks implying completed trade work the operator never performed. Instead, we paired structured typography, disciplined 60-30-10 colour balance, lightweight vector icons, and existing public logos for the four businesses that had uploaded marks available (replaced with placeholders in the published anonymised snapshots below).',
     },
     {
       type: 'h2',
@@ -76,7 +76,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The four examples below illustrate how customer-journey design and accessibility improvements change real trade categories. All identifying names, phone numbers, email addresses, street details, and logos have been replaced with anonymised placeholder information, and every demonstration snapshot carries noindex, nofollow directives.',
+      text: 'The four examples below illustrate how customer-journey design and accessibility improvements change real trade categories. Contact-link parity and channel checks ran on the original unanonymised demonstrations; in these published snapshots, identifying names, phone numbers, email addresses, street details and logos have been replaced with anonymised placeholders, and every snapshot carries noindex, nofollow directives.',
     },
     {
       type: 'compare',
@@ -201,7 +201,7 @@ const post: Post = {
         [
           'Visual identity and imagery',
           'Single template shared across all trades; no existing business logos integrated',
-          'Ten trade-specific palettes and compositions; four existing public business logos integrated without synthetic stock imagery',
+          'Ten trade-specific palettes and compositions; four existing public business logos shown in original demos (anonymised in snapshots) without synthetic stock imagery',
         ],
         [
           'Contact and quote journeys',

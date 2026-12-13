@@ -62,14 +62,14 @@ const faqJsonLd =
   title={item.name}
   description={item.seoDescription}
   breadcrumbs={[
-    { name: 'Ventures', href: '/ventures' },
+    item.slug === 'magnetlab' ? { name: 'About', href: '/about' } : { name: 'Ventures', href: '/ventures' },
     { name: item.name, href: `/ventures/${item.routeSlug}` },
   ]}
   jsonLd={faqJsonLd}
 >
   <PageHeader eyebrow={item.label}>
-    <a slot="meta" href="/ventures" class="link-arrow">
-      <span>All ventures</span>
+    <a slot="meta" href={item.slug === 'magnetlab' ? '/about' : '/ventures'} class="link-arrow">
+      <span>{item.slug === 'magnetlab' ? 'About Axion' : 'All ventures'}</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
     <span slot="title">{item.name}</span>

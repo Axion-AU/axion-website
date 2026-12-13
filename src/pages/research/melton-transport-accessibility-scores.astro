@@ -12,24 +12,24 @@ import {
 
 const scoresFaqEntries = [
   {
-    question: 'Why does the score combine scheduled headways with service span instead of counting stops?',
+    question: 'Why does the score combine scheduled service intervals with span instead of counting stops?',
     answer:
-      'Counting nearby stops treats a bus route running twice a day the same as a frequent railway station. Combining per-direction service intervals (headways, 60% weight) with weekday span and seven-day consistency (40% weight) shows how reliably residents can actually travel.',
+      'Counting nearby stops treats a bus running twice a day the same as a frequent railway station. Combining per-direction scheduled intervals (60% weight) with weekday operating hours and seven-day consistency (40% weight) measures scheduled frequency and span across the week.',
   },
   {
-    question: 'Why do V/Line station cells omit passenger entry counts in the table?',
+    question: 'Do annual passenger entry counts affect a station’s score, and why are V/Line cells blank?',
     answer:
-      'Annual passenger entry records come from Public Transport Victoria (PTV) Annual Metropolitan Train Station Entries (FY 2024–25). Regional V/Line stations are excluded from that metropolitan dataset, so they are labelled accordingly rather than reported as zero.',
+      'No. Passenger entry counts are shown for context only and do not contribute to the 0–100 score. Those counts come from Public Transport Victoria (PTV) Annual Metropolitan Train Station Entries (FY 2024–25), which excludes regional V/Line stations.',
   },
   {
-    question: 'Does this timetable dataset reflect live delays or bus crowding?',
+    question: 'Does this timetable dataset measure live delays or bus crowding?',
     answer:
-      'No. Metrics come strictly from the published General Transit Feed Specification (GTFS) schedule for 14–20 December 2026 (GTFS snapshot modified 2026-12-10), measuring scheduled frequency and span rather than real-time delays or patronage forecasts.',
+      'No. Crowding and live delays are not measured in this dataset. All metrics come strictly from published schedules for 14–20 December 2026 (General Transit Feed Specification, GTFS, snapshot modified 2026-12-10), which record planned departures rather than patronage or on-time running.',
   },
   {
-    question: 'Can councils or planners request custom timetable packs beyond the Melton corridor?',
+    question: 'What do councils or planners supply for a custom timetable pack, and what do they receive?',
     answer:
-      'Yes. Local governments, urban planners, and community groups across Victoria can order fixed-fee suburb briefings or full municipality CSV packs prepared directly from current public schedules.',
+      'Tell us the target Victorian suburb, street address radius, or local government area (LGA) and two comparison locations; we confirm boundaries in writing before invoicing. Deliverables are clean comma-separated values (CSV) tables plus a neutral written brief and reproducible method appendix.',
   },
 ];
 
@@ -131,10 +131,12 @@ const datasetJsonLd = {
       <div class="article max-w-none md:col-span-8 md:col-start-5">
         <h2 class="!mt-0">How to read a score</h2>
         <p>
-          {transportSampleMeta.methodology} A score of 100 would mean frequent services all day,
-          seven days a week. The score measures the published timetable only (scheduled
-          headways, span and consistency) with no real-time delay tracking and no patronage
-          forecast.
+          Headway means the scheduled minutes between services in each direction. {transportSampleMeta.methodology}
+          A score of 100 represents frequent services across peak, off-peak and weekend periods all
+          week. The score measures the published timetable only with no real-time delay tracking and no
+          patronage forecast. For full scoring weights and live suburb lookups, see{' '}
+          <a href="/ventures/tie">Fusion Transport Score</a> or{' '}
+          <a href="/transport-accessibility-report">transport accessibility briefs</a>.
         </p>
 
         <h2>What stands out</h2>
@@ -166,10 +168,10 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Station</th>
                 <th class="px-3 py-2.5 font-semibold">Network</th>
                 <th class="px-3 py-2.5 font-semibold">Corridor</th>
-                <th class="px-3 py-2.5 font-semibold">Peak headway</th>
-                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
-                <th class="px-3 py-2.5 font-semibold">Saturday</th>
-                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">Peak (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Span (hrs)</th>
                 <th class="px-3 py-2.5 font-semibold">FY24–25 entries</th>
                 <th class="px-3 py-2.5 font-semibold">Score /100</th>
               </tr>
@@ -202,10 +204,10 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Route</th>
                 <th class="px-3 py-2.5 font-semibold">Corridor</th>
                 <th class="px-3 py-2.5 font-semibold">Stops</th>
-                <th class="px-3 py-2.5 font-semibold">Peak</th>
-                <th class="px-3 py-2.5 font-semibold">Off-peak</th>
-                <th class="px-3 py-2.5 font-semibold">Saturday</th>
-                <th class="px-3 py-2.5 font-semibold">Span</th>
+                <th class="px-3 py-2.5 font-semibold">Peak (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Off-peak (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Saturday (min)</th>
+                <th class="px-3 py-2.5 font-semibold">Span (hrs)</th>
                 <th class="px-3 py-2.5 font-semibold">Score /100</th>
               </tr>
             </thead>
@@ -254,8 +256,10 @@ const datasetJsonLd = {
         <h2>Scores for your suburb, station or LGA</h2>
         <p>
           This is the published sample. A fixed-fee brief regenerates the same scoring for one
-          Victorian suburb or address radius (A$79 ex GST, 2 working days) or for a full LGA (A$490
-          ex GST, 3 working days), delivered as clean CSV tables plus a neutral, citable brief.
+          Victorian suburb or agreed address radius (A$79 ex GST, 2 working days from confirmed scope
+          and inputs) or for a full LGA (A$490 ex GST, 3 working days from confirmed scope and
+          inputs), with coverage boundaries agreed in writing before invoicing and delivered as clean
+          CSV tables plus a neutral, citable brief.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">

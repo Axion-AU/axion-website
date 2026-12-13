@@ -27,7 +27,7 @@ const post: Post = {
       {
         question: 'Where do automated repository scans stop and live reviews begin?',
         answer:
-          'Client-side static rules highlight code patterns and possible exposed keys inside browser-memory limits without accounts or uploads, whereas staged deployments verify real logins, billing callbacks, and role permissions.',
+          'A static scan reads source files without running your app, so it can flag structural patterns and possible exposed keys within its file limits. It cannot verify live logins, payment callbacks or role permissions, which require testing on a staging site (see Axion Assure for engineer-led reviews).',
       },
     ],
   },
@@ -114,7 +114,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'AI coding tools help solo founders and small teams ship quickly. Catching these recurring structural faults early takes hours rather than quarters.',
+      text: 'AI coding tools help solo founders and small teams ship quickly. In our experience, an initial review for these structural faults often takes a few hours, depending on codebase size.',
     },
     { type: 'h2', text: 'The bill arrives as a decision' },
     {

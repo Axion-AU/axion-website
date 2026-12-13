@@ -67,7 +67,7 @@ const transportJsonLd = [
     name: 'Victorian Public Transport Accessibility Briefs',
     url: `${site.url}/transport-accessibility-report`,
     description:
-      'Reproducible suburb, site and local government area (LGA) public transport accessibility briefs regenerated from published PTV GTFS timetables.',
+      'Reproducible suburb, site and local government area (LGA) public transport accessibility briefs regenerated from published PTV General Transit Feed Specification (GTFS) timetables.',
     provider: { '@id': `${site.url}/#organization` },
     areaServed: { '@type': 'State', name: 'Victoria' },
     offers: [
@@ -102,7 +102,7 @@ const transportJsonLd = [
 
 <BaseLayout
   title="Victorian Public Transport Accessibility Briefs"
-  description="Reproducible suburb, site, and local government area (LGA) public transport accessibility briefs built from PTV GTFS timetables. Fixed fees from A$79 ex GST."
+  description="Reproducible suburb, site and local government area (LGA) transport accessibility briefs from PTV timetable feeds. Fixed fees from A$79 ex GST."
   breadcrumbs={[
     { name: 'Research', href: '/research' },
     { name: 'Transport Accessibility Report', href: '/transport-accessibility-report' },
@@ -228,7 +228,7 @@ const transportJsonLd = [
           <div>
             <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">Included</h3>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
-              <li>Fresh regeneration from current published PTV GTFS timetables across rail, tram and bus.</li>
+              <li>Fresh regeneration from current published Public Transport Victoria (PTV) General Transit Feed Specification (GTFS) timetables across rail, tram and bus.</li>
               <li>Per-direction peak, off-peak and Saturday headways, weekday service span and 7-day consistency.</li>
               <li>Published FY 2024–25 metropolitan station entries where available.</li>
               <li>Clean CSV tables plus a neutral, citable brief and reproducible methodology appendix.</li>
