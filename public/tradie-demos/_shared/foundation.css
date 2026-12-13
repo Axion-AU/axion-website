@@ -417,7 +417,7 @@ html.has-js .js-only {
   font-size: 0.9375rem;
 }
 
-/* Why a website (v3.1 owner-facing block, last section in main) */
+/* Why a website (v3.1 owner-facing block, v3.2 AI-findability bullet added; last section in main) */
 .why-a-website {
   padding-block: var(--space-10) var(--space-12);
   border-top: 1px solid var(--border);
