@@ -26,6 +26,40 @@ const languages = [
 ];
 
 const pageUrl = `${site.url}/research/agent-ready-repositories`;
+
+const faqEntries = [
+  {
+    question: 'What did the agent-ready repositories census study?',
+    answer:
+      'On 12 December 2026 we sampled 200 new, popular public GitHub repositories in TypeScript, Python, Go and Rust — 50 per language, between 2,512 and 4,998 stars, created on or after 1 January 2024, pushed to since 1 June 2026, and neither forks nor archived. For each repository we recorded the files and directories at the root of the default branch, plus the workflow files under .github/workflows where that directory exists.',
+  },
+  {
+    question: 'What counts as having agent instructions?',
+    answer:
+      'An agent instruction file at the root, such as AGENTS.md, CLAUDE.md, GEMINI.md or .cursorrules. In this sample 102 of the 200 repositories ship one: AGENTS.md appears in 89 and CLAUDE.md in 55, with overlap. Instructions kept only in subdirectories are missed, so some repositories counted as having no agent file may still brief agents — that would shrink the observed gap, not inflate it.',
+  },
+  {
+    question: 'What did repositories with agent instructions look like?',
+    answer:
+      'They were twice as likely to have both CI workflows and a root test directory: 44% against 22%. They averaged 7.2 against 5.6 of nine basic maintenance signals, were more likely to run CI, keep root tests, document the project, explain how to contribute and lock dependencies, and ran a median of six workflow files against three. Median popularity was almost identical in both groups, at about 4,300 stars, so the gap is not explained by one group simply being more popular.',
+  },
+  {
+    question: 'Does briefing an agent cause better maintenance?',
+    answer:
+      'This does not prove that briefing an agent causes better maintenance. Correlation is not causation: teams that bother to write instructions for an agent probably bother with other things too. With about 100 repositories per group, differences smaller than roughly 10 percentage points should be treated as suggestive. Presence is also not quality — a workflow file can check nothing and a documentation directory can be empty — so we measured visible maintenance structure, not code quality.',
+  },
+  {
+    question: 'Can I download and reuse the dataset?',
+    answer:
+      'Yes. The full dataset covers all 200 repositories, with the signals we recorded for each one, and is published on this page as CSV and JSON alongside the Python analysis script. Use it, check it and cite it; if you find an error, tell us and we will correct the record. This is one snapshot from 12 December 2026, and we plan to repeat the census each quarter with the same method.',
+  },
+  {
+    question: 'What is the cheapest useful step for my project?',
+    answer:
+      'If your team uses coding agents, write down how the project works: how to build it, how to run the tests, and what must never change without review. The census suggests teams doing that also tend to have the checks in place that catch mistakes, whoever or whatever wrote the code. The sample favours new, popular, recently updated projects in four languages, so older projects, private code and other ecosystems may differ.',
+  },
+];
+
 const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
@@ -60,6 +94,16 @@ const jsonLd: Record<string, unknown>[] = [
         contentUrl: `${site.url}/research/agent-ready-repositories-2026.json`,
       },
     ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
   },
 ];
 ---
@@ -272,6 +316,28 @@ const jsonLd: Record<string, unknown>[] = [
         documents against their sources, and <a href="https://github.com/Axion-AU/quarantinecheck" class="underline decoration-orange-ink underline-offset-4">QuarantineCheck</a> manages
         flaky tests so they cannot quietly block or wave through a merge.
       </p>
+    </div>
+
+    <div class="mt-10 max-w-[72ch]" aria-labelledby="agent-census-faq-heading">
+      <h2 id="agent-census-faq-heading" class="display-md text-obsidian">Questions about this census</h2>
+      <div class="mt-5 border-t border-obsidian">
+        {
+          faqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
 
     <div class="mt-12 border border-obsidian bg-obsidian p-7 text-chalk-raised md:p-9">
