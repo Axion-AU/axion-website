@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'what-makes-an-effective-small-business-website',
   title: 'What makes an effective small-business website',
   description:
-    'How bespoke visual identity, verified contact details, accessible contrast, and fast static architecture turn a single-page site into a reliable enquiry channel for local businesses.',
+    'What ten Melbourne trade website demos showed about phone links, mobile layouts, colour contrast and page speed.',
   date: '2026-12-13',
   category: 'Guides',
   readingMinutes: 6,
@@ -17,40 +17,25 @@ const post: Post = {
       'What local customers look for on a single-page site, why static HTML remains reliable, and what the ten-demonstration test suite measured.',
     items: [
       {
-        question: 'Can a single-page website work as well as a multi-page site for a local trade business?',
+        question: 'When should a local business add separate service pages?',
         answer:
-          'Yes. When a homeowner needs a plumber, electrician, or roofer, they mainly check four things: what work the business handles, which suburbs it covers, whether the operator appears genuine, and how to call or request a quote. Putting those answers clearly on one accessible page removes navigation friction without sacrificing mobile speed or search readability.',
+          'Consider separate pages when each service needs its own useful detail, such as different coverage areas, examples or frequently asked questions. Keep a single page when it answers customers clearly without making them search through thin pages.',
       },
       {
-        question: 'Why avoid synthetic photography on local trade websites?',
+        question: 'What happens if a visitor has no email app configured?',
         answer:
-          'AI-generated photos of clean roofs, decks, or switchboards risk representing workmanship the tradesperson did not perform. Where an existing public logo is available from business listings, harmonising typography, palette hierarchy, and layout around that real mark establishes genuine brand recognition until the business supplies its own project photography.',
-      },
-      {
-        question: 'Which contact details fail most often on small-business landing pages?',
-        answer:
-          'Mismatched click-to-call href attributes against visible phone numbers, inconsistent national versus +61 link formatting, expired or unverified email addresses, and quote promises in static copy that lack an interactive enquiry path.',
-      },
-      {
-        question: 'Why use static HTML and CSS instead of React or Next.js for local business sites?',
-        answer:
-          'A straightforward brochure and enquiry page rarely needs client-side application state or complex package toolchains. Plain semantic HTML paired with shared CSS tokens and minimal progressive-enhancement JavaScript keeps bundle weight tiny, eliminates framework upgrades, and supports strong Core Web Vitals on constrained mobile networks.',
-      },
-      {
-        question: 'What did Axion test across the ten demonstrations, and what remains outside scope?',
-        answer:
-          'Automated checks and headless browser runs verified token contrast ratios (6.53:1 to 8.67:1 minimums), click-to-call E.164 link parity, zero horizontal overflow down to 320px width, and 22 desktop and mobile Lighthouse runs across the ten demonstrations and index page. Live search rankings, organic traffic, and customer conversion rates were not tested, because all ten pages remain unofficial noindex, nofollow demonstrations.',
+          'An email-draft form may not open a usable draft. Offer a working phone number as another way to make contact, or use a server-backed form if you need submissions to arrive directly.',
       },
     ],
   },
   blocks: [
     {
       type: 'p',
-      text: 'A local service website does not need complex interactive features or corporate scale to win trust. When a homeowner or property manager needs a plumber, electrician, or roofer, they want clear answers in seconds: whether you cover their suburb, whether you handle the specific job, how to verify you are real, and how to make contact without friction.',
+      text: 'A local service website does not need complex interactive features or corporate scale to win trust. When a homeowner or property manager needs a plumber, electrician, or roofer, they want clear answers in seconds: whether you cover their suburb, whether you handle the specific job, how to verify you are real, and how to reach you directly.',
     },
     {
       type: 'p',
-      text: 'Across ten single-page web demonstrations prepared for prospective local trade businesses in Melbourne, we set out to test what separates a generic baseline template from a commercially credible small-business website. Our focus stayed deliberately constrained: clear customer journeys, trade-specific visual identity, verified factual details, full accessibility, and lightweight static engineering.',
+      text: 'Across ten single-page web demonstrations prepared for prospective local trade businesses in Melbourne, we set out to test what separates a generic baseline template from a commercially credible small-business website. Our focus stayed deliberately constrained: clear customer journeys, trade-specific visual identity, verified factual details, selected accessibility checks, and lightweight static engineering.',
     },
     {
       type: 'h2',
@@ -66,23 +51,23 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'We achieved distinct visual identities across all ten demonstrations without relying on synthetic AI stock photography, which risks implying completed trade work the operator never performed. Instead, we paired structured typography, disciplined 60-30-10 colour balance, lightweight vector icons, and existing public logos for the four businesses that had uploaded marks available, keeping every layout authentic until a business supplies its own project photos.',
+      text: 'We achieved distinct visual identities across all ten demonstrations without relying on synthetic AI stock photography, which risks implying completed trade work the operator never performed. Instead, we paired structured typography, disciplined 60-30-10 colour balance, lightweight vector icons, and existing public logos for the four businesses that had uploaded marks available (replaced with placeholders in the published anonymised snapshots below).',
     },
     {
       type: 'h2',
-      text: 'Verified details and frictionless contact journeys',
+      text: 'Verified contact details and working enquiry paths',
     },
     {
       type: 'p',
-      text: 'Nothing undermines small-business credibility faster than a broken phone link, an unverified email address, or a page promising online quotes that offers nowhere to type one. Before shipping any layout, contact details must be checked against what works end to end:',
+      text: 'Nothing undermines small-business credibility faster than a broken phone link, an unverified email address, or a page promising online quotes that offers nowhere to type one. For these demonstrations we checked the contact details and the actions available to visitors:',
     },
     {
       type: 'ul',
       items: [
-        'Exact click-to-call parity: every tel: link matches the displayed number digit for digit in international E.164 format (+61), paired on desktop with a progressive-enhancement copy-number button for visitors dialling from a handset.',
+        'Exact click-to-call parity: every tel link matches the displayed number digit for digit in international E.164 format (+61), with a copy-number button for desktop visitors dialling from a handset.',
         'Only working channels published: unverified or unreachable email domains are excluded rather than left as dead buttons, directing visitors to confirmed phone or social channels instead.',
-        'Actionable enquiry options: where a business offers online estimates, the page provides an accessible form capturing the service needed, suburb, and job notes cleanly into a ready-to-send email draft without needing backend server infrastructure.',
-        'Factual restraint: every page relies solely on verified public business details such as trading name, area served, listed scope, and verified contact channels, with zero fabricated testimonials, star ratings, or claims.',
+        'Actionable enquiry options: where a business offers online estimates, the form opens a prefilled draft in the visitor’s email app with the service needed, suburb and job notes. The visitor must send it, and can call where a phone number is provided.',
+        'Factual restraint: every page relies solely on verified public business details such as trading name, area served, listed scope, and verified contact channels.',
       ],
     },
     {
@@ -91,7 +76,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The four examples below illustrate how customer-journey design and accessibility improvements change real trade categories. All identifying names, phone numbers, email addresses, street details, and logos have been replaced with anonymised placeholder information, and every demonstration snapshot carries noindex, nofollow directives.',
+      text: 'The four examples below illustrate how customer-journey design and accessibility improvements change real trade categories. Contact-link parity and channel checks ran on the original unanonymised demonstrations; in these published snapshots, identifying names, phone numbers, email addresses, street details and logos have been replaced with anonymised placeholders, and every snapshot carries noindex, nofollow directives.',
     },
     {
       type: 'compare',
@@ -152,7 +137,7 @@ const post: Post = {
       title: '3. Coastal roof restoration: backing promises with working intake',
       focus: 'Zero-backend estimate workflow',
       summary:
-        'Instead of mentioning online estimates in static text, the tailored design includes an accessible form collecting service type, suburb, optional phone number, and brief roof notes cleanly via a client-side email builder.',
+        'The form opens a prefilled email draft with the service type, suburb, optional phone number and roof notes. The visitor needs an email app and must send the draft, or can call the listed number.',
       beforeHref: '/writing/tradie-redesign-snapshots/peninsula-roofer-before.html',
       afterHref: '/writing/tradie-redesign-snapshots/peninsula-roofer-after.html',
       desktopBefore: {
@@ -216,22 +201,22 @@ const post: Post = {
         [
           'Visual identity and imagery',
           'Single template shared across all trades; no existing business logos integrated',
-          'Ten trade-specific palettes and compositions; four existing public business logos integrated without synthetic stock imagery',
+          'Ten trade-specific palettes and compositions; four existing public business logos shown in original demos (anonymised in snapshots) without synthetic stock imagery',
         ],
         [
           'Contact and quote journeys',
-          'Mixed tel: formats, an unreachable email link, and unbacked online estimate text',
-          'Standardised +61 E.164 tel: links matching visible numbers, verified contact paths, and working email-draft estimate forms',
+          'Mixed tel formats, an unreachable email link, and unbacked online estimate text',
+          'Standardised +61 international tel links matching visible numbers, verified contact paths, and working email-draft estimate forms',
         ],
         [
           'Accessibility and semantics',
-          '2.88:1 footer contrast (#8a929e on #f7f5f0); missing skip links, top-level landmarks, and JSON-LD',
-          '6.53:1 to 8.67:1 minimum checked contrast tokens; top-level landmarks, skip links, favicons, and LocalBusiness schema on 10 of 10 pages',
+          '2.88:1 footer contrast (#8a929e on #f7f5f0); missing skip links, top-level landmarks, and structured business data',
+          '6.53:1 to 8.67:1 minimum checked contrast tokens; top-level landmarks, skip links, favicons, and LocalBusiness schema (JSON-LD) on 10 of 10 pages',
         ],
         [
           'Mobile layout discipline',
           'Unverified at narrow phone widths',
-          'Zero horizontal overflow verified via headless Chrome CDP at 320px and 390px across all 10 demonstrations and the index page',
+          'Zero horizontal overflow verified via Chrome DevTools Protocol (CDP) at 320px and 390px across all 10 demonstrations and the index page',
         ],
         [
           'Performance and dependencies',
@@ -250,11 +235,11 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, DOM landmark hygiene, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, as all ten demonstration sites remain unofficial noindex, nofollow previews.',
+      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, the presence of main page landmarks, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, because the demonstrations are unofficial previews. The four anonymised comparisons linked here are publicly available and marked noindex, nofollow.',
     },
     {
       type: 'p',
-      text: 'If you are planning a practical website build or want an independent check before launching an existing site, see our engineering services (/services), pre-launch Axion Assure review (/assure), or fixed-fee assessments (/assess).',
+      text: 'If you are planning a small-business build or want an independent check before launching an existing site, compare our engineering and local website packages on Services, pre-launch reviews on Axion Assure, or fixed-fee code assessments on Assessments.',
     },
   ],
 };

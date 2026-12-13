@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'first-external-contributions',
   title: 'How we checked five pull requests from engineers outside Axion',
   description:
-    'Pull requests from engineers outside Axion merged into three of our open-source tools within three minutes of each other. Each was checked out, tested and probed before it landed.',
+'How we checked five pull requests from outside engineers across QuarantineCheck, Bundlebound and SlopCheck Action: tests run, edge cases and outcomes.',
   date: '2026-12-14',
   category: 'Engineering',
   readingMinutes: 5,
@@ -12,7 +12,7 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'Five pull requests from engineers outside Axion landed in our open-source tools within three minutes of each other on 14 December. None of the five authors had contributed to these repositories before. QuarantineCheck’s test suite grew from 20 to 35 tests across its three changes; Bundlebound’s grew from 57 to 58. Each change fixed a scoped public issue, and each one landed only after we had checked it out, run its tests ourselves and probed the cases its own tests did not cover.'
+text: 'Five pull requests from engineers outside Axion landed in our open-source tools within three minutes of each other on 14 December. None of the five authors had contributed to these repositories before. QuarantineCheck’s test suite grew from 20 to 35 tests across its three changes; Bundlebound’s grew from 57 to 58. Each change fixed a scoped public issue, and each one landed only after we had checked out the branch, run its tests ourselves and probed the cases its own tests did not cover.',
     },
     {
       type: 'p',
@@ -31,12 +31,12 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The SlopCheck Action change kept its 110-assertion smoke test green. None of the three tools has a single GitHub star yet. Five contributions is a start, not adoption.',
+text: 'The SlopCheck Action change kept its 110-assertion smoke test green. None of the three tools has a single GitHub star yet. Five contributions is a start, not adoption.',
     },
     { type: 'h2', text: 'How each change was checked' },
     {
       type: 'p',
-      text: 'Passing CI, or a contributor\u2019s own test run, counted for nothing on its own. For every pull request we checked out the branch and ran the full suite locally, against the baseline as well as the change, so a claimed regression test could be confirmed to fail without the fix and pass with it.',
+      text: 'Passing continuous integration (CI), or a contributor\u2019s own test run, counted for nothing on its own. For every pull request we checked out the branch and ran the full suite locally, against the baseline as well as the change, so a claimed regression test could be confirmed to fail without the fix and pass with it.',
     },
     {
       type: 'p',

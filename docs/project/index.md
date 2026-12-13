@@ -7,7 +7,7 @@ Started 18 November 2026. This folder is the durable memory for the rebuild. Sou
 | Page | What it holds |
 |---|---|
 | [decisions.md](decisions.md) | Decisions taken, current state and consequences |
-| [decisions.md](decisions.md) | Decisions taken, with reasons and consequences |
+| [search-for-agents-baseline.md](search-for-agents-baseline.md) | Cloudflare Search for Agents 24-query baseline, pricing/quota review, and limits |
 | [research/current-site.md](research/current-site.md) | Audit of the Next.js site, portfolio classification and redirect map |
 | [research/engage.md](research/engage.md) | Verified facts and case-study angles for Fusion Engage |
 | [research/signal.md](research/signal.md) | Verified facts and case-study angles for Fusion Signal |

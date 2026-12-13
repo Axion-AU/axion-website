@@ -1,0 +1,211 @@
+[
+  {
+    "id": "svc-prototype-rescue-price",
+    "category": "Services",
+    "query": "AI prototype rescue pricing and turnaround",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/prototype-rescue",
+      "https://axionventures.com.au/services"
+    ]
+  },
+  {
+    "id": "svc-tradie-websites",
+    "category": "Services",
+    "query": "custom small business and tradie websites pricing Australia",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/services",
+      "https://axionventures.com.au/writing/what-makes-an-effective-small-business-website"
+    ]
+  },
+  {
+    "id": "svc-platform-discovery",
+    "category": "Services",
+    "query": "fixed fee platform discovery architecture assessment cost",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/assess",
+      "https://axionventures.com.au/services"
+    ]
+  },
+  {
+    "id": "svc-on-call-engineering",
+    "category": "Services",
+    "query": "on-call software engineering partner Melbourne retainer",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/services",
+      "https://axionventures.com.au/"
+    ]
+  },
+  {
+    "id": "assure-launch-pass",
+    "category": "Assure",
+    "query": "Launch-Readiness Pass A$990 pre-launch code review",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/assure"
+    ]
+  },
+  {
+    "id": "assure-slopcheck-free-limits",
+    "category": "Assure",
+    "query": "SlopCheck Free GitHub and private ZIP scan file limits",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/slopcheck",
+      "https://axionventures.com.au/tools"
+    ]
+  },
+  {
+    "id": "assure-slopcheck-paid",
+    "category": "Assure",
+    "query": "SlopCheck A$79 GST whole repository report turnaround",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/slopcheck"
+    ]
+  },
+  {
+    "id": "assure-tender-check",
+    "category": "Assure",
+    "query": "fixed fee Australian RFT tender and grant verification",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/tender-check",
+      "https://axionventures.com.au/assure"
+    ]
+  },
+  {
+    "id": "assure-mergegate",
+    "category": "Assure",
+    "query": "MergeGate GitHub required status checks audit free cap",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/mergegate",
+      "https://axionventures.com.au/assure"
+    ]
+  },
+  {
+    "id": "tools-adm-privacy",
+    "category": "Tools",
+    "query": "Privacy Act APP 1.7 1.8 1.9 automated decision-making checker Australia",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/adm-check"
+    ]
+  },
+  {
+    "id": "tools-quarantine-check",
+    "category": "Tools",
+    "query": "QuarantineCheck flaky test JUnit XML GitHub Action",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/quarantine-check",
+      "https://axionventures.com.au/tools"
+    ]
+  },
+  {
+    "id": "tools-bundlebound-finqa",
+    "category": "Tools",
+    "query": "Bundlebound FinQA SciFact claim verification CLI",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/bundlebound"
+    ]
+  },
+  {
+    "id": "tools-repair-or-rebuild",
+    "category": "Tools",
+    "query": "should I repair refactor or rebuild my software application tool",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/tools/repair-or-rebuild",
+      "https://axionventures.com.au/tools"
+    ]
+  },
+  {
+    "id": "tools-forecourt-receipt",
+    "category": "Tools",
+    "query": "Victorian fuel forecourt receipt check spreadsheet setup A$99",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/forecourt-receipt-check"
+    ]
+  },
+  {
+    "id": "tools-transport-report",
+    "category": "Tools",
+    "query": "Victorian public transport accessibility brief suburb LGA GTFS",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/transport-accessibility-report",
+      "https://axionventures.com.au/research/melton-transport-accessibility-scores"
+    ]
+  },
+  {
+    "id": "work-fusion-engage",
+    "category": "Work",
+    "query": "Fusion Engage hash bound ballot proposal governance architecture",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/work/fusion-engage",
+      "https://axionventures.com.au/work"
+    ]
+  },
+  {
+    "id": "work-fusion-signal",
+    "category": "Work",
+    "query": "Fusion Signal Cloudflare Workers D1 editorial verification pipeline",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/work/fusion-signal",
+      "https://axionventures.com.au/work"
+    ]
+  },
+  {
+    "id": "ventures-nexus-status",
+    "category": "Ventures",
+    "query": "Nexus shared financial planning deposits authorisation status",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/ventures/nexus",
+      "https://axionventures.com.au/ventures"
+    ]
+  },
+  {
+    "id": "research-agent-census",
+    "category": "Research",
+    "query": "200 repository agent instructions AGENTS.md CLAUDE.md CI tests census",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/research/agent-ready-repositories",
+      "https://axionventures.com.au/research/agents-md-vs-claude-md"
+    ]
+  },
+  {
+    "id": "research-mergegate-study",
+    "category": "Research",
+    "query": "100 most starred GitHub projects merge gate patterns study",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/research/mergegate-merge-protections",
+      "https://axionventures.com.au/research/mergegate-patterns"
+    ]
+  },
+  {
+    "id": "writing-slopcheck-benchmarks",
+    "category": "Writing",
+    "query": "OWASP BenchmarkPython 1230 cases SlopCheck calibration precision recall",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/writing/slopcheck-worked-codebase-evidence"
+    ]
+  },
+  {
+    "id": "writing-vibe-checklist",
+    "category": "Writing",
+    "query": "production readiness checklist Lovable Bolt Replit Cursor Supabase RLS",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist"
+    ]
+  },
+  {
+    "id": "policy-ai-privacy",
+    "category": "Policies",
+    "query": "Axion privacy policy analytics opt out Umami Google Tag Manager",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/policies/privacy",
+      "https://axionventures.com.au/policies"
+    ]
+  },
+  {
+    "id": "company-abn-contact",
+    "category": "Company",
+    "query": "Axion Ventures ABN Ethan Cornwill Melbourne contact email",
+    "expectedCanonicalUrls": [
+      "https://axionventures.com.au/about",
+      "https://axionventures.com.au/contact"
+    ]
+  }
+]

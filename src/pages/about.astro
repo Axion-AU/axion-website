@@ -11,46 +11,33 @@ const aboutJsonLd = {
   name: 'About Axion Ventures',
   url: `${site.url}/about`,
   description:
-    'Melbourne software engineering studio and venture builder founded by Ethan Cornwill: commercial engineering, Axion Assure, and operating principles.',
+    'Independent Melbourne software engineering studio and venture builder founded by Ethan Cornwill.',
   mainEntity: { '@id': `${site.url}/#organization` },
 };
 
-// FAQ grounded only in facts published on this page: who Axion is, the commercial work named
-// here, the experience and accountability stated here, and what the name means. One array drives
-// both the visible FAQ and the FAQPage JSON-LD so the two cannot drift. No price or outcome
-// claim is added — this page publishes none.
 const faqEntries = [
   {
-    question: 'What is Axion Ventures?',
+    question: 'Do you work with clients outside Melbourne?',
     answer:
-      'Axion Ventures is an independent venture studio and engineering practice founded by Ethan Cornwill in Melbourne. We look for problems people have learnt to put up with: software that breaks under real use, or markets where businesses profit when customers stay stuck.',
+      'Yes. We are based in Melbourne and collaborate remotely with teams across Australia, overlapping standard AEST and AEDT business hours with scheduled video walkthroughs and written updates.',
   },
   {
-    question: 'What commercial work does Axion do?',
+    question: 'Do the people who scope the work actually build it?',
     answer:
-      'Commercially, we partner with organisations through On-call Forward Deployed Engineering, AI prototype rescue sprints, and Axion Assure (including SlopCheck code audits and tender claim checks). Alongside client work, we develop our own ventures where better outcomes for users and workers sustain the business.',
+      'Yes. The engineers who assess your system stay involved through delivery and handover. We confirm who is assigned to the work before the engagement begins.',
   },
   {
-    question: 'Who does the work at Axion?',
+    question: 'Who owns the source code, domains, and cloud accounts?',
     answer:
-      'Ethan Cornwill brings 13 years of experience in open-source software. His father, an occasional collaborator, brings 32 years in enterprise software environments, alongside trusted specialists from Ethan\u2019s professional network when required. Ethan is the founder of Axion Ventures (ABN 31 279 957 127).',
+      'Your scope of work sets out ownership of custom code and any third-party licensing terms. It also records which repositories, cloud accounts and credentials you control. We provide written handover notes to help another engineer take over.',
   },
   {
-    question: 'What is Ethan Cornwill\u2019s background before Axion?',
+    question: 'How quickly can an engagement begin after an enquiry?',
     answer:
-      'Before founding Axion, Ethan worked at MagnetLab for several years in software engineering and technical leadership. MagnetLab is prior professional experience, not an Axion venture or client engagement.',
-  },
-  {
-    question: 'How does Axion confirm accountability before an engagement?',
-    answer:
-      'We confirm in writing who is doing the work and what we can responsibly take on before any engagement starts, and people remain accountable for everything shipped.',
-  },
-  {
-    question: 'What does the name Axion mean?',
-    answer:
-      'An axion is a hypothetical particle proposed to explain why physical structure holds together. It also sounds like axis, and like action. That is the role we aim for: practical underlying engineering that helps real projects and businesses hold together.',
+      'We aim to reply within two business days. Once scope and commercial terms are confirmed in writing, fixed-fee reviews and rescue sprints typically begin within a few working days of receiving repository access.',
   },
 ];
+
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -64,8 +51,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title="About Axion Ventures | Melbourne Engineering Studio"
-  description="Melbourne software engineering studio and venture builder founded by Ethan Cornwill. How we partner on production engineering, Axion Assure and ventures."
+  title="About Axion Ventures | Melbourne Software Engineering"
+  description="Independent Melbourne software engineering studio and venture builder founded by Ethan Cornwill. How we partner on engineering delivery, audits, and ventures."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -75,10 +62,10 @@ const faqJsonLd = {
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Melbourne · Independent</span>
-    <span slot="title">Build what makes systems hold together.</span>
+    <span slot="title">Practical software engineering from Melbourne.</span>
     <p slot="intro">
-      Axion Ventures is an independent venture studio and engineering practice founded by Ethan
-      Cornwill in Melbourne.
+      Axion Ventures is an independent software engineering studio and venture builder founded by
+      Ethan Cornwill in Melbourne.
     </p>
   </PageHeader>
 
@@ -90,17 +77,21 @@ const faqJsonLd = {
       <div class="md:col-span-7 md:col-start-6">
         <div class="body-copy max-w-[60ch]">
           <p>
-            We look for problems people have learnt to put up with: software that breaks under real
-            use, or markets where businesses profit when customers stay stuck.
+            We help organisations build dependable software, rescue fragile prototypes, and verify
+            technical and commercial claims before launch. Our focus is software that holds up under
+            real customer use and commercial models where business success follows genuine user
+            outcomes.
           </p>
           <p>
-            Commercially, we partner with organisations through{' '}
-            <a href="/services">On-call Forward Deployed Engineering</a>,{' '}
-            <a href="/prototype-rescue">AI prototype rescue sprints</a>, and{' '}
-            <a href="/assure">Axion Assure</a> (including{' '}
-            <a href="/slopcheck">SlopCheck</a> code audits and{' '}
-            <a href="/tender-check">tender claim checks</a>). Alongside client work, we develop
-            our own ventures where better outcomes for users and workers sustain the business.
+            Our <a href="/services">ongoing engineering support</a> brings senior advice and
+            hands-on software delivery to your team. A{' '}
+            <a href="/prototype-rescue">five-day prototype rescue sprint</a> stabilises one
+            critical workflow. Our <a href="/assess">fixed-fee assessments</a> give you an
+            engineering view of a technical decision.{' '}
+            <a href="/assure">Axion Assure</a> offers independent checks, including{' '}
+            <a href="/slopcheck">automated code scans</a> and{' '}
+            <a href="/tender-check">tender claim checks</a>. Revenue from client engineering
+            funds our <a href="/ventures">independent software ventures</a>.
           </p>
         </div>
       </div>
@@ -142,15 +133,14 @@ const faqJsonLd = {
       <div class="md:col-span-7 md:col-start-6">
         <div class="body-copy max-w-[60ch]">
           <p>
-            Ethan brings 13 years of experience in open-source software. His father, an occasional
-            collaborator, brings 32 years in enterprise software environments, alongside trusted
-            specialists from Ethan&rsquo;s professional network when required.
+            Ethan Cornwill brings 13 years of open-source software experience alongside prior
+            software engineering and technical leadership at{' '}
+            <a href="/ventures/magnetlab">MagnetLab</a> before founding Axion Ventures.
           </p>
           <p>
-            Before founding Axion, Ethan worked at <a href="/ventures/magnetlab">MagnetLab</a> for
-            several years in software engineering and technical leadership. MagnetLab is prior
-            professional experience, not
-            an Axion venture or client engagement.
+            Projects draw on Ethan directly, senior engineering collaborators with up to 32 years
+            of experience in enterprise software environments, and vetted specialists from our
+            professional network when specialist domain skills are required.
           </p>
           <p>
             Engineers outside Axion contribute to our open-source tools. Their merged changes are
@@ -161,8 +151,8 @@ const faqJsonLd = {
             .
           </p>
           <p>
-            We confirm in writing who is doing the work and what we can responsibly take on before
-            any engagement starts, and people remain accountable for everything shipped.
+            Before any engagement begins, we confirm in writing who is assigned to the work, the
+            agreed deliverables, and clear engineering accountability for everything shipped.
           </p>
         </div>
         <p class="mt-8 font-mono text-[11px] font-medium text-ink-soft">
@@ -182,20 +172,20 @@ const faqJsonLd = {
         </div>
         <div class="md:col-span-7 md:col-start-6">
           <p class="text-[clamp(1.5rem,3vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-stage-ink">
-            An axion is a hypothetical particle proposed to explain why physical structure holds
-            together. It also sounds like axis, and like action.
+            An axion is a hypothetical particle in physics. The name also echoes both axis and
+            action.
           </p>
           <p class="mt-5 max-w-xl text-base leading-relaxed text-stage-muted">
-            That is the role we aim for: practical underlying engineering that helps real projects
-            and businesses hold together.
+            That reflects how we work: grounded engineering underneath the surface so products and
+            teams stay dependable as they grow.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="container-page pb-4 md:pb-6" aria-labelledby="about-faq-heading">
-    <h2 id="about-faq-heading" class="display-md text-obsidian">Questions about Axion</h2>
+  <section class="container-page py-14 md:py-20" aria-labelledby="about-faq-heading">
+    <h2 id="about-faq-heading" class="display-md text-obsidian">Common questions</h2>
     <div class="mt-5 border-t border-obsidian">
       {
         faqEntries.map((entry) => (
@@ -214,17 +204,17 @@ const faqJsonLd = {
         ))
       }
     </div>
-  </div>
+  </section>
 
-  <section class="container-page py-16 md:py-24">
+  <section class="container-page border-t border-rule py-16 md:py-24">
     <div class="grid gap-8 md:grid-cols-12 md:items-end">
       <div class="md:col-span-7">
-        <h2 class="display-lg text-obsidian">Bring us something difficult.</h2>
+        <h2 class="display-lg text-obsidian">Start a conversation.</h2>
       </div>
       <div class="md:col-span-5">
         <p class="body-copy">
-          Whether you need an honest read on existing software or a technical partner on call, we
-          will tell you plainly where we can help.
+          Share what you are deciding, building, or trying to stabilise, and we will give you a
+          straightforward view on where we can help.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-5">
           <a

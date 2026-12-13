@@ -2,45 +2,16 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
 import { site } from '@/data/site';
 
 const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
 
-// FAQPage optimisation grounded only in the facts published for MunchRun above
-// (src/data/ventures.ts and this page): paused concept, no delivery service,
-// living wages, zero restaurant commission, transparent pricing.
 const faqEntries = [
   {
-    question: 'What is MunchRun?',
+    question: 'How might nearby orders be delivered efficiently?',
     answer:
-      'MunchRun is a proposed food delivery business designed around living wages, commission-free restaurants and fair prices for customers. Page status: "Delivery concept · Paused" — a concept, not an operating delivery service.',
-  },
-  {
-    question: 'Can I order delivery from MunchRun?',
-    answer:
-      'No. Development is paused and MunchRun currently offers no delivery service. This page does not take orders, sign up restaurants or riders, or state a launch date or price.',
-  },
-  {
-    question: 'How would MunchRun treat restaurants differently?',
-    answer:
-      'The proposed model charges restaurants zero commission, instead of the high percentage commissions that force menu markups or thin margins in the default market comparison on this page.',
-  },
-  {
-    question: 'How would rider pay work?',
-    answer:
-      'MunchRun would aim to pay delivery workers a living wage, supported by dense local order batching — instead of piece-rate variability and unpredictable idle wait times. Its focus areas are dispatch routing, local batching and transparent pricing.',
-  },
-  {
-    question: 'What would customers pay?',
-    answer:
-      'The concept is one clear price for convenient delivery, instead of layered service fees, markups and opaque surcharges. No price is published: the service is paused and currently offering no delivery service.',
-  },
-  {
-    question: 'How would the business earn its margin?',
-    answer:
-      'By operating efficiently, with enough orders close together to cover labour and delivery costs at a fair price — so restaurants and riders should benefit as order volume grows. That is the stated concept; with development paused, no operating results are published here.',
+      'Grouping nearby orders depends on knowing when each kitchen will have food ready, so riders can collect and deliver orders without long waits.',
   },
 ];
 const faqJsonLd = {
@@ -56,10 +27,9 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`${munchrun.name} | Paused Delivery Concept`}
+  title={`${munchrun.name}: Paused Delivery Concept`}
   description={munchrun.description}
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
     { name: munchrun.name, href: '/ventures/munchrun' },
   ]}
@@ -91,10 +61,6 @@ const faqJsonLd = {
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Service availability</dt>
-            <dd class="mt-2 text-sm text-obsidian">Currently offers no delivery service.</dd>
-          </div>
-          <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Target model</dt>
             <dd class="mt-2 text-sm text-obsidian">Living wages, zero restaurant commission</dd>
           </div>
@@ -120,18 +86,8 @@ const faqJsonLd = {
         <h2>What we would build</h2>
         <p>{munchrun.proposal}</p>
 
-        <VentureModelToggle
-          client:visible
-          name={munchrun.name}
-          rows={munchrun.comparison}
-          statusNote={munchrun.availability}
-        />
-
         <h2>How the business would work</h2>
         <p>{munchrun.economics}</p>
-
-        <h2>Current status</h2>
-        <p>{munchrun.availability}</p>
 
         <div aria-labelledby="munchrun-faq-heading">
           <h2 id="munchrun-faq-heading">Questions about MunchRun</h2>

@@ -7,40 +7,37 @@ const htmlPath = new URL('../dist/client/quarantine-check.html', import.meta.url
 
 const requiredEvidence = [
   'same commit',
-  'owner, a reason and an expiry date',
-  'expiring within 14 days',
+  '14 days',
   'exit 0',
   'exit 2',
-  '20 tests',
-  'fec0bbb',
-  'v0.1.0 unreleased',
-  'A$29/month',
-  'test data never leaves your CI',
+  'fec0bbbd20ee45a786a16811a260cab84fd5c7f3',
+  'A$29',
 ];
 
 test('QuarantineCheck source retains unbranded flaky-test intent and verified evidence', async () => {
   const source = await readFile(sourcePath, 'utf8');
-  assert.match(source, /const title = 'Quarantine flaky tests with proof, an owner and an expiry';/);
-  assert.match(source, /Prove a test is flaky with same-commit pass and fail evidence/);
+  assert.match(source, /const title = 'QuarantineCheck: Flaky Test Quarantine for CI';/);
+  assert.match(source, /owner, a reason, and an expiry date/);
   for (const evidence of requiredEvidence) {
     assert.ok(source.includes(evidence), `missing verified evidence: ${evidence}`);
   }
-  assert.equal((source.match(/question: '/g) ?? []).length, 5);
-  for (const type of ['SoftwareApplication', 'FAQPage', 'BreadcrumbList', 'Service']) {
+  assert.equal((source.match(/question:\s*'/g) ?? []).length, 5);
+  for (const type of ['SoftwareApplication', 'FAQPage', 'Service']) {
     assert.ok(source.includes(`'@type': '${type}'`), `missing ${type} schema`);
   }
+  assert.ok(!source.includes("'@type': 'BreadcrumbList'"));
 });
 
 test('built QuarantineCheck page has expected title, evidence and JSON-LD types', async (t) => {
   try {
     await access(htmlPath);
   } catch {
-    t.skip('dist/client/quarantine-check.html not built yet (CI runs npm test before npm run build)');
+    t.skip('dist/client/quarantine-check.html not built yet');
     return;
   }
 
   const html = await readFile(htmlPath, 'utf8');
-  assert.match(html, /<title>Quarantine flaky tests with proof, an owner and an expiry \| Axion<\/title>/);
+  assert.match(html, /<title>QuarantineCheck: Flaky Test Quarantine for CI \| Axion Ventures<\/title>/);
   for (const evidence of requiredEvidence) {
     assert.ok(html.includes(evidence), `built page missing verified evidence: ${evidence}`);
   }

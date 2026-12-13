@@ -53,7 +53,7 @@ export const fdeAreas: FdeArea[] = [
     body: 'Architecture, interface, data model, automated tests and deployment move together. Every increment ships working software with a clear single owner.',
     outcomes: [
       'Production software delivered in agreed increments',
-      'Clean data models, auth boundaries and test coverage',
+      'Clean data models, authentication boundaries and test coverage',
       'Code, repositories and accounts held in your name',
     ],
     fit: 'You know what needs to exist and want dependable engineering capacity that integrates with your team.',
@@ -63,9 +63,9 @@ export const fdeAreas: FdeArea[] = [
     title: 'Harden and rescue',
     summary:
       'Stabilise fragile systems, unshipped prototypes or stalled vendor builds without a needless rewrite.',
-    body: 'We map what is actually running across code, data, dependencies and failure paths, then secure boundaries, fix unreliable state and add verification in an order that keeps the organisation moving.',
+    body: 'We map what is actually running across code, data, dependencies and failure paths, then secure access boundaries, fix unreliable state and add verification in an order that keeps the organisation moving.',
     outcomes: [
-      'Auth, permissions and input validation hardened for real users',
+      'Authentication, permissions and input validation hardened for real users',
       'Data integrity and failure-path recovery stabilised',
       'Automated checks around core user and operational flows',
     ],
@@ -133,9 +133,9 @@ export const slopCheckTiers: SlopCheckTier[] = [
     title: 'SlopCheck Free',
     price: 'A$0 · In-browser',
     summary:
-      'Assess a public GitHub repository or a local private ZIP archive directly in your browser without creating an account.',
+      'Scan a public GitHub repository, a local private ZIP archive, or a published web URL directly in your browser without creating an account.',
     details: [
-      'Up to 250 prioritised GitHub files (3 MB) or 500 local ZIP files (6 MB)',
+      'Up to 250 prioritised GitHub files (3 MB), 500 local ZIP files (6 MB), or a live web URL',
       'Private ZIP source code stays in browser memory and never leaves your device',
       'Four-area risk score, evidence-backed findings and shareable summary',
       'Free GitHub Action (Axion-AU/slopcheck-action) for pull-request checks',
@@ -145,16 +145,16 @@ export const slopCheckTiers: SlopCheckTier[] = [
   },
   {
     title: 'Full-Tree Report',
-    price: 'A$79 AUD · incl. GST',
+    price: 'A$79 · incl. GST',
     summary:
-      'One-time automated whole-tree assessment for a single repository or connected multi-repository system.',
+      'One-time automated whole-repository assessment for a single repository or connected multi-repository system.',
     details: [
       'Up to 1,500 files (single repository) or 10 repositories / 2,500 files',
       'Consolidated PDF report, prioritised fix list and Markdown ticket backlog',
       'Structured JSON evidence and architecture diagrams',
       'Delivered by email (typically 30–90 minutes), with automatic refund on failed builds',
     ],
-    ctaLabel: 'View the whole-repository report',
+    ctaLabel: 'Order whole-repository report',
     ctaHref: 'https://slopcheck.axionventures.com.au/report/',
   },
 ];
@@ -183,8 +183,8 @@ export const assessmentTiers: AssessmentTier[] = [
     ctaLabel: 'Book A$490 second opinion',
     highlights: [
       'One-page written engineering assessment sent by email',
-      'Trade-offs weighed against your constraints',
-      'Clear recommendation with no follow-on obligation',
+      'Trade-offs weighed against your budget, timeline and team constraints',
+      '50% on booking and 50% on delivery, with one follow-up revision round',
     ],
   },
   {
@@ -209,7 +209,7 @@ export const assessmentTiers: AssessmentTier[] = [
 
 export const assessmentNotes = {
   currency:
-    'Fees in Australian dollars, excluding GST. Scope and fee are confirmed in writing before work begins.',
+    'Advisory fees are in Australian dollars, excluding GST. Scope and fee are confirmed in writing before work begins.',
   certification:
     'Assessments identify engineering issues and risks requiring attention; they do not certify a system as safe for live use.',
 } as const;
@@ -218,12 +218,12 @@ export const engagementSteps = [
   {
     number: '01',
     title: 'Initial conversation',
-    body: 'Share what you are building, maintaining or deciding. Replies arrive within two business days.',
+    body: 'Share what you are building, maintaining or deciding. We aim to reply within two business days.',
   },
   {
     number: '02',
     title: 'Written scope',
-    body: 'Confirm whether to begin with SlopCheck, a fixed-fee advisory scope or on-call engineering.',
+    body: 'Confirm whether to start with a self-service SlopCheck code scan, a fixed-fee advisory review or ongoing engineering support.',
   },
   {
     number: '03',

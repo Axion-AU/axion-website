@@ -55,7 +55,7 @@ const censusFaqEntries = [
   {
     question: 'Did the December site changes cause the increase?',
     answer:
-      'The data cannot show that. Categorised requests first appear in our records in the week of 23 November (AI Crawler 55), before the December changes shipped; the preceding week returned no rows, and earlier weeks are outside the retention window, so there is no measured baseline to rise from. AI Search rose to 654 in the week of 30 November, mostly before the robots.txt changes, then to 2,407 in the week of 7 December, when those changes shipped; AI Crawler went 55, 138, then 438 across the same three weeks. Several December changes shipped together between 4 and 13 December. With one site and no comparison site, the effect of any one change cannot be separated from the others. We recorded the question as a hypothesis on 13 December 2026, after seeing the first three weeks. Coming weeks will show whether counts hold; they cannot, on their own, show why.',
+      'The logs cannot establish causation. Bot hits had already reached 55 AI Crawler requests during 23–29 November before December updates shipped, and prior weeks fall outside retention so there is no zero baseline. Multiple updates rolled out between 4 and 13 December on one site without a control group, so individual effects cannot be isolated. We logged this hypothesis on 13 December 2026 after reviewing three weeks; future counts will show persistence, not cause.',
   },
   {
     question: 'Does a crawler visit mean we appear in AI answers?',
@@ -65,7 +65,7 @@ const censusFaqEntries = [
   {
     question: 'What were the unsuccessful requests?',
     answer:
-      'In the week of 7 to 13 December, most non-2xx responses were status 499s carrying the Cloudflare-AI-Search-External user-agent. Categorised bot requests returned 200 x 3322 and 499 x 261 that week, plus 26 404s; the most common 404 path was /favicon-32.png (9 of 26), a file we added on 13 December, near the end of that week. Separately, on 13 December we sent requests ourselves using seven crawler user-agent strings; /, /contact, /llms.txt and /robots.txt returned 200. That checks our server\u2019s response to those strings; it is not a measurement of the real crawlers.',
+      'During 7–13 December, non-2xx bot traffic consisted mainly of 261 status-499 client-aborted fetches from Cloudflare-AI-Search-External alongside 3,322 HTTP 200s and 26 404s (led by 9 hits for /favicon-32.png, added late on 13 December). Direct manual probes on 13 December across seven crawler user-agent strings returned HTTP 200 on /, /contact, /llms.txt and /robots.txt, confirming our server rules rather than simulating live external crawlers.',
   },
   {
     question: 'Why do some percentages sit on such small bases?',
@@ -119,8 +119,8 @@ const datasetJsonLd = {
 ---
 
 <BaseLayout
-  title="Who crawled axionventures.com.au in late 2026, a weekly census"
-  description="1,107 crawler requests in the latest dashboard snapshot (888 served successfully, Google 356 allowed, OpenAI 163), plus a weekly series: AI Search 4, 654 then 2,407 recorded requests (2,402 of the latest from Cloudflare-AI-Search-External) and AI Crawler 55, 138 then 438. Dataset and method included."
+  title="Who crawled axionventures.com.au in late 2026: weekly census"
+  description="1,107 crawler requests in the 13 Dec 2026 snapshot (888 allowed) and four-week edge series across AI Search, AI Crawler and Search Engine crawlers."
   type="article"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -225,8 +225,8 @@ const datasetJsonLd = {
           All ten operators recorded more allowed requests than in the prior window the dashboard
           compares against. OpenAI’s rise was the smallest among the large crawlers: 163 now,
           against a calculated prior of about 152 (+7.39%). The percentages behind the grey bars
-          include very small bases — Microsoft\u2019s +11,200%
-          is 1 request becoming 113 — so the counts above, not the percentages, are the findings.
+          include very small bases (for example, Microsoft’s +11,200%
+          is 1 request becoming 113), so the counts above, not the percentages, are the findings.
           Prior counts are calculated from Cloudflare\u2019s reported percentages; the method and
           one unresolved inconsistency in them are covered under How we measured this.
         </p>
