@@ -9,7 +9,7 @@ export const site = {
   abn: '31 279 957 127',
   socials: [
     { label: 'GitHub', href: 'https://github.com/axion-au' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/axion-ventures-au' },
+    { label: 'LinkedIn', href: 'https://au.linkedin.com/company/axionventures-au' },
   ],
 } as const;
 
