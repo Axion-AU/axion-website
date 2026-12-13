@@ -1,0 +1,375 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const pageUrl = `${site.url}/research/agent-ready-repositories-by-stars`;
+
+// Every cell below is computed from the published agent-ready census dataset
+// (/research/agent-ready-repositories-2026.csv, one row per repository,
+// 200 rows): within each language (50 repositories), sorted by stars at
+// sampling and split at the median — 25 lower-star, 25 upper-star. Pooled,
+// each half holds 100 repositories with 25 from every language, so the two
+// pooled halves have identical language composition by construction.
+const languageRows = [
+  { language: 'Go', lowerStars: '2,512–3,380', lowerAgent: '13 of 25 (52%)', upperStars: '3,492–4,973', upperAgent: '11 of 25 (44%)' },
+  { language: 'Python', lowerStars: '4,247–4,584', lowerAgent: '8 of 25 (32%)', upperStars: '4,599–4,988', upperAgent: '10 of 25 (40%)' },
+  { language: 'Rust', lowerStars: '3,224–3,863', lowerAgent: '17 of 25 (68%)', upperStars: '3,891–4,975', upperAgent: '12 of 25 (48%)' },
+  { language: 'TypeScript', lowerStars: '4,079–4,468', lowerAgent: '17 of 25 (68%)', upperStars: '4,493–4,998', upperAgent: '14 of 25 (56%)' },
+];
+
+// CI workflows + a root test directory together, and the mean hygiene score
+// (of nine tracked signals), split by star half and agent-file presence.
+const halfRows = [
+  { half: 'Lower-star half (within language)', group: 'With an agent file', repos: '55', both: '28 of 55 (51%)', hygiene: '7.2' },
+  { half: 'Lower-star half (within language)', group: 'Without an agent file', repos: '45', both: '11 of 45 (24%)', hygiene: '5.3' },
+  { half: 'Upper-star half (within language)', group: 'With an agent file', repos: '47', both: '17 of 47 (36%)', hygiene: '7.0' },
+  { half: 'Upper-star half (within language)', group: 'Without an agent file', repos: '53', both: '11 of 53 (21%)', hygiene: '5.9' },
+];
+
+const starFaqEntries = [
+  {
+    question: 'Do repositories with more stars carry agent instruction files more often?',
+    answer:
+      'Not in this sample, within languages. Splitting each language at its median stars at sampling (25 lower-star and 25 upper-star repositories), the pooled lower-star half has an agent instruction file in 55 of 100 repositories (55%) and the upper-star half in 47 of 100 (47%). Per language the direction is mixed: Go 13 of 25 (52%) in the lower half against 11 of 25 (44%) in the upper, Python 8 of 25 (32%) against 10 of 25 (40%), Rust 17 of 25 (68%) against 12 of 25 (48%), and TypeScript 17 of 25 (68%) against 14 of 25 (56%). There is no clear popularity gradient here — each cell holds 25 repositories, so a few projects either way move a cell by several points.',
+  },
+  {
+    question: 'Why split by stars within each language instead of ranking all 200 together?',
+    answer:
+      'Because the four language samples sit in different star ranges, a single pooled ranking would mostly compare languages rather than popularity. The 50 lowest-starred repositories pooled are 31 Go and 19 Rust projects and no TypeScript or Python projects at all, and the Python lower half already starts at 4,247 stars while the Go lower half ends at 3,380. Splitting within each language keeps the composition identical: each pooled half contains 25 repositories from every language, so the 55 of 100 against 47 of 100 comparison is not a language mix in disguise.',
+  },
+  {
+    question: 'Does the CI and root-test gap appear in both star halves?',
+    answer:
+      'Descriptively, yes, in both halves. In the lower-star half, 28 of 55 repositories with an agent file (51%) have both CI workflows and a root test directory, against 11 of 45 (24%) without one. In the upper-star half the split is 17 of 47 (36%) against 11 of 53 (21%). Pooled, that is the parent census figure of 45 of 102 (44%) against 22 of 98 (22%). Mean hygiene score (of nine tracked signals) runs the same way in both halves: 7.2 against 5.3 in the lower half and 7.0 against 5.9 in the upper. This is association, not causation — the parent report makes the same point: an agent file is a marker that travels with other project hygiene, not proof that adding one causes CI or tests.',
+  },
+  {
+    question: 'How do AGENTS.md and CLAUDE.md split across the star halves?',
+    answer:
+      'By file, pooled across languages: AGENTS.md appears in 47 lower-star-half repositories and 42 upper-star-half ones, CLAUDE.md in 33 against 22, and both files together in 25 against 17. The totals cross-check the parent census exactly — 89 repositories carry AGENTS.md, 55 carry CLAUDE.md, 42 carry both, and 98 carry neither. In the dataset the filenames are recorded lower-case (agents.md, claude.md); every repository flagged as having an agent file has one or both of those two files, and the single .cursorrules and single gemini.md in the sample appear alongside them, never instead.',
+  },
+  {
+    question: 'How were these numbers computed, and how can they be checked?',
+    answer:
+      'From the published census dataset at /research/agent-ready-repositories-2026.csv (one row per repository, 200 rows), with the JSON version and the Python analysis script linked below. For each language, sort its 50 repositories by the stars column recorded at sampling in December 2026 and take the first 25 as the lower-star half and the rest as the upper-star half; no language has a tie at the boundary (Go 3,380 to 3,492 stars, Python 4,584 to 4,599, Rust 3,863 to 3,891, TypeScript 4,468 to 4,493). Then count the agent_file flag, CI workflows together with a root test directory, and the mean hygiene_score. Grouping the same 200 rows reproduces every cell on this page.',
+  },
+  {
+    question: 'What do these numbers not prove?',
+    answer:
+      'They describe stars at sampling in one December 2026 snapshot of 200 new, popular repositories (50 per language, 2,512 to 4,998 stars) — not GitHub overall, and not very large projects. The within-language ranges are narrow and partly overlapping in pooled terms: the whole Python sample spans only 4,247 to 4,988 stars, so its upper half is barely more starred than its lower. Cells of 25 repositories move by 4 percentage points per project. And as in the parent census, presence of an agent file is not evidence it is good or used, and the CI-and-tests association is correlation, not causation, in either direction.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: starFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const datasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Agent instruction file adoption by stars in the 200-repository census breakdown',
+  description:
+    'Within-language star-half breakdown of the December 2026 census of 200 popular GitHub repositories (50 per language): agent instruction file adoption in the lower-star half (55 of 100) against the upper-star half (47 of 100), per-language counts, AGENTS.md and CLAUDE.md splits, and the CI plus root-test-directory rates in each half. Computed from the published census CSV and JSON.',
+  url: pageUrl,
+  datePublished: '2026-12-12',
+  creator: { '@id': `${site.url}/#organization` },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${site.url}/research/agent-ready-repositories-2026.csv`,
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${site.url}/research/agent-ready-repositories-2026.json`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Agent instruction files by stars: AGENTS.md and CLAUDE.md in 200 popular repositories"
+  description="Within-language star halves of the December 2026 census of 200 popular GitHub repositories: agent-file adoption 55 of 100 in the lower-star half against 47 of 100 in the upper-star half, per-language counts, and the CI + root-test gap in both halves. Method, counts and limits published."
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'Agent-ready repositories by stars', href: '/research/agent-ready-repositories-by-stars' },
+  ]}
+  jsonLd={[datasetJsonLd, faqJsonLd]}
+>
+  <PageHeader eyebrow="Research dataset">
+    <a slot="meta" href="/research/agent-ready-repositories" class="link-arrow">
+      <span>Parent census</span>
+      <IconArrow class="arrow h-3.5 w-3.5" />
+    </a>
+    <span slot="title">Agent instruction files by stars — more popular, same habits</span>
+    <p slot="intro">
+      A by-stars regrouping of the December 2026 census of 200 popular GitHub repositories:
+      whether the more-starred half of each language sample carries AGENTS.md or CLAUDE.md more
+      often than the less-starred half. Computed from the published dataset so anyone can check
+      or repeat it.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Source</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Axion agent-ready census dataset, 12 December 2026
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Sample</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              200 popular repositories · 50 per language · 2,512–4,998 stars at sampling
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">This breakdown</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Lower- and upper-star halves within each language (100 repositories each)
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Parent study</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              <a href="/research/agent-ready-repositories">Repositories with agent instructions</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="article max-w-none md:col-span-8 md:col-start-5">
+        <h2 class="!mt-0">How to read this page</h2>
+        <p>
+          The parent census asks whether repositories with agent instruction files (AGENTS.md,
+          CLAUDE.md or similar) also run CI and keep tests at their root. This page asks a
+          narrower question the same dataset can answer: inside each language sample, do the
+          more-starred repositories carry those files more often?
+        </p>
+        <p>
+          One methodological point decides the shape of the whole page. The four language samples
+          occupy different star ranges — the Python lower half already starts at 4,247 stars at
+          sampling, while the Go lower half ends at 3,380. A single ranking of all 200 by stars
+          would mostly sort by language: the pooled 50 lowest-starred repositories are 31 Go and
+          19 Rust projects, with no TypeScript or Python projects at all. So each language is
+          split at its own median: 25 lower-star and 25 upper-star repositories per language,
+          100 per pooled half, with every language represented equally in both halves.
+        </p>
+
+        <h2>Agent files across the star halves</h2>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Language</th>
+                <th class="px-3 py-2.5 font-semibold">Lower-star half (stars at sampling)</th>
+                <th class="px-3 py-2.5 font-semibold">With agent file</th>
+                <th class="px-3 py-2.5 font-semibold">Upper-star half (stars at sampling)</th>
+                <th class="px-3 py-2.5 font-semibold">With agent file</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                languageRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.language}</td>
+                    <td class="px-3 py-2 font-mono">{row.lowerStars}</td>
+                    <td class="px-3 py-2 font-mono">{row.lowerAgent}</td>
+                    <td class="px-3 py-2 font-mono">{row.upperStars}</td>
+                    <td class="px-3 py-2 font-mono">{row.upperAgent}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pooled, the lower-star half has an agent file in 55 of 100 repositories (55%) and the
+          upper-star half in 47 of 100 (47%). Per language the direction is mixed — Python is the
+          only language where the upper half is higher (10 of 25 against 8 of 25), while Rust
+          shows the largest drop the other way (12 of 25 against 17 of 25). With 25 repositories
+          per cell, one project is worth 4 percentage points, so read this as counts, not ranks:
+          there is no clear popularity gradient in either direction. By file type, pooled:
+          AGENTS.md 47 in the lower half against 42 in the upper, CLAUDE.md 33 against 22, and
+          both files together in 25 against 17 — totals of 89, 55 and 42 that match the parent
+          census exactly.
+        </p>
+
+        <h2>The CI-and-tests gap in both halves</h2>
+        <p>
+          The parent census headline — repositories with agent files about twice as likely to have
+          both CI workflows and a root test directory — is not an artefact of one popularity
+          slice. It appears, descriptively, in both star halves:
+        </p>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Star half</th>
+                <th class="px-3 py-2.5 font-semibold">Group</th>
+                <th class="px-3 py-2.5 font-semibold">Repositories</th>
+                <th class="px-3 py-2.5 font-semibold">CI + root test dir</th>
+                <th class="px-3 py-2.5 font-semibold">Hygiene mean (of 9)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                halfRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.half}</td>
+                    <td class="px-3 py-2">{row.group}</td>
+                    <td class="px-3 py-2 font-mono">{row.repos}</td>
+                    <td class="px-3 py-2 font-mono">{row.both}</td>
+                    <td class="px-3 py-2 font-mono">{row.hygiene}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>
+            Lower-star half: 28 of 55 with an agent file (51%) have both CI workflows and a root
+            test directory, against 11 of 45 (24%) without.
+          </li>
+          <li>
+            Upper-star half: 17 of 47 (36%) against 11 of 53 (21%) — a smaller gap, on smaller
+            counts.
+          </li>
+          <li>
+            Pooled, the two halves reproduce the parent figure exactly: 45 of 102 (44%) against
+            22 of 98 (22%). Overall hygiene is identical in the two halves (6.4 of 9 in each), so
+            the halves themselves are comparably maintained; the split that lines up with CI and
+            tests is agent-file presence, not stars.
+          </li>
+          <li>
+            Association is not causation, in either direction — the parent report states the same
+            limit. Projects that keep tidy roots may add agent files for the same reason they add
+            CI, or maintainers may add the file once the surrounding hygiene exists.
+          </li>
+        </ul>
+
+        <h2>Download the data and reproduce this</h2>
+        <p>
+          This page adds no new repositories. Every cell is recomputed from the published census
+          dataset behind the parent study — sort each language by the stars column, split at the
+          median, and count — so the same files reproduce every number above. No language has a
+          tie at its boundary: Go 3,380 to 3,492 stars, Python 4,584 to 4,599, Rust 3,863 to
+          3,891, TypeScript 4,468 to 4,493.
+        </p>
+        <ul>
+          <li>
+            <a href="/research/agent-ready-repositories-2026.csv">
+              Census dataset (CSV, one row per repository)
+            </a>
+          </li>
+          <li>
+            <a href="/research/agent-ready-repositories-2026.json">Census dataset (JSON)</a>
+          </li>
+          <li>
+            <a href="/research/agent-ready-repositories-analysis.py">
+              Analysis script (Python)
+            </a>
+          </li>
+          <li>
+            <a href="/research/agent-ready-repositories">Parent census method and limits</a>
+          </li>
+        </ul>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            Stars were recorded at sampling for the December 2026 census; they have moved since.
+            The ranges are narrow — the entire Python sample spans 4,247 to 4,988 stars — so
+            upper and lower halves are relative within a language sample, not popularity tiers.
+          </li>
+          <li>
+            Cells are small: 25 repositories per language-half (one project is 4 percentage
+            points) and 100 per pooled half. The 55 against 47 pooled difference is eight
+            repositories; treat it as “no clear rise”, not as proof of a fall.
+          </li>
+          <li>
+            The sample is 200 new, popular public projects (50 per language, 2,512 to 4,998
+            stars). It says nothing about GitHub overall, about very large projects, or about
+            private repositories.
+          </li>
+          <li>
+            Presence of an agent file is not evidence that it is good, current or actually used,
+            and the CI-and-tests association is correlation, not causation — the same stated
+            limit as the parent census.
+          </li>
+          <li>
+            Findings are reported in aggregate. The dataset records measurements per project so
+            the work can be checked and repeated, not to rank or shame individual maintainers.
+          </li>
+        </ul>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+          <a
+            href="/slopcheck"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Run a free SlopCheck scan</span>
+            <IconArrow />
+          </a>
+          <a href="/research/agent-ready-repositories" class="link-arrow !no-underline">
+            <span>Parent census</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="border-t border-obsidian bg-chalk-raised"
+    aria-labelledby="agent-ready-stars-faq-heading"
+  >
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="agent-ready-stars-faq-heading" class="display-md text-obsidian">
+          Questions about this breakdown
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          Whether more-starred repositories carry agent files more often, why the split is within
+          each language, how the CI-and-tests gap looks in both halves, and what the numbers do
+          not prove.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          starFaqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span
+                  class="shrink-0 font-mono text-sm font-semibold text-orange-ink"
+                  aria-hidden="true"
+                >
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
