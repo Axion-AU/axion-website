@@ -6,22 +6,67 @@ import BeforeAfter from '@/components/slc/BeforeAfter.astro';
 import JourneyAssembly from '@/components/slc/JourneyAssembly.astro';
 import { site } from '@/data/site';
 
-const slcJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Simple. Lovable. Complete.',
-  image: new URL('/og.png', site.url).toString(),
-  description:
-    'How Axion applies Jason Cohen’s SLC framework to software built with AI: remove unnecessary scope, design for people, and finish the whole product.',
-  author: { '@type': 'Person', name: 'Ethan Cornwill' },
-  publisher: {
-    '@type': 'Organization',
-    name: site.legalName,
-    url: site.url,
+const faqEntries = [
+  {
+    question: 'What is Simple, Lovable, Complete (SLC)?',
+    answer:
+      'Simple, Lovable, Complete is a product framework by Jason Cohen. Axion applies it to software built with AI, and to products that need to reach customers: remove unnecessary scope, design for people, and finish the whole product before calling it done.',
   },
-  datePublished: '2026-12-09',
-  mainEntityOfPage: `${site.url}/slc`,
-};
+  {
+    question: 'What does “Simple” mean for AI-built software?',
+    answer:
+      'AI makes adding features cheap, so a coding agent will build another dashboard, setting or integration without asking whether it earns its place. Axion inventories what the product does and gives every significant feature one of four decisions — Keep what delivers value, Improve what is necessary but poorly built, Remove what adds complexity without value, or Defer what may matter later. We are willing to recommend deleting software; feature count is not evidence of product maturity.',
+  },
+  {
+    question: 'What does “Lovable” cover — is it just visual polish?',
+    answer:
+      'No. A product can pass every technical check and still feel unfinished: generic layout, weak hierarchy, robotic copy and unclear journeys make people hesitate. Axion assesses the interface, the language and the path from first visit to first success. Visual polish is not good UX; the important tasks still have to be easy to complete.',
+  },
+  {
+    question: 'What does “Complete” check?',
+    answer:
+      'A demo is not a product. Axion traces the journey end to end, looking for placeholders, broken workflows and dead ends, then checks authentication, payments, data integrity, recovery and deployment. Completeness is relative to the product’s promise, not the number of features it contains. Critical security, privacy and data-integrity failures remain release blockers whatever the rest of the product does.',
+  },
+  {
+    question: 'Which AI-built products does Axion apply SLC to?',
+    answer:
+      'Axion applies SLC to products built with Claude Code, Codex, Cursor, Lovable, Bolt, Replit and GitHub Copilot. The assessment covers scope, design, copy, customer journeys and engineering, with an explicit launch-readiness verdict.',
+  },
+  {
+    question: 'How do I act on an SLC assessment?',
+    answer:
+      'Start from this page’s routes: book the A$2,490 prototype rescue for one critical workflow, see fixed-fee assessments, or try SlopCheck free for a first signal on an AI-built codebase. The prototype rescue and fixed-fee assessment pages set out their own scope and terms.',
+  },
+];
+
+const slcJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Simple. Lovable. Complete.',
+    image: new URL('/og.png', site.url).toString(),
+    description:
+      'How Axion applies Jason Cohen’s SLC framework to software built with AI: remove unnecessary scope, design for people, and finish the whole product.',
+    author: { '@type': 'Person', name: 'Ethan Cornwill' },
+    publisher: {
+      '@type': 'Organization',
+      name: site.legalName,
+      url: site.url,
+    },
+    datePublished: '2026-12-09',
+    mainEntityOfPage: `${site.url}/slc`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${site.url}/slc`,
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
@@ -121,6 +166,32 @@ const slcJsonLd = {
         </div>
         <div class="md:col-span-7 md:col-start-6">
           <JourneyAssembly />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-obsidian bg-chalk">
+    <div class="container-page py-20 md:py-28">
+      <div class="border border-obsidian bg-chalk-raised p-6" aria-labelledby="slc-faq-heading">
+        <h2 id="slc-faq-heading" class="display-md">Questions about Simple, Lovable, Complete</h2>
+        <div class="mt-5 border-t border-obsidian">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>
