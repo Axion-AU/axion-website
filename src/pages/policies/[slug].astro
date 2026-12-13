@@ -151,6 +151,226 @@ const ventureDevelopmentPolicyFaqJsonLd = {
   })),
 };
 
+const isPrivacy = policy.slug === 'privacy';
+const privacyFaqEntries = [
+  {
+    question: 'What does the Axion contact form collect?',
+    answer:
+      'The contact form asks for your name, email address, enquiry topic and message so we can respond. Cloudflare provides website infrastructure and the form uses Resend to deliver enquiries to our email inbox. Hosting and email providers may process technical and delivery information as part of those services.',
+  },
+  {
+    question: 'How is mailing-list information handled?',
+    answer:
+      'If you subscribe to the mailing list, Axion stores your email address and topic choices with Resend so it can send the research, benchmarks and product notes you asked for. You are only added after you confirm by email, every message carries a one-click unsubscribe, and Axion does not sell or share subscriber addresses.',
+  },
+  {
+    question: 'Does Axion sell personal information?',
+    answer:
+      'No. The policy states: “We do not sell personal information.” Client work and future ventures may use other service providers, including external AI providers, and relevant processors and uses are disclosed in the engagement or product information.',
+  },
+  {
+    question: 'What analytics and cookies does this website use?',
+    answer:
+      'This website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager (GTM-5N4VZ5L7). Google may process device and usage information and set cookies. SlopCheck may display advertising, and advertising providers may set cookies or use identifiers. You can disable analytics by adding ?analytics=off to an Axion URL, or by enabling Do Not Track or Global Privacy Control.',
+  },
+  {
+    question: 'How long is personal information kept?',
+    answer:
+      'Retention is limited to what is needed for the work, to handle follow-up or disputes, to honour opt-outs or to meet legal obligations.',
+  },
+  {
+    question: 'How do I make a privacy request?',
+    answer:
+      'Contact Axion to request access, correction, a copy or deletion. Axion will explain what it can provide, any information it needs to verify your identity and any reason it needs to keep particular records. As a stated aim, Axion favours local processing and storage where it gives people more control and fits the product, and aims to make privacy settings and exports easy to find and understand.',
+  },
+];
+const privacyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/privacy`,
+  mainEntity: privacyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const isAiPolicy = policy.slug === 'ai';
+const aiPolicyFaqEntries = [
+  {
+    question: 'Does Axion disclose material AI involvement?',
+    answer:
+      'Yes. Axion discloses material AI involvement where it affects how someone should interpret or rely on its work, verifies AI-assisted work in proportion to its consequences, and assigns human responsibility for the decisions and outcomes it controls.',
+  },
+  {
+    question: 'Who is responsible for AI-assisted work?',
+    answer:
+      'A named human responsibility-holder. The policy states that Axion assigns human responsibility for the decisions and outcomes it controls, rather than leaving AI-assisted work unowned.',
+  },
+  {
+    question: 'Can automated systems communicate on Axion’s behalf?',
+    answer:
+      'Yes. Automated systems may operate and communicate on Axion’s behalf, but a named digital representative must be identifiable as such.',
+  },
+  {
+    question: 'Does Axion present a digital representative as human?',
+    answer:
+      'No. Axion does not impersonate people, invent credentials or present a digital representative as human.',
+  },
+  {
+    question: 'How is confidential material handled with external AI providers?',
+    answer:
+      'Axion agrees how confidential material may be handled before using it with an external AI provider.',
+  },
+  {
+    question: 'Whose decisions and approvals does Axion respect?',
+    answer:
+      'The decisions and approvals that belong to clients and users. The policy commits Axion to respecting them.',
+  },
+];
+const aiPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/ai`,
+  mainEntity: aiPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const isCommercialPolicy = policy.slug === 'commercial';
+const commercialPolicyFaqEntries = [
+  {
+    question: 'Are prices and charges disclosed before purchase?',
+    answer:
+      'Yes. Axion discloses prices, applicable charges, renewal terms and cancellation conditions before purchase or agreement.',
+  },
+  {
+    question: 'Is the scope and price agreed in writing?',
+    answer:
+      'Yes. Axion agrees the scope and price for client work in writing, and agrees changes before charging for them.',
+  },
+  {
+    question: 'Does Axion use hidden charges or obstructive cancellation?',
+    answer:
+      'No. Axion avoids hidden charges and cancellation processes designed to deter people from leaving. For subscriptions, Axion explains the ongoing service customers pay for.',
+  },
+  {
+    question: 'What is agreed up front for project work?',
+    answer:
+      'For project work, Axion agrees access, ownership, handover and any third-party licensing terms up front.',
+  },
+  {
+    question: 'Can a smaller scope be arranged?',
+    answer:
+      'Axion considers smaller scopes or different commercial arrangements when they fit the work and both parties can meet the terms.',
+  },
+  {
+    question: 'Does this policy page publish specific prices?',
+    answer:
+      'No. This policy states the commitments above and publishes no specific price.',
+  },
+];
+const commercialPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/commercial`,
+  mainEntity: commercialPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const isEthicsPolicy = policy.slug === 'ethics';
+const ethicsPolicyFaqEntries = [
+  {
+    question: 'What kinds of work does Axion decline?',
+    answer:
+      'Axion declines work and business models that depend on deception, exploitation or keeping people dependent on a problem Axion claims to solve.',
+  },
+  {
+    question: 'How is compensation agreed with people who do paid work for Axion?',
+    answer:
+      'Axion agrees compensation and responsibilities clearly with the people who do paid work for Axion.',
+  },
+  {
+    question: 'What wider effects does Axion consider?',
+    answer:
+      'Axion considers how pricing and operating decisions affect customers, workers and the communities in which it operates.',
+  },
+  {
+    question: 'Are the aims on this page the same as the commitments?',
+    answer:
+      'No. The page presents the aims as stated aims distinct from baseline contractual commitments.',
+  },
+  {
+    question: 'What does Axion aim to do with its returns?',
+    answer:
+      'Axion aims to use the returns to sustain livelihoods, invest in better products and take on work that benefits more people, seeking better customer and worker outcomes to support stronger businesses.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const ethicsPolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/ethics`,
+  mainEntity: ethicsPolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const isOpenSourcePolicy = policy.slug === 'open-source';
+const openSourcePolicyFaqEntries = [
+  {
+    question: 'What does Axion look for before building something itself?',
+    answer:
+      'Axion looks for maintained free and open-source software before building an equivalent or introducing a proprietary dependency.',
+  },
+  {
+    question: 'How does Axion handle open-source licences and attribution?',
+    answer:
+      'Axion complies with licence and attribution requirements, including when it charges for software or services.',
+  },
+  {
+    question: 'When are licence terms disclosed to a client?',
+    answer:
+      'Where a dependency changes what a client can do with a deliverable, Axion discloses the relevant licence terms before adopting it.',
+  },
+  {
+    question: 'How are licences chosen for Axion’s own products?',
+    answer:
+      'Axion chooses licences for its own products according to the product and its obligations.',
+  },
+  {
+    question: 'Are upstream contributions commitments or aims?',
+    answer:
+      'They are stated aims: where practical Axion contributes reusable fixes and improvements upstream, and favours dependencies and formats people can replace or maintain independently.',
+  },
+  {
+    question: 'Does this policy page publish a price, certification or outcome claim?',
+    answer:
+      'No. This policy states the commitments and aims above and publishes no specific price, certification or outcome claim.',
+  },
+];
+const openSourcePolicyFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/policies/open-source`,
+  mainEntity: openSourcePolicyFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isProductDesignPolicy = policy.slug === 'product-design';
 const productDesignPolicyFaqEntries = [
   {
@@ -204,7 +424,7 @@ const productDesignPolicyFaqJsonLd = {
     { name: 'Public Policies', href: '/policies' },
     { name: policy.title, href: `/policies/${policy.slug}` },
   ]}
-  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : undefined}
+  jsonLd={isSecurityPolicy ? securityPolicyFaqJsonLd : isOutreachPolicy ? outreachPolicyFaqJsonLd : isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd : isPrivacy ? privacyFaqJsonLd : isAiPolicy ? aiPolicyFaqJsonLd : isCommercialPolicy ? commercialPolicyFaqJsonLd : isEthicsPolicy ? ethicsPolicyFaqJsonLd : isOpenSourcePolicy ? openSourcePolicyFaqJsonLd : isProductDesignPolicy ? productDesignPolicyFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={`Public policy · ${policy.number}`}>
     <a slot="meta" href="/policies" class="link-arrow">
@@ -322,6 +542,161 @@ const productDesignPolicyFaqJsonLd = {
             <div class="md:col-span-7 md:col-start-6">
               <div class="border-t border-obsidian">
                 {ventureDevelopmentPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isPrivacy && (
+      <section class="border-t border-rule" aria-labelledby="privacy-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="privacy-policy-faq-heading" class="display-md text-obsidian">Questions about privacy and your data</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {privacyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isAiPolicy && (
+      <section class="border-t border-rule" aria-labelledby="ai-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="ai-policy-faq-heading" class="display-md text-obsidian">Questions about AI and automation</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {aiPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isCommercialPolicy && (
+      <section class="border-t border-rule" aria-labelledby="commercial-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="commercial-policy-faq-heading" class="display-md text-obsidian">Questions about pricing and terms</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {commercialPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isEthicsPolicy && (
+      <section class="border-t border-rule" aria-labelledby="ethics-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="ethics-policy-faq-heading" class="display-md text-obsidian">Questions about ethics and responsibility</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {ethicsPolicyFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    isOpenSourcePolicy && (
+      <section class="border-t border-rule" aria-labelledby="open-source-policy-faq-heading">
+        <div class="container-page py-14 md:py-20">
+          <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-4">
+              <h2 id="open-source-policy-faq-heading" class="display-md text-obsidian">Questions about open-source software</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6">
+              <div class="border-t border-obsidian">
+                {openSourcePolicyFaqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">

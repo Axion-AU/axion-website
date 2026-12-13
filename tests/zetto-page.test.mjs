@@ -12,7 +12,7 @@ test('Zetto venture page carries FAQPage schema only for the zetto slug', () => 
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
   assert.ok(page.includes('mainEntity: zettoFaqEntries.map((entry) => ({'));
   assert.ok(page.includes('/ventures/zetto'));
-  assert.ok(page.includes('jsonLd={isZetto ? zettoFaqJsonLd : undefined}'));
+  assert.ok(page.includes('isZetto ? zettoFaqJsonLd'));
   assert.ok(page.includes('id="zetto-faq-heading"'));
   // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
