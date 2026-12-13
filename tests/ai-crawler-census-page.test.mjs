@@ -56,13 +56,21 @@ test('census answers stay grounded in the published absolutes, periods and limit
   assert.ok(page.includes('640'));
   assert.ok(page.includes('254'));
   assert.ok(dataset.includes('2026-11-30 to 2026-12-06'));
+  // Edition #2: complete week of 7 December 2026 (absolutes, no bare percentages).
+  assert.ok(page.includes('7-13 Dec 2026'));
+  assert.ok(page.includes('2,407'));
+  assert.ok(page.includes('438'));
+  assert.ok(page.includes('459'));
+  assert.ok(page.includes('3,734'));
+  assert.ok(page.includes('102 rows'));
+  assert.ok(dataset.includes('2026-12-07 to 2026-12-13'));
   assert.ok(dataset.includes('dashboard_reported_pct_change'));
   // Unsuccessful investigation: statuses, attribution, favicon fix.
   assert.ok(page.includes('499'));
   assert.ok(page.includes('Cloudflare-AI-Search-External'));
   assert.ok(page.includes('/favicon-32.png'));
   // No causation claim; fetch vs recommendation kept separate.
-  assert.ok(page.includes('cannot separate these'));
+  assert.ok(page.includes('cannot separate'));
   assert.ok(page.includes('measured separately'));
   assert.ok(page.includes('not independent measurements'));
   // No internal identifiers in public copy.

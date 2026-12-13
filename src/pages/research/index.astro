@@ -43,8 +43,9 @@ const faqEntries = [
       'Follow the RSS feed (/rss.xml) or subscribe to the research mailing list on /newsletter with one-click unsubscribe.',
   },
   {
-    question: 'What does a crawler request count tell me?',
-    answer: 'It records a page fetch. It does not establish that the page was indexed, cited or referred a visitor. The crawler report publishes a dashboard snapshot and separately queried full-week counts, with the dashboard window length documented as unknown.',
+    question: 'What does the AI crawler census measure?',
+    answer:
+      'It measures crawler requests to axionventures.com.au from Cloudflare edge logs: a dashboard snapshot from 13 December 2026 (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and a weekly Analytics SQL series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler: no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138, 459, across four Monday-Sunday weeks). Crawler fetches do not show whether pages were indexed, cited or referred visitors.',
   },
 ];
 const faqJsonLd = {
@@ -78,8 +79,8 @@ const faqJsonLd = {
     <div class="divide-y divide-rule border-y border-obsidian">
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">13 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">Edge-log census · weekly series</p>
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">14 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Edge-log census · weekly series · Edition #2</p>
         </div>
         <div class="md:col-span-9">
           <h2 class="display-md text-obsidian">
@@ -93,9 +94,9 @@ const faqJsonLd = {
           <p class="body-copy mt-3 max-w-[60ch]">
             Cloudflare edge counts for our own site: a dashboard snapshot from 13 December 2026
             (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and
-            a weekly series by category (AI Search: no rows returned, 4, 654; AI Crawler: no rows
-            returned, 55, 138; Search Engine Crawler: no rows returned, 64, 138, across three
-            Monday-Sunday weeks). Dataset and method included.
+            a weekly series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler:
+            no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138,
+            459, across four Monday-Sunday weeks). Dataset and method included.
           </p>
           <a href="/research/ai-crawler-census" class="link-arrow mt-5">
             <span>Read the census</span>
