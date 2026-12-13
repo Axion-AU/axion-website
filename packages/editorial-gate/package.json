@@ -1,0 +1,23 @@
+{
+  "name": "@axion-au/editorial-gate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable deterministic copy quality gate and cross-model rubric reviewer for Axion Ventures, studio ventures, and bespoke Australian small-business websites.",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "axion-editorial-gate": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./cli": "./src/cli.mjs",
+    "./extract": "./src/extract.mjs",
+    "./hash": "./src/hash.mjs",
+    "./config": "./src/config.mjs"
+  },
+  "dependencies": {
+    "parse5": "8.1.1"
+  }
+}

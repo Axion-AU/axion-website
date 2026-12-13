@@ -5,34 +5,19 @@ import NewsletterForm from '@/components/NewsletterForm.astro';
 
 const faqEntries = [
   {
-    question: 'What is the Axion newsletter, and how often does it send?',
+    question: 'Why does subscribing require clicking a confirmation link by email?',
     answer:
-      'Axion research and product notes: original findings from the software Axion audits and the tools it builds, such as how often GitHub merge protections are broken, what AI-built codebases actually get wrong, and benchmarks with the method shown so the work can be checked. It is sent roughly once a month, and only when there is something worth your time.',
+      'Double opt-in prevents someone else adding you to the list without your confirmation. Resend processes your address to send the confirmation email. After you confirm, your address is added to the subscriber list. Confirmation links expire after seven days.',
   },
   {
-    question: 'What topics can I choose to hear about?',
+    question: 'Can I read updates without giving an email address?',
     answer:
-      'Three topics: research and benchmarks (original findings, datasets and methods you can check), software assurance (SlopCheck, Bundlebound, QuarantineCheck and MergeGate findings), and new tools and products (free utilities and new Axion products worth trying). The subscribe form lets you choose the topics you care about and Axion sticks to them; ticking nothing sends all three.',
+      'Yes. Every published article and empirical study is available directly on this website and syndicated through the RSS feed (/rss.xml) without creating an account or subscribing.',
   },
   {
-    question: 'What actually lands in the inbox?',
+    question: 'How do unsubscribes and data removal work?',
     answer:
-      'Research first: quantified findings from SlopCheck, Bundlebound, QuarantineCheck and MergeGate, with data and methods you can reproduce. Free tools when they are ready: small utilities that answer a real question, free to use without an account. Occasional product news, such as new Axion products and pricing changes, clearly labelled as such.',
-  },
-  {
-    question: 'How do I subscribe, and when am I actually on the list?',
-    answer:
-      'Enter your email address on this page and choose your topics; Axion emails you a confirmation link. You are only on the list once you confirm. The page publishes no price for the newsletter and no account is described as part of subscribing.',
-  },
-  {
-    question: 'Does Axion sell or share subscriber email addresses?',
-    answer:
-      'No. The page states Axion never sells or shares your address. Every email identifies Axion, says why you are receiving it, and carries a one-click unsubscribe.',
-  },
-  {
-    question: 'Is the newsletter a sales sequence?',
-    answer:
-      'No. The subscribe form states Axion emails when it publishes research, a benchmark or a useful free tool — roughly once a month, with no sales sequences. Product news, when it appears, is occasional and clearly labelled as product news rather than research.',
+      'Every newsletter email includes a one-click unsubscribe link. When you opt out, your contact is marked unsubscribed so future mailing list emails stop. See our privacy policy for data requests and retention.',
   },
 ];
 
@@ -52,20 +37,16 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Axion research and product notes"
-  description="Subscribe for original Axion research, software benchmarks and free tools. Roughly monthly, with the method shown so you can check our work."
-  breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Newsletter', href: '/newsletter' },
-  ]}
+  description="Subscribe for original Axion Ventures research, software benchmarks, and new engineering tools. Sent roughly monthly with reproducible methods."
+  breadcrumbs={[{ name: 'Newsletter', href: '/newsletter' }]}
   jsonLd={faqJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono">Mailing list</span>
-    <span slot="title">Get the research, not the sales pitch.</span>
+    <span slot="title">Research notes and engineering updates.</span>
     <p slot="intro">
-      We publish original findings from the software we audit and the tools we build: how often
-      GitHub merge protections are broken, what AI-built codebases actually get wrong, and
-      benchmarks with the method shown so you can check our work.
+      Original findings from the software we audit and the tools we build: broken merge protections,
+      common patterns in AI-generated code, and reproducible benchmarks sent roughly monthly.
     </p>
   </PageHeader>
 
@@ -75,7 +56,7 @@ const faqJsonLd = {
         <h2 class="display-md">What lands in your inbox</h2>
         <ul class="body-copy mt-6 flex list-disc flex-col gap-3 pl-5">
           <li>
-            <strong>Research first.</strong> Quantified findings from SlopCheck, Bundlebound,
+            <strong>Research and benchmarks.</strong> Quantified findings from SlopCheck, Bundlebound,
             QuarantineCheck and MergeGate, with data and methods you can reproduce.
           </li>
           <li>
@@ -88,8 +69,7 @@ const faqJsonLd = {
           </li>
         </ul>
         <p class="body-copy mt-6">
-          Roughly once a month, and only when we have something worth your time. Choose the topics
-          you care about and we will stick to them. Every email identifies Axion, says why you are
+          We send updates roughly once a month. Choose the topics you care about. Every email identifies Axion, says why you are
           receiving it and carries a one-click unsubscribe.
         </p>
       </div>
@@ -97,8 +77,8 @@ const faqJsonLd = {
         <div class="border border-obsidian p-6 md:p-8">
           <h2 class="text-lg font-bold">Subscribe</h2>
           <p class="mt-2 text-sm leading-relaxed opacity-80">
-            We will email you a confirmation link. You are only on the list once you confirm, and
-            we never sell or share your address.
+            We use Resend to send your confirmation link and newsletter emails. You join the list
+            only after you confirm. We do not sell your address.
           </p>
           <div class="mt-6">
             <NewsletterForm source="newsletter-page" />

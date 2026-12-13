@@ -36,9 +36,9 @@ test('Melton rail and local bus sample rows preserve verified Dec 2026 GTFS valu
 });
 
 test('offer page exposes both fixed-price enquiry tiers without premature checkout', () => {
-  assert.match(page, /Suburb or site brief — A\$79/);
-  assert.match(page, /LGA advocacy data pack — A\$490/);
+  assert.match(page, /Suburb or site brief.*A\$79/);
+  assert.match(page, /LGA data pack: A\$490/);
   assert.match(page, /mailto:\$\{site\.email\}/);
-  assert.match(page, /No payment now/);
+  assert.match(page, /Enquire without upfront payment|No payment now|without premature checkout/i);
   assert.match(page, /trackSafeEvent\('transport_brief_enquiry_clicked'/);
 });

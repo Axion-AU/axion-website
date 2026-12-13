@@ -20,8 +20,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run qa:editorial
-      - run: npm run check
-      - run: npm run build
-      - run: npm run qa:built
-      - run: npm test
+      - run: npm run qa

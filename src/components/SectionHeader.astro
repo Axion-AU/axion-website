@@ -3,17 +3,18 @@ interface Props {
   number?: string;
   label?: string;
   title?: string;
+  id?: string;
 }
 
-const { title, label } = Astro.props;
+const { title, label, id } = Astro.props;
 ---
 
 <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-obsidian pb-4">
   {
     title ? (
-      <h2 class="display-md text-obsidian">{title}</h2>
+      <h2 id={id} class="display-md text-obsidian">{title}</h2>
     ) : (
-      <p class="font-mono text-[13px] font-semibold tracking-[0.02em] text-obsidian">{label}</p>
+      <p id={id} class="font-mono text-[13px] font-semibold tracking-[0.02em] text-obsidian">{label}</p>
     )
   }
   <slot />

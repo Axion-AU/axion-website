@@ -1,0 +1,44 @@
+[
+  {
+    "id": "zetto-treat-absence-instruction",
+    "file": "src/pages/ventures/[slug].astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "Treat the absence of enrolment or pricing information here as the current published position, and use the contact page for any question about it."
+  },
+  {
+    "id": "magnetlab-contact-route-disclaimer",
+    "file": "src/pages/ventures/[slug].astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "No. This page publishes no price, enrolment step or availability process for MagnetLab; it records prior professional experience only. The contact route is an enquiry, not sign-up."
+  },
+  {
+    "id": "forge-uk-programme-and-repo-leak",
+    "file": "src/pages/ventures/forge.astro",
+    "profile": "venture",
+    "expectedRule": "australian-english:uk-programme",
+    "text": "The published repository describes one profile per user with a personal training programme, and this slice does not call it yet."
+  },
+  {
+    "id": "forge-repo-slice-leak",
+    "file": "src/pages/ventures/forge.astro",
+    "profile": "venture",
+    "expectedRule": "venture-internal-status-label",
+    "text": "The current Forge slice does not call the coach yet, with reads scoped to the session user id and no enrolment or general availability published."
+  },
+  {
+    "id": "merry-berry-awkward-disclosure",
+    "file": "src/data/ventures.ts",
+    "profile": "axion-studio",
+    "expectedRule": "awkward-personal-disclosure",
+    "text": "A fully remote university team built the application while juggling coursework and part-time jobs, with no formal manager."
+  },
+  {
+    "id": "venture-toggle-compliance-stamp",
+    "file": "src/components/interactive/VentureModelToggle.tsx",
+    "profile": "venture",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "Economic model comparison · Concept only (not live). Status disclosure: Nexus has no authorisation to take deposits."
+  }
+]

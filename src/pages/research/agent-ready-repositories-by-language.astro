@@ -4,9 +4,10 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
+const title = 'Agent instruction files, CI and test directories by language';
 const pageUrl = `${site.url}/research/agent-ready-repositories-by-language`;
 
-// Every cell below is computed from the published census CSV
+// Every cell below is computed from the published study CSV
 // (/research/agent-ready-repositories-2026.csv): 50 repositories per language,
 // grouped by the `agent_file`, `ci_workflows`, `root_test_dir` and
 // `hygiene_score` fields. Counts are shown next to each percentage so the
@@ -23,7 +24,7 @@ const languageRows = [
 ];
 
 // Occurrence counts from the same CSV `agent_files` field. They sum to the
-// census totals published on the parent page: AGENTS.md in 89, CLAUDE.md in 55.
+// study totals published on the parent page: AGENTS.md in 89, CLAUDE.md in 55.
 const agentFileRows = [
   { language: 'TypeScript', agents: '27 of 50', claude: '12 of 50', both: '8 of 50' },
   { language: 'Rust', agents: '27 of 50', claude: '16 of 50', both: '14 of 50' },
@@ -33,34 +34,9 @@ const agentFileRows = [
 
 const languageFaqEntries = [
   {
-    question: 'Which language adopts agent instruction files most in this census?',
+    question: 'How can I check the TypeScript counts in the CSV?',
     answer:
-      'TypeScript: 31 of 50 repositories (62%) ship an agent instruction file at the root, followed by Rust at 29 of 50 (58%), Go at 24 of 50 (48%) and Python at 18 of 50 (36%). That is 102 of 200 overall. These counts come from the same December 2026 census sample and method as the parent agent-ready repositories page, regrouped by language.',
-  },
-  {
-    question: 'Does the CI-and-tests pattern hold inside each language?',
-    answer:
-      'For repositories with both CI workflows and a root test directory, the with-agent group is higher in all four languages: TypeScript 42% (13 of 31) against 21% (4 of 19), Rust 48% (14 of 29) against 33% (7 of 21), Go 42% (10 of 24) against 19% (5 of 26), and Python 44% (8 of 18) against 19% (6 of 32). Each subgroup has only 18 to 32 repositories, so a shift of two or three repositories moves a percentage by several points — treat the per-language gaps as descriptive, not precise.',
-  },
-  {
-    question: 'Is Rust an exception?',
-    answer:
-      'For CI alone, yes. Rust repositories without an agent instruction file have CI workflows in 95% of cases (20 of 21), slightly ahead of the with-agent group at 93% (27 of 29) — CI is close to saturated in this popular Rust sample. The gap reopens on root test directories (48% with agent instructions against 33% without), which is what drives the combined CI-and-tests figure.',
-  },
-  {
-    question: 'How were these numbers computed, and can I reproduce them?',
-    answer:
-      'From the published census dataset at /research/agent-ready-repositories-2026.csv (also JSON and a Python analysis script on the parent page). Group the 200 rows by the language field (50 each in TypeScript, Python, Go and Rust), then by agent_file, and calculate the ci_workflows and root_test_dir shares plus the mean hygiene_score out of nine basic maintenance signals. The counts in the tables above are the exact numerators and denominators for every percentage shown, so anyone can check the arithmetic row by row.',
-  },
-  {
-    question: 'Does an AGENTS.md file cause better maintenance in each language?',
-    answer:
-      'This census cannot show that. The association is consistent with careful teams doing several things at once, and the parent census makes the same correlation-not-causation point. Presence is also not quality: a workflow file can check nothing, and instruction files kept only in subdirectories are missed, as are tests kept under src/ or inside packages. The sample is new, popular, recently updated projects with 2,512 to 4,998 stars in four languages, collected 12 December 2026 — not GitHub as a whole.',
-  },
-  {
-    question: 'What is the cheapest useful step for my own project?',
-    answer:
-      'The same step the parent census recommends, in any of these languages: write down how to build the project, how to run the tests, and what must never change without review. The teams with agent instructions also tended to have the visible checks in place — CI workflows, a root test directory and the other maintenance signals — whichever language they write in. A free SlopCheck scan of a public GitHub repository or a local ZIP archive shows where your repository stands today.',
+      'Filter the language column to TypeScript and agent_file to True. There should be 31 rows. Of those, 27 have ci_workflows set to True. Filtering those 27 to root_test_dir set to True leaves 13.',
   },
 ];
 
@@ -74,12 +50,26 @@ const faqJsonLd = {
   })),
 };
 
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description:
+    'Per-language breakdown of the 200-repository study across TypeScript, Python, Go, and Rust (50 repos each), comparing AGENTS.md, CLAUDE.md, CI workflows, and test directories.',
+  image: new URL('/og.png', site.url).toString(),
+  datePublished: '2026-12-12',
+  dateModified: '2026-12-12',
+  author: { '@id': `${site.url}/#organization` },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+};
+
 const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: 'Agent-ready repositories by language, December 2026 census breakdown',
+  name: 'Agent-ready repositories by language, December 2026 study breakdown',
   description:
-    'Per-language breakdown of the December 2026 Axion census of 200 new, popular public GitHub repositories (50 each in TypeScript, Python, Go and Rust): agent instruction file adoption, CI workflows, root test directories, both signals together, and the nine-signal hygiene score, grouped by whether the repository ships an agent instruction file. Computed from the published census CSV.',
+    'Per-language breakdown of the December 2026 Axion study of 200 new, popular public GitHub repositories (50 each in TypeScript, Python, Go and Rust): agent instruction file adoption, CI workflows, root test directories, both signals together, and the nine-signal maintenance score, grouped by whether the repository ships an agent instruction file. Computed from the published study CSV.',
   url: pageUrl,
   datePublished: '2026-12-12',
   creator: { '@id': `${site.url}/#organization` },
@@ -99,26 +89,26 @@ const datasetJsonLd = {
 ---
 
 <BaseLayout
-  title="Agent-ready repositories by language: TypeScript, Rust, Go and Python"
-  description="Per-language breakdown of the 200-repository agent-ready census: TypeScript leads agent instruction files at 62% and Python trails at 36%, while the CI-and-tests pattern appears in all four languages. Counts, method, limits and dataset."
+  title={title}
+  description="Per-language breakdown of 200 popular GitHub repositories across TypeScript, Rust, Go, and Python: AGENTS.md, CLAUDE.md, CI workflows, and test directories."
   type="article"
+  publishedTime="2026-12-12"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
     { name: 'Agent-ready repositories by language', href: '/research/agent-ready-repositories-by-language' },
   ]}
-  jsonLd={[datasetJsonLd, faqJsonLd]}
+  jsonLd={[articleJsonLd, datasetJsonLd, faqJsonLd]}
 >
   <PageHeader eyebrow="Research dataset">
     <a slot="meta" href="/research/agent-ready-repositories" class="link-arrow">
-      <span>Parent census</span>
+      <span>Parent study</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
-    <span slot="title">Agent instructions by language, and what sits alongside them</span>
+    <span slot="title">{title}</span>
     <p slot="intro">
-      A per-language breakdown of the December 2026 census of 200 new, popular public GitHub
-      repositories — 50 each in TypeScript, Python, Go and Rust — computed from the published
-      dataset so anyone can check or repeat it.
+      We compared 50 public GitHub repositories per language. TypeScript had the most repositories
+      with a root agent instruction file (31 of 50), and Rust had the most with both AGENTS.md and
+      CLAUDE.md (14 of 50).
     </p>
   </PageHeader>
 
@@ -129,7 +119,7 @@ const datasetJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Source</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Axion census of 200 public GitHub repositories, 12 December 2026
+              Axion study of 200 public GitHub repositories, 12 December 2026
             </dd>
           </div>
           <div class="border-b border-rule py-4">
@@ -147,7 +137,7 @@ const datasetJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Parent study</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              <a href="/research/agent-ready-repositories">Agent-ready repositories census</a>
+              <a href="/research/agent-ready-repositories">Agent-ready repositories study</a>
             </dd>
           </div>
         </dl>
@@ -157,14 +147,14 @@ const datasetJsonLd = {
         <h2 class="!mt-0">How to read this table</h2>
         <p>
           Each language is split by whether the repository ships an agent instruction file
-          (AGENTS.md, CLAUDE.md or similar) at its root. “Both” means the repository has CI
-          workflows <em>and</em> a root test directory. The hygiene score is the mean of nine
-          basic maintenance signals recorded in the census. Counts sit next to every percentage:
-          with 18 to 32 repositories per subgroup, one repository is worth roughly 3 to 6
-          percentage points.
+          (AGENTS.md, CLAUDE.md or similar) at its root. “CI and root test dir” means the
+          repository has CI workflows <em>and</em> a root test directory. The average maintenance
+          score counts nine basic maintenance signals recorded in the study. Counts sit next to
+          every percentage: with 18 to 32 repositories per subgroup, one repository is worth roughly
+          3 to 6 percentage points.
         </p>
 
-        <h2>CI, tests and hygiene by language and agent file</h2>
+        <h2>CI, tests and maintenance by language and agent file</h2>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
           <table class="w-full border-collapse text-left text-sm">
             <thead class="border-b border-obsidian bg-chalk">
@@ -173,8 +163,8 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Repositories</th>
                 <th class="px-3 py-2.5 font-semibold">CI workflows</th>
                 <th class="px-3 py-2.5 font-semibold">Root test directory</th>
-                <th class="px-3 py-2.5 font-semibold">Both</th>
-                <th class="px-3 py-2.5 font-semibold">Maintenance signals</th>
+                <th class="px-3 py-2.5 font-semibold">CI and root test dir</th>
+                <th class="px-3 py-2.5 font-semibold">Mean maintenance score (out of 9)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-obsidian/15">
@@ -203,14 +193,13 @@ const datasetJsonLd = {
             an agent instruction file; Go is at 48% (24 of 50) and Python at 36% (18 of 50).
           </li>
           <li>
-            The combined CI-and-tests rate is higher with agent instructions in every language —
-            42% to 48% with, against 19% to 33% without — with the caveat that each subgroup has
+            The combined CI-and-tests rate is higher with agent instructions in every language
+            (42% to 48% with, against 19% to 33% without), with the caveat that each subgroup has
             only 18 to 32 repositories.
           </li>
           <li>
             Rust is the CI exception: 93% (27 of 29) with agent instructions against 95% (20 of
-            21) without. CI is near-saturated in this popular Rust sample; the gap is in test
-            directories, 48% against 33%.
+            21) without. Root test directories were more common with instructions (48% against 33%).
           </li>
           <li>
             Average maintenance signals for the with-agent group sit in a narrow band, 7.0 to 7.3
@@ -222,7 +211,9 @@ const datasetJsonLd = {
         <h2>Which instruction files?</h2>
         <p>
           AGENTS.md appears in 89 of the 200 repositories and CLAUDE.md in 55, with overlap. By
-          language, TypeScript and Rust are the most likely to carry both files.
+          language, Rust (14 of 50) and Go (11 of 50) are the most likely to carry AGENTS.md and
+          CLAUDE.md together, while TypeScript has the lowest paired rate at 8 of 50 despite leading
+          overall adoption.
         </p>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
           <table class="w-full border-collapse text-left text-sm">
@@ -231,7 +222,7 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Language</th>
                 <th class="px-3 py-2.5 font-semibold">AGENTS.md present</th>
                 <th class="px-3 py-2.5 font-semibold">CLAUDE.md present</th>
-                <th class="px-3 py-2.5 font-semibold">Both files</th>
+                <th class="px-3 py-2.5 font-semibold">AGENTS.md + CLAUDE.md</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-obsidian/15">
@@ -251,9 +242,9 @@ const datasetJsonLd = {
 
         <h2>Download the data and reproduce this</h2>
         <p>
-          This page adds no new repositories. It regroups the published census dataset by
-          language, so the same CSV, JSON dataset and Python analysis script behind the parent
-          page reproduce every cell above.
+          Filter the published CSV by language and whether an agent instruction file is present to
+          check the tables. The Python script reproduces the main study and generates the CSV
+          from the JSON data.
         </p>
         <ul>
           <li>
@@ -266,7 +257,7 @@ const datasetJsonLd = {
             <a href="/research/agent-ready-repositories-analysis.py">Analysis script (Python)</a>
           </li>
           <li>
-            <a href="/research/agent-ready-repositories">Parent census method and limits</a>
+            <a href="/research/agent-ready-repositories">Parent study method and limits</a>
           </li>
         </ul>
 
@@ -274,12 +265,11 @@ const datasetJsonLd = {
         <ul>
           <li>Correlation is not causation. Careful teams may simply do all of these things.</li>
           <li>
-            Presence is not quality. A workflow file can check nothing, and an empty test or docs
-            directory still counted as present in the census.
+            We counted workflow files and root test directories, including empty directories. The
+            count does not show whether workflows run meaningful checks.
           </li>
           <li>
-            Only root files were recorded. Instructions in subdirectories and tests outside a
-            root test directory are missed in both groups, so absolute test levels are a floor.
+            Instructions and test directories in subdirectories fall outside the count.
           </li>
           <li>
             The sample favours new, popular, recently updated projects in four languages. Older
@@ -296,7 +286,7 @@ const datasetJsonLd = {
             <IconArrow />
           </a>
           <a href="/research/agent-ready-repositories" class="link-arrow !no-underline">
-            <span>Parent census</span>
+            <span>Parent study</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
@@ -310,10 +300,6 @@ const datasetJsonLd = {
         <h2 id="agent-ready-language-faq-heading" class="display-md text-obsidian">
           Questions about this breakdown
         </h2>
-        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Adoption by language, whether the pattern holds inside each language, how the numbers
-          were computed, and what they do not prove.
-        </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
         {

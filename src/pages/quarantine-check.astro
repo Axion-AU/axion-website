@@ -4,9 +4,9 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-const title = 'Quarantine flaky tests with proof, an owner and an expiry';
+const title = 'QuarantineCheck: Flaky Test Quarantine for CI';
 const description =
-  'Prove a test is flaky with same-commit pass and fail evidence, quarantine it with an owner, reason and expiry date, and track exceptions in CI. Free MIT GitHub Action; no test data is uploaded.';
+  'Identify flaky tests from same-commit pass and fail JUnit evidence, track exceptions with an owner and expiry date in CI, and keep test data local. Free MIT GitHub Action.';
 const pageUrl = `${site.url}/quarantine-check`;
 const repositoryUrl = 'https://github.com/Axion-AU/quarantinecheck';
 const supportSubject = encodeURIComponent('QuarantineCheck support enquiry');
@@ -15,29 +15,29 @@ const publicActionCommit = 'fec0bbbd20ee45a786a16811a260cab84fd5c7f3';
 
 const faqEntries = [
   {
-    question: 'What evidence proves a test is flaky?',
+    question: 'Do we need a test-retry step in CI before adopting QuarantineCheck?',
     answer:
-      'QuarantineCheck only calls a test flaky when it has both passed and failed on the same commit, using the JUnit XML from each attempt you feed it. A test that failed on one commit and passed on another is treated as a real change, not a flake — there is no statistical guessing across commits.',
+      'No. CI can supply reports from retries, reruns or scheduled jobs. QuarantineCheck flags a test as flaky only when the supplied reports show both a pass and a failure for that test on the same commit. A single report can still be checked against the quarantine manifest.',
   },
   {
-    question: 'How does flaky test quarantine work, and what happens when it expires?',
+    question: 'How should teams use QuarantineCheck alongside required branch checks?',
     answer:
-      'Every entry in the committed quarantine.json manifest needs three fields: an owner, a reason and an expiry date. Quarantined tests keep running. A valid manifest entry can suppress the latest reported failure even when no flake was proven. When a quarantine expires, the build fails loudly with a quarantine problem instead of silently hiding the test forever, and entries expiring within 14 days are flagged in the job summary.',
+      'Keep the primary test job required. QuarantineCheck reports whether a matching failure has an active, documented exception. Its successful exit only means the quarantine check passed. It does not change the result of the required test job, which can still fail the pull request.',
   },
   {
-    question: 'Do I need retries to use QuarantineCheck?',
+    question: 'What happens on pull requests when a quarantined test expires?',
     answer:
-      'To prove flakiness you need at least two outcomes for the same commit — for example a retry step, a rerun of failed jobs, or a nightly job feeding several runs through the runs: input. A single run can still enforce the quarantine manifest and expiry dates, it just cannot prove a same-commit flake.',
+      'An entry stops being valid on its expiry date. QuarantineCheck highlights entries approaching expiry in the job summary so the listed owner can fix the test or review the exception before it expires.',
   },
   {
-    question: 'Does QuarantineCheck upload test data or cost money for private repositories?',
+    question: 'Which continuous integration frameworks and XML formats work out of the box?',
     answer:
-      'No. It is a dependency-free Python CLI and GitHub Action that reads the JUnit XML your CI already produces; no server, no account and no upload, so test data never leaves your CI. It is MIT-licensed and free for public, private and commercial use with every feature included — optional supporter help is A$29/month per organisation and never unlocks functionality.',
+      'QuarantineCheck reads JUnit XML. The repository documents setups for Playwright, Vitest, Jest, pytest, Go test, Cargo nextest and Maven Surefire; some runners need a reporter or converter to produce that format. The CLI itself uses Python 3.9 or later standard-library modules.',
   },
   {
-    question: 'What does QuarantineCheck not do?',
+    question: 'Does unlocking all quarantine checks require purchasing a paid plan?',
     answer:
-      'It does not retry tests, skip quarantined tests or fix flakes, and it does not post PR comments or open issues. It does no statistical flake scoring across different commits, and there is no hosted ledger — history is whatever runs you feed it. Quarantining buys time to fix a flake; it is not the fix.',
+      'The CLI and GitHub Action are available under the MIT licence. Optional support is A$29/month ex GST, A$290/year ex GST, or A$790 ex GST one-off for organisation-wide priority triage and setup help. The annual plan costs A$58 less than twelve monthly payments.',
   },
 ];
 
@@ -61,33 +61,25 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Optional QuarantineCheck supporter and commercial support',
-  serviceType: 'Flat per-organisation support for QuarantineCheck setup and flaky-test quarantine workflows',
+  serviceType: 'Flat per-organisation support for QuarantineCheck setup and flaky-test workflows',
   provider: { '@id': `${site.url}/#organization` },
   areaServed: 'Australia',
-  url: `${repositoryUrl}#support-optional`,
+  url: pageUrl,
   description:
-    'Optional supporter/commercial support covering every repository in one organisation: priority triage, hands-on help wiring JUnit output, retries and quarantine manifests. The software remains free and MIT-licensed either way.',
+    'Optional supporter plans covering every repository in one organisation: priority triage and hands-on help wiring JUnit XML output, retries, and quarantine manifests.',
   offers: {
     '@type': 'Offer',
     price: '29',
     priceCurrency: 'AUD',
-    description: 'A$29/month per organisation, or A$290/year, or A$790 one-off lifetime supporter',
+    valueAddedTaxIncluded: false,
+      description: 'A$29/month ex GST per organisation, A$290/year ex GST (A$58 less than monthly billing), or A$790 ex GST one-off for priority triage and setup help',
   },
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${site.url}/tools` },
-    { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', item: pageUrl },
-  ],
 };
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  url: pageUrl,
   mainEntity: faqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
@@ -118,18 +110,27 @@ const manifestExample = `{
 
 const cliQuickStart = `python3 quarantinecheck.py \\
   --run aaa:1:fixtures/run1.xml --run aaa:2:fixtures/run2.xml \\
-  --manifest quarantine.json --summary-out summary.md
-./demo.sh   # five scenarios with exit codes`;
+  --manifest quarantine.json --summary-out summary.md`;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[softwareSchema, faqSchema, breadcrumbSchema, serviceSchema]}>
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Tools', href: '/tools' },
+    { name: 'QuarantineCheck', href: pageUrl },
+  ]}
+  jsonLd={[softwareSchema, faqSchema, serviceSchema]}
+>
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">QuarantineCheck · MIT-licensed · runs in your CI</span>
-    <span slot="title">Prove a test is flaky. Quarantine it with an owner and an expiry.</span>
+    <span slot="title">Quarantine flaky tests with same-commit proof and an expiry date.</span>
     <p slot="intro">
-      QuarantineCheck is a free GitHub Action and dependency-free Python CLI that reads the JUnit XML your CI
-      already produces. A test is only called flaky when it has passed and failed on the same commit — evidence,
-      not a statistical guess. Use it alongside your required test job to review flakes and keep track of exceptions.
+      QuarantineCheck is a free GitHub Action and dependency-free Python CLI that reads the JUnit
+      XML your continuous integration (CI) pipeline already generates. A test is flagged as flaky
+      only when it both passes and fails on the exact same commit, and every exception in your
+      manifest requires an owner, a reason, and an expiry date.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={repositoryUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
@@ -145,33 +146,33 @@ const cliQuickStart = `python3 quarantinecheck.py \\
     <div class="container-page py-12 md:py-16">
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
-          <p class="label-mono text-orange-ink">The quarantine contract</p>
-          <h2 id="quarantine-contract" class="display-md mt-3 text-obsidian">No silent hiding. Every suppression has a name and a date.</h2>
+          <p class="label-mono text-orange-ink">How it works</p>
+          <h2 id="quarantine-contract" class="display-md mt-3 text-obsidian">Visible exceptions with clear ownership and expiry.</h2>
           <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-            Most flaky-test tools trade a noisy build for an invisible one. QuarantineCheck keeps the quarantined
-            test running and makes each exception owned, reasoned and temporary — or the build says so.
+            Quarantined tests keep running in your test suite while remaining documented, owned, and
+            time-bounded in version control.
           </p>
         </div>
         <div class="grid gap-px border border-obsidian bg-obsidian md:col-span-8 sm:grid-cols-2">
           <article class="bg-chalk p-6">
             <p class="label-mono text-cobalt">01 · Same-commit proof</p>
-            <h3 class="mt-3 text-lg font-bold text-obsidian">Pass + fail on one commit</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">A test is proven flaky only when the same commit produced both outcomes across the runs you supply. A pass and failure on different commits do not prove a flake.</p>
+            <h3 class="mt-3 text-lg font-bold text-obsidian">Pass and fail on one commit</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-mid">A test counts as flaky only when the same commit produces both a pass and a failure across supplied runs. Failures on different commits remain normal test regressions.</p>
           </article>
           <article class="bg-chalk p-6">
             <p class="label-mono text-cobalt">02 · Owner, reason, expiry</p>
             <h3 class="mt-3 text-lg font-bold text-obsidian">Every manifest entry carries all three</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">The committed quarantine.json requires an owner, a reason and an expires date per test. Missing fields and expired entries are quarantine problems that fail the build.</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-mid">Each entry in quarantine.json must specify an owner, a reason, and an expiry date. Missing fields or expired entries fail the check cleanly.</p>
           </article>
           <article class="bg-chalk p-6">
             <p class="label-mono text-cobalt">03 · Review the latest result</p>
-            <h3 class="mt-3 text-lg font-bold text-obsidian">Suppressed is not skipped</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">The default check uses the latest supplied result per test. A valid quarantine entry can suppress a consistently failing test. Keep the normal test job required; use this report to review exceptions, not as a substitute for passing tests.</p>
+            <h3 class="mt-3 text-lg font-bold text-obsidian">Suppressed tests still execute</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-mid">The check inspects the latest supplied result per test. Keep your main test job required on pull requests and use the quarantine summary to track exceptions transparently.</p>
           </article>
           <article class="bg-chalk p-6">
-            <p class="label-mono text-cobalt">04 · Nothing leaves CI</p>
-            <h3 class="mt-3 text-lg font-bold text-obsidian">No server, account or upload</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">Standard-library Python 3.9+ reading JUnit XML in your runner. The Markdown job summary shows proven flakes, blocking vs suppressed failures, entries expiring within 14 days and removal candidates.</p>
+            <p class="label-mono text-cobalt">04 · Local execution</p>
+            <h3 class="mt-3 text-lg font-bold text-obsidian">No server, account, or upload</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-mid">Runs entirely on your CI runner using standard-library Python 3.9+. Job summaries list proven flakes, suppressed failures, entries expiring within 14 days, and cleanup candidates.</p>
           </article>
         </div>
       </div>
@@ -180,52 +181,46 @@ const cliQuickStart = `python3 quarantinecheck.py \\
 
   <section class="container-page py-12 md:py-20" aria-labelledby="evidence-heading">
     <div class="max-w-3xl">
-      <p class="label-mono text-orange-ink">Verified evidence &amp; explicit limits</p>
-      <h2 id="evidence-heading" class="display-md mt-3 text-obsidian">Run the demo. Check the exit codes yourself.</h2>
+      <p class="label-mono text-orange-ink">Behaviour &amp; exit codes</p>
+      <h2 id="evidence-heading" class="display-md mt-3 text-obsidian">Predictable exit codes across common CI scenarios.</h2>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        Results below were reproduced locally on 12 December 2026 against public main
-        (<code>fec0bbb</code>): the shipped <code>demo.sh</code> five scenarios and the repository test suite.
-        Timings and counts are that local run, not a hosted benchmark.
+        The table below shows how QuarantineCheck behaves across standard pass, fail, expiry, and
+        configuration scenarios verified in its 20-test local unit suite.
       </p>
     </div>
 
     <div class="mt-8 overflow-x-auto border border-obsidian">
-      <table class="w-full min-w-[980px] border-collapse bg-chalk text-left text-sm">
+      <table class="w-full min-w-[920px] border-collapse bg-chalk text-left text-sm">
         <caption class="border-b border-obsidian bg-chalk-raised p-4 text-left font-semibold text-obsidian">
-          QuarantineCheck demo scenarios — reproduced exit codes
+          QuarantineCheck exit codes and rule behaviour
         </caption>
         <thead class="bg-obsidian font-mono text-xs text-chalk">
           <tr>
-            <th scope="col" class="p-4">Scenario (demo.sh, no network)</th>
+            <th scope="col" class="p-4">Scenario</th>
             <th scope="col" class="p-4">Exit code</th>
-            <th scope="col" class="p-4">What it establishes</th>
+            <th scope="col" class="p-4">Result</th>
           </tr>
         </thead>
         <tbody class="align-top leading-relaxed text-ink-mid">
           <tr class="border-b border-rule">
-            <th scope="row" class="p-4 font-semibold text-obsidian">1 · Proven flake, quarantined with owner + expiry</th>
+            <th scope="row" class="p-4 font-semibold text-obsidian">1 · Proven flake, active quarantine entry</th>
             <td class="p-4"><strong class="text-obsidian">exit 0</strong></td>
-            <td class="p-4">Same-commit pass/fail is suppressed by a valid manifest entry; the test still runs and the summary reports it.</td>
+            <td class="p-4">Same-commit pass and fail is suppressed by a valid manifest entry with owner and future expiry; the test still executes and appears in the summary.</td>
           </tr>
           <tr class="border-b border-rule">
-            <th scope="row" class="p-4 font-semibold text-obsidian">2 · Same runs, no quarantine manifest</th>
+            <th scope="row" class="p-4 font-semibold text-obsidian">2 · Same failure, no quarantine entry</th>
             <td class="p-4"><strong class="text-obsidian">exit 2</strong></td>
-            <td class="p-4">In this demo the latest supplied result for the unquarantined test is a failure. A latest result that passes does not block in default mode.</td>
+            <td class="p-4">An unquarantined latest failure blocks the check with exit code 2. A latest result that passes exits 0.</td>
           </tr>
           <tr class="border-b border-rule">
-            <th scope="row" class="p-4 font-semibold text-obsidian">3 · Quarantine expired (clock past expiry)</th>
+            <th scope="row" class="p-4 font-semibold text-obsidian">3 · Quarantine expired</th>
             <td class="p-4"><strong class="text-obsidian">exit 2</strong></td>
-            <td class="p-4">Expiry fails loudly instead of silently extending the suppression. The owner must fix, renew deliberately, or remove the entry.</td>
-          </tr>
-          <tr class="border-b border-rule">
-            <th scope="row" class="p-4 font-semibold text-obsidian">4 · Private/commercial use, no key</th>
-            <td class="p-4"><strong class="text-obsidian">exit 0</strong></td>
-            <td class="p-4">Deprecated --private flag is accepted and ignored. MIT use needs no licence key; exit codes never depend on a supporter key.</td>
+            <td class="p-4">Expired suppressions fail the build explicitly so owners fix, deliberately extend, or remove the entry.</td>
           </tr>
           <tr>
-            <th scope="row" class="p-4 font-semibold text-obsidian">5 · Invalid supporter key supplied</th>
-            <td class="p-4"><strong class="text-obsidian">exit 0</strong></td>
-            <td class="p-4">A missing, expired or invalid supporter key changes nothing functionally — support buys help, never features.</td>
+            <th scope="row" class="p-4 font-semibold text-obsidian">4 · Private or commercial repository</th>
+            <td class="p-4"><strong class="text-obsidian">exit 0 / 2</strong></td>
+            <td class="p-4">Identical behaviour under the MIT licence with no licence key, account, or seat metering required.</td>
           </tr>
         </tbody>
       </table>
@@ -233,12 +228,12 @@ const cliQuickStart = `python3 quarantinecheck.py \\
 
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <div class="border-l-2 border-orange pl-5">
-        <h3 class="font-bold text-obsidian">20 repository tests, run locally</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid"><code>python3 -m unittest discover -s tests</code> ran 20 tests OK in 0.057s in the 12 December 2026 verification run — standard library only, no network.</p>
+        <h3 class="font-bold text-obsidian">Zero external dependencies</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">Built strictly on the Python standard library with 20 automated unit tests covering manifest parsing, expiry checks, and JUnit XML aggregation offline.</p>
       </div>
       <div class="border-l-2 border-orange pl-5">
-        <h3 class="font-bold text-obsidian">Unproven remains unclaimed</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">QuarantineCheck does not retry, skip or fix tests; does no cross-commit statistical flake scoring; posts no PR comments by itself; and keeps no hosted ledger — history is whatever runs you feed it. The changelog still marks v0.1.0 unreleased, so pin a commit SHA rather than a moving tag.</p>
+        <h3 class="font-bold text-obsidian">Scope boundaries</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">QuarantineCheck does not automatically retry tests, skip tests, post pull-request comments directly, or maintain a hosted history ledger. Pin the verified commit hash in workflows while releases remain pre-1.0.</p>
       </div>
     </div>
   </section>
@@ -247,14 +242,14 @@ const cliQuickStart = `python3 quarantinecheck.py \\
     <div class="container-page grid gap-10 py-12 md:grid-cols-12 md:py-16">
       <div class="md:col-span-4">
         <p class="label-mono text-orange-ink">Run it in CI or locally</p>
-        <h2 id="quick-start-heading" class="display-md mt-3 text-obsidian">Two attempts, one manifest, an honest gate.</h2>
-        <p class="mt-4 text-sm leading-relaxed text-ink-mid">Send several reports from the same commit through the runs input to detect flakes, or use junit-paths with one run to report test results and manifest expiry. The example below keeps pytest’s exit status intact. Outputs: flakes, blocking, suppressed, quarantine-problems and a summary-path you can post as a PR comment with your own token policy.</p>
+        <h2 id="quick-start-heading" class="display-md mt-3 text-obsidian">Quick setup with JUnit XML and one manifest.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-mid">Pass multiple JUnit XML reports for the same commit through the runs input to detect flakes, or pass a single report to enforce manifest ownership and expiry dates.</p>
         <a href={repositoryUrl} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cobalt underline underline-offset-4">View source, inputs and runner examples <IconArrow /></a>
       </div>
       <div class="space-y-6 md:col-span-8">
         <div>
           <div class="flex items-center justify-between border border-b-0 border-obsidian bg-obsidian px-4 py-3 text-chalk">
-            <h3 class="font-mono text-xs font-semibold">GitHub Action · commit-pinned public main</h3>
+            <h3 class="font-mono text-xs font-semibold">GitHub Action · commit-pinned</h3>
             <span class="font-mono text-xs text-chalk/70">MIT</span>
           </div>
           <pre class="overflow-x-auto border border-obsidian bg-chalk p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{actionQuickStart}</code></pre>
@@ -262,13 +257,13 @@ const cliQuickStart = `python3 quarantinecheck.py \\
         <div class="grid gap-6 md:grid-cols-2">
           <div>
             <div class="border border-b-0 border-obsidian bg-obsidian px-4 py-3 text-chalk">
-              <h3 class="font-mono text-xs font-semibold">quarantine.json · committed manifest</h3>
+              <h3 class="font-mono text-xs font-semibold">quarantine.json · manifest</h3>
             </div>
             <pre class="overflow-x-auto border border-obsidian bg-chalk p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{manifestExample}</code></pre>
           </div>
           <div>
             <div class="border border-b-0 border-obsidian bg-obsidian px-4 py-3 text-chalk">
-              <h3 class="font-mono text-xs font-semibold">CLI · local, stdlib only</h3>
+              <h3 class="font-mono text-xs font-semibold">CLI · Python standard library only</h3>
             </div>
             <pre class="overflow-x-auto border border-obsidian bg-chalk p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{cliQuickStart}</code></pre>
           </div>
@@ -295,28 +290,28 @@ const cliQuickStart = `python3 quarantinecheck.py \\
   <section class="border-b border-obsidian bg-obsidian text-chalk" aria-labelledby="next-step-heading">
     <div class="container-page py-12 md:py-16">
       <div class="max-w-3xl">
-        <p class="label-mono text-[#b9c8ff]">Optional support &amp; paid next steps</p>
-        <h2 id="next-step-heading" class="display-md mt-3 text-chalk">Free forever. Help available when the quarantine list grows.</h2>
-        <p class="mt-4 text-sm leading-relaxed text-chalk/75">QuarantineCheck is MIT-licensed with every feature included for public, private and commercial use — no key, no metering, no per-committer pricing. Optional supporter support is flat per organisation and buys priority triage and hands-on setup help, never functionality you are otherwise denied.</p>
+        <p class="label-mono text-[#b9c8ff]">Optional support &amp; paid reviews</p>
+        <h2 id="next-step-heading" class="display-md mt-3 text-chalk">Free for every repository. Optional setup support when needed.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-chalk/75">QuarantineCheck includes full functionality under the MIT licence with no keys or per-committer charges. Optional supporter plans cover priority triage and hands-on CI setup across every repository in your organisation.</p>
       </div>
       <div class="mt-8 grid gap-px border border-chalk/30 bg-chalk/30 md:grid-cols-3">
         <article class="flex flex-col bg-obsidian p-6">
-          <p class="label-mono text-[#b9c8ff]">A$29/month per organisation</p>
+          <p class="label-mono text-[#b9c8ff]">A$29/month ex GST per organisation</p>
           <h3 class="mt-3 text-xl font-bold text-chalk">Supporter support</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">A$290/year (two months free) or A$790 one-off lifetime supporter, covering every repo in one organisation: priority triage, help wiring JUnit output, retries and quarantine manifests, and advance notice of workflow changes.</p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Available at A$29/month ex GST, A$290/year ex GST (A$58 less than twelve monthly payments), or A$790 ex GST one-off. Support covers priority triage and setup help across all repositories in one organisation.</p>
           <a href={supportEnquiryUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">Enquire about paid support <IconArrow /></a>
           <a href={`${repositoryUrl}#support-optional`} class="mt-3 text-sm text-chalk underline underline-offset-4 hover:text-[#b9c8ff]">Read the support terms</a>
         </article>
         <article class="flex flex-col bg-obsidian p-6">
           <p class="label-mono text-[#b9c8ff]">A$490 ex GST</p>
           <h3 class="mt-3 text-xl font-bold text-chalk">Engineering second opinion</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">A fixed-fee pre-launch or production-readiness review when flaky signals point at something structural underneath the tests.</p>
-          <a href="/assess" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-chalk px-4 py-2 text-sm font-semibold text-chalk hover:bg-chalk hover:text-obsidian">Review the assessment <IconArrow /></a>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">A one-page, senior-engineer review of an architecture decision, vendor quote, or test-suite reliability question within three working days.</p>
+          <a href="/assess#second-opinion" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-chalk px-4 py-2 text-sm font-semibold text-chalk hover:bg-chalk hover:text-obsidian">Review the assessment <IconArrow /></a>
         </article>
         <article class="flex flex-col bg-obsidian p-6">
-          <p class="label-mono text-[#b9c8ff]">From A$990 ex GST</p>
-          <h3 class="mt-3 text-xl font-bold text-chalk">Axion Assure</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Implementation review plus bounded remediation when quarantined flakes are symptoms of a system that is not ready to ship.</p>
+          <p class="label-mono text-[#b9c8ff]">A$990 ex GST</p>
+          <h3 class="mt-3 text-xl font-bold text-chalk">Launch-Readiness Pass</h3>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Combined codebase audit and source-claim review returning one prioritised action list within three working days.</p>
           <a href="/assure" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-chalk px-4 py-2 text-sm font-semibold text-chalk hover:bg-chalk hover:text-obsidian">Review Axion Assure <IconArrow /></a>
         </article>
       </div>
@@ -327,15 +322,22 @@ const cliQuickStart = `python3 quarantinecheck.py \\
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
         <p class="label-mono text-orange-ink">Technical FAQ</p>
-        <h2 id="faq-heading" class="display-md mt-3 text-obsidian">Proof, suppression and expiry — without the asterisks.</h2>
+        <h2 id="faq-heading" class="display-md mt-3 text-obsidian">Common CI setup questions.</h2>
       </div>
-      <div class="space-y-6 md:col-span-8">
-        {faqEntries.map((entry, index) => (
-          <article class="border-t border-rule pt-5">
-            <p class="label-mono text-cobalt">Question {index + 1} of 5</p>
-            <h3 class="mt-2 text-lg font-bold text-obsidian">{entry.question}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-          </article>
+      <div class="border-t border-obsidian md:col-span-8">
+        {faqEntries.map((entry) => (
+          <details class="group border-b border-rule">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                {entry.question}
+              </h3>
+              <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                <span class="group-open:hidden">+</span>
+                <span class="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+          </details>
         ))}
       </div>
     </div>

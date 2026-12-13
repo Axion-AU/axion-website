@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { htmlToText } from '../packages/editorial-gate/src/extract.mjs';
 import { auditEditorialText } from '../scripts/check-editorial-quality.mjs';
 
 test('Editorial quality gate flags internal pipeline leakage, conflation, loss claims, AI-vs-engineering split, and slop', () => {
@@ -31,4 +32,11 @@ test('Editorial quality gate accepts customer-centred prose with verified metric
     'Across ten single-page demonstrations for prospective Melbourne trade businesses, token checks confirmed 6.53:1 to 8.67:1 minimum contrast and zero horizontal overflow at 320px width. Live search rankings and customer conversion rates were not measured.';
   const findings = auditEditorialText(cleanProse, { file: 'what-makes-an-effective-small-business-website.ts', scope: 'writing-post' });
   assert.deepEqual(findings, []);
+});
+
+test('htmlToText strips aria-hidden elements and avoids inserting spaces around inline tags', () => {
+  const html =
+    '<h1>Build <span>reliable software<span>.</span></span></h1><div aria-hidden="true"><label>Leave this field empty</label></div><p>Contact <a href="mailto:hi@example.com">us</a>, please.</p>';
+  const text = htmlToText(html);
+  assert.equal(text, 'Build reliable software. Contact us, please.');
 });

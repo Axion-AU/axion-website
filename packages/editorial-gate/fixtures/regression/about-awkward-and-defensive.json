@@ -1,0 +1,37 @@
+[
+  {
+    "id": "about-awkward-father-disclosure",
+    "file": "src/pages/about.astro",
+    "profile": "axion-studio",
+    "expectedRule": "awkward-personal-disclosure",
+    "text": "Ethan brings 13 years of experience in open-source software. His father, an occasional collaborator, brings 32 years in enterprise software environments, alongside trusted specialists from Ethan’s professional network when required."
+  },
+  {
+    "id": "about-defensive-magnetlab-disclaimer",
+    "file": "src/pages/about.astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "Before founding Axion, Ethan worked at MagnetLab for several years in software engineering and technical leadership. MagnetLab is prior professional experience, not an Axion venture or client engagement."
+  },
+  {
+    "id": "about-aphorism-and-whether-opener",
+    "file": "src/pages/about.astro",
+    "profile": "axion-studio",
+    "expectedRule": "ai-formulaic-slogan",
+    "text": "Build what makes systems hold together. Bring us something difficult. Whether you need an honest read on existing software or a technical partner on call, we will tell you plainly where we can help."
+  },
+  {
+    "id": "about-copied-faq",
+    "file": "src/pages/about.astro",
+    "profile": "axion-studio",
+    "type": "faq-duplication",
+    "nonFaqText": "Axion Ventures is an independent venture studio and engineering practice founded by Ethan Cornwill in Melbourne. We look for problems people have learnt to put up with: software that breaks under real use, or markets where businesses profit when customers stay stuck. Before founding Axion, Ethan worked at MagnetLab for several years in software engineering and technical leadership.",
+    "faqItems": [
+      {
+        "question": "What is Axion Ventures?",
+        "answer": "Axion Ventures is an independent venture studio and engineering practice founded by Ethan Cornwill in Melbourne. We look for problems people have learnt to put up with: software that breaks under real use, or markets where businesses profit when customers stay stuck."
+      }
+    ],
+    "expectedRule": "faq-verbatim-body-copy"
+  }
+]

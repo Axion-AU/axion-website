@@ -14,7 +14,7 @@ North	Diesel	confirmed
 Central	U91	confirmed
 Central	Diesel	pending
 South	U91	confirmed</textarea>
-<button id="run" type=button>Check receipts</button><pre id="out" role=status aria-live=polite></pre><p>Sample rows are fictional. The checker does not upload or store pasted rows. Use site nicknames; do not paste credentials, customer details or prices.</p></main>
+<button id="run" type=button>Check receipts</button><pre id="out" role=status aria-live=polite></pre><p>Sample rows are illustrative. The checker does not upload or store pasted rows. Use site nicknames; do not paste credentials, customer details or prices.</p></main>
 <script>const check=(expected,confirmed)=>{
  const lines=s=>s.split(/\r?\n/).filter(l=>l.trim());
  const seen=new Map(), targets=new Map(), out=[];
@@ -22,7 +22,7 @@ South	U91	confirmed</textarea>
  const key=(s,g)=>JSON.stringify([s.toLowerCase(),g.toLowerCase()]);
  for(const l of lines(expected)){const [s,g,...extra]=parts(l);if(!s||!g||extra.length){out.push(["Invalid expected row",l]);continue;}const k=key(s,g);if(targets.has(k))out.push(["Duplicate expected row",s,g]); targets.set(k,[s,g]);}
  for(const l of lines(confirmed)){const [s,g,status,...extra]=parts(l);if(!s||!g||!status||extra.length||!["confirmed","pending"].includes(status.toLowerCase())){out.push(["Invalid receipt row",l]);continue;}const k=key(s,g);if(seen.has(k))out.push(["Duplicate receipt",s,g]);seen.set(k,(seen.get(k)??0)|(status.toLowerCase()==="confirmed"?2:1));if(!targets.has(k))out.push(["Unexpected receipt",s,g]);}
- for(const [k,[s,g]] of targets)if(!seen.has(k))out.push(["Missing receipt",s,g]);else if(seen.get(k)===3)out.push(["Conflicting receipt statuses — reconcile before counting",s,g]);else if(seen.get(k)===1)out.push(["Pending receipt",s,g]);
+ for(const [k,[s,g]] of targets)if(!seen.has(k))out.push(["Missing receipt",s,g]);else if(seen.get(k)===3)out.push(["Conflicting receipt statuses: reconcile before counting",s,g]);else if(seen.get(k)===1)out.push(["Pending receipt",s,g]);
  return {expected:targets.size,confirmed:[...targets.keys()].filter(k=>seen.get(k)===2).length,exceptions:out};
 };
 const byId=id=>document.getElementById(id);

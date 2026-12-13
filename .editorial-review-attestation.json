@@ -1,0 +1,2586 @@
+{
+  "rubricVersion": "2.0.0",
+  "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+  "routes": {
+    "404.html": {
+      "route": "404.html",
+      "contentHash": "4605adbe54c477e327403b523f1d2b662934e2ab482ded80d634b6f69e039e50",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The 404 page is brief, plain and honest. It tells the reader the page could not be found, gives a reasonable explanation, and points to the main site sections, with no internal leakage, AI tells or unsupported claims. The only gaps are a missing single clear home-page action and a self-referencing canonical on a noindexed error page, both minor. The page legitimately omits FAQs.",
+      "reviewedAt": "2026-12-13T22:25:55.623Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a single primary 'Go to the home page' link directly under the body sentence, so a reader who wants one action doesn't have to scan the list of links.",
+        "Remove the canonical tag from the noindex 404 page, or point it to https://axionventures.com.au/. A canonical to /404 on a page marked noindex, nofollow sends mixed signals."
+      ],
+      "signature": "GJXVYFfblPyreDzsHygy53+T7Ano2Z+c/i1lFHH26RMVE7cTvlmW+23Ad0ImtMrM/mrBp2bPKQs8GAcc7i1YCg=="
+    },
+    "about.html": {
+      "route": "about.html",
+      "contentHash": "0e9bb2479bb86206588d09564abbf3b5205ab674b231d47a1a3e20dace6720cd",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The About page is clear about who Axion is, where it is based, and how it works, with consistent Australian spelling, A$ pricing and no internal leakage. The four FAQs answer real questions about location, team continuity, ownership and start times, and they match the FAQPage structured data. Remaining issues are minor: a joined call-to-action label, some unglossed terms, an open-ended experience claim, and a generic closing line. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:56:58.614Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Split the closing call-to-action so the buttons read as two separate labels (for example, \"Contact Axion\" and \"View ventures\") rather than the joined \"Contact AxionView ventures\".",
+        "Add a short plain-English gloss for \"venture builder\" and \"fractional\" in the opening paragraph or first service mention, so a new reader knows what the studio does before clicking through.",
+        "Clarify \"senior engineering collaborators with up to 32 years of experience\" by stating the typical range or the number of collaborators, since \"up to\" is an unbounded claim without supporting detail.",
+        "Tighten \"grounded engineering underneath the surface so products and teams stay dependable as they grow\" into a concrete statement of what the reader gets, since the closing line is slightly generic.",
+        "Reconsider the FAQ on engagement start times: \"typically begin within a few working days\" would be more useful with a stated range or a note on what delays the start."
+      ],
+      "signature": "78KP/L32kRtN+3u9/RVb/pvPJiOG1chTAQgVGg8i3JnY1siEiN97VXQSZl5/hyosjXkflzldm42NUC21DBvKDA=="
+    },
+    "adm-check.html": {
+      "route": "adm-check.html",
+      "contentHash": "6498b65338daaefb5c6a24cd5c4304f2d74707a4172ffa428a88a488c73da7b5",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, well-scoped tool page with a direct H1, a consistent A$149 ex GST price across the body, metadata and structured data, and an honest note that the checker is an automated phrase check that needs lawyer review. The FAQPage markup matches the visible questions and answers. The main weaknesses are the unexplained \"ADM\" abbreviation and small naming mismatches between the visible pack name, the schema and the enquiry email, none of which block publication.",
+      "reviewedAt": "2026-12-13T22:26:36.047Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Expand \"ADM\" at first use on the page (for example, \"automated decision-making (ADM)\"). It appears in the H2 headings and the pack name but is never spelled out in the visible body.",
+        "Use one name for the paid pack everywhere. The visible H2 says \"Technical ADM Inventory Pack\", the Service schema says \"Technical ADM Systems Inventory & Disclosure Evidence Pack\", and the enquiry email subject says \"Technical ADM Inventory Pack\" while its body says \"Technical ADM Pipeline Audit & Disclosure Evidence Pack\".",
+        "Give the OAIC link a complete label, such as \"Read the OAIC guidance on APP 1 open and transparent management\", rather than the truncated \"…on APP 1.\"",
+        "Consider replacing the hyphen in \"Harbourline Lending Pty Ltd (Sample) - Privacy Policy\" with an en dash to match the rest of the page's punctuation.",
+        "Make FAQ 3 more concrete by naming the evidence table's columns, so readers can judge the deliverable before enquiring."
+      ],
+      "signature": "EbnMo6EVq6vifO0ok70CTQoWyI/opmDNQj+i9el2xlfKw5pDarzGTdPjkAV7gdPBiPgsJBIqeaKGRqCYOAAACA=="
+    },
+    "agents.html": {
+      "route": "agents.html",
+      "contentHash": "d81fef0fe83f6b70d51d7ee834165c1b393502809db307768b12662a483ac039",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear for its technical audience: it says what the endpoints do, who they are for, and that no authentication is needed. It is candid about index coverage and the difference between the sitemap and robots.txt, and it omits FAQs appropriately. The main defect is the malformed curl example, which contradicts the claim that the snippets work as written. Structured data and labels are close to the visible page but have minor label and description mismatches. Nothing is blocking, so the page passes with minor fixes.",
+      "reviewedAt": "2026-12-13T22:26:35.867Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In the POST example, the payload shows the line-continuation backslashes followed by a space rather than a line break (\"search \\\\ -H\"). As written, the command will not run when copied. Use real line breaks after each backslash, or put the command on one line, and confirm that it works as written.",
+        "Define or link the terms \"hybrid vector & keyword\" and \"max_num_results\" so a developer knows what the parameter does and what result shape to expect.",
+        "Make the breadcrumb label \"Agent Access\" match the H1 and page title (\"Agent Search & MCP Access\"), and align the WebPage description with the meta description.",
+        "In the shared footer, \"read ourprivacy policy\" is missing a space. Correct it to \"read our privacy policy\" if the extraction is not the cause.",
+        "Remove the trailing full stop from the H1 \"Agent Search and Model Context Protocol (MCP) access.\" to match the other headings.",
+        "Replace \"Keep queries specific and read canonical URLs cleanly from returned metadata\" with a plainer instruction, such as \"Use specific queries, and take the canonical URL from each result's metadata.\""
+      ],
+      "signature": "YzU9clRABhB2wqGzmcJeKinfsoFhNzYpr3OhWJdzi0KnvGFuJ8mMARkj2YxH6I6tjvt/dQSShXOBQ6EDFJ6UCA=="
+    },
+    "assess.html": {
+      "route": "assess.html",
+      "contentHash": "6b41bd0876ac1ada72faca89128441341e678c7599065660203a30a8c3274cd2",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear, uses Australian spelling and A$ formatting, and keeps prices, turnaround times and scope boundaries consistent across the title, meta description, body copy and structured data. The FAQ answers are specific and match the FAQPage markup. The main weaknesses are one FAQ that answers only a single buyer scenario and a few headings and terms that could be explained more plainly for non-engineering readers. None of these are blocking.",
+      "reviewedAt": "2026-12-13T22:26:29.182Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "The FAQ \"How should I choose between the A$490 second opinion and A$9,900 platform discovery?\" answers only one scenario (replacing a payment provider). Add a general rule, such as: choose a Second Opinion when one decision and a quote need checking, and Platform Discovery when you need to map how a system works before funding a change.",
+        "Define \"platform discovery\" and \"build versus buy\" briefly where they first appear, or link to a plain-language explanation, so readers who are not engineers can judge which review fits.",
+        "The H3 \"Looking for an immediate automated codebase check?\" sits oddly inside a page about paid human reviews. Consider a clearer label, such as \"Want a faster automated check first?\", so the SlopCheck option reads as a complement rather than a detour.",
+        "The \"Access needed\" section for Platform Discovery mentions \"brief conversations with people using the system\". State how long these conversations take and who should join, so the time commitment is clear before booking.",
+        "Give the meta description and page title the same emphasis on the buyer, for example \"Independent engineering second opinion for a software quote in Australia\", so search snippets show the reader's decision as well as the prices."
+      ],
+      "signature": "ZtmYjl5oUFzhWXufHcM0WnF7s+KZCGTrTAaPnLEBIoIXVw3BJ0VAAK8DnrjnHzGsq+ZFU7ksVa9Sgfb4Jo1DBA=="
+    },
+    "assure.html": {
+      "route": "assure.html",
+      "contentHash": "114867a5033848fa224f13fadf8e1e2f18cb17aaabe485dd1fb976e16053ea21",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear, specific and written in natural Australian English, with consistent AUD pricing and GST treatment across the cards, FAQs and structured data. The FAQs mostly resolve real decisions about NDAs, open-source licensing and GST, though the fixing-the-issues answer is vague. The main weaknesses are a few unsourced review and contribution claims, a not-yet-live monitoring price, and a CollectionPage list that omits the headline Launch-Readiness Pass. None of these are blocking.",
+      "reviewedAt": "2026-12-13T22:57:02.358Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the vague FAQ answer \"we can use the findings to agree which changes belong in a separate rescue sprint or engineering engagement\" with a direct statement of what is and is not included, for example: \"Implementation is not included. If you want help, we quote it separately after the review.\"",
+        "Add a short plain-English definition or example for \"branch protection rules\" and \"required status checks\" in the MergeGate Audit card, since a reader needs them to judge whether the audit applies to them.",
+        "Label the \"Planned monitoring A$29/month ex GST\" price as not yet available, or move it into the card body, so the price does not read as a current offer alongside the free audits.",
+        "Support or soften the unsourced claims \"outside engineering contributions reviewed before merging\" and \"senior-engineer reviewed\" with a stated review process or reviewer qualification.",
+        "Add the Launch-Readiness Pass to the CollectionPage mainEntity ItemList, since it is the page's headline offer and the Service schema currently sits outside the product list.",
+        "Reduce the repeated \"check the code, check the documents, or check the claims\" pattern in the intro paragraph to make the sentence flow more naturally.",
+        "The first FAQ repeats the Tender Check price and turnaround already shown on the card. Consider tightening it to answer only the reader question about sharing code."
+      ],
+      "signature": "Jfrhga7PhZoeV/22+PEx3vFAzHRYomoSCPO3mkT638CZJx3XIWsPLN9uP3wqZ6j8VVuaWqMm0P3OrRoPQmq1Cw=="
+    },
+    "bundlebound.html": {
+      "route": "bundlebound.html",
+      "contentHash": "d2eb9be7adf19c61adf46839039f48b3c0a531165f57ff6489cbbfda00de34b4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about what Bundlebound does, who it suits and the next step, and its AUD pricing, Australian spelling and structured data agree with the visible content. The main weakness is evidence presentation: headline v0.3.0 benchmark results sit beside a public quickstart and Action that the page itself says do not carry those rules, which a careful reader cannot reconcile without help. The FAQ and a few jargon terms could also be tightened, but none of these is a blocking defect.",
+      "reviewedAt": "2026-12-13T22:40:59.988Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Clarify the benchmark-to-install gap. The page says the v0.3.0 evaluation rules 'remain separate' from the public commit that the quickstart and Action pin, yet the benchmarks are presented as headline results. Add one plain sentence stating which version readers actually get from the Action and CLI, and whether the v0.3.0 benchmark can be reproduced from the public repository.",
+        "Define 'Unique term-overlap recall@10 = 0.571' in the SciFact retrieval row, or drop it. It is unexplained jargon sitting beside the 0.754 figure.",
+        "Tighten the FAQ 'Why did version 0.3.0 accept none of the 124 supported SciFact prose claims?'. Its answer repeats the benchmark table almost word for word. Lead with the reader's decision (whether the tool will reject supported claims in their own reports) and link to the table.",
+        "Give the pricing labels in the 'Paid implementation & assurance' section clearer attachment. 'Launch-Readiness Pass: A$990 ex GST' appears before the 'Code and document assurance' heading, and 'A$990 ex GST implementation' sits under Axion Assure, so the A$990 figure could be read as attached to the wrong offer.",
+        "Replace 'Advisory models cannot override the verdict' with a plainer heading such as 'External model checks cannot change the verdict', and define 'fail-closed' and 'allowlists' on first use for readers who are not CI specialists."
+      ],
+      "signature": "yON03L7bcJHHlzEHSe6Rm2ceO6IoiE8TzSmvvI4RdC8utUDmt4lw6umR3zpUo7cT3QWqCoYPSFgAmKgEbj2XDQ=="
+    },
+    "careers.html": {
+      "route": "careers.html",
+      "contentHash": "91bfde8fbddb6d7619caf31408671c626faafb6d71a7493af63ff69b54179dc3",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a strong, honest careers page. It states plainly that no salaried roles are open, sets out each engagement type with remuneration, compliance and application steps, and keeps paid work separate from voluntary open-source participation. Australian spelling, AUD and ex-GST formatting, and Fair Work terminology are used naturally. The main issues are minor: the meta description implies current roles that the page says do not exist, the \"View current opportunities\" CTA leads to a no-vacancy message, the FAQ answers partly repeat body copy, and there is a small accredited/authorised inconsistency. None of these is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:26:58.942Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Meta description says the page lists \"current roles\", but the page states there are no salaried vacancies. Change it to something like \"Careers, contracting, student placement, venture collaboration and open-source pathways at Axion Ventures in Melbourne, with expressions of interest for future work.\"",
+        "The \"View current opportunities\" button points to a section that says there are no open salaried vacancies. Relabel it (for example \"See how we engage people\") or add a one-line note that contracting and venture collaboration are open.",
+        "FAQ 3 says placements require an \"accredited Australian course\", but the body says \"authorised Australian university, TAFE or training course\". Use one term throughout.",
+        "FAQ 5 repeats the privacy and retention wording already in the form section. Shorten it to the direct answer (how long, and how to delete) and link to the privacy policy.",
+        "The WebPage structured data description omits the open-source pathway that the visible meta description includes. Align the two.",
+        "The accessibility text contains a placeholder URL (\"https://github.com/your-handle\"). Confirm it is only a form placeholder and not exposed as page copy.",
+        "Reword \"Revenue should grow because customers, workers and communities get better outcomes, not because people are locked in or misled\" as a positive statement to avoid the \"not X\" reveal pattern.",
+        "Define \"pull requests\" and \"MIT-licensed\" in one clause on first use for readers new to open-source contribution."
+      ],
+      "signature": "AVjL1Uj+1ilkLpJTopHmZJbtvpkVfYYi3HwVEoJY3PSEYdWSnvXtQU8dwjBVc06uqocLJi5KDTOdKPdRjdI4DA=="
+    },
+    "contact.html": {
+      "route": "contact.html",
+      "contentHash": "6bcc21f4a7d0960a03fbdf50f534c7634e5dea3f25367e195ee3677727a7114c",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The contact page is clear and well organised, with a direct next step, a reasonable four-step enquiry flow, and Australian spelling and AUD formatting throughout. The FAQPage markup matches the four visible questions, and the pricing and dates (including the five free MergeGate audits until 26 December 2026) are consistent. The main weakness is the urgent-deadline FAQ, which gives no faster route than the standard two-business-day reply, plus minor clarity gaps for product names. None of these are blocking.",
+      "reviewedAt": "2026-12-13T22:26:52.783Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Give urgent enquiries a real route. The FAQ answer \"We will tell you whether we can help in time\" sits beside a two-business-day reply promise, so add a phone line or say what an urgent enquiry should do differently.",
+        "Remove the trailing full stop from the H1 \"Contact Axion Ventures.\" to match the title and heading style used elsewhere.",
+        "Add one plain-English line under the SlopCheck and Tender Check headings on the contact page, since readers may not know these product names before choosing a step.",
+        "Clarify in the Tender Check entry that A$490 ex GST is a separate product from the A$490 ex GST Fixed-Fee Technical Assessment, so the matching price does not read as a pricing error."
+      ],
+      "signature": "NvTqXPie5w4kHUuOj4V38EOP5dXj83nXAIL5S7i3HUwbId/i2JJdQ9oDbQtaFU2zyTZANtlCfohguhAkLXpnCw=="
+    },
+    "contact/thanks.html": {
+      "route": "contact/thanks.html",
+      "contentHash": "738ebeaf7d65be8a32fd84137da5b580b1460205092fe396ac05c0873b8a9ab7",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.86,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The confirmation page is clear and useful. The H1 confirms receipt, the copy sets a reply expectation of two business days without overpromising, and it gives an urgent-contact email and a route back to the work. The Australian spelling ('Enquiry') and tone are natural, and nothing internal leaks. No FAQs are needed on a transactional route. The only minor point is the canonical tag on a noindexed page.",
+      "reviewedAt": "2026-12-13T22:25:56.054Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Consider removing the canonical tag from this noindex, nofollow confirmation route, since a canonical pointing at a page that is excluded from search sends mixed signals. If the canonical is kept, it is harmless."
+      ],
+      "signature": "kRt4VJnapvYmpPR+9ORgJxQeoKs6Qk55swcWPq5v7YHoV1PjysOPhGuPwGZ/WKZdcwqzYhNeudPQKuu+jQE9Dw=="
+    },
+    "contributors.html": {
+      "route": "contributors.html",
+      "contentHash": "cefeeac2b3f3205639d95b4e83f05bfa6afb0c4bcf52cd23e519e3b3ac8d01c4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about its purpose, audience and next steps, and it uses correct Australian spelling, A$ and GST formatting. Its contributor figures reconcile with the listed pull requests, and the FAQ answers add real decision-making value and match the FAQPage markup. The remaining issues are minor: a typo in the mailing list copy, a possible naming leak through the website repository, small metadata and heading inconsistencies, and an unsourced audit claim.",
+      "reviewedAt": "2026-12-13T23:01:03.160Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a space in the mailing list copy: change \"ourprivacy policy\" to \"our privacy policy\".",
+        "Consider whether the public research card should link to the \"axion-website\" repository by name, since that reads like the company's website repo. A dedicated research repository name would avoid implying website source is public.",
+        "Align the CollectionPage structured data description with the visible mission copy and the meta description, which currently describe the page differently.",
+        "Remove the trailing full stop from the H1 \"Axion Contributors.\" so it matches the title and reads as a heading.",
+        "Replace \"Community participation strengthens shared public tooling rather than supplying commercial client labour.\" with a direct statement of what contributors get, to avoid the \"rather than\" contrast pattern.",
+        "Briefly define \"MIT inbound equals outbound\" and \"quarantine manifest\" on first use for readers who are not already familiar with open-source licensing or CI tooling.",
+        "Source or qualify \"Every project listed below has been audited for public visibility, clear scope and explicit open-source or research terms before launch\" with the audit date or method."
+      ],
+      "signature": "K6r4G5yDU51Yk6r9ZNUUmZreLoHhqgQKvbtTVlwxSvI3p1UaI7/LGkeus8rtMCXxxC2cUDsENaBqWcPJB2PoCQ=="
+    },
+    "forecourt-receipt-check.html": {
+      "route": "forecourt-receipt-check.html",
+      "contentHash": "fed6da0def09d3b4f0310fe94b494a9900d9c87e84a55bfe4511c39e46cfe06c",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about who it serves, what the A$99 ex GST setup covers, and the next step (enquire by email, no upfront payment). Pricing is consistent across the meta description, visible copy, offer link and Service structured data, the FAQ text matches the FAQPage markup exactly, and the scope exclusions (POS integration, portal logins, submissions, compliance sign-off) are legitimate boundaries. The main gaps are that 'fuel price receipt' is never defined for readers new to the term, and the H1 and eyebrow framing could be tightened, so the page is publication-ready with minor suggestions.",
+      "reviewedAt": "2026-12-13T22:27:09.850Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add one plain-English sentence near the top defining a fuel price receipt and the reporting period it belongs to, so readers who are new to the term can tell whether the checker fits their work before they try the demo.",
+        "Make the setup-scope wording consistent: the eyebrow says 'Victorian forecourt pilot' while the offer is a 'one-off setup'. Say which one it is, or describe the pilot in the offer block.",
+        "The H1 ('Which fuel price receipts are missing?') is a question while the title leads with 'Forecourt receipt check'. Consider a shorter H1 such as 'Forecourt receipt check for multi-site fuel teams' so the heading and title match the search intent.",
+        "The FAQ answer on conflicting entries says a row is 'excluded from the confirmed total until reconciled'. Add one line on what the operator should do to reconcile it, so the answer ends with an action rather than only a status.",
+        "The FAQ answer on adding sites says 'we can confirm whether an update is needed and quote it'. Consider stating the contact route (the enquiry button or email) in the same sentence so the answer resolves the next step."
+      ],
+      "signature": "saeRwHM09/s7+LqMwy3Oq1QpDmORFtZolwT74xZVh0wjVDlfuTVSqF5tTU3PdgS5ol49bQCiNPtmXD8QifLhAg=="
+    },
+    "index.html": {
+      "route": "index.html",
+      "contentHash": "18fffa42dd50ae8de4b11c837666ea82bd0bba4fe7e3f0a6dfad3a0b793d1dba",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear, well written in Australian English, and free of internal leakage. Its pricing is internally consistent, with ex-GST and incl-GST figures reconciling across the chrome, FAQ and structured data, and the FAQPage markup matches the visible questions. The main weaknesses are one FAQ sentence that attaches a rescue-sprint price to ongoing engineering, an inconsistent scope for the Transport Inequality Engine, and several unexplained product terms (SlopCheck, SLC, quarantine) that a reader needs in order to act. None of these is blocking.",
+      "reviewedAt": "2026-12-13T22:57:03.537Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In the FAQ 'What is the difference between SlopCheck, a fixed-fee assessment, and ongoing engineering?', the answer attaches A$2,739 incl. GST to 'Ongoing engineering and our five-day rescue sprint'. No price is stated for ongoing engineering anywhere on the page, so split the sentence: 'Our five-day rescue sprint is A$2,739 including GST (A$2,490 ex GST). Ongoing engineering is quoted per engagement.' Also add one line on which option suits which situation, since the answer currently lists options without guiding the choice.",
+        "The Transport Inequality Engine is described as a 'Melbourne' scoring engine in the card and the chrome, but as scoring 'across Victoria's timetable network' in the ventures section. Use one scope consistently.",
+        "The hero H1 'Build reliable software.Verify before launch.' has no space after the full stop in the extracted text. Check whether this is a rendering artefact and, if not, add the space.",
+        "'SlopCheck' and 'slop' appear without a plain-English explanation on the homepage. A short clause such as 'a self-service audit that flags common faults in AI-generated code' would help readers decide before clicking through.",
+        "'Simple, Lovable, Complete (SLC)' and 'flaky-test quarantine' are not explained on the homepage. Add a brief gloss the first time each appears.",
+        "The Nexus, Forge and Zetto card text says they all 'share our adaptive coaching engine as a foundation', but none of the cards explain what that engine does. Either explain it in one clause or drop the claim.",
+        "The confidentiality FAQ says in-browser ZIP scans are 'never uploaded'. This is a strong privacy claim with no supporting detail on the page. Link it to the Security or Privacy policy, or state how the claim is verified."
+      ],
+      "signature": "owZEh0TNXGMqRAc7MLqlYUS37V2/eHL2yXHD9obQ3u2LHaurMzhiA+jzk5mgaD9MFV/k7tvwWmrIFXUgq1xaAw=="
+    },
+    "mergegate.html": {
+      "route": "mergegate.html",
+      "contentHash": "5699b6ee6d7fcca0059b2125508f5ada4ecf1c0ca7c9c47798a083832bb94038",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, well-scoped MergeGate page with a specific H1, a direct primary action and a consistent FAQ set. The FAQPage structured data matches the visible questions and answers, the Australian spelling and A$ pricing are correct, and the scanner is honestly described as not yet available. The main weaknesses are minor: the illustrative CLI sample could be read as a working tool, the Service schema describes software for what is a human-reviewed audit, and the \"Planned pricing\" section mixes free and paid items. None of these is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:27:18.177Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Clarify that the \"Illustrative CLI output\" block is a sample from a planned tool, not output from a tool readers can run today, since the scanner is not yet available. For example, change the label to \"Sample of the report format (scanner not yet released)\".",
+        "Change the structured data Service fields to suit an audit service: applicationCategory \"DeveloperApplication\" and operatingSystem \"Cross-platform (GitHub Actions)\" describe software, not a human-reviewed audit. Consider removing them or using a generic service description.",
+        "Rename the \"Planned pricing\" heading or its lead line so it is clear that the free MIT scanner and hosted monitoring are not yet available, and the only purchasable options today are the A$199 ex GST audit and the planned A$29/month monitoring.",
+        "Consider stating the audit turnaround as a commitment, not an aim, or adding the condition under which it applies, so the FAQ and the free-offer copy promise the same thing.",
+        "Consider adding a one-line plain-English gloss for \"reusable workflow\", \"merge queue\" and \"if: always()\" near the first use, so readers who are less familiar with GitHub Actions can judge whether the audit applies to them."
+      ],
+      "signature": "pfu0ulMh2b4woDd/g8XpBwsxnIr8NCtj7/CC8WCHX/bVPYuvzoYkzGYU0hwFhbLiSBBHdnc/B0GanGbeD9V2AA=="
+    },
+    "newsletter.html": {
+      "route": "newsletter.html",
+      "contentHash": "a3b8263d8035c2cdd33b546a014265062a37b0df77e613ec37f2c5439e5c6318",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The newsletter page is clear about its purpose, the subscribe action and the double opt-in flow, and its three FAQs answer real decision questions (confirmation, reading without an account, and unsubscribing). Its Australian spelling, labelled and prioritised, and A$ formatting are consistent, and the visible FAQ matches the FAQPage structured data. The page is publication-ready with only minor suggestions: a vague \"Free tools when they are ready\" line and a few triad-style descriptions could be sharpened.",
+      "reviewedAt": "2026-12-13T22:27:25.836Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the vague line \"Free tools when they are ready\" with the specific tools or a timeframe, so readers know what they are subscribing for.",
+        "Tighten the \"Research and benchmarks. Original studies, open datasets, and reproducible engineering benchmarks.\" description, which reads as a triad of nouns. Naming one concrete example would be more useful.",
+        "Support \"We do not sell your address\" with a link to the matching clause in the privacy policy, since the FAQ points to it for data requests.",
+        "Consider a WebPage or NewsletterSubscription structured data block for the route, since the FAQPage markup already matches the visible FAQ answers exactly."
+      ],
+      "signature": "bjvY36WOc0uN60RA/9JQpDKu9uvbIAHA1prw4V8QUFfwvvE5D+C5bu3RpFIwui/nXenCo3JAiMwF/+odQnCRCQ=="
+    },
+    "newsletter/check-your-email.html": {
+      "route": "newsletter/check-your-email.html",
+      "contentHash": "4086d64e91ceef7c67d87deb77252ca2b4fde5a218423d4e03ac140f7190ba03",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear confirmation page. It tells the reader what to do (click the link, press confirm) and what to try if the email does not arrive (check spam). The copy uses Australian-friendly plain English, contains no em-dash connectors or AI-style reveals, and makes no unsupported claims. Its main gap is that it offers no contact route if the email never arrives. The FAQ omission is appropriate for a transactional noindex route.",
+      "reviewedAt": "2026-12-13T22:27:31.439Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a fallback for readers who never receive the email, such as \"Still nothing? Contact hello@axionventures.com.au.\" The page currently tells readers to check spam but gives no next step if that fails.",
+        "Consider making the canonical tag or the noindex directive consistent for this route. The page is noindex, nofollow but also declares a self-referencing canonical, which sends mixed signals. This is minor and common on confirmation pages."
+      ],
+      "signature": "Ro46KoZVDai8THNINvv4M2nk1aGA49yL5tY5sQ7AZQpiGeln6jZM67bVdmyyZD7an1gnBuZ69mxWMfW1CeamAg=="
+    },
+    "newsletter/confirm.html": {
+      "route": "newsletter/confirm.html",
+      "contentHash": "295de722c6966cdabad4c68346bfcc5566f483b8ef6d913f2fb8f67f9987a6b2",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear double opt-in confirmation page. It states the next step, explains why the second click exists, and gives a plain way out without subscribing. The copy is natural, free of em-dashes and US spellings, and makes no unsupported claims. FAQs are legitimately omitted, and the noindex directive suits a transactional route. The only minor gaps are the vague H1 and the lack of a reminder about what the subscription sends.",
+      "reviewedAt": "2026-12-13T22:36:31.046Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Consider adding a short line that names the subscription (for example, roughly monthly research, benchmarks and free tools) so readers confirming on this page know what they are agreeing to receive.",
+        "The H1 'One more click' is fine for a transactional page but is vague for scanning. Consider 'Confirm your subscription' as the H1 and keep the current wording as the lead-in.",
+        "The Organization structured data names a founder (Ethan Cornwill) who does not appear in the visible page copy. This is harmless on a noindexed route, but it should be checked against the visible page on the main site."
+      ],
+      "signature": "37Qo4gHCI67FSn3CsWlpuRNcDlUl1+jrdoKlub45aR0KcaJBknfyaGdVlFGUYQZWvwyEq6XoXdbpkq4SwGLMAw=="
+    },
+    "newsletter/confirmed.html": {
+      "route": "newsletter/confirmed.html",
+      "contentHash": "c5e787ad77310c67c82873cf777601e2172b648b72a051e77e0578e99d96f3dd",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.86,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear confirmation page with a plain headline, a useful explanation of what subscribers will receive, a one-click unsubscribe reassurance and a link to the research notes. It uses Australian-compatible phrasing, contains no internal leakage or AI-style filler, and legitimately omits FAQs. The noindex robots setting suits a transactional confirmation route, and the claims about unsubscribing match the subscribe form. Only minor copy improvements, such as stating the email cadence, would strengthen it.",
+      "reviewedAt": "2026-12-13T22:27:36.629Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add the sending cadence to the confirmation copy, for example \"Expect roughly one email a month\", to match the subscribe form's \"Sent roughly once a month\" wording and set expectations for new subscribers.",
+        "Consider naming the research notes in the closing line (for example \"The next research note, benchmark or free tool\" with a link to the latest one) so the next step is more concrete than the generic \"Read our research notes\" link."
+      ],
+      "signature": "W0gScUw6P3RUtiI/NuAEGMi2zAbinxPKv8Xp+YxO4fG/RwYVJOS7RK0oe642HPAeRt3Mmztl5rjUNUmDIzWYCw=="
+    },
+    "newsletter/link-expired.html": {
+      "route": "newsletter/link-expired.html",
+      "contentHash": "72cdb8446b51565d1d6564431aadfba6a46410b6e6e051ccb9cef99707b35c30",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear recovery page. The H1 states the problem, the body explains the seven-day window and gives two next steps (subscribe again, or email hello@axionventures.com.au for unsubscribe help), and the copy is plain Australian English with no em-dash connectors or AI tells. The noindex, nofollow robots directive is appropriate for an expired-link route, and the meta description matches the visible copy. The main gaps are minor: the unsubscribe path is not fully explained, the CTA label differs from the navigation label, and the self-referencing canonical sits oddly on a noindexed page.",
+      "reviewedAt": "2026-12-13T22:27:40.565Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Name the unsubscribe path in the body: say whether an unsubscribe link also expires after seven days, and what the reader should do to get a new one.",
+        "Align the secondary CTA with site navigation: the button says \"Read our research notes\" but the nav calls the section \"Engineering Writing\". Use one label.",
+        "Review the canonical tag on this route: it points to itself while robots is set to noindex, nofollow. The conflicting signals are mild, but a canonical on a deliberately noindexed expired-link page adds little, so consider removing it."
+      ],
+      "signature": "HiswcRie0g9zqi2WyN+EkbB4lnC322d8XFI10cvMiYrb11CgD9QGYfxu6lTIs915JhTq1Zh4Z1e/grBvUdrXCA=="
+    },
+    "newsletter/problem.html": {
+      "route": "newsletter/problem.html",
+      "contentHash": "15efc825719fbc9d12f166ef076f6038a9d9b98e40164e7c0e4fc2c9be134b61",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, plain error page that tells the reader what went wrong, what to do next, and how to unsubscribe. The copy is clear, uses Australian spelling, and contains no internal leakage or AI-style phrasing. The noindex directive is appropriate for a transient error route, and omitting FAQs is legitimate here. The main gaps are a missing in-body contact link for readers whose retry fails, and a canonical tag that conflicts with the noindex directive.",
+      "reviewedAt": "2026-12-13T22:27:38.369Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a direct contact option in the body copy, such as \"or contact Axion\" with a link to /contact, so readers have a route if retrying fails. The meta description already promises this.",
+        "Review the canonical tag on this noindexed error route. It points to /newsletter/problem, which the page asks search engines not to index. Consider removing the canonical or pointing it to /newsletter."
+      ],
+      "signature": "J78UJ0fcWgLaADx/lSoPHi9Igz/JrOl6e01TAE0U9hwC3ffl+s9tJ71PIKGwHK57IImsvrH9eiQAJHJTu+M3AQ=="
+    },
+    "newsletter/unsubscribed.html": {
+      "route": "newsletter/unsubscribed.html",
+      "contentHash": "e3153ec557ab177fab147e162805f11e339f52f4956bf4a56aaa9349175ac6ea",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear confirmation page. The H1, body copy and meta description all say the reader has been removed from the list and can subscribe again, and the noindex, nofollow setting suits a transactional route. The main gap is customer clarity: the page says a reader can resubscribe but gives no direct action to do so, and the only link is labelled 'About the mailing list'. It has no FAQs, which is appropriate for this route, and the Australian English and AUD formatting in the shared chrome are correct.",
+      "reviewedAt": "2026-12-13T22:28:19.896Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a direct resubscribe action to the page body, for example a 'Subscribe again' link to the signup form, so readers who unsubscribed by mistake can act without searching the site.",
+        "Change the link text 'About the mailing list' to a clearer action label such as 'Manage your subscription' or 'Resubscribe', so its purpose is clear from the link alone.",
+        "Tighten the meta description so it adds information beyond the H1, for example by naming what readers will receive when they resubscribe, rather than repeating the removal message.",
+        "Review the self-referencing canonical on this noindex, nofollow confirmation page. It is harmless, but a canonical on a deliberately excluded route adds little value and can be omitted."
+      ],
+      "signature": "M3c4WCaJAPbNTJxEXR27VWGwQysChkgSkAJqQ/7lmIoNhqeLsZbKsv490SivIgq5N8CCqXegcCX51EymeMzOCw=="
+    },
+    "policies.html": {
+      "route": "policies.html",
+      "contentHash": "7e62bbf5ef73a7810365c0aacccd75a4f8aebf6214dff01fc1ced98666663bb1",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The policies index is clear about its purpose and gives readers a direct route to each policy and to a concern contact. Its FAQs are mostly direct and match the FAQPage structured data, although the first answer adds little and the AI disclosure answer stays abstract. The copy uses Australian spelling (\"enquiry\") and no internal leakage was found. No blocking defects were found, so the page passes with minor editorial suggestions.",
+      "reviewedAt": "2026-12-13T22:28:12.692Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Make the first FAQ answer more useful by saying where the engagement terms are sent (for example, \"Your signed proposal or engagement letter sets out...\") rather than only offering another copy.",
+        "Explain \"Global Privacy Control\" and \"Umami\" in plain words in the analytics FAQ, for example \"a privacy signal your browser can send\" and \"our self-hosted analytics tool\", so a reader can act on the opt-out.",
+        "Make the AI disclosure answer concrete by naming one example of when AI involvement would be disclosed, instead of the abstract \"where it affects how work should be interpreted\".",
+        "Remove the trailing full stop from the H1 and from the \"Raise a concern.\" heading, and check the rendered spacing in headings such as \"01Business ethics\" so the number and title read as separate words.",
+        "Vary the repeated \"Read policy\" link labels with the policy name (for example, \"Read the AI policy\") so each link makes sense out of context for screen reader users and search snippets."
+      ],
+      "signature": "YNAIsDkIcgVtpM8ciwRFhS60p2IncuIDfSt60ONf8BZQyhjL9i5RLFjHGmGhfPkyJVA7B+bI45msUFslEFeSAA=="
+    },
+    "policies/ai.html": {
+      "route": "policies/ai.html",
+      "contentHash": "6bda02bf3b8e5be282ac6718ccf62e4203e76c12e5d00ad0efcaab7aa938b85f",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, clear policy page with a matching H1, title and meta description, and FASQPage structured data that agrees with the visible FAQ. The prose avoids em-dash connectors, stock AI phrasing and internal leakage, and it makes no unsupported credentials or guarantees. The main weaknesses are a lowercase \"ai\" in an H2, a stray \"02\" label, and a first FAQ answer that is more hedged than it needs to be about who reviews client work. None of these block publication.",
+      "reviewedAt": "2026-12-13T22:28:10.488Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Change the H2 \"Questions about ai and automation\" to \"Questions about AI and automation\". Lowercase \"ai\" is a visible casing error in a heading.",
+        "Remove or relabel the stray \"02\" in \"Public policy · 02All policies\". It reads as an unexplained index number.",
+        "The first FAQ answer never says a person signs off on client deliverables, though the commitments say human responsibility is assigned. Add one sentence stating who reviews and approves work before it ships, so the answer resolves the question directly.",
+        "Add a plain-English gloss for \"full-tree report\" and \"snapshot\" in the second FAQ answer, for example \"a report covering every file in the repository\", so readers can act on the price and upload step.",
+        "Consider stating what a \"named automated representative\" looks like to a client, such as an email signature or chat label, so the disclosure commitment is easier to verify."
+      ],
+      "signature": "6byQ4I4RuHH/gww6x9WDb+on4DAQbvnsxGobKNSUh9XlTwuSDQ0Ji5om80qlDWS5XYXfpHOsVbOILHcMLTchBQ=="
+    },
+    "policies/commercial.html": {
+      "route": "policies/commercial.html",
+      "contentHash": "2811e4276d7815d29983d85f8978ac5ff5e7b2c1af34475f816596f57e38be12",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The policy page is short, clear and well aligned with its title and description, and it uses Australian spelling, A$ formatting and GST wording consistently. The two FAQs match their FAQPage structured data and add real value on currency, GST and ownership of accounts on exit. The main weaknesses are minor: the fee FAQ is narrow, one piece of jargon is unexplained, and a stray \"04\" appears in the page copy. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:40:49.770Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the stray \"04\" in \"Public policy · 04All policies\" with a clear label, or remove it if it is a leftover counter.",
+        "In the fee FAQ, the answer names only the SlopCheck price. Add the quoted price range or a pointer to the Fixed-Fee Assessments and On-call Engineering pricing so the question \"how are fees priced\" is answered for the main services.",
+        "Replace the unexplained jargon \"full-tree report\" with plain wording, such as \"whole-repository report\", which the nav already uses.",
+        "Consider adding a short sentence on how a client raises a pricing or scope dispute, since the \"Questions about commercial conduct\" section currently points only to a general contact form.",
+        "Consider adding a WebPage schema entry to the structured data so the route is described as a policy page with its dateModified, which supports AEO and GEO quality."
+      ],
+      "signature": "nfhECXQWxfTp0ozz2bGvQU2lKk0ZoIEOYlgSR9NEHBHIxHMPNTuyRli8+V5kVvWnuMkTYuijlyVytI/VRWvnDA=="
+    },
+    "policies/ethics.html": {
+      "route": "policies/ethics.html",
+      "contentHash": "3f4c1d5a1ebbd032e764c10932bd1ea93d2e2ce5cabeae7b7caa6ffe1c64db4f",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is short, clearly scoped and written in natural Australian English, with a clear contact route for concerns. Its main weakness is that the commitments on worker pay and community impact are stated in general terms, and the meta description promises more specificity than the body delivers. The FAQ structured data matches the visible answers, but the first FAQ largely restates the commitments paragraph. No blocking defects were found.",
+      "reviewedAt": "2026-12-13T22:28:29.532Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Make the worker pay commitment specific, for example by stating how pay is set or benchmarked, so the meta description's \"clear worker compensation\" is backed by the body copy.",
+        "Give the community impact claim a concrete example or measure, or soften the meta description to match the body's \"we consider how decisions affect communities\".",
+        "Reword the \"deception, exploitation or keeping people dependent\" triad and the \"customers, workers and the communities\" list so they read as plain commitments rather than stock phrasing.",
+        "Rewrite the first FAQ answer so it adds specifics beyond the \"Our commitments\" paragraph, such as what a typical declined engagement looks like or how a decision is reviewed.",
+        "Tighten the H2 \"Questions about business ethics and social responsibility\" into a more direct heading, such as \"Ethics questions and concerns\", to help readers scan."
+      ],
+      "signature": "pVhcJ7fXmclkMz/CqL95BpEKaT6KWMu8Wmo2BdHEdTFeNPq6m6mtbWM4U7zIEg7z9wUZPB7sF1VomjixaGY3Cg=="
+    },
+    "policies/open-source.html": {
+      "route": "policies/open-source.html",
+      "contentHash": "d477f9e0dc2df999dff9e5ad45c342ea5f110a63b3d9f353e7016df12659686e",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is short, plain and well judged for a public policy: it states the commitments, discloses licence terms before adoption, and provides a clear contact route. Its FAQs answer real questions and match the FAQPage structured data exactly. The main defects are minor: a US spelling (\"licensing\") in the subtitle, an unexplained term (\"copyleft\"), and a licence claim with no direct link to the repositories. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:28:36.225Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Change the subtitle \"Reuse, licensing and contributions.\" to \"Reuse, licence and contributions.\" so it matches the Australian \"licence\" noun used elsewhere on the page.",
+        "Briefly explain \"copyleft\" in the first FAQ answer, for example: \"Copyleft licences such as GPL require code that is shared to be released on the same open terms.\" Then state whether Axion will use such dependencies at all, which is what the question asks.",
+        "In the second FAQ answer, link the MIT-licensed GitHub repositories for Bundlebound and QuarantineCheck so readers can verify the licence claim directly.",
+        "Check the stray \"05\" in \"Public policy · 05All policies\". If it is a policy number, label it clearly, or remove it if it is a rendering artefact.",
+        "Consider adding a short sentence on what the policy means for a client's ownership or reuse rights in a deliverable, since that is the decision readers most need to make."
+      ],
+      "signature": "bGcJs/jabzPBfvsD/Klm1bO+BSAA4RASOqX9MZpd2sH/h4nYnela5Y0S8MmknznES+/yAOw0CVbUd5p9MHpcBg=="
+    },
+    "policies/outreach.html": {
+      "route": "policies/outreach.html",
+      "contentHash": "c0c44b0bd5082ea39438d8156fc2ff42cfb91cae9abf134c67d5ddb11bd659f4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is short, clear and in plain Australian English, and its meta description, H1 and visible copy match the route's purpose of explaining outreach and opt-out handling. The two FAQs match the FAQPage structured data exactly and are mostly useful, though the first partly repeats the body copy. The main gaps are unstated retention and legal-basis detail, which are suggestions rather than defects, so the page passes.",
+      "reviewedAt": "2026-12-13T22:28:29.355Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Name the legal basis the policy relies on, such as the Spam Act 2003 (Cth) consent, identification and unsubscribe rules, so the 'lawful basis' claim is concrete for Australian readers.",
+        "State a retention period or the category of data kept for opt-outs, since 'the minimum information needed' is not measurable.",
+        "Make the first FAQ answer add detail beyond pageCopy, for example the expected time to action an opt-out request, rather than restating 'reply and ask to opt out'.",
+        "Consider rewording the second FAQ question to something a reader would ask, such as 'Can I trust the testimonials and logos on Axion's pages?', and keep the answer as the direct response."
+      ],
+      "signature": "gAjdxeWQPqDv3mB094kQ9WoHB9UqBwJ2rHbm2R9nz16cKVoccVmJjod1XqyjlyuvVwv1Ri1LntUOsehk+46EBg=="
+    },
+    "policies/privacy.html": {
+      "route": "policies/privacy.html",
+      "contentHash": "7ee83212aef4a08bfe7badf8de7b7b9b34d12dbb450cecbb659a0b3af3f86230",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The privacy page is clear, in plain Australian English, and its FAQ answers are direct and match the FAQPage structured data. The main weaknesses are vague retention and timing for the paid code-upload path, an unexplained contact-topic label, and a breadcrumb that does not match the visible trail. None of these block publication, but the page would benefit from concrete response times and a complaint route.",
+      "reviewedAt": "2026-12-13T22:40:53.012Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Give a retention window or the criteria for retention for the paid SlopCheck snapshot. The FAQ says the upload is purged 'after delivery' but does not say how long that takes. Also add a short line to the body covering source-code uploads, since the body's 'Our commitments' section does not mention them.",
+        "State how quickly access, correction and deletion requests are answered (for example, within 30 days) and name the complaint route, such as the Office of the Australian Information Commissioner, to make the page more useful to Australian readers.",
+        "Align the contact label. The FAQ says 'Policy & legal enquiries', but the contact link is labelled 'Ask a question or raise a concern' (/contact?topic=policy). Use the same wording in both places.",
+        "Make the BreadcrumbList match the visible trail. The visible breadcrumb reads 'Public policy · 03All policies', but the structured data goes Home > Company > Public Policies > Privacy. Remove the stray '03' artefact from the visible label.",
+        "Explain 'Umami' and 'Global Privacy Control' in a few words on first use (for example, 'Umami, a privacy-focused analytics tool'), so readers without technical knowledge can act on the opt-out."
+      ],
+      "signature": "7brdVk/pS+rwdNEWkLL/Crk2EwUntmIQJI3PdlmgftsTnweN2ovpkZ9mPDvSmHc9biIa9OCYTChZwwQeWnCqDA=="
+    },
+    "policies/product-design.html": {
+      "route": "policies/product-design.html",
+      "contentHash": "4f0c4d4ef20b7fd5172cded475bdfe5b9492d6b6e212e29576b5b172a3e6eb2f",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, honest and well-structured policy page with Australian spelling, no internal leakage, and structured data that matches the visible FAQs and breadcrumbs. Its main weakness is that the two FAQ answers defer to product-specific terms and an email address rather than resolving the reader's question directly. The commitments are phrased as aims and are not overstated. The page is publication-ready with minor editorial improvements.",
+      "reviewedAt": "2026-12-13T22:28:45.165Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Make the data export FAQ more useful by naming the export formats or the product areas where export is available, instead of only telling readers to ask. Otherwise the answer defers the question.",
+        "Make the cancellation FAQ more actionable by summarising the usual steps or naming where the cancellation option sits, rather than only pointing to terms and a contact address.",
+        "The body says the studio will explain export and access limits before launch, but the page does not link to where those explanations live. Add a link to the relevant product pages or the privacy policy.",
+        "Tighten the 'We favour...' sentence, which lists four items in a row. Two or three items would read more naturally.",
+        "Clean up the 'Public policy · 06All policies' label, which appears to be a rendering artefact that runs the section label and navigation text together."
+      ],
+      "signature": "cY0nmnveup95BN+hgHc4k5Ttgse+8OhX4ijM6OnGce2P+poitev3Zf5TKR4f9Kd2RITRwH0K6l5xGoAcQwdpAQ=="
+    },
+    "policies/security.html": {
+      "route": "policies/security.html",
+      "contentHash": "bfda48a1bcc70c1071162886715c68b8256f5db36784f353e1b43c6167c438a4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page states its scope, decline conditions and responsibility boundaries in plain Australian English, with AUD and ex GST formatting used correctly and no internal leakage. The visible FAQs match the FAQPage structured data and the title, meta description and canonical agree with the page intent. The main weaknesses are generic commitment wording, one FAQ answer that repeats the commitments copy, and a stray \"07\" label, none of which is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:28:45.989Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the stray label \"Public policy · 07All policies\" in the breadcrumb or eyebrow with a clean label such as \"Public policy\" so the number does not read as a rendering error.",
+        "In the first FAQ answer, the opening sentence repeats the commitments paragraph (\"We decline work when the risk sits outside our engineering or insurance scope\"). Lead with the new information instead: name the separate technical review and state that legal sign-off rests with the client's counsel.",
+        "In the second FAQ answer, add the reader's next step, such as \"email hello@axionventures.com.au or use the contact form to raise a specific incident\", so the answer resolves who to contact.",
+        "The commitment \"We communicate material limitations in our work\" does not say what those limitations typically are. Add one concrete example, such as the scope of testing performed or what is not covered, so readers can judge the claim."
+      ],
+      "signature": "oaWjQt5RkuDN2resbePgpmOrg6tnkXnYm8O/+t5lkyg8dVBme5YOezng9LT8svebV72kERPpaDE0RYptQiuqCQ=="
+    },
+    "policies/venture-development.html": {
+      "route": "policies/venture-development.html",
+      "contentHash": "01b30d9babccdfd1d2ebed555b615568c4f6b61c03a1a37ce684c606a5eaf111",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is a short, clear public policy that explains how Axion Ventures decides what to build, test or pause, and its Australian English, tone and structured data are clean. The main weaknesses are a meta description that promises retirement criteria the body never gives, and a second FAQ answer that partly repeats the page copy without adding a threshold or example. None of these are blocking, and the structured FAQPage matches the visible FAQ.",
+      "reviewedAt": "2026-12-13T22:41:11.336Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Align the meta description with the body. It promises \"when to pause or retire\" studio products, but the page only describes proceeding, revising or pausing. Either add a short sentence on retirement criteria or change the description to \"when to proceed, revise or pause\".",
+        "Define \"exploration\" in the second FAQ answer, which uses it without explanation. A reader needs to know what exploration involves before the stage change matters to them.",
+        "The second FAQ answer repeats the closing sentence of the \"Our commitments\" paragraph. Add a concrete threshold or example, such as what level of demand evidence is needed, so the answer adds information.",
+        "Replace the vague H2 \"What we aim for\" with a more scannable heading such as \"What we seek in ventures\".",
+        "Remove or correct the \"Public policy · 09All policies\" label, which appears to be a rendering artefact joining a number and a link label."
+      ],
+      "signature": "FqpgU32roKn9+8OcH5FyU8kOc+l3yScQ8zLhOIK4vxLKSZRMrAsC3m6efTvs3NE0BPshmqNjrQb9EAQNrlYqAg=="
+    },
+    "prototype-rescue.html": {
+      "route": "prototype-rescue.html",
+      "contentHash": "67219918ea9e5e43aebe6a874aed13a01bccb2b66004a30fd16d9cbbe1c058fb",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, well-scoped service page with a consistent A$2,490 ex GST price across the title, meta description, body, and structured data, and the FAQ content matches the FAQPage markup. The main weaknesses are minor: the code-ownership answer does not directly state a default, one FAQ claim ('usually resolves') has no supporting evidence, and the payment timing is described in two places with slightly different wording. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:28:55.178Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In the FAQ 'Do we keep ownership of all changes and commits?', state the default plainly (for example, 'You own the code and commits made in your repository') before pointing to the engagement terms, so the answer resolves the question.",
+        "In the FAQ 'Can you rescue a project exported from Lovable, Bolt, or Replit...', soften or evidence 'usually resolves shared authentication and validation bugs' in the first FAQ answer, for example 'often resolves' or 'can resolve', unless there are past sprint results to cite.",
+        "Align the payment wording: the FAQ says 'the payment schedule is confirmed before booking', while the scope section already states 50% on booking and 50% on delivery. State the schedule once, in the scope section, and link to it from the FAQ.",
+        "Expand 'SlopCheck' in the 'Start smaller if needed' paragraph (for example, 'our free in-browser SlopCheck code audit') so readers know what it does before they click."
+      ],
+      "signature": "ALBlHuhJcJh4QTJiNNCtByWx7kHm+OVSWM/cS1H3WJWbyN+16jvXbCy+GF01fgVVXlu9fU/4tk95oKRyV/IjCg=="
+    },
+    "public/llms.txt": {
+      "route": "public/llms.txt",
+      "contentHash": "7cbe6085cb207f1e4caada8a37e1511ebd70af42fd53ce60f508b913d0bc0866",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This llms.txt is a clear, well-structured machine-readable index that tells an agent or reader who Axion is, what each service and tool costs, and where to go next. Its Australian spelling, GST and A$ formatting are consistent, and it avoids internal instructions or leaked operating details. The main weaknesses are minor: an inconsistent incl./ex GST label on one price, a repeated section label, and a few terms or turnaround conditions that could be explained more plainly. The page appropriately omits FAQs and makes honest scope claims, such as assessments not certifying systems as safe.",
+      "reviewedAt": "2026-12-13T22:36:51.293Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Use the same GST wording for the SlopCheck report price: it reads 'A$79 incl. GST' while nearly every other price in the file is 'ex GST'. Either state both or add a short note explaining the difference.",
+        "Rename the second 'Research' section, which is currently titled 'Research and articles', so it does not repeat 'Company, Writing & Research' above it. Alternatively, merge the two sections.",
+        "Explain 'from access' in the Fixed-Fee Technical Assessments entry (for example, 'within 3 working days of receiving access to your repository'), so the turnaround is clear to a first-time buyer.",
+        "Consider adding a one-line description of what 'Simple, Lovable, Complete (SLC)' means for a reader who has not seen Jason Cohen's framework, so the entry is useful without a click-through."
+      ],
+      "signature": "f3TNGnrbiKoAXbx56bgi29T2BBs4aRdaZNcWRW7lNFsX40h1BXYEeeuwF6Sjj+MqCd3f3CgBoXJL4DJaP+x8BA=="
+    },
+    "quarantine-check.html": {
+      "route": "quarantine-check.html",
+      "contentHash": "d2120ac6f0aeb6bbb1ab7a070ca181d56b4106dfaa7d012e2f27b60b7775218c",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a strong, clean technical landing page with clear purpose, Australian spelling and AUD pricing, and an FAQPage that matches its visible answers. The main weaknesses are a muddled exit-code row, an expiry FAQ that leaves out the failing build consequence, and a mention of runners that the visible table does not show. None of these blocks publication, and the pricing arithmetic checks out (A$29 × 12 = A$348, so the A$290 annual plan saves A$58).",
+      "reviewedAt": "2026-12-13T22:29:08.193Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "The expiry FAQ answer ('What happens on pull requests when a quarantined test expires?') omits that the check fails with exit code 2, which the exit-code table states. Add that consequence so the answer resolves the reader's question.",
+        "The exit-code table row 'Private or commercial repository, exit 0 / 2' describes a licence scenario rather than a test outcome, and its two possible exit codes are unexplained. Rewrite it as a plain statement that licence type does not change behaviour, or remove the row.",
+        "The FAQ says the repository documents Cargo nextest and Maven Surefire setups, but the visible runner table lists only pytest, Playwright, Vitest, Jest and Go. Add those runners to the visible table or link to where they are documented.",
+        "The phrase 'Pin the verified commit hash' is ambiguous because the pinned hash is a main-branch commit, not a release. Say 'Pin the commit hash shown above' or explain what verified means.",
+        "The Service structured data description mentions 'retries', which the visible page does not offer as a support service. Align the description with the visible support scope.",
+        "Jargon such as 'retry' and 'required branch checks' appears without a short plain-English gloss for readers who are new to CI. A one-line definition near the first use would help."
+      ],
+      "signature": "6nYOApDv+272r07PhTxXPW4Il7cJXKs0w98GVc74gT42W6ufSwGqBuK+7NLDjZL3be2CDzw2DlRbYlBMQNCTCw=="
+    },
+    "research.html": {
+      "route": "research.html",
+      "contentHash": "f1d04496eb99b539cae301b41c34e83f9b88e35db09c28f2b3de5da962c39d05",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "A clear, well-organised research index with direct, Australian-spelled copy and no internal leakage. The FAQs answer real questions, and the structured data matches the visible FAQ. The main weaknesses are the unexplained \"agent instruction files\" term, the unlabelled crawler week totals, and the \"counted weekly\" heading, which slightly overstates a series with a missing week and an undocumented snapshot window. The correlation caveats for the agent-instruction findings are handled honestly.",
+      "reviewedAt": "2026-12-13T22:41:16.475Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define \"agent instruction files\" (AGENTS.md, CLAUDE.md) in one plain sentence near the top of the index, since the index is the first place a reader meets these terms.",
+        "Label the three crawler week totals in the census card (for example, \"AI Search 4 / 654 / 2,407\" as 23–29 Nov / 30 Nov–6 Dec / 7–13 Dec), so the numbers can be read without opening the dataset.",
+        "Consider changing the census heading \"counted weekly\" to \"recorded weekly where available\", since three weeks are recorded, one week has no rows, and the 13 December snapshot has an undocumented window.",
+        "Add a short evidence basis to the fault index card (sample size and how faults were identified) so \"the faults we keep finding\" is supported on the index page.",
+        "The census FAQ answer repeats much of the card copy; consider trimming it to the one point not already stated, such as how the snapshot and weekly totals differ."
+      ],
+      "signature": "pOZ46QqH9OU7AW+qHF8SQEXbnX6S0B8SIeiJH2AAlt6dXVqctq2XokDIfuZ3Vpuy4+TKaHndHTq7esWPbNzkAQ=="
+    },
+    "research/agent-ready-repositories-by-language.html": {
+      "route": "research/agent-ready-repositories-by-language.html",
+      "contentHash": "653085ee782a11f67d179cd8b9fb2d6a52a887b27175908fe1e5c86d142b94b1",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is well-evidenced and honest. I rechecked every percentage, count and cross-table total against the stated 50-per-language sample, and they reconcile, including the FAQ's 31, 27 and 13. The copy is in Australian English and the limits section is candid about the sample and the CI-file count. The main gaps are unexplained terms such as \"agent instruction file\" and the unnamed maintenance signals, plus a generic title suffix and some overlap between the FAQ and the reproduction steps.",
+      "reviewedAt": "2026-12-13T22:29:25.519Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define \"agent instruction file\" in one plain sentence near the top, for example: \"a markdown file such as AGENTS.md or CLAUDE.md that tells AI coding agents how to work in the repository.\"",
+        "List the nine maintenance signals, or link to where they are defined, because the page refers to them as \"nine basic maintenance signals recorded in the study\" without naming any.",
+        "Reword \"Careful teams may simply do all of these things\" to a plainer caveat, such as \"Teams that adopt these practices may differ in other ways that the data does not capture.\"",
+        "Align the title brand with the site name, for example \"Agent instruction files, CI and test directories by language | Axion Ventures\".",
+        "The FAQ largely repeats the filtering steps in \"Download the data and reproduce this\". Either fold the specific counts into that section or keep the FAQ and cut the duplicate procedure above it."
+      ],
+      "signature": "gfupB3qV3D069oIGSguucUUFwB8irZC8nqCX9GvCohv0eNzD9Ak0ejbiSONHfATAx+ZsQuGetT0Ff2HMlY0SAw=="
+    },
+    "research/agent-ready-repositories-by-stars.html": {
+      "route": "research/agent-ready-repositories-by-stars.html",
+      "contentHash": "8ff69392bceb86f9ed92cb58d9a8ec8a925ee881412085cf983fa8cfbb997e73",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a tidy, well-sourced research breakdown. I checked the per-language counts, the pooled totals (55/100 and 47/100), the CI and root-test percentages, and the AGENTS.md and CLAUDE.md file-type totals, and they reconcile with each other and with the stated star ranges. The hedging is careful: small cells are called out, correlation is separated from causation, and the sample limits are stated. The main gaps are minor jargon glosses (\"hygiene mean\", \"root test directory\"), a vague \"new\" in the sample description, and a single FAQ that is useful mainly to replicators.",
+      "reviewedAt": "2026-12-13T22:29:34.275Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define the table column \"Hygiene mean (of 9)\" where it first appears, since readers cannot act on the 9-point score without knowing what it measures.",
+        "Expand \"CI\" and \"root test directory\" on first use, or add a short gloss, for readers outside engineering.",
+        "Clarify what \"new, popular public projects\" means in the Limits section, for example created within a stated window or first-published after a stated date.",
+        "Replace \"Per-project measurements are published so researchers can verify and reproduce every calculation cleanly\" with a plainer claim such as \"so researchers can verify every calculation\", which drops the filler adverb.",
+        "Consider a second FAQ on whether the 55 vs 47 gap is statistically meaningful, since readers will likely ask this, or keep the single FAQ and note that it is aimed at replicators."
+      ],
+      "signature": "6QaNZ3ai6rXxuRWNag/aWlC4QkcNvgDl4/DjF79EOzOfvZSnAlNXtK2/bajTyDM1XTOAv31u3ZhmI8IgQzARBg=="
+    },
+    "research/agent-ready-repositories.html": {
+      "route": "research/agent-ready-repositories.html",
+      "contentHash": "959b3cf94c9e09bd753bedb5e171406b936bc2d8a227c825e818ea622b0500f7",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a strong, carefully hedged research page. The headline figures (45 of 102 is 44%, 22 of 98 is 22%, and the language percentages) reconcile with the table and the sample method, and the Limits section is candid about causation, sampling and the presence-only measurement. The FAQ matches its FAQPage structured data and gives a usable rerun instruction. Remaining issues are minor: a term used before it is defined, a cadence phrasing mismatch, an empty heading before the FAQ, and a few generic prose constructions.",
+      "reviewedAt": "2026-12-13T22:29:37.579Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define 'agent instruction file' where it first appears under 'What we found' (for example, 'a root file such as AGENTS.md or CLAUDE.md that tells coding agents how to work in the repo') rather than only in 'How we collected it'.",
+        "Reconcile the publishing cadence: 'Get the next study' says research is published roughly once a month, while 'Limits' says the census repeats each quarter. State both clearly, or say which applies to which.",
+        "Add a one-line introduction under the 'Reproducing the study' H2 before the 'How do I rerun the analysis?' H3, so the heading is not followed directly by a sub-heading.",
+        "Replace the closing triad 'Use it, check it and cite it.' with a more specific line, such as stating the file format and the fields recorded per repository.",
+        "Consider a short note in 'What this means for your project' that the sampled findings describe association, so the recommendation is not read as a proven effect."
+      ],
+      "signature": "hI+Jva/LqMujElgMjoP920bE6Lq0bhO7xRGj04ZybkofSTQBKeTmKWqstam76DDLX9joG/OhQQTwGS4ZSYGPDQ=="
+    },
+    "research/agents-md-vs-claude-md.html": {
+      "route": "research/agents-md-vs-claude-md.html",
+      "contentHash": "64aec75143c56492a2f08bcf15cab9b6f0ed6f47c83d6af2f6d3e3afd596799c",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear, well structured and numerically consistent: the group counts sum to 200, the percentages and counts in the table check out, and the caveats about small groups and correlation are stated plainly. The single FAQ adds a real detail (third instruction files are ignored) and the structured data matches the visible page. The main gaps are undefined maintenance-score terms and a small-sample ranking that reads more firmly than the data supports, neither of which blocks publication.",
+      "reviewedAt": "2026-12-13T22:29:37.659Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define the nine maintenance features in one sentence on this page, or link them directly, so the 'Mean maintenance score (out of 9)' column is usable without opening the parent study.",
+        "In the 'What stands out' ranking sentence, add the small-sample caveat next to the CLAUDE.md-only 54% figure (for example, '54%, across just 13 repositories, so treat as indicative'), so the ranking is not read at face value.",
+        "State the parent study's headline figures beside 'reproduces the parent study' so readers can check the 44% versus 22% comparison without leaving the page.",
+        "Consider a second FAQ on how to reproduce the counts from the CSV, since the 'Download the data' section currently answers that only in passing."
+      ],
+      "signature": "sIdWdmdRm23w2L75ZQJQmoNv9d9mZXT7GW611Gw1I4Jp16piP/o8SduNznutnTjkvRZJZRctMNwfhaS7Ix1TAA=="
+    },
+    "research/ai-built-code-fault-index.html": {
+      "route": "research/ai-built-code-fault-index.html",
+      "contentHash": "b6e6f7765317797d16b41bd4af14fb3541d29a8e200f34a8acd18e477df04803",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page has a clear purpose, a concrete ten-item fault list, honest limits on the inventory data, and FAQs and structured data that match the visible copy. Its main weaknesses are a few formulaic sentences (a staged opener and a \"not an immediate crash, it is...\" reveal) and some unmeasured rhetorical claims about cost. None of these is a material defect, so the page passes with minor editing suggestions.",
+      "reviewedAt": "2026-12-13T22:29:48.881Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the staged opener \"The apps work. That is the first thing to understand\" with a direct statement such as \"Many AI-assisted apps work at launch, and the faults below show up later.\"",
+        "Reword \"The costly slowdown is rarely an immediate crash; it is every planned change teams defer\" to a plainer claim, for example \"The main cost is slower change: teams defer edits because brittle code feels risky to touch.\"",
+        "Soften unmeasured rhetoric such as \"Every later change is a coin toss\" and \"removes the one tool that catches a change\" to match the page's own admission that no occurrence data is published.",
+        "Explain briefly in the table or a glossary line what strict mode, lockfile, dangerouslySetInnerHTML and eval/new Function mean for non-specialist readers, since the page is aimed at founders as well as engineers.",
+        "Trim the third FAQ so it adds something beyond the body's SlopCheck scope paragraph, for example by naming which fault rows map to static checks versus live testing.",
+        "Consider adding a short sentence on how the ten faults were ranked, since the page says ordering is by typical maintenance impact but gives no basis for that ranking."
+      ],
+      "signature": "iCkbkXXjcQUsfAQSZWKtIFTdZ5Z0jDrV53ts7xAeGByRxc/VBAp68IMF6+zo23yGglxv84cd8iUi94dBO5PtAg=="
+    },
+    "research/ai-crawler-census.html": {
+      "route": "research/ai-crawler-census.html",
+      "contentHash": "656652e2de444a230b9e1c9a9d4e715be93aa2e43dad4cff627e1c36a44271a3",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, well-sourced research page with an unusually honest method section. It discloses derived priors, an unresolved 254 versus 374 gap, spoofable bot labels and the lack of a control group. The main defects are presentation-level: the \"Four weeks\" heading and meta description overstate a series in which one week returned no rows, the Dataset schema date does not match Edition #2, and a navigation label runs together. None of these is blocking, and the schema FAQ mirrors the visible answers.",
+      "reviewedAt": "2026-12-13T22:30:06.901Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Change the H2 \"Four weeks of recorded crawlers\" and the meta description's \"four-week edge series\" to say three weeks of recorded data plus one zero-row week, since the 16 November week returned no rows.",
+        "Fix the run-together link text \"Read the by-stars censusAll research\" so the two links are separate.",
+        "Set the Dataset schema datePublished to match the edition being reviewed, or note in the schema that it covers edition #1 (13 Dec) and edition #2 (14 Dec). The visible page says Edition #2 was published 14 December 2026, but the schema says 2026-12-13.",
+        "Reconcile the robots.txt dates. The changes log and \"What changed in December\" table give 9 Dec for robots.txt and 12 Dec for the explicit AI-search rules, but the 'Four weeks' section says the robots.txt changes shipped in the week of 7 December, which spans both dates. Name the specific dates.",
+        "Expand \"Analytics SQL\", \"SearXNG\" and \"verifiedBotCategory\" on first use with a short gloss, so readers without an analytics background can follow the method.",
+        "FAQ answers 1 and 2 partly restate the \"What this does not show\" and \"Limits\" sections. Trim the repeated baseline figures in the FAQ or link to the main section to keep the FAQ focused."
+      ],
+      "signature": "PzRoRXbCWIkf8C7MLAzS6ay+x8BqGWIvtG8PXFkP1NvfojGdcvafyU6W7ztq4yBmgJvwNYntJFLXSRw6XN+CDw=="
+    },
+    "research/melton-transport-accessibility-scores.html": {
+      "route": "research/melton-transport-accessibility-scores.html",
+      "contentHash": "5721ff36c0982582a9684a79dca4770f70a0411fdd0e1a52724d6e9e0e834dca",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clean, well-structured research dataset page. Headings scan well, the table counts (9 rail stations, 11 bus routes) and score ranges match the visible text, and the FAQ answers add real value and match the FAQPage structured data. The main weaknesses are a few inconsistencies rather than blocking defects: the scoring tool is named two different ways, the custom-brief deliverables differ between the pricing copy and the FAQ, and the \"Melton corridor\" label covers stations outside the Melton line. There is also one missing space and some awkward methodology phrasing.",
+      "reviewedAt": "2026-12-13T22:30:05.971Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Fix the missing space in the How to read a score section, where \"score.A score of 100\" should read \"score. A score of 100\".",
+        "Rewrite the methodology sentence \"weighted 60% alongside weekday service span and seven-day service consistency (40%)\" as two plain clauses, for example: \"Headway makes up 60% of the score. Weekday service span and seven-day consistency make up the other 40%.\"",
+        "Use one product name. The page links to \"Fusion Transport Score\" for scoring weights, but the same URL (/ventures/tie) is named \"Transport Inequality Engine\" elsewhere. The sentence also says weights are in that tool while the weights are already on this page. Link to the Transport Inequality Engine by its name and say what it adds.",
+        "Align the custom brief copy with the FAQ. The pricing copy describes a suburb or radius brief delivered as CSV plus a \"neutral, citable brief\". The FAQ adds \"two comparison locations\" and a \"reproducible method appendix\" that the pricing copy does not mention.",
+        "Clarify what \"Melton corridor\" covers. The meta description and pageCopy describe nine Melton corridor stations, but the table includes Sunbury, Footscray and the Watergardens–Sunshine comparison stations. Label the rail group as Melton line stations plus comparison stations, so readers know which stations are inside the scope.",
+        "Replace \"Both CSVs export directly from the published figures above, ensuring the download and the tables stay consistent\" with a plainer line such as \"The CSV files contain the same figures as the tables above.\""
+      ],
+      "signature": "GSpqXUTedcKlR6LMwiWahcHzv415hSih7zNU1cQAEseYemi578Vph3/S1jmiul9YH0Y/2R63aVwuVyHYrx3OCg=="
+    },
+    "research/mergegate-merge-protections.html": {
+      "route": "research/mergegate-merge-protections.html",
+      "contentHash": "5211da8d9f1863a59d7e53e3ae355af18b5f949ce52cd81507c66170969be65c",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a well-structured, honest research page. Its counts reconcile internally (for example, 50/77 = 65%, and 21 + 8 + 4 = 33 flagged checks) and match the FAQPage and Article structured data. It is written in clear Australian English, with the limits of the sample and the unavailable classic branch protection data stated plainly. The main gaps are one unsourced generalisation in the opening paragraph, minor title and H1 mismatch, and some unexplained GitHub-specific terms. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:30:00.088Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Source or soften the opening claim that 'Most teams set required status checks once and rarely look at them again', since the study does not measure team behaviour.",
+        "Align the title with the H1: the title says 'popular projects' while the H1 says 'popular open-source projects'. Consider matching the brand suffix to 'Axion Ventures' as used elsewhere.",
+        "Briefly explain 'reusable workflow' and 'merge queue' on first use in the body or FAQ, so readers outside GitHub Actions can follow the advice.",
+        "The first FAQ answer could name one concrete next step (for example, opening the repository's rulesets page) rather than only listing possible causes.",
+        "Consider a one-sentence definition of 'required check' near the top for readers new to branch protection."
+      ],
+      "signature": "c43EphyuWkEWU1b6CR9Ik8ii1dIAprJJdLoais/Ifx27n1wsyBsv+2XYs8OU8npAmtU0XxDvrv5u1d8ICffyDQ=="
+    },
+    "research/mergegate-patterns.html": {
+      "route": "research/mergegate-patterns.html",
+      "contentHash": "21eb1d21c763630554e7243f8b361178518e10ed5b779fd912a858dfcf0886d7",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clean, well-evidenced research page. The counts, percentages and stacking totals reconcile with the stated denominators, the limits section is candid about sample bias and what the data cannot prove, and the FAQPage structured data matches the visible questions. Its main weaknesses are minor: a few technical terms are not explained before use, a couple of inferences are a little stronger than the sample supports, and a typo in the merge-queue paragraph joins two words.",
+      "reviewedAt": "2026-12-13T22:37:39.118Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Fix the joined words in the merge-queue section, which read 'amerge_group trigger' and 'themerge_group trigger'. Insert spaces, or put merge_group in code formatting, so the key trigger name is legible.",
+        "Add a one-line definition of 'merge queue' and 'aggregate gate' near first use, since the opening sections rely on them before the FAQ explains them.",
+        "Soften 'meaning popular projects mostly get that part right' to 'suggesting that most of these projects handle that part correctly in this sample', so it stays within the sample's stated limits.",
+        "Reword 'a flagged required check is where that risk got tested' to say the flagged checks are where the audit looked for that risk, which matches the evidence more closely.",
+        "In the FAQ on merge queues, add the practical next step of which workflows to update first, so the answer is more than a restatement of the rule."
+      ],
+      "signature": "ZkD2i2iKS5StynHi6xKZy7VenxbX1PlKqxYua3uf4QOZ8APaXp/KTem8xSrsQlmWebkbG6eox7jMJsS6hLYEDw=="
+    },
+    "services.html": {
+      "route": "services.html",
+      "contentHash": "428db5167c4fa7e68482c290dbe7180367eccb11a3acfd81112cf6ac199bf846",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The services page is clear, uses Australian spelling and AUD formatting correctly, and has no internal leakage. Its FAQ visible text matches the FAQPage structured data exactly, and the FAQs answer real buying questions on lock-in, cost, NDAs and certification. The main weaknesses are minor: an H1 with a trailing full stop, unexplained \"fractional\" jargon, repeated \"Practical\" headings, and a few unquantified or absolute claims (\"large sample\", \"never locked in\"). None of these block publication.",
+      "reviewedAt": "2026-12-13T22:37:36.978Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Remove the trailing full stop from the H1 (\"On-call Software Engineering.\") so it matches the title tag and reads as a heading.",
+        "Explain \"fractional\" in the body copy where it first matters, for example \"Fractional (part-time, senior) engineers\", since readers may not know the term.",
+        "Vary the repeated \"Practical\" headings: \"Practical details before you start\" and \"Practical commitments.\" both use the same label, which weakens scanning.",
+        "Quantify \"We audited a large sample of AI-built repositories\" with a count and date, or soften it to \"We audited AI-built repositories and documented recurring defects\", so the claim matches its evidence.",
+        "Replace \"so your team is never locked in\" with a narrower statement such as \"so you can move to another provider or your own team without losing access\", which avoids an absolute claim.",
+        "Tighten the cadence of the \"Full ownership\" and \"Practical expertise\" copy (for example \"instead of starting from zero on every ticket\" and \"say no to unnecessary complexity\") to reduce the slightly formulaic triad rhythm.",
+        "Consider adding a one-line note in the local-business website section that its pricing is for a different audience than the engineering services, so readers do not confuse the two offers."
+      ],
+      "signature": "Sl45mDqyCIcm2iGxa4s0MqaEI5PBjcgyP2YD9jg0G2c7SwzHghsuAnanJtG6hEtYvLxZSQpXUYlZif0YHEdtDg=="
+    },
+    "slc.html": {
+      "route": "slc.html",
+      "contentHash": "c876bf89083a75a086f7e7531464df967e4f840bf0bfdcbcb31a25183104e8b5",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about its purpose, uses Australian conventions (A$, ex GST, prioritised) and keeps pricing consistent across the visible copy, CTAs, FAQ and structured data. Its main weaknesses are a few unevidenced operational claims and some stock phrasing, plus an H1 that is stylised for search. The FAQs are largely genuine and match the FAQPage markup exactly, so the page is publication-ready with minor edits.",
+      "reviewedAt": "2026-12-13T22:31:05.081Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the unmeasured claim \"Cutting unused code lowers ongoing support cost and makes the product far easier for new customers to understand.\" with a qualified statement, for example \"Cutting unused code typically reduces ongoing support work and makes the product easier for new customers to understand.\"",
+        "Tighten stock phrasing such as \"Make it a pleasure to use.\", \"Finish what you start.\" and \"genuinely enjoyable to use\" in the FAQ answer, so each line states a concrete outcome.",
+        "Briefly explain \"technical debt\" in the first FAQ answer, or link to a plain-English explanation, since it is the main reason the answer gives for not starting with an MVP.",
+        "Make the on-page H1 read more naturally for search and screen readers, for example \"Simple, Lovable, Complete (SLC) for AI-built software\", or keep the dotted styling but add a visible subheading that carries the full framework name.",
+        "Reconcile the FAQ wording \"strict release blockers\" on the page with \"A finding may change the release plan\" in the scoping FAQ, so readers understand whether a serious gap always stops release or is negotiated case by case.",
+        "Consider making the final FAQ more decision-oriented by naming when a reader should choose the rescue sprint versus the fixed-fee assessment, rather than restating the price."
+      ],
+      "signature": "ItVFeMKgm/kZzW9a5OKl0kMAb3lGcY7PX/RcSiuwHDrNTjihN5zAS1On654Vw7PzNz9APy4e833FRVN7jupECg=="
+    },
+    "slopcheck.html": {
+      "route": "slopcheck.html",
+      "contentHash": "d7bd5a6bded84924a58bc05968a110b95372d2ca770eed95994c34cbfba319a4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about what SlopCheck does, who it serves and the next step, and its A$79 incl. GST pricing, file limits, refund terms and privacy statements agree across the body, meta description, FAQ and structured data. The main weaknesses are minor: the paid product is named inconsistently, one FAQ answer is vague about supported stacks, and the penetration-testing disclaimer reads defensively. None of these is material, so the page is publication-ready with light polish.",
+      "reviewedAt": "2026-12-13T22:31:17.083Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Use one name for the paid product throughout. The page alternates between \"Full-Tree Report\" (cards, meta description, schema) and \"Whole-Repository Report\" (H2, FAQ, button text), which can confuse readers comparing options. Pick one and use it everywhere.",
+        "In the first FAQ answer, replace \"standard web stacks\" with a concrete list or a pointer to what is covered, so readers can check their stack before scanning.",
+        "The FAQ sentence \"Neither offer is described as a live penetration test.\" reads as defensive. Consider \"Neither offer is a penetration test; for runtime security testing, see [scope note].\" to keep the scope boundary but state it positively.",
+        "Consider tightening \"Every report stands on its own, so you can hand the tickets to your own engineers or coding agent\" and \"designed so customer outcomes and commercial sustainability align\" to more concrete, plainer wording."
+      ],
+      "signature": "mhUlGIkx43hndtVdE2s12t7yJ+G8OaWQkR0XeH3JTU7qWqWaRZgeDfONYAhQ+hlJGs2uIY2wnZInZMnvozA4BQ=="
+    },
+    "tender-check.html": {
+      "route": "tender-check.html",
+      "contentHash": "73ed02189266653876754a6c204ce8714251d56f14ffd44c1489b072013e90da",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.71,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about what the A$490 ex GST claim check covers, who it serves, what the reader receives, and how to start. The FAQs are substantive and match the FAQPage structured data exactly, and the pricing and three-working-day timing are consistent across the title, meta description, body, and schema. The main issues are minor: the reviewer role is named differently in two places, and the rush-deadline answer defers rather than resolving the question. None of these block publication.",
+      "reviewedAt": "2026-12-13T22:31:38.388Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Align the reviewer role across the page: the body copy says a \"senior engineer\" reviews each finding, while the final FAQ says a \"lead engineer\" performs the final pass. Use one term.",
+        "In the rush-deadline FAQ, state a typical expedited option or price if one exists, or say plainly that no faster tier is offered, so the answer resolves the question rather than deferring it to an enquiry.",
+        "Define \"NDA\" on first use in the FAQ (for example, \"non-disclosure agreement (NDA)\") for readers less familiar with tender process terms.",
+        "Tighten the triad in the opening paragraph (\"unsupported figures, overstated credentials, and mismatched dates\") to two concrete examples, or keep it if the three items are each supported by the service scope.",
+        "Consider a clearer meta description that names the outcome (a correction list before submission) so the snippet matches the page's \"substantiate\" promise."
+      ],
+      "signature": "363d2XJQtJQxPJuwsr1Oivq3NJR3ub9iePMKKNU7IK7tUMSHFLEYNygNUHL4JnzscXWPAL+XBX1eN2IpjjYVBA=="
+    },
+    "tools.html": {
+      "route": "tools.html",
+      "contentHash": "fd7f23762b10a6dd3b0b903c26a3ab01aefc35d78d8be9a94a88f0167c1e23ca",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clean, publication-ready tools hub with clear card-level next steps, Australian spelling and AUD formatting, and no internal leakage or em-dash tells. The main weaknesses are minor: the first FAQ answer is a run-on list that is hard to parse, and some schema names do not match the visible tool titles. Pricing and evidence claims are consistent across the visible copy, FAQs and structured data, with only a small ambiguity about what is free in the forecourt tool.",
+      "reviewedAt": "2026-12-13T22:32:05.353Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Rewrite the first FAQ answer so the list of browser-only tools is clearly separated from the decision tool name, for example: \"The repair, refactor or rebuild guide, the local ZIP scan in SlopCheck Free, the APP checker and the forecourt demo process your inputs in your browser. A public GitHub or live website scan sends the address you enter to that public service.\"",
+        "Align the CollectionPage hasPart names with the visible tool titles, for example \"APP 1.7–1.9 Automated Decision-Making (ADM) Checker\" instead of \"Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker\", and \"SlopCheck Free code and website scan\" instead of \"SlopCheck free code quality scan\".",
+        "Clarify in the forecourt card and FAQ that the demo is free and the A$99 ex GST spreadsheet setup is optional, so the \"Free\" framing in the meta description and FAQ is not read as covering the paid setup.",
+        "Add a short plain-English gloss for \"abstentions\" and \"versioned evidence\" in the Bundlebound description, since readers need to understand them to judge the tool.",
+        "In the final FAQ answer, state directly whether the Bundlebound and QuarantineCheck CLI or GitHub Action need an account or sales call, so the answer resolves the question for all four tools."
+      ],
+      "signature": "vdzRr7QUsFDJDSkNSScHXDjyA45FhM+S8cIWYNq1kT3YEjrutIqUWS+nSfMyS9UIEXMKmNNXK6r2eiudW6XRAA=="
+    },
+    "tools/repair-or-rebuild.html": {
+      "route": "tools/repair-or-rebuild.html",
+      "contentHash": "d801235533976c9d0a35aceda881e19a8d45a089af7ef0bbd40c688bdc1297bc",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 5,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page has a clear purpose, a plain decision flow and a direct next step, and it explains that the tool cannot replace an engineering review. The FAQ answers add practical value, and the AUD pricing in the FAQ matches the visible service listings and the FAQPage structured data. Only minor wording and consistency suggestions remain, so the page is publication-ready.",
+      "reviewedAt": "2026-12-13T22:32:11.200Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Change the FAQ question \"Do our answers leave the browser?\" to \"Do my answers leave the browser?\" so the wording reads as the visitor's own question.",
+        "Use consistent capitalisation for the service name. The FAQ uses \"Second Opinion\" as a proper noun, while the navigation uses \"engineering second opinion\" in lowercase. Pick one form and apply it throughout.",
+        "Consider adding a one-line note in the \"Assess before choosing\" section on what a written assessment costs and how long it takes, linking to the Fixed-Fee Technical Assessments page, so the next step is clearer from this page alone.",
+        "The WebApplication and Organization structured data are consistent with the visible page. The founder name in the Organization data does not appear on the visible page, so either show it or leave it out of the markup if it is not publicly attributed here."
+      ],
+      "signature": "DuQXf2xAXYvY6hfOOMkkAMJOwZ+968L7Jw+sMbpU+unEVELuwE/Z3bNpwRc5ximDN4JoGvQ5Ijb2KM2S73Z1DA=="
+    },
+    "transport-accessibility-report.html": {
+      "route": "transport-accessibility-report.html",
+      "contentHash": "0465931e783cef159890f4742ee23fa50e745e58a87ca9aa3fa6566ef6bed0cc",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clean, well-structured page with a clear offer, transparent pricing, consistent A$ ex GST formatting, and a FAQPage that matches the visible FAQ text. The main weaknesses are minor: some scoring terms and the weighting explanation need plainer wording, one FAQ answer does not fully explain how boundaries are set, and the breadcrumb structured data includes a level not shown on the page. None of these are material, so the page is publication-ready with light edits.",
+      "reviewedAt": "2026-12-13T22:32:40.079Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Define 'weekday service span' and 'seven-day consistency' in plain language where they first appear (for example, 'the hours between the first and last service' and 'how evenly services run across all seven days'), so non-specialist readers can act on the scores.",
+        "Clarify the score weighting in the methodology note. 'weighted 60% alongside weekday service span and seven-day service consistency (40%)' is easy to misread. State explicitly that headway is 60% of the score and span plus consistency is 40%.",
+        "Rewrite the FAQ answer to 'How are boundaries set...' so it explains how boundaries are chosen, not only that they are confirmed before invoicing. Replace 'radial site distance' with a plain phrase such as 'a set distance around the address'.",
+        "Reduce the 'not X, but Y' construction in 'It measures timetable frequency, not observed passenger waits.' A direct statement such as 'It measures timetable frequency. It does not measure observed passenger waits.' reads more naturally.",
+        "Align structured data with visible content. The BreadcrumbList includes a 'Research' level that does not appear in the visible page copy. Either show the breadcrumb on the page or remove that level from the markup.",
+        "Add a short note that the table reports per-direction headways, since the methodology says 'per-direction' but the table columns do not indicate direction."
+      ],
+      "signature": "OkrHa5ywPm/fqi2+dGJqwPwSIenyPSYDosnzQ3g6VQTORkYmdkzBR7hEGr7v0fhQTQka4BFAC6aVrKYap4BjCg=="
+    },
+    "ventures.html": {
+      "route": "ventures.html",
+      "contentHash": "d1e6dbf9e5ca42f9afecef8fcaa5763de253745b4e6591194341d13f7f70e2a3",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The ventures page is clear, Australian in spelling and tone, and free of internal leakage. Its FAQs match the FAQPage structured data and the visible status labels (live, in progress, paused) agree with the body copy. The main weakness is the inconsistent name for the live transport tool (\"Transport Inequality Engine\" versus \"Fusion Transport Score\"), which could confuse readers and should be aligned. Nothing here is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:32:40.964Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Align the transport tool's name across the page. The H2 reads \"Transport Inequality Engine\", while the body copy, FAQ answer and methodology link use \"Fusion Transport Score\". Use one name, or add a line such as \"Transport Inequality Engine, published as Fusion Transport Score\", so readers can connect the card, the live tool and the FAQ.",
+        "In the second FAQ answer, name the destination the reader will land on (for example, \"via the Methodology & architecture link below\") so the answer gives a concrete next step rather than only stating that methodology is published.",
+        "Consider a short plain-English gloss for \"Fusion Transport Score\" or \"accessibility scoring\" in the intro, so a first-time reader knows what the score measures before clicking through.",
+        "Remove the trailing full stop from the \"Current work.\" and \"Earlier studio work.\" headings for consistency with the other headings.",
+        "Consider adding an ItemList or hasPart to the CollectionPage structured data so it reflects the four ventures and the archived work listed on the visible page."
+      ],
+      "signature": "yFKrHVSOxzZktF7UTB8xrjry9ChfpRK+8DUxVFsZqIsg+a1pZlW//bRdUOM8ANJnFAIJWLdMXSMshWC905bGDQ=="
+    },
+    "ventures/forge.html": {
+      "route": "ventures/forge.html",
+      "contentHash": "cf218141f5ebdb72de86838213ef2b26eb7945d3196993bc752ae3b2a74dc8f8",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The Forge page is clear, honest and restrained: it states that the product is in development, pre-release and not yet open for sign-up, that pricing and launch timing are unset, and that data export and deletion are planned rather than live. The main weaknesses are minor: the page does not state the target reader explicitly, the single FAQ largely repeats the Access status, and a few sentences use stock contrast or awkward phrasing. None of these materially harm readers, so the page is publication-ready with small edits.",
+      "reviewedAt": "2026-12-13T22:33:11.753Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Name the intended reader early in the Training section (for example, who the program is for) so the page says who it helps, not only what it does.",
+        "Make the single FAQ add something beyond the Access line, such as what readers can do now (join an enquiry list, or contact Axion about a pilot) or roughly when sign-up may open, or consider omitting the FAQ block since it repeats the status text.",
+        "Simplify 'rather than forcing them into a rigid template' to a direct statement, for example 'so plans start from the equipment and days someone has.' This reduces the contrast-style construction.",
+        "Reword 'Keeping the profile intentionally small keeps plans practical' so it states the benefit plainly.",
+        "The Organization schema names a founder (Ethan Cornwill) who does not appear on this page. That is not a contradiction, but confirm the sitewide schema is intended for this route.",
+        "Consider adding WebPage or SoftwareApplication schema for this venture page so the machine-readable description matches the page's pre-release status."
+      ],
+      "signature": "IS8fJKt7MgdS/L/YskAev2yMxAnvsMdHq7NUnGPbQzLcLnSyw8VZcmUNeKEXS3YTaYw4d3zlsD+nv+r2y2j4CA=="
+    },
+    "ventures/magnetlab.html": {
+      "route": "ventures/magnetlab.html",
+      "contentHash": "639ea3798b0fd547ec31c2a35509af9332c3e8788a1ea495b70e516b74f35d58",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is short, clearly titled and scoped, and uses Australian English without em-dash connectors or AI-style filler. Its scope boundary, that MagnetLab is not an Axion product or client, is appropriate. The main weaknesses are the lack of concrete role detail, a repeated sentence about MagnetLab preceding Axion, and a breadcrumb that does not match the Ventures location. None of these is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:33:05.896Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Name the roles or titles held at MagnetLab, even at a general level, so the claim about software engineering and technical leadership is more concrete and checkable.",
+        "Say once, rather than twice, that MagnetLab came before Axion Ventures, to reduce repetition in the body copy.",
+        "Align the BreadcrumbList with the page's actual location under Ventures, for example Home > Ventures > MagnetLab, since the visible navigation links to All ventures.",
+        "Briefly state why a reader would care about the founder's prior employer, so the purpose of the page is clear from the first paragraph."
+      ],
+      "signature": "45mI9aB0oLGU1fiCSCz50gqGAK7BNb70UoqO3EhmzY0i3rak3jeV/2qyJJFhMV9nXbV8u/8JoA2oQHrjsDhCAA=="
+    },
+    "ventures/merry-berry-acai.html": {
+      "route": "ventures/merry-berry-acai.html",
+      "contentHash": "4268e7cce7d5adb9c09db4a92168ea8976afc8f7899703fd36e4df95cc812ce4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a short, honest archived case study with clear headings, an Australian-English voice, and no FAQs, which is a legitimate omission here. Its main weakness is that it names an application but never says what it does, and the evidence is hedged appropriately, with the team's ownership claims explicitly noted as not formally measured. The page is publication-ready with minor clarity and wording improvements.",
+      "reviewedAt": "2026-12-13T22:41:09.619Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add one plain sentence saying what the Merry Berry Açaí application was for, since the page names it but never describes it. Then state who the archived case study is useful to, such as founders or engineering leads weighing remote student teams.",
+        "Replace the internal-sounding line \"The archived project record does not describe the application's intended users or features.\" with reader-facing wording such as \"Details of the application's users and features are not part of this archived record.\"",
+        "Make the closing next step specific, for example \"Planning a remote team or build? Get in touch with Axion\", instead of the bare \"Get in touch\" label.",
+        "Consider rewording \"built and shipped the application\" as \"the team's account says it built and shipped the application\" so the shipping claim is attributed to the archived account rather than stated as verified fact.",
+        "Consider adding a CreativeWork or Project structured data entry that matches the visible year (2023), status (Archived), and project type, so the machine-readable record agrees with the page."
+      ],
+      "signature": "2+Dy7YDj4XHLjcMbZfJp9jyGcZCuYhF1yyfZM0at7hWnPBpwGLvs60eOX7H/IsWKYpGmYUP+nPAVripZMaHpBQ=="
+    },
+    "ventures/munchrun.html": {
+      "route": "ventures/munchrun.html",
+      "contentHash": "f8be5a16aea96a910816a47e9a8e1626e5a6e8f593903659d42e6c48a6bcc8bc",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is honest and restrained: it states that the concept is paused, that no delivery service is available, and that the economics remain untested. It has no internal leakage, and its structured data (FAQPage, breadcrumbs, organisation) matches the visible content. The main weakness is a thin single FAQ that does not answer the question most readers would have about launch timing, along with some jargon and a list-heavy cadence that could be tightened.",
+      "reviewedAt": "2026-12-13T22:34:30.154Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a short FAQ on whether and when MunchRun will launch, since the only FAQ is an internal design question that a reader is unlikely to ask about a paused concept.",
+        "Briefly explain 'Dispatch routing' and 'Local batching' in plain language under 'Focus areas', for example 'grouping nearby orders into one trip'.",
+        "Replace the triad in 'Restaurant costs, variable demand and delivery fees' with a plainer sentence, or cut one item, to reduce the list-like cadence.",
+        "Add a visible next step, such as a sentence before 'Ask about MunchRun' saying what to ask (for example, notifying the reader if the service restarts)."
+      ],
+      "signature": "Raxg3yjAeLYj7zn0lrx2+x4bSFohjlx3ZdoX7U6+j2cw9YDU8Y57cu5DQBtLaoH4i+wE6Z2s/S2pj+5N8pfKCA=="
+    },
+    "ventures/nexus.html": {
+      "route": "ventures/nexus.html",
+      "contentHash": "d6ff80ad8601022fade896b6b60254d433fca1597832a002e484d5a719f94194",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The Nexus page is honest and clear about its status: it states that the product is in development, has no deposit-taking authorisation and offers no financial products, and that pricing is still being developed. The visible FAQ matches the FAQPage structured data, and the title, meta description, canonical and breadcrumb all agree with the page. The main weaknesses are a slightly formulaic philosophy line, a thin single FAQ that repeats the status section, and a limited next step for readers who want to follow the product.",
+      "reviewedAt": "2026-12-13T22:34:04.869Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the aphoristic line \"The test of a product is whether it creates enough real value that customers, workers and the business all come out ahead.\" with a plainer statement of what the venture aims to deliver for customers.",
+        "Add a rough indication of when Nexus is expected to open, or what readers can do to hear first (for example, a waitlist option), so the \"Ask about Nexus\" link is not the only next step.",
+        "Expand the single FAQ or add a second question, such as how customers would be told when Nexus launches, so the FAQ adds information beyond the \"Current status\" section.",
+        "Reword the \"Questions about shared financial planning\" heading and its label-style answer \"Availability and the product's current development stage.\" into a direct question and answer, or remove it."
+      ],
+      "signature": "sEgMRFq4uMfahVgR/weNYvwMx/cImA16EGpcltZC082uWTf2+SltnDlD2PqRkE1sF4IKXoWXIGjrcQv9KoWPAQ=="
+    },
+    "ventures/tie.html": {
+      "route": "ventures/tie.html",
+      "contentHash": "4829ca3a1c5581d1db2c64fcac9a44df7477a63a252b551a2f38e7752fef5ae4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page clearly explains what the Transport Inequality Engine does, gives a direct route to the live tool and methodology, and keeps its claims mostly tied to the published method. Its main weaknesses are unexplained technical terms in the scoring section and a second FAQ answer that adds limited value beyond a pointer to the methodology. The structured FAQPage matches the visible FAQs, and no blocking defects were found.",
+      "reviewedAt": "2026-12-13T22:34:04.632Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Explain 'dasymetric population modelling' in plain English (for example, 'weights scores by where people live, not just by land area'), and briefly define 'orbital connections' so non-specialist readers can follow the scoring section.",
+        "State what a score of 0 means, since the page says scores run from 0 to 100 but only defines 100.",
+        "Make the second FAQ answer more direct, for example by naming the timetable snapshot date or linking to the methodology, rather than pointing to the methodology generally.",
+        "Give the 'Victorian Public Transport Accessibility Briefs' link more descriptive anchor text, such as 'Read the Victorian public transport accessibility briefs', so its purpose is clear out of context.",
+        "Consider adding a short note on the tool's main limitation (for example, that scores use scheduled timetables, not real-world service reliability) in the scoring section, not only in the FAQ."
+      ],
+      "signature": "l2+N2Z3rhCJMNKuzHQla61BDH9/io/v0UFeNaZy79JVpnAoZJHH4kItofn061mu1bQzEmStfr5xQDrXO/jH6Cg=="
+    },
+    "ventures/zetto.html": {
+      "route": "ventures/zetto.html",
+      "contentHash": "4db7cfbfcb6d6ec11e35ed9a99c8c7743bc0848a5500ccfe40bde699430353c4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.57,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The Zetto page is short, honest and clear about its status. It says the product is in development, what it is for, and how to register interest, with no unsupported claims, no internal leakage and no em-dash connectors. Its weaknesses are minor: a redundant project tag, inconsistent wording for speech and speaking, a vague call to action, and a brand-only title. The single FAQ matches the FAQPage structured data and adds a useful answer about availability and pricing.",
+      "reviewedAt": "2026-12-13T22:41:24.480Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Remove the duplicate project tag: 'Real-time voice interfaces' and 'Speech interfaces' say the same thing, so keep one.",
+        "Use one term for the skill throughout. The meta description says 'speaking', the body says 'speech' and 'live speech production', and the nav says 'active speech'.",
+        "Make the closing call to action specific, for example 'Contact Axion to join the early access list', so readers know exactly what happens next.",
+        "Consider adding 'Japanese language learning' to the title or meta description, since the current title 'Zetto | Axion Ventures' gives search engines and AI answers no description of the product.",
+        "The FAQ answer largely repeats the body's 'in development' statement. It is still useful for the explicit 'no release date or pricing' detail, so keep it, but consider adding what early access will involve if known."
+      ],
+      "signature": "uPkulfdNUf/HpKD3v03n/zN1PSPPEyiicKMoNw8W90G9c//IVeiBSSF9Cy8hhuQkAH3jDl7B8myAcpKkEP1KCA=="
+    },
+    "work.html": {
+      "route": "work.html",
+      "contentHash": "750a7caf36a2de2cdb21257eb68ac9161f233d9ca0426ad2b1a4abfbed061d59",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear, uses Australian spelling and A$ pricing consistently, and avoids em-dash connectors, clichés and internal leakage. The FAQs answer real questions, and the FAQPage markup matches the visible questions and answers exactly. The main gaps are that Platform Discovery is not described enough for a reader to act on, and the outcome and contributor claims are not tied to visible evidence on this route.",
+      "reviewedAt": "2026-12-13T22:57:15.630Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In the third FAQ answer, add a short line on what Platform Discovery produces (for example, a scoped plan or architecture recommendation), so a reader can judge the A$9,900 ex GST offer before enquiring.",
+        "The contributor claim that five outside engineers merged changes after independent review should link directly to the supporting record on the contributors page, or carry a short note that the figures are detailed there.",
+        "Align the BreadcrumbList with the navigation: the visible menu places Selected Work under \"Proof & tools\", while the structured data lists Services as its parent. Either make the visible path match or change the breadcrumb.",
+        "Consider adding a measured outcome, or stating that outcomes are qualitative, in the \"Delivered:\" lines for Fusion Engage and Fusion Signal, so the claims are clearly scoped."
+      ],
+      "signature": "FLi44JPOR5BPPQeNre/biCi6/mfQyPI2PnuuXkF7zDL+B/7NuJWeNmG6q8ozBVr45zOFUeqHKhWjjCTlFdn0Bw=="
+    },
+    "work/archive.html": {
+      "route": "work/archive.html",
+      "contentHash": "1e5e44333a99e40737dabf474cfe8f1150ca3281c3fd9e078e2eadb0ef61eddb",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clean, well-structured archive page with accurate Australian English, no internal leakage, and no visible AI writing tells. The live Transport Inequality Engine, retired PoliCRM and university student project are clearly labelled, and the FAQ structured data matches the visible questions and answers. The main gaps are a naming mismatch between the FAQ and the link text, a missing reason for PoliCRM's retirement, and an unsupported build-speed claim, none of which is material enough to block publication.",
+      "reviewedAt": "2026-12-13T22:48:23.748Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Name the destination consistently: the second FAQ answer refers to a \"Victorian Public Transport Accessibility Briefs page\", but the link text reads \"Transport accessibility briefs\". Use one name in both places.",
+        "Explain why PoliCRM is retired (for example, \"retired in 2026 after the electoral roll process was replaced\"), so readers know whether it is still safe to rely on.",
+        "Support or soften the \"built in 48 hours\" claim for PoliCRM, for example \"a 48-hour build\" with a brief note on scope, since no measured result is given for replacing the spreadsheet process.",
+        "Clarify the relationship between Axion Ventures and the transportscore.fusionparty.org.au domain, because the Fusion name differs from the Axion brand and a reader may not expect that.",
+        "Give the Merry Berry Açaí card one concrete detail (for example, what the application did or what the team delivered), so it is more than a generic description.",
+        "Consider a more specific H1 such as \"Earlier projects, including the live Transport Inequality Engine\", which matches the title and meta description better and helps scanning."
+      ],
+      "signature": "pLndLuMExREAYogfecdJkxlZ0OkPchomsHpfJ2x8k2faUI6vxDXdVEf7WtyQrhbPtV/sDNdxvH3G1kpMjHDoBQ=="
+    },
+    "work/fusion-engage.html": {
+      "route": "work/fusion-engage.html",
+      "contentHash": "daa45cabf0d0e9e2927e8bc59a76c08ff162262537cca867383879bed71da53a",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a well-written, honest case study. It separates discussion, ballot, decision and policy clearly, and it is candid about what is unfinished and unaudited. The main gaps are minor: a structured data image mismatch, a few unglossed engineering terms, and an intro that could name its audience and next step more explicitly. The page has no FAQs, which is appropriate for a case study.",
+      "reviewedAt": "2026-12-13T22:35:07.354Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Align the Article image in structuredData (fusion-engage.6524p_Px.png) with the page image actually shown (fusion-engage.6524p_Px_Z1vlf6p.webp), or update the schema to the served asset.",
+        "Gloss a few technical terms for non-engineer readers, such as 'outbox table', 'claim lease', 'rebase' and 'idempotent', either inline or with a brief parenthetical, so the case study stays accessible to party members and prospective clients.",
+        "Consider stating briefly in the intro who the page is for (prospective clients, or members of Fusion Party) and what the reader should do next, beyond the 'Visit Fusion Engage' link.",
+        "The 'Attempt wording edit' demo control and the '78 seeded records' note are clear and honest; if the demo is kept, a one-line caption explaining what the reader should expect when they click it would help."
+      ],
+      "signature": "PxTm3kNEZXUfGhDcdTxuiI2r2ECZ+uUxTae8X5H2TVkvOZK0WWSw0kYxcy9NSkJpMUqaUjRurCyZNh9FYYW5CQ=="
+    },
+    "work/fusion-signal.html": {
+      "route": "work/fusion-signal.html",
+      "contentHash": "91c5ab291e152bd7da9c621bcbef5e75775b78a794aff94907062d82a2d837df",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page clearly explains what Fusion Signal is, who it was built for and why, with an honest 'Limits and known gaps' section and consistent claims about auto-approval being off by default. Australian spelling, per cent usage and A$ pricing are natural and correct. Minor issues include jargon that is not explained for general readers, a 'Deployed / internal' label, a few formulaic contrast constructions, and small structured data mismatches (author type and an unvisible datePublished). No FAQs are present, which is acceptable.",
+      "reviewedAt": "2026-12-13T22:35:46.964Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Gloss technical terms on first use for readers who need them to follow the case study, such as 'subrequest allowance', 'validators', '304', 'idempotency key' and 'reconciliation'.",
+        "Replace the 'Deployed / internal' label in the page header with reader-facing wording, such as 'Live system' or 'Internal tool, public accounts'.",
+        "Consider trimming operator-facing infrastructure detail, such as the Cloudflare Access reference and the migration and route counts, to what a reader needs to judge the approach.",
+        "Tighten the 'Most social tools... They offer... They do not offer...' contrast and the seven-item closing list in 'Signal shows what editorial AI needs in production', which read as formulaic.",
+        "Change the Article schema author from the organisation to a Person, or to the byline shown on the page, and make the datePublished date match a visible date.",
+        "Sentence-case the H2 'One Worker, several clocks' to 'One worker, several clocks' for consistency with the other headings.",
+        "Add visible separators between the Stack items (for example 'Cloudflare Workers, Hono, D1, KV, Queues, Browser Rendering') so the list reads cleanly in plain text.",
+        "Add a short next-step line near the end, such as a direct link to the Fusion Engage case study or an explicit invitation to contact Axion about a similar system, so the closing CTA is more specific."
+      ],
+      "signature": "flfCPFeuAwd75XQx0HIFGZ5qyAZS/KR5cvu5cwaTaB+KCPmM4zM+RyoG46qtTfB03I6VvU23lN5l7Vdo76J+Ag=="
+    },
+    "writing.html": {
+      "route": "writing.html",
+      "contentHash": "2001d1bfea5730472a01ed1aae281a6ab725c5b426fdbe2e4f5b509f637a6c28",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 4,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The writing index is clear about what it covers, who it is for, and the next step (read an article or subscribe), and it contains no internal leakage, AI-style filler or pricing contradictions. The main defects are text-joining artefacts in the body copy (missing spaces such as \"includingwhether\") and a few teaser phrases that could be sharper. The structured data (Organization, WebSite, BreadcrumbList and an ItemList matching the six visible articles) agrees with the visible page, and the page legitimately omits FAQs. No blocking issues were found.",
+      "reviewedAt": "2026-12-13T22:57:20.623Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Restore the missing spaces where text runs together in the body copy: \"includingwhether repositories\" and \"andhow strong GitHub merge gates\" in the research note, \"OWASP BenchmarkPython\" in the SlopCheck card, and \"ourprivacy policy\" in the subscribe note. These read as typos if they reach the live page.",
+        "Rewrite the Launch-Readiness-adjacent teaser for \"Why your app gets slower to change after launch\" so the phrase \"what to time this week\" says what it means, for example \"when to schedule changes\".",
+        "Briefly define or link \"CWE\" and \"held out\" in the SlopCheck calibration card so the teaser reads clearly to non-specialist founders.",
+        "Consider adding a one-line description to the \"Get new research by email\" block that states what the first email will contain, so the subscribe step is easier to act on.",
+        "The structured data has no FAQPage, which matches the page (no visible FAQs), so no change is needed there. If a founder is named in the Organization schema, consider showing a short byline or about line on the page so the schema is visibly supported."
+      ],
+      "signature": "RogOjJLY3ErDwYMTYx+E53Uj5WXL62ICbR1SLp/+Zqw90sFKiiLwqxKzdlozb4Rgj8XVyYAfYtJ+/hHxMSALBQ=="
+    },
+    "writing/ai-app-slow-after-launch.html": {
+      "route": "writing/ai-app-slow-after-launch.html",
+      "contentHash": "4d5501d1ce921a74b64f2a16aad34f9bb05333a071f4b00727e23a16981b2dee",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a practical, well-scoped engineering article that separates change time into finding, editing and verifying, and it discloses the limits of its 145-repository review. The FAQs match the FAQPage markup and add actionable guidance, and the Australian spelling and AUD formatting are consistent. The main issue is a heading that promises three numbers while listing four, which is a minor clarity fix rather than a blocking defect.",
+      "reviewedAt": "2026-12-13T22:36:02.373Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "The H2 \"Three numbers you can take this week\" is followed by four bullets, and the fourth (\"Record comparable changes over several weeks\") cannot be done this week. Retitle the section (for example, \"Four numbers to track\") or drop one bullet so the heading matches the content.",
+        "\"If that moment never arrives, the test suite is decoration.\" is a punchy closer that reads as a stock line. A plainer version such as \"If that moment never arrives, the tests are not giving you the answer you need.\" would read more naturally.",
+        "The first FAQ answer uses \"median elapsed hours\" without saying how to get the median. A short clause, such as \"the middle value when you sort the hours\", would make it actionable for non-statisticians.",
+        "The evidence section is well bounded (a convenience sample, a build-health focus rather than delivery times, and six repositories meeting the bar). Keep that framing when the page is shared or summarised, so the 145-repository figure is not read as a delivery benchmark."
+      ],
+      "signature": "ppN2kYoYLwni6Oc0EjAInuRcPPkDd10yA0VoM/s6IInr1H7yhX1ydiQG2so3xTeP0VA9WTwCdBZgJ8jSazSCBw=="
+    },
+    "writing/first-external-contributions.html": {
+      "route": "writing/first-external-contributions.html",
+      "contentHash": "ba43a7fbada985a7e3186ea8243bffa21e80f68538ce84e3af1fdf97277982d4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The article is clear, specific and honest about scope: it names the five merges, gives before-and-after test counts that agree across sections, and states the limits of the evidence (no GitHub stars, volunteer contributors). Its spelling and register are properly Australian, and it has no em-dash connectors or internal leakage. The main weaknesses are one unmeasured generalisation about AI-written versus human-written code, a few fragment-style lines, and some headings that are less descriptive than they could be. None of these materially harms a reader, so the page passes.",
+      "reviewedAt": "2026-12-13T22:59:04.089Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In \"On AI assistance\", the claim \"Human-written code fails those questions regularly. AI-written code passes them regularly.\" is an unmeasured generalisation presented as fact. Either cite the sample behind it or soften it to the authors' observation from these five changes.",
+        "In \"The contributors are named with links to their work on our contributors page\", the individual contributor names in the body are not linked. Link each handle, or reword the sentence to say where the contributors are listed.",
+        "Replace \"does not prove that anyone uses these tools in anger\" with plainer wording such as \"does not show that anyone relies on these tools in production\", which is easier to read for non-specialists.",
+        "The fragment \"Scoped issues, small fixes, evidence for every claim.\" reads as a rhetorical triad. A full sentence such as \"The five merges are small, each fixes a scoped issue, and every claim is backed by evidence.\" would read more naturally.",
+        "Make the section headings more descriptive, for example \"Five changes that landed\" instead of \"What landed\", so readers scanning the page can tell what each section covers.",
+        "Consider adding a short plain-English explanation of \"flaky-test quarantine\" and \"JUnit retry records\" near first use, so readers who are not CI specialists can follow the article."
+      ],
+      "signature": "cTpi6oiEQSc3dU965Ook1fb9hJk9SC1KojD0R3FmWZp9OTo7GFsRaAX33W+NwpRkvz1gosnIukwL+6ZDs2NEDA=="
+    },
+    "writing/slopcheck-worked-codebase-evidence.html": {
+      "route": "writing/slopcheck-worked-codebase-evidence.html",
+      "contentHash": "a50f11293db5475a37b5607a9c14c161b7449f82c69d4e0d068115d380df9855",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, well-evidenced research article. The reported figures are internally consistent: I checked the split sizes, recall, FPR, precision and Youden values, and the post-tuning JS/TS results are openly labelled as in-sample fit. The Australian spelling, AUD formatting and structured data all match the visible page, and the FAQs are short and relevant. The main gaps are that the opening does not say in plain terms what SlopCheck is, and the article does not make clear whether the held-out OWASP split stayed independent of tuning.",
+      "reviewedAt": "2026-12-13T22:50:48.740Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Add a plain-English opening sentence that says what SlopCheck does and who it is for (for example, a self-service audit that flags likely security defects and quality problems in a codebase) before the metrics begin.",
+        "State whether the held-out OWASP Python split was used at any point in designing the pure-JavaScript Python module. If it was visible during development, say so, because that affects how far the 369-case result can be read as generalisation.",
+        "Define FPR, FNR and Youden Index once in plain words at first use, or link to the methodology page, so a non-specialist reader can follow the calibration section.",
+        "Link or cite the source for the NIST SAMATE SARD claim that no official JavaScript, TypeScript or Python suites exist, since it is stated as fact without a reference.",
+        "Rewrite the third FAQ answer to add something the body does not already say, such as a concrete example of how to read the inspected-paths list in a report, rather than restating the Free versus Paid distinction from section 5."
+      ],
+      "signature": "T6fDxiLbxDs8e5tsH/KSY3XRjVgo8W1g9dWa5bJbqhqgG1rTdtPz6mXLZd+vUBWbgvIilw9FbdB79APFYl6/Dg=="
+    },
+    "writing/vibe-coded-app-production-readiness-checklist.html": {
+      "route": "writing/vibe-coded-app-production-readiness-checklist.html",
+      "contentHash": "6c3f9e805434f46d0c44f68b45fefafd6bae859b1d79be836003b5e126d56d2a",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 5,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The page is clear about its purpose, gives a practical checklist, and offers a concrete next step with consistent pricing across body, navigation and metadata. The Australian spelling, AUD formatting and tone are natural, and there are no em-dash connectors, internal leakage or defensive statements. The main improvements are minor: explaining idempotency for a non-specialist reader, tightening the title tag and one dense FAQ answer, and adding a little more support for the rewrite guidance. The FAQPage structured data matches the visible FAQs exactly.",
+      "reviewedAt": "2026-12-13T22:36:30.768Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Briefly explain 'idempotency' on first use, for example: 'idempotency (the handler produces the same result when Stripe resends an event)', so non-specialist founders can act on it.",
+        "Shorten the title tag to roughly 60 characters, for example 'Production readiness checklist for AI-built apps | Axion', and keep the refactor-vs-rewrite angle in the H1 and meta description.",
+        "Tighten the second FAQ answer into two or three plainly worded conditions, since it currently packs four conditions into one sentence.",
+        "Add a sentence to the rewrite section giving a rough indication of effort or a signal for when a rebuild is justified, or attribute the 'substantial time' claim to experience, so the guidance reads as informed judgement rather than unsourced assertion.",
+        "Make the FAQ 1 answer add something beyond the body's section 1 ordering, such as which failure would be most costly first, so it does not largely repeat the checklist."
+      ],
+      "signature": "KNW+5qhC4R+hXOSFQW63OTqmDeAq8Y/0SV8c6hyarkgsxXd1esH3U8gIU2xLW3MnS1MMplbwXxVIg284uMcyDA=="
+    },
+    "writing/what-goes-wrong-in-ai-built-code.html": {
+      "route": "writing/what-goes-wrong-in-ai-built-code.html",
+      "contentHash": "f2bec4820fac0fd992091e09f716339448af053f69e124b3ebabbf9ea6e3dc52",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 5,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 5
+      },
+      "lowest": 4,
+      "avg": 4.43,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a clear, practical engineering article with a well-structured list of ten faults, each with a check a reader can run. The FAQ answers add real value, the structured data matches the visible FAQs, and pricing is consistent across the page. The main weaknesses are a few negation-then-reveal sentences, one run-on sentence, some unexplained jargon such as \"sinks\", and a couple of generalised claims that the page does not evidence. None of these is blocking.",
+      "reviewedAt": "2026-12-13T22:41:45.699Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Replace the negation-then-reveal openers with direct statements. For example, change \"None of these are clever bugs. They are ordinary neglect that one person could fix...\" to \"Each of these is ordinary neglect that one person could fix...\", and change \"The costly slowdown is rarely a crash. It is the product improvement...\" to \"The costly slowdown usually shows up as a product improvement the team keeps postponing...\".",
+        "Split the run-on sentence in item 2 (\"Skipping strict checks during rapid prototyping is common, leaving it disabled after launch removes the safety net before users catch the bug.\") into two sentences so the cause and consequence read clearly.",
+        "Define \"sinks\" on first use in item 7 (for example, \"sinks, the points where HTML is written into a page\") so readers who are not security specialists can act on the check.",
+        "Soften the unsupported generalisation in item 9 (\"This fault survives every code review because reviewers run the demo.\") to something like \"This fault often survives code review, because reviewers tend to run the demo.\"",
+        "Qualify the effort estimate in \"In our experience, an initial review for these structural faults often takes a few hours\" with the codebase size range the page is referring to, or state that it is a typical rather than a guaranteed figure.",
+        "Make the SlopCheck call to action more specific about what a reader gets, replacing \"Findings identify relevant locations where applicable.\" with a sentence describing the output, such as the file and line references the report includes."
+      ],
+      "signature": "8MnyFTdwDdq/FSRtspDQzVzy6BDi1pWJwknIhKb/s401F6f7m1VKg05GkMkLihktJbRKAdXneiy959bzavLZCQ=="
+    },
+    "writing/what-makes-an-effective-small-business-website.html": {
+      "route": "writing/what-makes-an-effective-small-business-website.html",
+      "contentHash": "dcadfc768ae1b5cbb198d237625a4debf6cb3f8ff9b7ca0c573ed872ee42f12b",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 4,
+        "evidence_and_honesty": 5,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "This is a well-sourced, honest article that states its measurement limits clearly. Its evidence is specific and bounded, and its Australian spelling, A$ and ex GST formatting are consistent. The main weaknesses are some unexplained technical terms for a trade audience, a studio-process paragraph that reads as internal, and a few stock triads. None of these is material, and the FAQs and structured data agree with the visible page.",
+      "reviewedAt": "2026-12-13T22:41:59.504Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "Explain 'E.164 format (+61)' in plain words, for example 'international format, such as +61 3 ...', so a trade owner can apply the check without knowing the standard.",
+        "Briefly explain 'Lighthouse' and 'JSON-LD' on first use, or move them into a note, since the page is aimed at trade business owners.",
+        "Tighten the 'Continuous improvement' section. Its talk of 'accessible tokens', 'contrast token' and 'keyboard validation pattern' reads as internal studio process, so either reframe it around what the client gets or cut it.",
+        "Reduce the triads in the body, for example 'clear customer journeys, trade-specific visual identity, verified factual details, selected accessibility checks, and lightweight static engineering'. Two items would be enough.",
+        "Make the first FAQ answer more specific to the demos, or swap it for a question a trade owner would actually ask, such as how many pages a single-page site needs for several services.",
+        "Align the meta description with the body. It says 'ten Melbourne trade website demos', but the page shows four anonymised comparisons, so a phrase such as 'four anonymised examples from ten demos' would be more precise."
+      ],
+      "signature": "/fJe11fPyVBGBLoi+8h8zJ27CFVQ+w2muW9mkuSvrA4wm/S29xck1Lq/CuhzmJQuxk2uVGMuaxCsH4pioR5mAg=="
+    }
+  }
+}

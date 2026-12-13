@@ -11,21 +11,21 @@ const STAGES = [
   {
     index: '02',
     title: 'Classify',
-    tag: 'age + durability',
+    tag: 'source age and relevance',
     detail:
       'Separates discovery from generation via Queues. Triages source age, deduplicates updates within a short window, and enforces per-feed daily shares.',
   },
   {
     index: '03',
     title: 'Generate',
-    tag: 'one Take · N deliveries',
+    tag: 'one draft, one or more accounts',
     detail:
-      'Produces one Take with separate account/platform deliveries. Every generated item stays a draft until explicit approval is recorded.',
+      'Produces one draft package for one or more accounts and platforms. Every generated item stays a draft until explicit approval is recorded.',
   },
   {
     index: '04',
     title: 'Verify',
-    tag: '3-signal gate',
+    tag: 'three checks',
     detail:
       'Checks deterministic integrity rules (no prompt leakage, placeholders, or unbalanced delimiters) plus an independent verifier that never sees the generator verdict.',
   },
@@ -39,7 +39,7 @@ const STAGES = [
   {
     index: '06',
     title: 'Publish',
-    tag: 'reconcile per lane',
+    tag: 'check delivery outcomes',
     detail:
       'Claims one account-and-network lane conditionally in D1. Mastodon and Bluesky use idempotency keys; ambiguous Facebook timeouts quarantine for an operator.',
   },
@@ -162,7 +162,7 @@ export default function SignalExplorer() {
               {allThreeAgree ? 'ELIGIBLE:' : 'HELD FOR HUMAN REVIEW:'}
             </span>{' '}
             {allThreeAgree
-              ? 'All 3 independent signals concur (still requires explicit auto-approve flag).'
+              ? 'All three checks agree (still requires explicit auto-approve flag).'
               : 'Disagreement, keyword hit or verifier outage blocks release.'}
           </p>
         </div>

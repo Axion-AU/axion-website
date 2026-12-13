@@ -3,15 +3,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 ---
 
-<BaseLayout title="Link expired" description="Confirmation links work for seven days. Subscribe again and we will send a fresh one." noindex>
+<BaseLayout title="Link expired" description="Confirmation links work for seven days. Subscribe again or contact us about an unsubscribe link." noindex>
   <PageHeader>
     <span slot="meta" class="label-mono">Mailing list</span>
     <span slot="title">That link has expired</span>
-    <p slot="intro">Confirmation links work for seven days. Subscribe again and we will send a fresh one.</p>
+    <p slot="intro">Confirmation links work for seven days. Subscribe again for a fresh link. If you were trying to unsubscribe, email hello@axionventures.com.au for help.</p>
   </PageHeader>
   <section class="container-page py-14">
     <p class="body-copy">
-      <a href="/newsletter">About the mailing list</a> · <a href="/writing">Read our research notes</a>
+      <a href="/newsletter">Subscribe again</a> · <a href="/writing">Read our research notes</a>
     </p>
   </section>
 </BaseLayout>

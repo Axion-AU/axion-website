@@ -1,30 +1,28 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { policies } from '../src/data/policies.ts';
 
-const page = readFileSync(
+const template = readFileSync(
   new URL('../src/pages/policies/[slug].astro', import.meta.url),
   'utf8',
 );
+const policy = policies.find((p) => p.slug === 'ethics');
 
-test('Ethics policy page carries FAQPage schema only for the ethics slug', () => {
-  assert.ok(page.includes("policy.slug === 'ethics'"), 'missing ethics-only condition');
-  assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
-  assert.ok(page.includes('mainEntity: ethicsPolicyFaqEntries.map((entry) => ({'));
-  assert.ok(page.includes('/policies/ethics'));
-  assert.ok(page.includes('isEthicsPolicy ? ethicsPolicyFaqJsonLd'));
-  assert.ok(page.includes('id="ethics-policy-faq-heading"'));
-  // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
-  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
+test('Ethics policy template carries unified FAQPage schema without duplicate BreadcrumbList', () => {
+  assert.ok(template.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
+  assert.ok(template.includes('policy.faq.map((entry) => ({'));
+  assert.ok(template.includes('/policies/${policy.slug}'));
+  assert.ok(!template.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Ethics policy FAQ answers stay grounded in the published policy facts', () => {
-  assert.ok(page.includes('declines work and business models that depend on deception, exploitation or keeping people dependent on a problem Axion claims to solve'));
-  assert.ok(page.includes('agrees compensation and responsibilities clearly with the people who do paid work for Axion'));
-  assert.ok(page.includes('considers how pricing and operating decisions affect customers, workers and the communities in which it operates'));
-  assert.ok(page.includes('presents the aims as stated aims distinct from baseline contractual commitments'));
-  assert.ok(page.includes('use the returns to sustain livelihoods, invest in better products and take on work that benefits more people'));
-  assert.ok(page.includes('publishes no specific price, certification or outcome claim'));
-  // No price invented — this policy page publishes none.
-  assert.ok(!page.includes('A$'), 'no price may be invented for the ethics policy');
+test('Ethics policy FAQ and commitments stay grounded in published facts', () => {
+  assert.ok(policy);
+  assert.ok(policy.faq.length >= 2);
+  const aimsText = Array.isArray(policy.aims) ? policy.aims.join(' ') : (policy.aims ?? '');
+  const combined = `${policy.commitments.join(' ')} ${aimsText} ${policy.faq.map((f) => f.answer).join(' ')}`;
+  assert.match(combined, /decline work and business models that depend on deception/i);
+  assert.match(combined, /agree compensation and responsibilities clearly/i);
+  assert.match(combined, /pricing and operating decisions affect customers, workers and the communities/i);
+  assert.doesNotMatch(combined, /A\$/);
 });

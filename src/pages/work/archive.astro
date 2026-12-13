@@ -6,34 +6,14 @@ import { archive } from '@/data/ventures';
 
 const faqEntries = [
   {
-    question: 'What is the Axion work archive?',
+    question: 'Which project can I still use?',
     answer:
-      'The archive is a historical record of earlier Axion Ventures studio and project work. These older projects stay on record because they show how our engineering practices and operating rules formed over time.',
+      'The Transport Inequality Engine is live at transportscore.fusionparty.org.au and can be opened from this page. PoliCRM is retired, and Merry Berry Açaí was a university student project.',
   },
   {
-    question: 'Which projects are listed in the archive?',
+    question: 'How does the Transport Inequality Engine connect to Victorian transport briefs?',
     answer:
-      'Three projects are listed: the Transport Inequality Engine (2026, Live), PoliCRM (2025, Delivered) and Merry Berry Açaí (2023, Archived). Each entry shows its year, status and evidence stack on the page.',
-  },
-  {
-    question: 'What does the Transport Inequality Engine do?',
-    answer:
-      'It is a public tool that scores every public transport stop in Victoria for access, frequency and connectivity. It uses the state’s GTFS data and publishes its method so the results can be checked. Its listed evidence is Rust, TypeScript, Leaflet and GTFS open data, and it is linked as Live.',
-  },
-  {
-    question: 'What was PoliCRM?',
-    answer:
-      'PoliCRM was a tool built in 48 hours to check party membership records against electoral rolls, replacing a manual spreadsheet process. It is listed as Delivered in 2025 and now retired, with Python, FastAPI, Selenium and React as its listed evidence.',
-  },
-  {
-    question: 'What was Merry Berry Açaí?',
-    answer:
-      'Merry Berry Açaí (2023, Archived) was a remote student project that shaped Axion’s focus on clear structure and aligned incentives. Its listed evidence is remote collaboration and incentive design.',
-  },
-  {
-    question: 'Is archived work current work you can buy or join?',
-    answer:
-      'No. Archived entries are kept on record with their own year and status — Live, Delivered or Archived — rather than offered as current services. This page publishes no price, enrolment step or availability date; current selected work is on /work and current ventures are on /ventures.',
+      'The Transport Inequality Engine analyses Victorian General Transit Feed Specification (GTFS) timetable data to score every stop for access, frequency and connectivity. The same scoring method informs the suburb and council briefs on our Victorian Public Transport Accessibility Briefs page.',
   },
 ];
 
@@ -52,11 +32,10 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title="Archived Software Projects & Engineering History"
-  description="Earlier Axion Ventures builds kept on record, including the live Melbourne Transport Inequality Engine, PoliCRM and earlier studio prototypes."
+  title="Past Projects and a Live Transport Tool"
+  description="Earlier Axion Ventures projects, including the live Transport Inequality Engine, retired PoliCRM and a student project."
   breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Ventures', href: '/ventures' },
+    { name: 'Selected Work', href: '/work' },
     { name: 'Archive', href: '/work/archive' },
   ]}
   jsonLd={faqJsonLd}
@@ -65,8 +44,7 @@ const faqJsonLd = {
     <span slot="meta" class="label-mono text-ink-soft">Historical record</span>
     <span slot="title">Earlier studio and project work.</span>
     <p slot="intro">
-      These older projects stay on record because they show how our engineering practices and
-      operating rules formed over time.
+      Explore earlier projects, including the live Transport Inequality Engine and retired and archived work.
     </p>
   </PageHeader>
 
@@ -129,6 +107,10 @@ const faqJsonLd = {
         <span>Back to selected work</span>
         <IconArrow class="arrow h-3.5 w-3.5" />
       </a>
+      <a href="/transport-accessibility-report" class="link-arrow">
+        <span>Transport accessibility briefs</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
       <a href="/ventures" class="link-arrow">
         <span>Explore ventures</span>
         <IconArrow class="arrow h-3.5 w-3.5" />
@@ -142,8 +124,7 @@ const faqJsonLd = {
       <div class="md:col-span-4">
         <h2 id="archive-faq-heading" class="display-md text-obsidian">Questions about the archive</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What is kept on record, why earlier projects stay listed, and how archived entries
-          differ from current work.
+          Which projects are live, retired or available to read about.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

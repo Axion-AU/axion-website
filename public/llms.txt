@@ -1,45 +1,48 @@
 # Axion Ventures
 
-> Independent software engineering studio and AI assurance practice in Melbourne, Australia (ABN 31 279 957 127).
+> Independent software engineering studio and code verification practice in Melbourne, Australia (ABN 31 279 957 127).
 
-## Primary Offerings
-- [On-call Forward Deployed Engineering](https://axionventures.com.au/services): Senior engineering partner embedded on demand to help organisations decide what to build, deliver new software, stabilise AI-built or brittle systems, and maintain production applications across Australia.
-- [Fixed-Fee Engineering Assessments](https://axionventures.com.au/assess): Independent codebase and architecture assessments in Australia: A$490 Second Opinion (3 working days) and A$9,900 Platform Discovery (2 weeks).
-- [SlopCheck](https://axionventures.com.au/slopcheck): Self-service AI-built and conventional codebase quality scanner at https://slopcheck.axionventures.com.au. Free in-browser scan for public GitHub repositories and local private ZIP archives; optional A$79 AUD full-tree automated PDF and Markdown backlog report.
-- [Bundlebound](https://axionventures.com.au/bundlebound): MIT-licensed deterministic claim, citation, numeric and table verification for AI-generated reports against supplied source versions; fail-closed CLI/GitHub Action policy, SQLite evidence history, verified FinQA/SciFact benchmarks and explicit abstention limits.
-- [APP 1.7–1.9 ADM Disclosure Checker](https://axionventures.com.au/adm-check): Free browser-side checker for Australia’s 10 December 2026 Privacy Act automated decision-making rules (APP 1.7–1.9), plus an optional A$149 ex GST technical systems inventory pack for legal review (not legal advice).
-- [Forecourt receipt check setup](https://axionventures.com.au/forecourt-receipt-check): One-off A$99 spreadsheet setup for multi-site fuel operators: compare expected site and fuel rows with recorded receipts and see missing and pending rows in one place. Browser demo uses fictional sample data; checks supplied lists only, not the reporting portal.
+## Engineering & Advisory Services
+- [On-call Software Engineering](https://axionventures.com.au/services): Senior engineering from Melbourne to decide what to build, deliver new software, rescue AI-built prototypes, and maintain live applications across Australia. The studio also builds one-page websites for Australian tradies and local service businesses, starting at A$39/month ex GST or A$199/year ex GST.
+- [Fixed-Fee Technical Assessments](https://axionventures.com.au/assess): Independent A$490 ex GST Engineering Second Opinion (3 working days from access) and A$9,900 ex GST Platform Discovery (2 weeks from access). Assessments identify risks and do not certify systems as safe for live operation.
+- [AI Prototype Rescue Sprint](https://axionventures.com.au/prototype-rescue): Fixed-fee A$2,490 ex GST five-day sprint to turn one critical workflow in an AI-built prototype (Claude Code, Cursor, Lovable, Bolt, Replit) into dependable software.
+- [Simple, Lovable, Complete (SLC)](https://axionventures.com.au/slc): Product scoping approach applying Jason Cohen's framework to AI-generated software to trim bloat, tidy user experience, and finish core workflows.
+- [Selected Engineering Work](https://axionventures.com.au/work): Case studies for Fusion Engage (live participation and policy platform) and Fusion Signal (source verification and human-approved publishing system), plus earlier archive work.
+- [Repair, Refactor or Rebuild Tool](https://axionventures.com.au/tools/repair-or-rebuild): Free six-question browser diagnostic weighing targeted repair, incremental refactoring, stabilisation, and staged rebuilds.
 
-- [QuarantineCheck](https://axionventures.com.au/quarantine-check): Free MIT GitHub Action and dependency-free Python CLI that proves flaky tests from same-commit JUnit pass/fail evidence, quarantines them with a required owner, reason and expiry date, blocks merges only on real failures, and uploads nothing.
-- [AI Prototype Rescue Sprint](https://axionventures.com.au/prototype-rescue): Fixed-scope A$2,490 ex GST five-day sprint to take one critical workflow in an AI-built prototype (Lovable, Bolt, Replit, Cursor, Claude Code) from demo to working software.
-- [Simple, Lovable, Complete](https://axionventures.com.au/slc): Product framework applied to AI-generated software: cut scope bloat, refine user experience, and finish end-to-end journeys.
-- [Selected Engineering Work](https://axionventures.com.au/work): Production case studies including [Fusion Engage](https://axionventures.com.au/work/fusion-engage) and [Fusion Signal](https://axionventures.com.au/work/fusion-signal), documenting architecture and known gaps.
-- [Repair, Refactor or Rebuild Tool](https://axionventures.com.au/tools/repair-or-rebuild): Free six-question diagnostic to compare targeted repair, refactoring, and a staged rebuild.
-
-## Axion Assure
-- [Axion Assure](https://axionventures.com.au/assure): Independent verification for AI-built software, tender claims, and agent outputs, including the A$990 ex GST Launch-Readiness Pass (3 working days).
-- [SlopCheck](https://axionventures.com.au/slopcheck): AI-generated code audit and web app quality scanner at https://slopcheck.axionventures.com.au. Free in-browser scan for public GitHub repositories, private local ZIP archives, and live web URLs; optional A$79 AUD incl. GST whole-repository report.
-- [Tender and Grant Claim Check](https://axionventures.com.au/tender-check): Fixed-fee A$490 ex GST review of Australian tender, RFT, and grant submissions against supplied source documents (3 working days).
-- [Bundlebound](https://github.com/Axion-AU/bundlebound): Open-source (MIT) CI tool verifying that quotes, figures, dates, and links in Markdown agent reports match declared sources.
-- [MergeGate Audit](https://axionventures.com.au/mergegate): Checks whether GitHub required checks match the checks your workflows report, including renamed jobs, path filters, missing merge queue triggers and gate jobs that pass after a failure. Five free audits until 26 December 2026.
-- [QuarantineCheck](https://github.com/Axion-AU/quarantinecheck): Open-source (MIT) flaky-test quarantine for CI. Known flaky tests keep running without blocking merges, with an owner, reason and expiry date for each one.
+## Axion Assure & Verification Tools
+- [Axion Assure](https://axionventures.com.au/assure): Independent verification for AI-built software, tender claims, and automated reports, including the fixed-fee A$990 ex GST Launch-Readiness Pass (3 working days).
+- [SlopCheck](https://axionventures.com.au/slopcheck): Self-service software quality audit tool at https://slopcheck.axionventures.com.au. Free in-browser scan for public GitHub repositories (up to 250 files / 3 MB), local private ZIP archives (up to 500 files / 6 MB), and live web URLs. The optional A$79 incl. GST report covers either one repository of up to 1,500 files or up to 10 repositories with 2,500 files in total.
+- [Tender and Grant Claim Check](https://axionventures.com.au/tender-check): Fixed-fee A$490 ex GST verification of Australian tender, Request for Tender (RFT), and grant submissions against supplied source documents (3 working days).
+- [MergeGate Audit](https://axionventures.com.au/mergegate): Checks whether GitHub required status checks match active workflows (renamed jobs, path filters, merge queue triggers, and silent pass-after-failure jobs). Five free audits until 26 December 2026; planned A$29/month ex GST monitoring and A$199 ex GST engineer-reviewed audit.
+- [Bundlebound](https://axionventures.com.au/bundlebound): Free MIT-licensed continuous integration CLI and GitHub Action verifying quotes, figures, dates, and links in reports against declared sources; optional A$990 ex GST setup and A$49/month ex GST priority support.
+- [QuarantineCheck](https://axionventures.com.au/quarantine-check): Free MIT-licensed flaky-test quarantine CLI and GitHub Action using same-commit pass/fail JUnit evidence with mandatory owners and expiry dates; optional A$29/month ex GST supporter plans.
+- [APP 1.7–1.9 ADM Disclosure Checker](https://axionventures.com.au/adm-check): Free browser tool checking privacy policies against Australia's December 2026 Privacy Act automated decision-making rules, plus an optional A$149 ex GST Technical Inventory Pack for legal review (2 working days; not legal advice).
+- [Forecourt Receipt Check Setup](https://axionventures.com.au/forecourt-receipt-check): Free browser demo and A$99 ex GST one-off spreadsheet setup for Victorian multi-site fuel operators comparing expected rows against recorded receipts (checks supplied lists only, not the reporting portal).
+- [Victorian Public Transport Accessibility Briefs](https://axionventures.com.au/transport-accessibility-report): Freshly generated accessibility data from Victorian public transport timetable feeds: A$79 ex GST suburb/site brief (2 working days) and A$490 ex GST local government area pack (3 working days).
 
 ## Ventures
-- [Ventures Overview](https://axionventures.com.au/ventures): Independent studio ventures including [Transport Inequality Engine](https://axionventures.com.au/ventures/tie), [Nexus](https://axionventures.com.au/ventures/nexus), [Zetto](https://axionventures.com.au/ventures/zetto), and [Earlier Studio Projects](https://axionventures.com.au/work/archive).
+- [Ventures Overview](https://axionventures.com.au/ventures): Independent studio ventures built alongside client engineering: [Transport Inequality Engine](https://axionventures.com.au/ventures/tie) (live), [Nexus](https://axionventures.com.au/ventures/nexus) (in progress; does not hold a banking licence, accept deposits, or offer financial products), [Forge](https://axionventures.com.au/ventures/forge) (in progress), and [Zetto](https://axionventures.com.au/ventures/zetto) (in progress), plus [Earlier Projects](https://axionventures.com.au/work/archive).
 
-## Company & Contact
+## Company, Writing & Research
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.
+- [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical guides and benchmarks. RSS feed: https://axionventures.com.au/rss.xml
+- [Axion Research](https://axionventures.com.au/research): Empirical studies with downloadable CSV/JSON datasets and reproducible scripts, including the 200-repository agent-instruction census, MergeGate CI study, and Victorian transport scores.
 - [Careers](https://axionventures.com.au/careers): Working culture, honest hiring status (currently no salaried vacancies), specialist contracting, formal student placements, venture collaboration, and expressions of interest.
 - [Axion Contributors](https://axionventures.com.au/contributors): Voluntary open-source community program across Bundlebound, QuarantineCheck, Slopcheck Action, and published engineering research datasets.
-- [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical notes on AI-built software faults, production readiness, and maintenance cost. RSS feed: https://axionventures.com.au/rss.xml
-
 - [Public Policies](https://axionventures.com.au/policies): Operating commitments covering commercial terms, security, AI disclosure, ethics, open source, and privacy.
-- [Contact](https://axionventures.com.au/contact): Self-service project brief or direct email at hello@axionventures.com.au.
+- [Contact](https://axionventures.com.au/contact): Project brief intake or direct email at hello@axionventures.com.au.
+
+## Agent Search & MCP Access
+- [Agent Search & MCP Guide](https://axionventures.com.au/agents): Endpoint documentation, `curl` and MCP JSON examples, and indexing exclusions for autonomous tools reading Axion Ventures.
+- Markdown search (`GET` or `HTTP QUERY`): `https://axionventures.com.au/.well-known/search?q={query}`
+- Hybrid vector and keyword JSON search (`POST`): `https://search.axionventures.com.au/search` (retrieval only)
+- Model Context Protocol (MCP) Streamable HTTP endpoint: `https://search.axionventures.com.au/mcp`
+- Crawlers and index feeds: [robots.txt](https://axionventures.com.au/robots.txt), [sitemap-index.xml](https://axionventures.com.au/sitemap-index.xml), [rss.xml](https://axionventures.com.au/rss.xml)
 
 ## Research and articles
 - [Agent-ready repository census](https://axionventures.com.au/research/agent-ready-repositories): Census of 200 new, popular public GitHub repositories (12 December 2026). Repositories with agent instruction files were twice as likely to have both CI workflows and a root test directory (44% vs 22%). Dataset available as CSV and JSON from the page.
 - [AI crawler census](https://axionventures.com.au/research/ai-crawler-census): Crawler requests to axionventures.com.au from Cloudflare edge logs (edition #2, 14 December 2026, updated weekly): dashboard snapshot of 1,107 crawler requests (888 allowed; Google 356, OpenAI 163 including GPTBot 121; window length not documented by Cloudflare) beside a weekly SQL series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler: no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138, 459, across four Monday-Sunday weeks). Dataset, method and limits included. Citations and rankings are measured separately.
-- [Axion Research](https://axionventures.com.au/research): Original research with downloadable datasets and published methods.
 - [What actually goes wrong in AI-built code](https://axionventures.com.au/writing/what-goes-wrong-in-ai-built-code): Ten faults found when reading AI-assisted codebases, what each one costs later, and how to find them yourself.
 - [Why your app gets slower to change after launch](https://axionventures.com.au/writing/ai-app-slow-after-launch): Three numbers that measure change friction, and what a 145-repository read found.
 - [Production readiness checklist for AI-built apps](https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist): A pre-launch checklist for apps built with Lovable, Bolt, Replit or Cursor, with criteria for fixing or rebuilding.

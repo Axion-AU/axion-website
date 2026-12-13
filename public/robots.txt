@@ -1,25 +1,73 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /newsletter/check-your-email
+Disallow: /newsletter/confirm
+Disallow: /newsletter/confirmed
+Disallow: /newsletter/link-expired
+Disallow: /newsletter/problem
+Disallow: /newsletter/unsubscribed
+Disallow: /writing/tradie-redesign-snapshots/
 
 Sitemap: https://axionventures.com.au/sitemap-index.xml

@@ -6,7 +6,7 @@ status: In production
 role: Architecture, engineering, deployment
 summary: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy. The wording, the vote and the published policy are kept as separate records.
 stack:
-  - Astro 7
+  - Astro
   - TypeScript
   - MongoDB
   - Better Auth
@@ -14,11 +14,11 @@ stack:
   - Coolify
 order: 1
 diagram: engage
-seoTitle: Fusion Engage | participation and policy platform
+seoTitle: 'Fusion Engage: participation and policy platform'
 seoDescription: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy.
 ---
 
-Fusion Party Australia needed one system for participation. The public needed to read proposals and
+[Fusion Engage](https://engage.fusionparty.org.au) is a participation platform for Fusion Party Australia. The party needed one system for participation. The public needed to read proposals and
 published policy, members needed to discuss and amend proposals and vote, and party officers needed
 to run ballots and publish the results. The system also had to be able to show, after the fact,
 exactly what was voted on.
@@ -45,8 +45,7 @@ a different record with different permissions.
 
 ## Keeping the wording fixed
 
-Running a vote is straightforward. Proving later that the vote applied to the wording people saw is
-harder. Every version of a proposal is hashed, and each version records the version it came from. A
+Each ballot records the exact version of the proposal that members voted on. Every version is hashed, and each version records the version it came from. A
 hash is a short fingerprint of the content; if the content changes, the fingerprint changes. A
 ballot is bound to one hash. If the wording changes before anyone votes, the binding is cleared and
 remade. Once a vote exists, the system refuses substantive edits.
@@ -82,7 +81,7 @@ so the system cannot reconstruct a historical roll.
 
 ## Notifications and permissions
 
-Governance changes commit first; notifications are written to an outbox afterwards. Each row has a
+Governance changes commit first; notifications are written to a deferred email queue (an outbox table) afterwards. Each row has a
 deduplication key, a claim lease, bounded retries and a retention period. Eligibility is recalculated
 when the outbox is processed, so a suspended member is not emailed. A failed email cannot roll back a
 decision.
@@ -98,18 +97,13 @@ on Coolify. MongoDB is accessed directly through the Node driver. Better Auth pr
 magic links, optional Google sign-in and passkeys. The interface follows Horizon, Fusion's shared
 design system.
 
-The repository contains about 425 source files and 126,000 lines of TypeScript and Astro, 54
-documented collections, 74 API route files and 109 handlers. The test suite has 108 files, and CI
-runs type checks, documentation link checks, a build, a MongoDB 8 replica set and five Playwright
-journeys. The public API serves published policy with ETags and an OpenAPI description.
-
-Those numbers indicate the size of the governance surface the system has to cover.
+Tests cover rules such as refusing substantive proposal edits after voting begins. The public API serves published policy with ETags and an OpenAPI description.
 
 ## What is not finished
 
 On a fresh install the policy registry is empty; the 78 seeded records are proposals, not adopted
 policy.
-Role-based access control is partly enforced. The notification outbox is not yet driven by a
+Role-based access control is partly enforced. The deferred notification queue is not yet driven by a
 production scheduler. There is no eligibility snapshot at ballot open. Vote secrecy depends on
 configuration. Accessibility is a written requirement, not an audited result.
 

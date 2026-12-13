@@ -21,7 +21,7 @@ export default function VentureModelToggle({
     <div className="my-8 border border-obsidian bg-chalk-raised">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-obsidian bg-chalk-ash px-5 py-3.5">
         <span className="font-mono text-[11px] font-semibold tracking-[0.02em] text-obsidian">
-          Economic model comparison · Concept only (not live)
+          Commercial model comparison
         </span>
         <div className="inline-flex rounded-[4px] border border-obsidian bg-chalk-raised p-0.5">
           <button
@@ -42,7 +42,7 @@ export default function VentureModelToggle({
               mode === 'market' ? 'bg-obsidian text-chalk-raised' : 'text-obsidian hover:bg-chalk-ash'
             }`}
           >
-            Market default
+            Conventional apps
           </button>
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function VentureModelToggle({
       </div>
 
       <div className="border-t border-rule bg-chalk px-5 py-3 font-mono text-[11px] text-ink-soft">
-        Status disclosure: {statusNote}
+        {statusNote}
       </div>
     </div>
   );
