@@ -16,6 +16,50 @@ const { item } = Astro.props;
 
 // Zetto only: FAQPage optimisation grounded in the facts published for this venture
 // in src/data/ventures.ts (status, summary and evidence). Other venture pages are unchanged.
+const isMerryBerry = item.slug === 'merry-berry-acai';
+const merryBerryFaqEntries = [
+  {
+    question: 'What is Merry Berry Açaí?',
+    answer:
+      'Merry Berry Açaí is presented as a case study and past project: a student project that became a practical study in motivation, incentives and remote collaboration.',
+  },
+  {
+    question: 'When was Merry Berry Açaí, and what is its status?',
+    answer:
+      'The page dates it to 2023 and gives its status as Archived. It is listed as a case study and past project, not as a current venture.',
+  },
+  {
+    question: 'Who built Merry Berry Açaí?',
+    answer:
+      'A fully remote university team built the application while juggling coursework and part-time jobs, with no formal manager. The listed evidence is a remote team, incentive design and a university project.',
+  },
+  {
+    question: 'Did the Merry Berry Açaí software ship?',
+    answer:
+      'Yes. The page states the software shipped, but momentum fractured midway through the project.',
+  },
+  {
+    question: 'What did Merry Berry Açaí teach Axion?',
+    answer:
+      'In volunteer or remote teams, clear structure, shared ownership and aligned incentives matter as much as technical skill. The page says that lesson directly informs how Axion structures accountability and compensation today.',
+  },
+  {
+    question: 'Is there a published price or enrolment step for Merry Berry Açaí?',
+    answer:
+      'No. This page publishes no price, enrolment step or availability process for Merry Berry Açaí; it is an archived case study. The contact route is an enquiry, not sign-up.',
+  },
+];
+const merryBerryFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/merry-berry-acai`,
+  mainEntity: merryBerryFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isMagnetlab = item.slug === 'magnetlab';
 const magnetlabFaqEntries = [
   {
@@ -152,7 +196,7 @@ const zettoFaqJsonLd = {
     { name: 'Ventures', href: '/ventures' },
     { name: item.name, href: `/ventures/${item.routeSlug}` },
   ]}
-  jsonLd={isMagnetlab ? magnetlabFaqJsonLd : isTie ? tieFaqJsonLd : isZetto ? zettoFaqJsonLd : undefined}
+  jsonLd={isMerryBerry ? merryBerryFaqJsonLd : isMagnetlab ? magnetlabFaqJsonLd : isTie ? tieFaqJsonLd : isZetto ? zettoFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={item.label}>
     <a slot="meta" href="/ventures" class="link-arrow">
@@ -210,6 +254,29 @@ const zettoFaqJsonLd = {
               )}
             </div>
           ))
+        }
+        {
+          isMerryBerry && (
+            <div class="mt-12" aria-labelledby="merry-berry-faq-heading">
+              <h2 id="merry-berry-faq-heading" class="display-md text-obsidian">Questions about Merry Berry Açaí</h2>
+              <div class="mt-5 border-t border-obsidian">
+                {merryBerryFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )
         }
         {
           isMagnetlab && (
