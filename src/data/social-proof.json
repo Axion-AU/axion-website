@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:57:07.504Z",
+  "generatedAt": "2026-12-13T23:09:01.954Z",
   "source": "GitHub API (api.github.com), Axion-originated repositories; external = merged-PR author excluding finneh4249 and bot accounts",
   "totals": {
     "externalMergedPrs": 5,
@@ -50,11 +50,7 @@
       "description": "Free in-browser and full-tree AI & conventional software quality assessment (public GitHub repos & local private ZIPs)",
       "stars": 0,
       "forks": 0,
-      "latestRelease": {
-        "tag": "a79-founder-review",
-        "publishedAt": null,
-        "url": "https://github.com/Axion-AU/slopcheck/releases/tag/untagged-7b0e5638879ffeab0c88"
-      },
+      "latestRelease": null,
       "externalMergedPrs": 0
     },
     {

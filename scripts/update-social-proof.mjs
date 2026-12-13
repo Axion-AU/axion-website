@@ -20,7 +20,6 @@ import { writeFile } from 'node:fs/promises';
 const OWNER = 'Axion-AU';
 const REPOSITORIES = ['quarantinecheck', 'bundlebound', 'slopcheck-action', 'slopcheck', 'axion-website'];
 const BOT_LOGINS = new Set(['claude', 'copilot', 'dependabot[bot]', 'coderabbitai[bot]', 'github-actions[bot]']);
-const MAX_PAGES = 10;
 const FEED_CAP = 50;
 
 function isExternal(login) {
@@ -47,10 +46,14 @@ const contributorsByLogin = new Map();
 for (const name of REPOSITORIES) {
   const repo = await api(`/repos/${OWNER}/${name}`);
   const releases = await api(`/repos/${OWNER}/${name}/releases?per_page=5`);
-  const latest = releases[0] ?? null;
+  // Authenticated callers can see draft releases; never publish an
+  // unpublished tag in the snapshot.
+  const latest = releases.find((r) => !r.draft) ?? null;
 
   let mergedExternal = 0;
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
+  // Paginate until exhausted so totals stay exact at any repository size;
+  // only the recentMerges feed is capped for display.
+  for (let page = 1; ; page += 1) {
     const pulls = await api(
       `/repos/${OWNER}/${name}/pulls?state=all&sort=created&direction=desc&per_page=100&page=${page}`,
     );
