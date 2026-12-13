@@ -177,6 +177,10 @@ export const pastVentures: PastVenture[] = [
             href: 'https://transportscore.fusionparty.org.au/methodology',
             external: true,
           },
+          {
+            label: 'Victorian Public Transport Accessibility Briefs',
+            href: '/transport-accessibility-report',
+          },
         ],
       },
       {
