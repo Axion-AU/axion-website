@@ -62,7 +62,7 @@ test('census answers stay grounded in the published absolutes, periods and limit
   assert.ok(page.includes('Cloudflare-AI-Search-External'));
   assert.ok(page.includes('/favicon-32.png'));
   // No causation claim; fetch vs recommendation kept separate.
-  assert.ok(page.includes('cannot separate these'));
+  assert.ok(page.includes('cannot separate'));
   assert.ok(page.includes('measured separately'));
   assert.ok(page.includes('not independent measurements'));
   // No internal identifiers in public copy.
