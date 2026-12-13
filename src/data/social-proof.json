@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13T22:27:57.550Z",
+  "generatedAt": "2026-12-13T22:57:07.504Z",
   "source": "GitHub API (api.github.com), Axion-originated repositories; external = merged-PR author excluding finneh4249 and bot accounts",
   "totals": {
     "externalMergedPrs": 5,
     "externalContributors": 5,
     "repositoriesWithExternalMerges": 3,
     "stars": 0,
-    "forks": 5
+    "forks": 7
   },
   "repositories": [
     {
@@ -14,7 +14,7 @@
       "url": "https://github.com/Axion-AU/quarantinecheck",
       "description": "Deterministic quarantine checks for agent-generated software and artefacts",
       "stars": 0,
-      "forks": 3,
+      "forks": 4,
       "latestRelease": null,
       "externalMergedPrs": 3
     },
@@ -23,7 +23,7 @@
       "url": "https://github.com/Axion-AU/bundlebound",
       "description": "Offline GitHub Action that checks AI-generated Markdown against its sources",
       "stars": 0,
-      "forks": 1,
+      "forks": 2,
       "latestRelease": {
         "tag": "v0.1.0",
         "publishedAt": "2026-12-12T00:37:07Z",
@@ -50,7 +50,11 @@
       "description": "Free in-browser and full-tree AI & conventional software quality assessment (public GitHub repos & local private ZIPs)",
       "stars": 0,
       "forks": 0,
-      "latestRelease": null,
+      "latestRelease": {
+        "tag": "a79-founder-review",
+        "publishedAt": null,
+        "url": "https://github.com/Axion-AU/slopcheck/releases/tag/untagged-7b0e5638879ffeab0c88"
+      },
       "externalMergedPrs": 0
     },
     {
@@ -63,6 +67,58 @@
       "externalMergedPrs": 0
     }
   ],
+  "contributors": [
+    {
+      "login": "Tejaa11",
+      "url": "https://github.com/Tejaa11",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/229260707?v=4",
+      "merges": 1,
+      "repositories": [
+        "slopcheck-action"
+      ],
+      "latestMergedAt": "2026-12-13T22:16:16Z"
+    },
+    {
+      "login": "Beehtrix",
+      "url": "https://github.com/Beehtrix",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/26940511?v=4",
+      "merges": 1,
+      "repositories": [
+        "bundlebound"
+      ],
+      "latestMergedAt": "2026-12-13T22:16:00Z"
+    },
+    {
+      "login": "shreyashnpc",
+      "url": "https://github.com/shreyashnpc",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/246325230?v=4",
+      "merges": 1,
+      "repositories": [
+        "quarantinecheck"
+      ],
+      "latestMergedAt": "2026-12-13T22:14:32Z"
+    },
+    {
+      "login": "ktwu1997",
+      "url": "https://github.com/ktwu1997",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/136313490?v=4",
+      "merges": 1,
+      "repositories": [
+        "quarantinecheck"
+      ],
+      "latestMergedAt": "2026-12-13T22:14:10Z"
+    },
+    {
+      "login": "RiyanshJaiswal",
+      "url": "https://github.com/RiyanshJaiswal",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/157954803?v=4",
+      "merges": 1,
+      "repositories": [
+        "quarantinecheck"
+      ],
+      "latestMergedAt": "2026-12-13T22:13:48Z"
+    }
+  ],
   "recentMerges": [
     {
       "repository": "slopcheck-action",
@@ -70,6 +126,7 @@
       "title": "Filter ignore-paths before sampling and show the excluded file count",
       "author": "Tejaa11",
       "authorUrl": "https://github.com/Tejaa11",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/229260707?v=4",
       "url": "https://github.com/Axion-AU/slopcheck-action/pull/7",
       "mergedAt": "2026-12-13T22:16:16Z"
     },
@@ -79,6 +136,7 @@
       "title": "fix(dates): read FY2025-26 as one financial-year period",
       "author": "Beehtrix",
       "authorUrl": "https://github.com/Beehtrix",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/26940511?v=4",
       "url": "https://github.com/Axion-AU/bundlebound/pull/12",
       "mergedAt": "2026-12-13T22:16:00Z"
     },
@@ -88,6 +146,7 @@
       "title": "test: cover the JUnit shapes real runners emit",
       "author": "shreyashnpc",
       "authorUrl": "https://github.com/shreyashnpc",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/246325230?v=4",
       "url": "https://github.com/Axion-AU/quarantinecheck/pull/8",
       "mergedAt": "2026-12-13T22:14:32Z"
     },
@@ -97,6 +156,7 @@
       "title": "Recognise JUnit retry elements as same-commit flake evidence",
       "author": "ktwu1997",
       "authorUrl": "https://github.com/ktwu1997",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/136313490?v=4",
       "url": "https://github.com/Axion-AU/quarantinecheck/pull/9",
       "mergedAt": "2026-12-13T22:14:10Z"
     },
@@ -106,6 +166,7 @@
       "title": "Report invalid entries in quarantine manifests",
       "author": "RiyanshJaiswal",
       "authorUrl": "https://github.com/RiyanshJaiswal",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/157954803?v=4",
       "url": "https://github.com/Axion-AU/quarantinecheck/pull/7",
       "mergedAt": "2026-12-13T22:13:48Z"
     }

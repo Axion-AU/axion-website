@@ -146,22 +146,22 @@ const faqJsonLd = {
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-5">
-          <p class="label-mono text-ink-soft">External contributions</p>
-          <h2 id="landed-heading" class="display-md mt-3 text-obsidian">
-            Merged pull requests from engineers outside Axion.
+          <h2 id="landed-heading" class="display-md text-obsidian">
+            Recent merged changes.
           </h2>
           <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-mid">
-            Each change landed after independent review: we checked out the branch, ran the tests
-            ourselves and probed cases the pull request did not cover. Figures on this page are
-            regenerated from the GitHub API. Recognition in the directory below stays opt-in.
+            Our checking tools are public, and engineers outside Axion contribute to them through
+            scoped issues. Recent merged changes are linked below. We check out each branch, run its
+            tests and probe the cases the pull request missed before merging. Recognition in the
+            directory below stays opt-in.
           </p>
           <a href="/writing/first-external-contributions" class="link-arrow mt-6">
-            <span>How we checked the first five changes</span>
+            <span>How we checked the first changes</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
         <div class="md:col-span-7">
-          <OpenSourceActivity variant="full" />
+          <OpenSourceActivity variant="expanded" />
         </div>
       </div>
     </div>

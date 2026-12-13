@@ -70,6 +70,6 @@ test('Social proof data behind the merged-contributions section is internally co
     );
     assert.ok(merge.mergedAt, 'merge must carry a timestamp');
   }
-  assert.ok(page.includes('Merged pull requests from engineers outside Axion.'));
-  assert.ok(page.includes('OpenSourceActivity variant="full"'));
+  assert.ok(page.includes('Recent merged changes.'));
+  assert.ok(page.includes('OpenSourceActivity variant="expanded"'));
 });
