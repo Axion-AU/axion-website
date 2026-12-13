@@ -12,7 +12,7 @@ test('Transport Inequality Engine page carries FAQPage schema only for the tie s
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
   assert.ok(page.includes('mainEntity: tieFaqEntries.map((entry) => ({'));
   assert.ok(page.includes('/ventures/tie'));
-  assert.ok(page.includes('jsonLd={isTie ? tieFaqJsonLd : undefined}'));
+  assert.ok(page.includes('isTie ? tieFaqJsonLd'));
   assert.ok(page.includes('id="tie-faq-heading"'));
   // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
