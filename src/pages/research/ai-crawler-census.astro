@@ -7,7 +7,7 @@ import { site } from '@/data/site';
 const pageUrl = `${site.url}/research/ai-crawler-census`;
 
 // All figures are in the published dataset
-// (/public/research/ai-crawler-census-2026.csv, 75 rows). Each row states its
+// (/public/research/ai-crawler-census-2026.csv, 102 rows). Each row states its
 // source and window: dashboard capture, a count calculated from a reported
 // percentage, or an Analytics SQL query (events.httpRequests, apex host,
 // Monday-Sunday weeks). Method details are collected at the end of this page.
@@ -32,15 +32,16 @@ const weeklyRows = [
   { week: '16-22 Nov 2026', aiSearch: 'no rows returned', aiCrawler: 'no rows returned', search: 'no rows returned' },
   { week: '23-29 Nov 2026', aiSearch: '4', aiCrawler: '55', search: '64' },
   { week: '30 Nov - 6 Dec 2026', aiSearch: '654', aiCrawler: '138', search: '138' },
+  { week: '7-13 Dec 2026', aiSearch: '2,407', aiCrawler: '438', search: '459' },
 ];
 
 const namedBotRows = [
-  { bot: 'Googlebot (user-agent substring)', requests: '75' },
-  { bot: 'GPTBot (user-agent substring)', requests: '48' },
-  { bot: 'PetalBot (user-agent substring)', requests: '23' },
-  { bot: 'ClaudeBot (user-agent substring)', requests: '22' },
-  { bot: 'Bingbot (user-agent substring)', requests: '20' },
-  { bot: 'PerplexityBot (user-agent substring)', requests: '0' },
+  { bot: 'Googlebot (user-agent substring)', requests: '335' },
+  { bot: 'Bingbot (user-agent substring)', requests: '93' },
+  { bot: 'PetalBot (user-agent substring)', requests: '91' },
+  { bot: 'GPTBot (user-agent substring)', requests: '85' },
+  { bot: 'ClaudeBot (user-agent substring)', requests: '24' },
+  { bot: 'PerplexityBot (user-agent substring)', requests: '21' },
 ];
 
 const timelineRows = [
@@ -54,7 +55,7 @@ const censusFaqEntries = [
   {
     question: 'Did the December site changes cause the increase?',
     answer:
-      'The data cannot show that. Categorised requests first appear in our records in the week of 23 November (AI Crawler 55), before the December changes shipped; the preceding week returned no rows, and earlier weeks are outside the retention window, so there is no measured baseline to rise from. The largest jump, AI Search to 654, is in the week of 30 November, mostly before the robots.txt changes. Several changes then shipped together between 4 and 13 December. With one site and no comparison site, the effect of any one change cannot be separated from the others. We recorded the question as a hypothesis on 13 December 2026, after seeing this data. Coming weeks will show whether counts hold; they cannot, on their own, show why.',
+      'The data cannot show that. Categorised requests first appear in our records in the week of 23 November (AI Crawler 55), before the December changes shipped; the preceding week returned no rows, and earlier weeks are outside the retention window, so there is no measured baseline to rise from. AI Search rose to 654 in the week of 30 November, mostly before the robots.txt changes, then to 2,407 in the week of 7 December, when those changes shipped; AI Crawler went 55, 138, then 438 across the same three weeks. Several December changes shipped together between 4 and 13 December. With one site and no comparison site, the effect of any one change cannot be separated from the others. We recorded the question as a hypothesis on 13 December 2026, after seeing the first three weeks. Coming weeks will show whether counts hold; they cannot, on their own, show why.',
   },
   {
     question: 'Does a crawler visit mean we appear in AI answers?',
@@ -64,7 +65,7 @@ const censusFaqEntries = [
   {
     question: 'What were the unsuccessful requests?',
     answer:
-      'In that week’s SQL data, most non-2xx responses were status 499s carrying the Cloudflare-AI-Search-External user-agent. Categorised bot requests returned 200 x 973 and 499 x 112 that week, plus 17 404s; the largest 404 path in a separate probe was a missing favicon file, since added. Separately, on 13 December we sent requests ourselves using seven crawler user-agent strings; /, /contact, /llms.txt and /robots.txt returned 200. That checks our server\u2019s response to those strings; it is not a measurement of the real crawlers.',
+      'In the week of 7 to 13 December, most non-2xx responses were status 499s carrying the Cloudflare-AI-Search-External user-agent. Categorised bot requests returned 200 x 3322 and 499 x 261 that week, plus 26 404s; the most common 404 path was /favicon-32.png (9 of 26), a file we added on 13 December, near the end of that week. Separately, on 13 December we sent requests ourselves using seven crawler user-agent strings; /, /contact, /llms.txt and /robots.txt returned 200. That checks our server\u2019s response to those strings; it is not a measurement of the real crawlers.',
   },
   {
     question: 'Why do some percentages sit on such small bases?',
@@ -79,7 +80,7 @@ const censusFaqEntries = [
   {
     question: 'How is this reproduced, and when is the next edition?',
     answer:
-      'Each dataset row states its source and window. Weekly rows are Analytics SQL queries against events.httpRequests for the apex host, grouped by Cloudflare\u2019s verifiedBotCategory, Monday-Sunday weeks. The same queries re-run weekly and each new week is appended. The next edition follows the week of Monday 7 to Sunday 13 December 2026. Full definitions are in How we measured this, below.',
+      'Each dataset row states its source and window. Weekly rows are Analytics SQL queries against events.httpRequests for the apex host, grouped by Cloudflare\u2019s verifiedBotCategory, Monday-Sunday weeks. The same queries re-run weekly and each new week is appended. The next edition follows the week of Monday 14 to Sunday 20 December 2026. Full definitions are in How we measured this, below.',
   },
 ];
 
@@ -98,7 +99,7 @@ const datasetJsonLd = {
   '@type': 'Dataset',
   name: 'AI crawler census: crawler requests to axionventures.com.au (December 2026)',
   description:
-    'Cloudflare AI Crawl Control dashboard snapshot captured 13 December 2026 (1,107 total crawler requests; 888 allowed HTTP 200-299), with the reported percentage changes and prior counts calculated from them. Weekly series from Cloudflare Analytics SQL (events.httpRequests, apex host, verifiedBotCategory), complete Monday-Sunday weeks: AI Search no rows returned, 4, 654; AI Crawler no rows returned, 55, 138; Search Engine Crawler no rows returned, 64, 138, for the weeks of 16, 23 and 30 November 2026. Counts measure crawler fetches.',
+    'Cloudflare AI Crawl Control dashboard snapshot captured 13 December 2026 (1,107 total crawler requests; 888 allowed HTTP 200-299), with the reported percentage changes and prior counts calculated from them. Weekly series from Cloudflare Analytics SQL (events.httpRequests, apex host, verifiedBotCategory), complete Monday-Sunday weeks: AI Search no rows returned, 4, 654; AI Crawler no rows returned, 55, 138; Search Engine Crawler no rows returned, 64, 138, for the weeks of 16, 23 and 30 November 2026; AI Search 2,407, AI Crawler 438 and Search Engine Crawler 459 in the week of 7 December 2026. Counts measure crawler fetches.',
   url: pageUrl,
   datePublished: '2026-12-13',
   creator: { '@id': `${site.url}/#organization` },
@@ -119,7 +120,7 @@ const datasetJsonLd = {
 
 <BaseLayout
   title="Who crawled axionventures.com.au in late 2026, a weekly census"
-  description="1,107 crawler requests in the latest dashboard snapshot (888 served successfully, Google 356 allowed, OpenAI 163), plus a weekly series: AI Crawler 55 then 138 recorded requests, and 640 Cloudflare AI Search fetches in one week. Dataset and method included."
+  description="1,107 crawler requests in the latest dashboard snapshot (888 served successfully, Google 356 allowed, OpenAI 163), plus a weekly series: AI Search 4, 654 then 2,407 recorded requests (2,402 of the latest from Cloudflare-AI-Search-External) and AI Crawler 55, 138 then 438. Dataset and method included."
   type="article"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -128,15 +129,16 @@ const datasetJsonLd = {
   ]}
   jsonLd={[datasetJsonLd, faqJsonLd]}
 >
-  <PageHeader eyebrow="Research series · AI crawler census · Edition #1">
+  <PageHeader eyebrow="Research series · AI crawler census · Edition #2">
     <span slot="title">Who crawled our site in late 2026: weekly counts from our own edge logs</span>
     <p slot="intro">
       In the dashboard window captured on 13 December 2026, crawlers made 1,107 requests to
       axionventures.com.au and 888 were served successfully. Google led with 356 allowed requests,
-      followed by OpenAI at 163. Our own weekly query records 138 AI Crawler and 138 Search Engine
-      Crawler requests in the week of 30 November, after 55 and 64 in the week of 23 November, the
-      first week the query returned rows. Of 654 AI Search requests that week, 640 carried the
-      Cloudflare-AI-Search-External user-agent. This page publishes the counts weekly, with the dataset.
+      followed by OpenAI at 163. Our own weekly query records 438 AI Crawler and 459 Search Engine
+      Crawler requests in the week of 7 December, after 138 and 138 in the week of 30 November and
+      55 and 64 in the week of 23 November, the first week the query returned rows. Of 2,407 AI
+      Search requests in the latest week, 2,402 carried the Cloudflare-AI-Search-External
+      user-agent (640 of 654 the week before). This page publishes the counts weekly, with the dataset.
       Both tables come from Cloudflare edge logs for the same host, grouped differently; they are
       not independent measurements. Crawler fetches show that pages were collected. Whether any
       system indexes or recommends us is measured separately; those baselines are stated below.
@@ -155,12 +157,12 @@ const datasetJsonLd = {
           <p class="mt-1 text-sm text-ink-mid">Served successfully (HTTP 200-299) in the same window</p>
         </div>
         <div>
-          <p class="display-md text-obsidian">138</p>
-          <p class="mt-1 text-sm text-ink-mid">AI Crawler requests, week of 30 Nov-6 Dec (55 the week before)</p>
+          <p class="display-md text-obsidian">438</p>
+          <p class="mt-1 text-sm text-ink-mid">AI Crawler requests, week of 7-13 Dec (138 the week before)</p>
         </div>
         <div>
-          <p class="display-md text-obsidian">640</p>
-          <p class="mt-1 text-sm text-ink-mid">Of 654 AI Search requests that week, 640 carried the Cloudflare-AI-Search-External user-agent</p>
+          <p class="display-md text-obsidian">2,402</p>
+          <p class="mt-1 text-sm text-ink-mid">Of 2,407 AI Search requests in the week of 7 Dec, 2,402 carried the Cloudflare-AI-Search-External user-agent</p>
         </div>
       </div>
     </div>
@@ -186,13 +188,13 @@ const datasetJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Cadence</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Edition #1, 13 December 2026. One new complete week per edition.
+              Edition #2, 14 December 2026. One new complete week per edition.
             </dd>
           </div>
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Dataset</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              <a href="/research/ai-crawler-census-2026.csv">ai-crawler-census-2026.csv</a> (75 rows,
+              <a href="/research/ai-crawler-census-2026.csv">ai-crawler-census-2026.csv</a> (102 rows,
               source and window stated per row)
             </dd>
           </div>
@@ -229,18 +231,20 @@ const datasetJsonLd = {
           one unresolved inconsistency in them are covered under How we measured this.
         </p>
 
-        <h2>Three weeks of recorded crawlers</h2>
+        <h2>Four weeks of recorded crawlers</h2>
         <p>
           Our weekly query returned no rows for the week of 16 November. Categorised requests
           appear from the week of 23 November (AI Crawler 55, Search Engine Crawler 64, AI Search
-          4) and are higher the week after (138, 138 and 654). Because the first week returned no
+          4) and are higher the week after (138, 138 and 654). In the week of 7 December they rose
+          again: AI Crawler 438, Search Engine Crawler 459 and AI Search 2,407. Because the first
+          week returned no
           rows and earlier weeks fall outside the retention window, we cannot show when recorded
           requests began or treat the first week as a baseline of zero.
         </p>
         <figure class="mt-8">
           <img
             src="/research/ai-crawlers-weekly.png"
-            alt="Bar chart of Cloudflare-categorised bot requests per complete week. Week of 16 November: no rows returned for these categories. Week of 23 November: AI Search 4, AI Crawler 55, Search Engine Crawler 64. Week of 30 November: AI Search 654, of which 640 carried the Cloudflare-AI-Search-External user-agent; AI Crawler 138; Search Engine Crawler 138."
+            alt="Bar chart of Cloudflare-categorised bot requests per complete week. Week of 16 November: no rows returned for these categories. Week of 23 November: AI Search 4, AI Crawler 55, Search Engine Crawler 64. Week of 30 November: AI Search 654, of which 640 carried the Cloudflare-AI-Search-External user-agent; AI Crawler 138; Search Engine Crawler 138. Week of 7 December: AI Search 2,407, of which 2,402 carried the Cloudflare-AI-Search-External user-agent; AI Crawler 438; Search Engine Crawler 459."
             width="1400"
             height="860"
             loading="lazy"
@@ -273,27 +277,31 @@ const datasetJsonLd = {
           </table>
         </div>
         <p class="mt-3">
-          The largest category, AI Search, is mostly one crawler: 640 of its 654 requests in the
-          week of 30 November carried the Cloudflare-AI-Search-External user-agent, and the other
-          14 carried ShapBot\u2019s. We report AI Search separately from AI Crawler throughout, so
-          Cloudflare\u2019s own crawling cannot inflate the other series. All categorised bot
-          requests that week totalled 1,135 across eight categories; the dataset lists all eight.
+          The largest category, AI Search, is mostly one crawler: 2,402 of its 2,407 requests in
+          the week of 7 December carried the Cloudflare-AI-Search-External user-agent, and the
+          other five carried ShapBot\u2019s (4) and Applebot\u2019s (1). We report AI Search separately
+          from AI Crawler throughout, so Cloudflare\u2019s own crawling cannot inflate the other
+          series. All categorised bot requests that week totalled 3,734 across nine categories;
+          the dataset lists all nine. The week of 30 November totalled 1,135 across eight
+          categories, with 640 of its 654 AI Search requests from the same user-agent.
         </p>
 
         <h2>Named crawlers in the latest week</h2>
         <p>
-          By user-agent substring in the week of 30 November to 6 December, Googlebot (75) and
-          GPTBot (48) were the most frequent named crawlers, ahead of PetalBot (23), ClaudeBot
-          (22) and Bingbot (20). PerplexityBot recorded zero by substring count that week, against
-          19 allowed Perplexity requests in the dashboard snapshot. The windows differ and the
-          figures cannot be reconciled from the data published here.
+          By user-agent substring in the week of 7 to 13 December, Googlebot (335) was the most
+          frequent named crawler, followed by Bingbot (93), PetalBot (91) and GPTBot (85).
+          PerplexityBot recorded 21 by substring count that week, against 19 allowed Perplexity
+          requests in the dashboard snapshot. The windows differ and the figures cannot be
+          reconciled from the data published here. The week of 30 November recorded Googlebot 75,
+          GPTBot 48, PetalBot 23, ClaudeBot 22, Bingbot 20 and PerplexityBot 0; the dataset lists
+          both weeks.
         </p>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
           <table class="w-full border-collapse text-left text-sm">
             <thead class="border-b border-obsidian bg-chalk">
               <tr>
                 <th class="px-3 py-2.5 font-semibold">User-agent substring</th>
-                <th class="px-3 py-2.5 font-semibold">Requests, week of 30 Nov-6 Dec 2026</th>
+                <th class="px-3 py-2.5 font-semibold">Requests, week of 7-13 Dec 2026</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-obsidian/15">
@@ -311,19 +319,20 @@ const datasetJsonLd = {
 
         <h2>Most failed requests were one crawler giving up</h2>
         <p>
-          Categorised bot requests in the week of 30 November returned 200 × 973, 204 × 6,
-          301 × 5, 304 × 4, 308 × 18, 404 × 17 and 499 × 112. Status 499 means the client closed
-          the request before the response completed, and all 112 carried the
-          Cloudflare-AI-Search-External user-agent: Cloudflare\u2019s crawler abandoning fetches.
+          Categorised bot requests in the week of 7 to 13 December returned 200 × 3,322,
+          301 × 67, 304 × 30, 307 × 21, 308 × 7, 404 × 26 and 499 × 261, with no 204 responses.
+          Status 499 means the client closed the request before the response completed, and all
+          261 carried the Cloudflare-AI-Search-External user-agent: Cloudflare\u2019s crawler
+          abandoning fetches.
           Separately, on 13 December we sent requests ourselves using
           seven crawler user-agent strings; /, /contact, /llms.txt and /robots.txt returned 200
           every time. That checks our server\u2019s response to those strings, not the real
           crawlers\u2019 behaviour.
         </p>
         <p>
-          The 404s were minor. In a separate probe from 6 December to the afternoon of 13 December
-          the most common missing path was /favicon-32.png (10 requests); we added that file on
-          13 December. Whether weekly 404 counts fall will show in the next edition.
+          The 404s were minor. The most common 404 path that week was /favicon-32.png (9 of 26
+          requests). We added that file on 13 December, near the end of the week, so the next
+          edition is the first full week to test whether those 404s fall.
         </p>
 
         <h2>What changed in December</h2>
@@ -349,12 +358,14 @@ const datasetJsonLd = {
         </div>
         <p>
           Categorised requests first appear in our records in the week of 23 November, before the
-          rebuild and robots.txt changes shipped. The AI Search jump to 654 falls in the week of
-          30 November, mostly before those changes. Several changes then shipped together between
+          rebuild and robots.txt changes shipped. AI Search rose to 654 in the week of 30 November,
+          mostly before those changes, then to 2,407 in the week of 7 December, when the
+          robots.txt changes shipped; AI Crawler went 55, 138, then 438 across the same three
+          weeks. Several changes then shipped together between
           4 and 13 December. With one site and no comparison site, this data cannot separate
           their effects from each other or from other causes, including Cloudflare\u2019s own
           crawler rollout. We recorded the question as a hypothesis on 13 December 2026, after
-          seeing this data. Coming weeks will show whether counts hold; they cannot, on their own,
+          seeing the first three weeks. Coming weeks will show whether counts hold; they cannot, on their own,
           show why.
         </p>
 
@@ -388,6 +399,13 @@ const datasetJsonLd = {
                 <td class="px-3 py-2">
                   Edition #1 published: dashboard capture of 13 December 2026 and weekly series
                   from the week of 16 November.
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-mono whitespace-nowrap">14 Dec 2026</td>
+                <td class="px-3 py-2">
+                  Edition #2 published: weekly series extended with the complete week of
+                  7 December 2026. Dataset now lists 102 rows.
                 </td>
               </tr>
             </tbody>
@@ -446,7 +464,7 @@ const datasetJsonLd = {
         <ul>
           <li>
             <a href="/research/ai-crawler-census-2026.csv">
-              Dataset (CSV, 75 rows with source and window per row)
+              Dataset (CSV, 102 rows with source and window per row)
             </a>
           </li>
           <li>
@@ -462,7 +480,7 @@ const datasetJsonLd = {
 
         <h2>Limits</h2>
         <ul>
-          <li>One site and three queried weeks, the first returning no rows. Single-week changes at this volume are volatile.</li>
+          <li>One site and four queried weeks, the first returning no rows. Single-week changes at this volume are volatile.</li>
           <li>Dashboard prior counts are derived from reported percentages; rounding error is unquantified.</li>
           <li>Bot categorisation rests mainly on user-agent strings, which can be spoofed.</li>
           <li>This census measures crawler fetches. Indexing, citations, rankings, referral traffic and revenue require other instruments and are reported separately.</li>

@@ -1,6 +1,6 @@
 {
  "title": "AI crawler census - crawler requests to axionventures.com.au (December 2026)",
- "version": "Edition #1, 2026-12-13",
+ "version": "Edition #2, 2026-12-14",
  "method": "Dashboard rows: Cloudflare AI Crawl Control as displayed 2026-12-13 (window length not documented), with the percentages Cloudflare reported; Cloudflare does not document the window length or comparison baseline, so prior counts are calculated from those percentages and labelled derived. Weekly rows: Analytics SQL events.httpRequests, host axionventures.com.au, timestamp >= Monday and < the following Monday, grouped by verifiedBotCategory (Cloudflare's category labels; detection on this plan rests mainly on user-agent strings). Named-bot rows are user-agent substring counts. Counts measure crawler fetches.",
  "rows": [
   {
@@ -677,6 +677,249 @@
    "value": 0,
    "provenance": "Bing results via local SearXNG panel query",
    "notes": "No Axion property appeared in the top 10 for its own brand queries on this panel; panel method and limits are in the SEO benchmark report"
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "AI Search",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 2407,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "All nine categories recorded for this week; total 3,734"
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "AI Crawler",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 438,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Search Engine Crawler",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 459,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Search Engine Optimization",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 213,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Page Preview",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 140,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Advertising & Marketing",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 36,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "AI Assistant",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 23,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Security",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 14,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "categorised_bot_requests_by_category",
+   "operator_or_class": "Monitoring & Analytics",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 4,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "Googlebot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 335,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "GPTBot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 85,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "PetalBot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 91,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "ClaudeBot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 24,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "Bingbot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 93,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_named_uas",
+   "metric": "requests_by_user_agent_substring",
+   "operator_or_class": "PerplexityBot (user-agent substring)",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 21,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Substring match on the user-agent field"
+  },
+  {
+   "section": "sql_ai_search_by_ua",
+   "metric": "ai_search_requests_by_user_agent",
+   "operator_or_class": "Cloudflare-AI-Search-External",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 2402,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "User-agent grouping within the AI Search category; the three rows sum to the category total of 2,407"
+  },
+  {
+   "section": "sql_ai_search_by_ua",
+   "metric": "ai_search_requests_by_user_agent",
+   "operator_or_class": "ShapBot",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 4,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "User-agent grouping within the AI Search category; the three rows sum to the category total of 2,407"
+  },
+  {
+   "section": "sql_ai_search_by_ua",
+   "metric": "ai_search_requests_by_user_agent",
+   "operator_or_class": "Applebot",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 1,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "User-agent grouping within the AI Search category; the three rows sum to the category total of 2,407"
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "200",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 3322,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "301",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 67,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Redirect"
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "304",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 30,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Cached response"
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "307",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 21,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Redirect"
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "308",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 7,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Redirect"
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "404",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 26,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": ""
+  },
+  {
+   "section": "sql_statuses",
+   "metric": "categorised_bot_requests_by_status",
+   "operator_or_class": "499",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 261,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "Client closed the request"
+  },
+  {
+   "section": "status_499_by_ua",
+   "metric": "status_499_by_user_agent",
+   "operator_or_class": "Cloudflare-AI-Search-External",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 261,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "All status-499 requests that week carried this user-agent string"
+  },
+  {
+   "section": "sql_404_paths",
+   "metric": "most_common_404_path_among_categorised_bots",
+   "operator_or_class": "/favicon-32.png",
+   "window": "2026-12-07 to 2026-12-13 (Mon-Sun)",
+   "value": 9,
+   "provenance": "Cloudflare Analytics SQL query 2026-12-14: events.httpRequests, host axionventures.com.au, timestamp >= window start AND timestamp < window end (Monday-Sunday weeks)",
+   "notes": "9 of 26 categorised-bot 404 requests that week; the asset was added to the site on 13 December 2026, near the end of the week"
   }
  ]
 }
