@@ -1,0 +1,507 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const pageUrl = `${site.url}/research/ai-crawler-census`;
+
+// Every figure on this page comes from the published dataset
+// (/public/research/ai-crawler-census-2026.csv, 67 rows with per-row provenance):
+//  A. Cloudflare AI Crawl Control dashboard snapshot captured 2026-12-13.
+//     Cloudflare does not document the dashboard's default window length or its
+//     comparison baseline, so absolutes are primary and prior-window values are
+//     back-calculated from the reported percentages (labelled derived, ±rounding).
+//  B. Our own reproducible series: Cloudflare Analytics SQL (events.httpRequests),
+//     apex host, verifiedBotCategory classes, complete ISO weeks. Named-UA and
+//     status probes used an open-ended window from 2026-12-06 to probe time and
+//     are labelled as such in the dataset.
+const dashboardRows = [
+  { label: 'Total crawler requests', now: '1,107', prior: '≈672 (derived)' },
+  { label: 'Allowed requests (HTTP 200–299)', now: '888', prior: '≈374 (derived)' },
+  { label: 'HTTP 200 responses', now: '770', prior: '—' },
+  { label: 'Unsuccessful requests', now: '219', prior: '—' },
+  { label: 'Google (allowed)', now: '356', prior: '≈48 (derived)' },
+  { label: 'OpenAI (allowed), incl. GPTBot 121', now: '163', prior: '≈152 (derived)' },
+  { label: 'Microsoft (allowed)', now: '113', prior: '≈1 (derived)' },
+  { label: 'Huawei — PetalBot (allowed)', now: '85', prior: '≈21 (derived)' },
+  { label: 'Meta (allowed)', now: '56', prior: '≈6 (derived)' },
+  { label: 'Amazon (allowed)', now: '54', prior: '≈13 (derived)' },
+  { label: 'Perplexity (allowed)', now: '19', prior: '≈2 (derived)' },
+  { label: 'Anthropic (allowed)', now: '17', prior: '≈9 (derived)' },
+  { label: 'Common Crawl (allowed)', now: '15', prior: '≈1 (derived)' },
+  { label: 'Baidu (allowed)', now: '10', prior: '≈1 (derived)' },
+];
+
+const weeklyRows = [
+  { week: '22–29 Nov 2026', aiSearch: '4', aiCrawler: '31', search: '58' },
+  { week: '29 Nov – 6 Dec 2026', aiSearch: '386', aiCrawler: '127', search: '112' },
+  { week: '6–13 Dec 2026', aiSearch: '2,056', aiCrawler: '404', search: '415' },
+];
+
+const namedBotRows = [
+  { bot: 'Cloudflare-AI-Search-External', requests: '2,060' },
+  { bot: 'Googlebot (mobile, two Chrome/158 UAs)', requests: '182' },
+  { bot: 'GoogleOther', requests: '108' },
+  { bot: 'Chrome-Lighthouse (mobile + desktop)', requests: '101' },
+  { bot: 'meta-webindexer', requests: '96' },
+  { bot: 'Bingbot (two UA strings)', requests: '88' },
+  { bot: 'PetalBot (Huawei)', requests: '87' },
+  { bot: 'AhrefsBot', requests: '81' },
+  { bot: 'GPTBot', requests: '78' },
+  { bot: 'Googlebot (desktop)', requests: '61' },
+  { bot: 'Amazonbot', requests: '53' },
+  { bot: 'SemrushBot', requests: '37' },
+  { bot: 'meta-externalagent', requests: '27' },
+  { bot: 'ClaudeBot', requests: '23' },
+  { bot: 'ChatGPT-User', requests: '14' },
+  { bot: 'OAI-SearchBot', requests: '12' },
+];
+
+const timelineRows = [
+  { date: '4 Dec 2026', change: 'Astro rebuild of axionventures.com.au reaches production (commit 6eb655c).' },
+  { date: '9 Dec 2026', change: 'robots.txt and llms.txt first shipped (PR #32, a7aed65).' },
+  { date: '12 Dec 2026', change: 'Technical SEO pass: explicit robots groups for AI-search crawlers, llms.txt sections, RSS (1794384, 429844c). Batch-8 promotion puts the FAQ/research surfaces on production (PR #151).' },
+  { date: '13 Dec 2026', change: 'Batches 9–11 promoted (PRs #153, #163, #167): FAQPage on 37 indexable surfaces. Internal-linking fixes ship the same day (PR #162) — too late to explain the preceding week.' },
+  { date: '6–13 Dec 2026', change: 'Cloudflare-AI-Search-External requests jump to 2,060 in our SQL probe. This is Cloudflare\u2019s own crawler at platform scale; we have no evidence anything on this site triggered it.' },
+];
+
+const censusFaqEntries = [
+  {
+    question: 'Did your SEO changes cause the crawler growth?',
+    answer:
+      'We cannot show that from this data, and the page does not claim it. The plausible ingredients changed inside the same fortnight as the growth: the site rebuild (4 Dec), robots.txt and llms.txt (9 Dec), an explicit AI-crawler robots pass (12 Dec) and three production promotions carrying FAQ surfaces across 37 pages (12–13 Dec). One site, no control group, and the largest single component — Cloudflare\u2019s own AI Search crawler — is platform behaviour we did not trigger identifiably. What we can say is narrower: the changes preceded the growth, the growth is visible in two independent measurements (dashboard and our SQL series), and we have pre-registered the hypothesis in our own ledger so later weeks judge it, not this paragraph.',
+  },
+  {
+    question: 'Do AI crawlers arriving mean AI systems recommend Axion?',
+    answer:
+      'No. A crawler request is a fetch, not a citation. GPTBot fetching a page does not mean ChatGPT will recommend us, and we measure recommendations separately — branded and unbranded prompt panels, Search Console impressions, and AI-referred sessions. Our baseline on those is deliberately unglamorous: in December 2026 our Bing panel placed no Axion property in the top 10 for its own brand name, and AI-referred sessions were zero. Anyone selling "AI crawlers visited, therefore AI visibility achieved" is skipping the measurement that matters.',
+  },
+  {
+    question: 'What were the 219 unsuccessful requests?',
+    answer:
+      'In Cloudflare\u2019s dashboard arithmetic, total = allowed + unsuccessful, where allowed means an HTTP 200–299 response; unsuccessful may come from any rule or response error, not only AI Crawl Control blocks. Our own SQL probe for 6–13 December found the verified-bot failures were mostly status 499 (259 requests, every one from Cloudflare-AI-Search-External closing the request) plus 25 404s. Live probes on 13 December with the real bot user-agents (Googlebot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Bingbot, Applebot) returned 200 on /, /contact, /llms.txt and /robots.txt every time. The largest 404 class was /favicon-32.png (10 requests) — fixed alongside this page.',
+  },
+  {
+    question: 'Why surface absolutes instead of growth percentages?',
+    answer:
+      'Because the percentages sit on tiny bases. Microsoft\u2019s "+11,200%" is 1 request becoming 113; Common Crawl\u2019s "+1,400%" is 1 becoming 15; Perplexity\u2019s "+850%" is 2 becoming 19. Those are real movements worth watching, but as headlines they manufacture scale. We publish the counts, show prior windows back-calculated from the dashboard percentages and labelled derived (±rounding), and let growth rates mean what they mean at this volume: directionally interesting, statistically fragile.',
+  },
+  {
+    question: 'Which reporting window do the dashboard figures cover?',
+    answer:
+      'Cloudflare does not document the AI Crawl Control dashboard\u2019s default window length or its comparison baseline, and we will not guess a window into a headline. The dashboard snapshot was captured on 13 December 2026 with the window as displayed; we publish its absolutes with that provenance. The weekly series beside it is ours and exact: complete Monday–Sunday weeks over the apex host, definitions in the dataset. If a claim needs a window, it needs the second table.',
+  },
+  {
+    question: 'How can this be reproduced, and what happens next?',
+    answer:
+      'The dataset (CSV and JSON, 67 rows) carries a provenance string per row: dashboard capture, derived priors, or Analytics SQL queries against events.httpRequests filtered by host and verifiedBotCategory. Our collector re-runs the SQL definitions weekly and appends new ISO weeks; this page is edition #1 of a recurring census, updated as each new complete week lands. The measure that would change our minds is not more crawler counts — it is Search Console impressions on money pages, a branded top-10 panel entry, an AI citation, or an AI-referred session.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: censusFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
+const datasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'AI crawler census: first-party edge measurements for axionventures.com.au (December 2026)',
+  description:
+    'Cloudflare AI Crawl Control dashboard snapshot captured 13 December 2026 (1,107 total crawler requests; 888 allowed) with prior-window absolutes back-calculated from reported percentages, plus a reproducible weekly series from Cloudflare Analytics SQL (events.httpRequests, apex host, verifiedBotCategory): AI Crawler requests 31 → 127 → 404 across the complete weeks of 22 Nov, 29 Nov and 6 Dec 2026. Crawler arrivals, not citations or rankings.',
+  url: pageUrl,
+  datePublished: '2026-12-13',
+  creator: { '@id': `${site.url}/#organization` },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${site.url}/research/ai-crawler-census-2026.csv`,
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${site.url}/research/ai-crawler-census-2026.json`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Who crawled axionventures.com.au in December 2026 — and what actually arrived"
+  description="First-party Cloudflare edge data for our own site: 1,107 crawler requests in the latest dashboard window (Google 356 allowed, OpenAI 163), a reproducible weekly SQL series (AI Crawler 31 → 127 → 404), the unsuccessful-request investigation, and the limits. Arrivals, not citations."
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Research', href: '/research' },
+    { name: 'AI crawler census', href: '/research/ai-crawler-census' },
+  ]}
+  jsonLd={[datasetJsonLd, faqJsonLd]}
+>
+  <PageHeader eyebrow="Research series · AI crawler census · Edition #1">
+    <span slot="title">Who crawled this site in December — and what actually arrived</span>
+    <p slot="intro">
+      We sell discoverability work for other people\u2019s websites, so we measure our own arrivals
+      at the edge and publish the counts — including the unimpressive bases under the percentages,
+      and the separate, harder question of whether any of it turned into being found, cited or
+      bought. Crawler requests, counted honestly.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <aside class="md:col-span-3">
+        <dl class="border-t border-obsidian">
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Source</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Cloudflare AI Crawl Control dashboard + Analytics SQL (events.httpRequests), captured
+              13 December 2026
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Property</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              axionventures.com.au (apex host only in the SQL series)
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Cadence</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              Edition #1, 13 December 2026 · weekly SQL series appended as complete ISO weeks land
+            </dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="label-mono text-ink-soft">Dataset</dt>
+            <dd class="mt-2 text-sm font-medium text-obsidian">
+              <a href="/research/ai-crawler-census-2026.csv">ai-crawler-census-2026.csv</a> (67 rows,
+              provenance per row)
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="article max-w-none md:col-span-8 md:col-start-5">
+        <h2 class="!mt-0">How to read this page</h2>
+        <p>
+          Two measurements sit side by side, and they are not interchangeable. The first is the
+          Cloudflare AI Crawl Control dashboard snapshot captured on 13 December 2026: the numbers
+          a site owner sees at a glance, with Cloudflare\u2019s own percentage movements. Cloudflare
+          does not document that dashboard\u2019s default window length or comparison baseline, so we
+          publish its absolutes as captured and label every prior-window figure back-calculated from
+          the reported percentages. The second is our own weekly series, queried directly from
+          Cloudflare Analytics SQL with definitions we control: complete Monday–Sunday weeks, apex
+          host, verified-bot categories. Where the two disagree in flavour, the second table is the
+          one to quote.
+        </p>
+        <p>
+          One discipline runs through everything below: a crawler request is an arrival at the
+          door. It is not a citation, not a ranking and not a customer. Google\u2019s crawlers took
+          1.69&nbsp;MB of HTML from this site in the dashboard window — that tells you the shopfront
+          was read, not that anyone was recommended to walk in.
+        </p>
+
+        <h2>The dashboard snapshot</h2>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Metric (dashboard window as displayed, 13 Dec 2026)</th>
+                <th class="px-3 py-2.5 font-semibold">Now</th>
+                <th class="px-3 py-2.5 font-semibold">Prior (derived)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                dashboardRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.label}</td>
+                    <td class="px-3 py-2 font-mono">{row.now}</td>
+                    <td class="px-3 py-2 font-mono">{row.prior}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Read the right-hand column before the percentages: Microsoft\u2019s "+11,200%" is one
+          request becoming 113, Common Crawl\u2019s "+1,400%" is one becoming 15. Real movement,
+          fragile arithmetic. The substantial changes are Google (356 allowed, from roughly 48) and
+          the allowed total nearly doubling its base (374 → 888) — while OpenAI barely moved
+          (163, from roughly 152), which is itself useful: the growth is not uniform across
+          crawlers, so a single-site story about "AI demand" would be the wrong shape.
+        </p>
+        <figure class="mt-8">
+          <img
+            src="/research/ai-crawlers-by-operator.png"
+            alt="Bar chart of allowed crawler requests by operator for axionventures.com.au: Google 356, OpenAI 163, Microsoft 113, Huawei 85, Meta 56, Amazon 54, Perplexity 19, Anthropic 17, Common Crawl 15, Baidu 10, each against a much smaller prior-window bar back-calculated from reported percentages."
+            width="1400"
+            height="1120"
+            loading="lazy"
+            decoding="async"
+            class="w-full border border-obsidian"
+          />
+          <figcaption class="mt-3 text-sm text-ink-mid">
+            Allowed crawler requests by operator, dashboard window as displayed on 13 December 2026.
+            Prior bars are back-calculated from Cloudflare\u2019s reported percentages (±rounding),
+            not independently measured.
+          </figcaption>
+        </figure>
+        <p>
+          The dashboard also names <strong>/contact</strong> as the most-crawled path by successful
+          requests (42). Treat that as dashboard-defined: our SQL probe\u2019s most-fetched AI paths
+          are stylesheets, fonts and scripts, because a rendering crawler fetches assets with the
+          HTML. Different definitions, different leaderboards — one more reason the dataset carries
+          its method per row.
+        </p>
+
+        <h2>A reproducible weekly series</h2>
+        <p>
+          The dashboard percentages cannot be re-queried by anyone else, including us next month.
+          So we defined our own measurement and ran it back: Analytics SQL against
+          <code>events.httpRequests</code>, apex host only, grouped by Cloudflare\u2019s
+          <code>verifiedBotCategory</code>, complete ISO weeks. Three weeks exist so far:
+        </p>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Complete week</th>
+                <th class="px-3 py-2.5 font-semibold">AI Search</th>
+                <th class="px-3 py-2.5 font-semibold">AI Crawler</th>
+                <th class="px-3 py-2.5 font-semibold">Search Engine Crawler</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                weeklyRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.week}</td>
+                    <td class="px-3 py-2 font-mono">{row.aiSearch}</td>
+                    <td class="px-3 py-2 font-mono">{row.aiCrawler}</td>
+                    <td class="px-3 py-2 font-mono">{row.search}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <figure class="mt-8">
+          <img
+            src="/research/ai-crawlers-weekly.png"
+            alt="Grouped bar chart of verified AI and search crawler requests per complete week: AI Crawler rises 31 to 127 to 404 across late November and early December; Search Engine Crawler rises 58 to 112 to 415; AI Search rises 4 to 386 to 2,056, driven by Cloudflare-AI-Search-External."
+            width="1400"
+            height="820"
+            loading="lazy"
+            decoding="async"
+            class="w-full border border-obsidian"
+          />
+          <figcaption class="mt-3 text-sm text-ink-mid">
+            Weekly verified-bot requests on the apex host. The AI Search bar is mostly
+            Cloudflare\u2019s own AI Search crawler (2,060 requests in the 6–13 Dec probe) — platform
+            behaviour, reported separately so it cannot inflate the other series.
+          </figcaption>
+        </figure>
+        <p>
+          Two of the three series grew every week we have: AI Crawler 31 → 127 → 404, Search Engine
+          Crawler 58 → 112 → 415. That is a stronger claim than any dashboard percentage, because
+          the same query produced all three rows — and a weaker claim than causation, because the
+          site changed repeatedly inside the same weeks. Both halves of that sentence matter.
+        </p>
+
+        <h2>Named crawlers at the door</h2>
+        <p>
+          Grouping the same probe by user-agent (6–13 December, to probe time) names the actual
+          visitors behind the categories:
+        </p>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">User-agent (verified bots only)</th>
+                <th class="px-3 py-2.5 font-semibold">Requests</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                namedBotRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-obsidian">{row.bot}</td>
+                    <td class="px-3 py-2 font-mono">{row.requests}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Google\u2019s family (Googlebot mobile and desktop, GoogleOther, AdsBot) still leads the
+          named AI-and-search arrivals once Cloudflare\u2019s own crawler is set aside, with
+          GPTBot (78), ChatGPT-User (14) and OAI-SearchBot (12) behind it — and PerplexityBot does
+          not appear in the top named set at all this week, despite 19 allowed requests in the
+          dashboard snapshot. Different windows and detection bases again; the dataset keeps them
+          apart so nobody has to take our word for which is which.
+        </p>
+
+        <h2>The unsuccessful requests, investigated</h2>
+        <p>
+          "Unsuccessful" on the dashboard means outside HTTP 200–299 — any rule or response error,
+          not necessarily a block. Our probe of verified-bot responses (6–13 Dec, to probe time)
+          breaks down as: 200 × 2,951; 499 × 259; 301 × 62; 304 × 31; 404 × 25; 308 × 12; 307 × 11.
+          Every one of the 259 status-499 responses (client closed the request) carries the
+          Cloudflare-AI-Search-External user-agent: Cloudflare\u2019s crawler giving up mid-fetch,
+          largely on asset URLs, not our edge refusing bots. The 404s are trivial in volume — the
+          largest class is <code>/favicon-32.png</code> at 10 requests, now fixed — and live probes
+          with the genuine bot user-agents returned 200 on <code>/</code>, <code>/contact</code>,
+          <code>/llms.txt</code> and <code>/robots.txt</code> without exception. If your crawler
+          logs show unsuccessful requests, this is the order of operations we recommend: attribute
+          by user-agent and status first, fix asset-level 404s second, and only then conclude
+          anything about blocking.
+        </p>
+
+        <h2>What changed before the growth</h2>
+        <p>
+          The honest timeline is crowded. Everything below shipped to production in the nine days
+          before the largest weekly jump, which is exactly why we pre-register rather than
+          attribute:
+        </p>
+        <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="border-b border-obsidian bg-chalk">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Date</th>
+                <th class="px-3 py-2.5 font-semibold">Change (production)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-obsidian/15">
+              {
+                timelineRows.map((row) => (
+                  <tr>
+                    <td class="px-3 py-2 font-mono whitespace-nowrap">{row.date}</td>
+                    <td class="px-3 py-2">{row.change}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The discipline we would want from anyone selling this work: precedence is not causation,
+          a crawler surge is not a citation, and a percentage on a base of one is not a trend. The
+          next editions of this census — same SQL definitions, new complete weeks — are how the
+          hypothesis earns or loses its keep.
+        </p>
+
+        <h2>Download the data and reproduce this</h2>
+        <p>
+          Every row above is in the published dataset with its method attached: dashboard capture,
+          back-calculated prior, or Analytics SQL probe with its exact window. The SQL definitions
+          are: <code>events.httpRequests</code>, apex host <code>axionventures.com.au</code>,
+          <code>verifiedBotCategory</code> classes for operator groupings, user-agent substrings
+          for named bots, complete Monday–Sunday weeks for the series. Our collector re-runs those
+          definitions weekly; new editions append rows rather than rewriting them.
+        </p>
+        <ul>
+          <li>
+            <a href="/research/ai-crawler-census-2026.csv">
+              AI crawler census dataset (CSV, 67 rows with provenance)
+            </a>
+          </li>
+          <li>
+            <a href="/research/ai-crawler-census-2026.json">AI crawler census dataset (JSON)</a>
+          </li>
+          <li>
+            <a href="/research/ai-crawlers-by-operator.png">Dashboard operator chart (PNG)</a>
+          </li>
+          <li>
+            <a href="/research/ai-crawlers-weekly.png">Weekly series chart (PNG)</a>
+          </li>
+        </ul>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            One site, three weekly observations. Week-to-week movement at this volume is volatile;
+            treat single-week changes as signals to watch, not findings.
+          </li>
+          <li>
+            The dashboard window length and comparison baseline are undocumented by Cloudflare;
+            back-calculated priors inherit rounding (±1–2 requests on small bases, more on large).
+          </li>
+          <li>
+            Free-plan AI-crawler identification is user-agent based, and user-agents can be spoofed;
+            <code>verifiedBotCategory</code> mitigates but does not eliminate misclassification.
+          </li>
+          <li>
+            Analytics SQL retention and query-window limits (30 days maximum per query) bound how
+            far back the series can be reconstructed; the 22 Nov week is our earliest complete row.
+          </li>
+          <li>
+            Nothing here measures recommendations, rankings, traffic quality or revenue. Those have
+            their own instruments (Search Console, prompt panels, analytics) and their own baselines,
+            published separately.
+          </li>
+        </ul>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+          <a
+            href="/research/agent-ready-repositories-by-stars"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Read the by-stars census</span>
+            <IconArrow />
+          </a>
+          <a href="/research" class="link-arrow !no-underline">
+            <span>All research</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="border-t border-obsidian bg-chalk-raised"
+    aria-labelledby="ai-crawler-faq-heading"
+  >
+    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-4">
+        <h2 id="ai-crawler-faq-heading" class="display-md text-obsidian">
+          Questions about this census
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          Whether the growth was caused by our changes, what unsuccessful requests are, why the
+          percentages are not the headline, and how to reproduce every number.
+        </p>
+      </div>
+      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+        {
+          censusFaqEntries.map((entry) => (
+            <details class="group border-b border-rule">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&amp;::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                  {entry.question}
+                </h3>
+                <span
+                  class="shrink-0 font-mono text-sm font-semibold text-orange-ink"
+                  aria-hidden="true"
+                >
+                  <span class="group-open:hidden">+</span>
+                  <span class="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

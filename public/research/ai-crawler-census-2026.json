@@ -1,0 +1,610 @@
+{
+ "title": "AI crawler census \u2014 axionventures.com.au first-party edge measurements",
+ "version": "2026-12-13 edition (series #1)",
+ "method": "Dashboard snapshot: Cloudflare AI Crawl Control as displayed 2026-12-13; Cloudflare does not document default window/comparison baseline, so derived priors are labelled and absolutes are primary. SQL series: Analytics SQL events.httpRequests, apex host, verifiedBotCategory classes, complete ISO weeks (Mon-Sun), queried 2026-12-13; named-UA probe window is open-ended to probe time. Crawler requests measure arrivals, not citations, rankings or customers.",
+ "rows": [
+  {
+   "section": "dashboard_snapshot",
+   "metric": "total_crawler_requests",
+   "operator_or_class": "all",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 1107,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": "Total = allowed + unsuccessful per Cloudflare docs"
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_requests_2xx",
+   "operator_or_class": "all",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 888,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": "Metrics-tab definition: status 200-299"
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "http_200",
+   "operator_or_class": "all",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 770,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "unsuccessful_requests",
+   "operator_or_class": "all",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 219,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": "May come from any rule or response error; not synonymous with blocked"
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Google",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 356,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Google",
+   "window": "prior comparison window (dashboard)",
+   "value": 48,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "OpenAI",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 163,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "OpenAI",
+   "window": "prior comparison window (dashboard)",
+   "value": 152,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Microsoft",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 113,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Microsoft",
+   "window": "prior comparison window (dashboard)",
+   "value": 1,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Huawei",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 85,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Huawei",
+   "window": "prior comparison window (dashboard)",
+   "value": 21,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Meta",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 56,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Meta",
+   "window": "prior comparison window (dashboard)",
+   "value": 6,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Amazon",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 54,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Amazon",
+   "window": "prior comparison window (dashboard)",
+   "value": 13,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Perplexity",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 19,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Perplexity",
+   "window": "prior comparison window (dashboard)",
+   "value": 2,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Anthropic",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 17,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Anthropic",
+   "window": "prior comparison window (dashboard)",
+   "value": 9,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Common Crawl",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 15,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Common Crawl",
+   "window": "prior comparison window (dashboard)",
+   "value": 1,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator",
+   "operator_or_class": "Baidu",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 10,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "allowed_by_operator_prior_derived",
+   "operator_or_class": "Baidu",
+   "window": "prior comparison window (dashboard)",
+   "value": 1,
+   "provenance": "Derived: back-calculated from dashboard-reported percentage (absolutes \u00b1rounding)",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "gptbot_within_openai_allowed",
+   "operator_or_class": "OpenAI (GPTBot)",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 121,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": ""
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "pages_most_crawled_successful",
+   "operator_or_class": "/contact",
+   "window": "dashboard window as displayed 2026-12-13 (length unverified)",
+   "value": 42,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": "Dashboard: most-crawled path by successful requests"
+  },
+  {
+   "section": "dashboard_snapshot",
+   "metric": "google_html_transferred_mb",
+   "operator_or_class": "Google crawlers",
+   "window": "dashboard window (length unverified)",
+   "value": 1.69,
+   "provenance": "Cloudflare AI Crawl Control dashboard figures captured 2026-12-13 (founder export); window length as displayed at capture, not documented by Cloudflare",
+   "notes": "Megabytes of HTML accessed by Google crawlers"
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Search",
+   "window": "2026-11-22/2026-11-29",
+   "value": 4,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Crawler",
+   "window": "2026-11-22/2026-11-29",
+   "value": 31,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Search Engine Crawler",
+   "window": "2026-11-22/2026-11-29",
+   "value": 58,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Search",
+   "window": "2026-11-29/2026-12-06",
+   "value": 386,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Crawler",
+   "window": "2026-11-29/2026-12-06",
+   "value": 127,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Search Engine Crawler",
+   "window": "2026-11-29/2026-12-06",
+   "value": 112,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Search",
+   "window": "2026-12-06/2026-12-13",
+   "value": 2056,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Crawler",
+   "window": "2026-12-06/2026-12-13",
+   "value": 404,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Search Engine Crawler",
+   "window": "2026-12-06/2026-12-13",
+   "value": 415,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Search Engine Optimization",
+   "window": "2026-12-06/2026-12-13",
+   "value": 198,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Page Preview",
+   "window": "2026-12-06/2026-12-13",
+   "value": 104,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "AI Assistant",
+   "window": "2026-12-06/2026-12-13",
+   "value": 11,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Advertising & Marketing",
+   "window": "2026-12-06/2026-12-13",
+   "value": 34,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Security",
+   "window": "2026-12-06/2026-12-13",
+   "value": 14,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_weekly_series",
+   "metric": "verified_bot_requests_by_category",
+   "operator_or_class": "Monitoring & Analytics",
+   "window": "2026-12-06/2026-12-13",
+   "value": 4,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "200",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 2951,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "499",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 259,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": "499 = client closed request; all 259 attributed to Cloudflare-AI-Search-External by UA"
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "301",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 62,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "304",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 31,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "404",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 25,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "308",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 12,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_statuses",
+   "metric": "verified_bot_requests_by_status",
+   "operator_or_class": "307",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 11,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "Cloudflare-AI-Search-External",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 2060,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "Googlebot (mobile Chrome/158)",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 182,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": "Googlebot mobile combines two Chrome/158 minor-version UAs (101+81); bingbot combines two UA strings (62+26); GoogleOther 73+35"
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "meta-webindexer",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 96,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "PetalBot (Huawei)",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 87,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "AhrefsBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 81,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "GPTBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 78,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "GoogleOther",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 108,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": "Googlebot mobile combines two Chrome/158 minor-version UAs (101+81); bingbot combines two UA strings (62+26); GoogleOther 73+35"
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "bingbot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 88,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": "Googlebot mobile combines two Chrome/158 minor-version UAs (101+81); bingbot combines two UA strings (62+26); GoogleOther 73+35"
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "Googlebot (desktop)",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 61,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "Chrome-Lighthouse",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 101,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "Amazonbot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 53,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "SemrushBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 37,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "AdsBot-Google",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 33,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "meta-externalagent",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 27,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "KeenableBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 25,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "ClaudeBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 23,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "ChatGPT-User",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 14,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  },
+  {
+   "section": "sql_probe_named_uas",
+   "metric": "verified_bot_requests_by_user_agent",
+   "operator_or_class": "OAI-SearchBot",
+   "window": "2026-12-06 to 2026-12-13 probe time (open-ended)",
+   "value": 12,
+   "provenance": "Cloudflare Analytics SQL API events.httpRequests, apex host axionventures.com.au, complete ISO week, queried 2026-12-13",
+   "notes": ""
+  }
+ ]
+}
