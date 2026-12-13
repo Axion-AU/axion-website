@@ -1,0 +1,10 @@
+station,network,corridor,peak_headway_min,offpeak_headway_min,saturday_headway_min,weekday_span_hrs,active_days,score,fy2425_entries
+Melton,V/Line regional,Melton LGA,24.3,26.2,40.6,19.3,7,79.2,
+Cobblebank,V/Line regional,Melton LGA,27.1,27.4,40.6,19.2,7,79.2,
+Rockbank,V/Line regional,Melton LGA,26.6,27.8,40.6,19.2,7,79.2,
+Caroline Springs,V/Line regional,Melton LGA,24.7,27.7,40.5,19.3,7,79.2,
+Diggers Rest,Metro electrified,Melton LGA,11.1,17.6,19.9,20.8,7,94.2,165600
+Sunbury,Metro electrified,Western comparison,11.4,17.6,19.9,21,7,94.2,691050
+Watergardens,Metro electrified,Western comparison,6.3,9.5,12.1,20.6,7,96.8,1295450
+Sunshine,Metro electrified,Western comparison,5.9,9.6,12.1,20.1,7,96.8,1577600
+Footscray,Metro electrified,Western comparison,2.8,4.2,5.5,19.9,7,94.4,4383950
