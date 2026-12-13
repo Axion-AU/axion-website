@@ -45,10 +45,15 @@ const contributorsByLogin = new Map();
 
 for (const name of REPOSITORIES) {
   const repo = await api(`/repos/${OWNER}/${name}`);
-  const releases = await api(`/repos/${OWNER}/${name}/releases?per_page=5`);
   // Authenticated callers can see draft releases; never publish an
-  // unpublished tag in the snapshot.
-  const latest = releases.find((r) => !r.draft) ?? null;
+  // unpublished tag in the snapshot. Paginate until a published release is
+  // found or the list is exhausted.
+  let latest = null;
+  for (let page = 1; !latest; page += 1) {
+    const releases = await api(`/repos/${OWNER}/${name}/releases?per_page=5&page=${page}`);
+    if (!releases.length) break;
+    latest = releases.find((r) => !r.draft) ?? null;
+  }
 
   let mergedExternal = 0;
   // Paginate until exhausted so totals stay exact at any repository size;

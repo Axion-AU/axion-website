@@ -57,12 +57,18 @@ test('Social proof data behind the merged-contributions section is internally co
   const data = JSON.parse(
     readFileSync(new URL('../src/data/social-proof.json', import.meta.url), 'utf8'),
   );
-  assert.equal(data.totals.externalMergedPrs, data.recentMerges.length);
-  const authors = new Set(data.recentMerges.map((m) => m.author));
-  assert.equal(data.totals.externalContributors, authors.size);
-  assert.ok(!authors.has('finneh4249'), 'owner account must not count as external');
-  const reposWithMerges = new Set(data.recentMerges.map((m) => m.repository));
-  assert.equal(data.totals.repositoriesWithExternalMerges, reposWithMerges.size);
+  // The feed is capped for display; all-time totals come from the full
+  // contributor and repository records, not the capped feed.
+  assert.equal(data.recentMerges.length, Math.min(data.totals.externalMergedPrs, 50));
+  assert.equal(data.totals.externalContributors, data.contributors.length);
+  assert.ok(
+    data.contributors.every((c) => c.login !== 'finneh4249'),
+    'owner account must not count as external',
+  );
+  const reposWithMerges = data.repositories.filter((r) => r.externalMergedPrs > 0).length;
+  assert.equal(data.totals.repositoriesWithExternalMerges, reposWithMerges);
+  const contributorMerges = data.contributors.reduce((sum, c) => sum + c.merges, 0);
+  assert.equal(contributorMerges, data.totals.externalMergedPrs);
   for (const merge of data.recentMerges) {
     assert.ok(
       merge.url.startsWith('https://github.com/Axion-AU/'),

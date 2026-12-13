@@ -1,10 +1,13 @@
 name: Social proof data
 
 # Regenerates src/data/social-proof.json from the public GitHub API on a
-# weekly schedule and opens an auto-merge pull request when it changes.
-# Data-only: reviewers can revert any refresh PR without touching code.
-# The site renders the JSON at build time, so merged refreshes reach
-# production on the next Workers build of main.
+# weekly schedule and opens a data-only pull request when it changes.
+# Pull requests opened with GITHUB_TOKEN do not trigger pull_request
+# workflows and workflow_dispatch checks do not satisfy branch rulesets,
+# so merging stays a one-step maintainer action: close and reopen the PR
+# as a maintainer (triggers CI), wait for green, then merge. The site
+# renders the JSON at build time, so merged refreshes reach production on
+# the next Workers build of main.
 
 on:
   schedule:
@@ -14,7 +17,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  actions: write
 
 concurrency:
   group: social-proof-data
@@ -50,6 +52,4 @@ jobs:
           git push origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "chore: refresh social proof data" \
-            --body "Automated weekly refresh of src/data/social-proof.json from the GitHub API (scripts/update-social-proof.mjs). Data-only change; auto-merges when CI passes. Note: pull requests opened with GITHUB_TOKEN do not trigger pull_request workflows, so CI is dispatched explicitly by the refresh workflow."
-          gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/dispatches" -f ref="$branch"
-          gh pr merge "$branch" --auto --merge
+            --body "Automated weekly refresh of src/data/social-proof.json from the GitHub API (scripts/update-social-proof.mjs). Data-only change. To merge: close and reopen this PR as a maintainer so pull_request CI runs, wait for green, then merge."
