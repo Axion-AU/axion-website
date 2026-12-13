@@ -18,7 +18,7 @@ const faqEntries = [
   {
     question: 'What counts as missing, pending or confirmed?',
     answer:
-      'A row is confirmed when a recorded receipt for that site and fuel is marked confirmed, pending when it is recorded as pending, and missing when no recorded receipt matches it. Matching is case-insensitive, and duplicate, unexpected or malformed rows are flagged rather than counted as confirmations, so duplicates do not inflate coverage.',
+      'A row is confirmed when a recorded receipt for that site and fuel is marked confirmed, pending when it is recorded as pending, and missing when no recorded receipt matches it. Matching is case-insensitive, and duplicates do not inflate coverage. Conflicting pending and confirmed entries are flagged for review and excluded from the confirmed count. Unexpected or malformed rows do not count.',
   },
   {
     question: 'What does the A$99 setup include?',

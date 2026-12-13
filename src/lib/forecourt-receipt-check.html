@@ -21,9 +21,9 @@ South	U91	confirmed</textarea>
  const parts=l=>l.split('\t').map(x=>x.trim());
  const key=(s,g)=>JSON.stringify([s.toLowerCase(),g.toLowerCase()]);
  for(const l of lines(expected)){const [s,g,...extra]=parts(l);if(!s||!g||extra.length){out.push(["Invalid expected row",l]);continue;}const k=key(s,g);if(targets.has(k))out.push(["Duplicate expected row",s,g]); targets.set(k,[s,g]);}
- for(const l of lines(confirmed)){const [s,g,status,...extra]=parts(l);if(!s||!g||!status||extra.length||!["confirmed","pending"].includes(status.toLowerCase())){out.push(["Invalid receipt row",l]);continue;}const k=key(s,g);if(seen.has(k))out.push(["Duplicate receipt",s,g]);seen.set(k,(seen.get(k)??false)||status.toLowerCase()==="confirmed");if(!targets.has(k))out.push(["Unexpected receipt",s,g]);}
- for(const [k,[s,g]] of targets)if(!seen.has(k))out.push(["Missing receipt",s,g]);else if(!seen.get(k))out.push(["Pending receipt",s,g]);
- return {expected:targets.size,confirmed:[...targets.keys()].filter(k=>seen.get(k)===true).length,exceptions:out};
+ for(const l of lines(confirmed)){const [s,g,status,...extra]=parts(l);if(!s||!g||!status||extra.length||!["confirmed","pending"].includes(status.toLowerCase())){out.push(["Invalid receipt row",l]);continue;}const k=key(s,g);if(seen.has(k))out.push(["Duplicate receipt",s,g]);seen.set(k,(seen.get(k)??0)|(status.toLowerCase()==="confirmed"?2:1));if(!targets.has(k))out.push(["Unexpected receipt",s,g]);}
+ for(const [k,[s,g]] of targets)if(!seen.has(k))out.push(["Missing receipt",s,g]);else if(seen.get(k)===3)out.push(["Conflicting receipt statuses — reconcile before counting",s,g]);else if(seen.get(k)===1)out.push(["Pending receipt",s,g]);
+ return {expected:targets.size,confirmed:[...targets.keys()].filter(k=>seen.get(k)===2).length,exceptions:out};
 };
 const byId=id=>document.getElementById(id);
 byId('run').onclick=()=>{const r=check(byId('targets').value,byId('receipts').value);byId('out').textContent=(r.expected===0?'Add at least one valid expected row.':r.confirmed+' of '+r.expected+' expected rows marked confirmed.')+'\n'+(r.exceptions.length?r.exceptions.map(x=>x.join(' · ')).join('\n'):r.expected?'No exceptions in the supplied lists.':'');};byId('run').click();</script></html>
