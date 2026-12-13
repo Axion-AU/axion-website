@@ -84,7 +84,7 @@ export const SAMPLE_ADM_SYSTEMS: AdmSystemInput[] = [
 ];
 
 export const SAMPLE_PRIVACY_POLICY = [
-  'Harbourline Lending Pty Ltd (Fictional Sample) — Privacy Policy',
+  'Harbourline Lending Pty Ltd (Sample) - Privacy Policy',
   '',
   'We collect personal information including your name, contact details, identity documents, and financial details to provide our services and meet regulatory obligations.',
   '',
@@ -312,7 +312,7 @@ export function checkPolicyDisclosures(
       clause: 'APP 1.9',
       title: 'Refusals, declines, holds and failures to decide',
       status: 'review',
-      summary: `${refusalSystems.length} in-scope system(s) can refuse, hold, or filter out individuals. Under APP 1.9, making a decision includes refusing or failing to make a decision — ensure your disclosure explicitly covers negative or filtered outcomes.`,
+      summary: `${refusalSystems.length} in-scope system(s) can refuse, hold, or filter out individuals. Under APP 1.9, making a decision includes refusing or failing to make a decision, so ensure your disclosure explicitly covers negative or filtered outcomes.`,
       matchedTerms: [],
     });
   }
@@ -338,7 +338,7 @@ export function renderEvidenceMarkdown(
     '# Technical ADM Systems Inventory & APP 1.8 Disclosure Gap Draft',
     '',
     '> **Notice:** Generated client-side by Axion Ventures’ deterministic APP 1.7–1.9 technical inventory checker.',
-    '> This is an **engineering inventory draft for legal counsel review — not legal advice**.',
+    '> This is an **engineering inventory draft for legal counsel review, not legal advice**.',
     '> Statutory context: *Privacy Act 1988* (Cth) Schedule 1, APP 1.7–1.9 (commenced 10 December 2026; enforceable under s 13K).',
     '',
     '## Summary',
@@ -349,7 +349,7 @@ export function renderEvidenceMarkdown(
     '',
     '## Policy Disclosure Checks',
     ...report.items.map(
-      (item) => `- **${item.clause} — ${item.title}** [${item.status.toUpperCase()}]: ${item.summary}`,
+      (item) => `- **${item.clause}: ${item.title}** [${item.status.toUpperCase()}]: ${item.summary}`,
     ),
     '',
     '## Technical Systems Inventory',

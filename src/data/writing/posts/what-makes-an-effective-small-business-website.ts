@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'what-makes-an-effective-small-business-website',
   title: 'What makes an effective small-business website',
   description:
-    'How bespoke visual identity, verified contact details, accessible contrast, and fast static architecture turn a single-page site into a reliable enquiry channel for local businesses.',
+    'How trade-specific identity, verified contact details, checked contrast, and fast static HTML turn a single page into a dependable enquiry channel.',
   date: '2026-12-13',
   category: 'Guides',
   readingMinutes: 6,
@@ -19,7 +19,7 @@ const post: Post = {
       {
         question: 'Can a single-page website work as well as a multi-page site for a local trade business?',
         answer:
-          'Yes. When a homeowner needs a plumber, electrician, or roofer, they mainly check four things: what work the business handles, which suburbs it covers, whether the operator appears genuine, and how to call or request a quote. Putting those answers clearly on one accessible page removes navigation friction without sacrificing mobile speed or search readability.',
+          'Yes. When a homeowner needs a plumber, electrician, or roofer, they mainly check four things: what work the business handles, which suburbs it covers, whether the operator appears genuine, and how to call or request a quote. Putting those answers clearly on one accessible page removes navigation steps without sacrificing mobile speed or search readability.',
       },
       {
         question: 'Why avoid synthetic photography on local trade websites?',
@@ -39,14 +39,14 @@ const post: Post = {
       {
         question: 'What did Axion test across the ten demonstrations, and what remains outside scope?',
         answer:
-          'Automated checks and headless browser runs verified token contrast ratios (6.53:1 to 8.67:1 minimums), click-to-call E.164 link parity, zero horizontal overflow down to 320px width, and 22 desktop and mobile Lighthouse runs across the ten demonstrations and index page. Live search rankings, organic traffic, and customer conversion rates were not tested, because all ten pages remain unofficial noindex, nofollow demonstrations.',
+          'Because all ten pages were offline noindex demonstrations rather than live trading domains, evaluation focused strictly on pre-launch engineering checks: contrast compliance, +61 dialler parity, mobile overflow at narrow phone sizes, and Lighthouse performance scores rather than search impressions or booked jobs.',
       },
     ],
   },
   blocks: [
     {
       type: 'p',
-      text: 'A local service website does not need complex interactive features or corporate scale to win trust. When a homeowner or property manager needs a plumber, electrician, or roofer, they want clear answers in seconds: whether you cover their suburb, whether you handle the specific job, how to verify you are real, and how to make contact without friction.',
+      text: 'A local service website does not need complex interactive features or corporate scale to win trust. When a homeowner or property manager needs a plumber, electrician, or roofer, they want clear answers in seconds: whether you cover their suburb, whether you handle the specific job, how to verify you are real, and how to reach you directly.',
     },
     {
       type: 'p',
@@ -70,7 +70,7 @@ const post: Post = {
     },
     {
       type: 'h2',
-      text: 'Verified details and frictionless contact journeys',
+      text: 'Verified contact details and working enquiry paths',
     },
     {
       type: 'p',
@@ -79,7 +79,7 @@ const post: Post = {
     {
       type: 'ul',
       items: [
-        'Exact click-to-call parity: every tel: link matches the displayed number digit for digit in international E.164 format (+61), paired on desktop with a progressive-enhancement copy-number button for visitors dialling from a handset.',
+        'Exact click-to-call parity: every tel link matches the displayed number digit for digit in international E.164 format (+61), paired on desktop with a progressive-enhancement copy-number button for visitors dialling from a handset.',
         'Only working channels published: unverified or unreachable email domains are excluded rather than left as dead buttons, directing visitors to confirmed phone or social channels instead.',
         'Actionable enquiry options: where a business offers online estimates, the page provides an accessible form capturing the service needed, suburb, and job notes cleanly into a ready-to-send email draft without needing backend server infrastructure.',
         'Factual restraint: every page relies solely on verified public business details such as trading name, area served, listed scope, and verified contact channels, with zero fabricated testimonials, star ratings, or claims.',
@@ -220,18 +220,18 @@ const post: Post = {
         ],
         [
           'Contact and quote journeys',
-          'Mixed tel: formats, an unreachable email link, and unbacked online estimate text',
-          'Standardised +61 E.164 tel: links matching visible numbers, verified contact paths, and working email-draft estimate forms',
+          'Mixed tel formats, an unreachable email link, and unbacked online estimate text',
+          'Standardised +61 international tel links matching visible numbers, verified contact paths, and working email-draft estimate forms',
         ],
         [
           'Accessibility and semantics',
-          '2.88:1 footer contrast (#8a929e on #f7f5f0); missing skip links, top-level landmarks, and JSON-LD',
-          '6.53:1 to 8.67:1 minimum checked contrast tokens; top-level landmarks, skip links, favicons, and LocalBusiness schema on 10 of 10 pages',
+          '2.88:1 footer contrast (#8a929e on #f7f5f0); missing skip links, top-level landmarks, and structured business data',
+          '6.53:1 to 8.67:1 minimum checked contrast tokens; top-level landmarks, skip links, favicons, and LocalBusiness schema (JSON-LD) on 10 of 10 pages',
         ],
         [
           'Mobile layout discipline',
           'Unverified at narrow phone widths',
-          'Zero horizontal overflow verified via headless Chrome CDP at 320px and 390px across all 10 demonstrations and the index page',
+          'Zero horizontal overflow verified via Chrome DevTools Protocol (CDP) at 320px and 390px across all 10 demonstrations and the index page',
         ],
         [
           'Performance and dependencies',
@@ -250,11 +250,11 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, DOM landmark hygiene, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, as all ten demonstration sites remain unofficial noindex, nofollow previews.',
+      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, document landmark hygiene, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, as all ten demonstration sites remain unofficial noindex, nofollow previews.',
     },
     {
       type: 'p',
-      text: 'If you are planning a practical website build or want an independent check before launching an existing site, see our engineering services (/services), pre-launch Axion Assure review (/assure), or fixed-fee assessments (/assess).',
+      text: 'If you are planning a small-business build or want an independent check before launching an existing site, compare our engineering and local website packages on Services, pre-launch reviews on Axion Assure, or fixed-fee code assessments on Assessments.',
     },
   ],
 };

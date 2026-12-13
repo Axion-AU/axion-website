@@ -1,0 +1,187 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const pageUrl = `${site.url}/agents`;
+
+const agentsJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Agent Search & MCP Access',
+    url: pageUrl,
+    description:
+      'Machine-readable search endpoints, Model Context Protocol (MCP) connection details, and indexing scope for AI agents reading axionventures.com.au.',
+    isPartOf: { '@id': `${site.url}/#website` },
+  },
+];
+
+const curlMarkdownExample = `curl 'https://axionventures.com.au/.well-known/search?q=prototype+rescue+pricing'`;
+
+const curlJsonExample = `curl -X POST https://search.axionventures.com.au/search \\
+  -H 'Content-Type: application/json' \\
+  -d '{"query":"SlopCheck pricing and file limits","max_num_results":5}'`;
+
+const mcpConfigExample = `{
+  "mcpServers": {
+    "axion-ventures-search": {
+      "type": "http",
+      "url": "https://search.axionventures.com.au/mcp"
+    }
+  }
+}`;
+---
+
+<BaseLayout
+  title="Agent Search & MCP Access"
+  description="Machine-readable search endpoints, Model Context Protocol (MCP) server configuration, and public indexing scope for AI agents reading Axion Ventures."
+  breadcrumbs={[{ name: 'Agent Access', href: '/agents' }]}
+  jsonLd={agentsJsonLd}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Machine-readable access · Search for Agents</span>
+    <span slot="title">Agent Search and Model Context Protocol (MCP) access.</span>
+    <p slot="intro">
+      Automated research assistants, coding agents, and Model Context Protocol (MCP) clients can query
+      public Axion Ventures documentation directly through Cloudflare Search for Agents instead of
+      scraping navigation HTML page by page.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-label="Agent endpoints">
+    <div class="grid gap-6 md:grid-cols-3">
+      <article class="flex flex-col border border-obsidian bg-chalk-raised p-7">
+        <span class="label-mono text-cobalt">01 · Discovery &amp; Markdown</span>
+        <h2 class="mt-3 text-xl font-bold text-obsidian">Standard well-known endpoint</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Every HTML response advertises <code>agent:endpoint</code> and{' '}
+          <code>agent:instructions</code> metadata in <code>&lt;head&gt;</code>. Query the
+          well-known endpoint via HTTP <code>GET</code> or <code>QUERY</code> to retrieve scored
+          Markdown excerpts directly.
+        </p>
+        <p class="mt-4 break-all font-mono text-xs text-ink-soft">
+          https://axionventures.com.au/.well-known/search
+        </p>
+      </article>
+
+      <article class="flex flex-col border border-obsidian bg-chalk-raised p-7">
+        <span class="label-mono text-cobalt">02 · Public Retrieval API</span>
+        <h2 class="mt-3 text-xl font-bold text-obsidian">Hybrid vector &amp; keyword JSON</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Send a <code>POST</code> request with a JSON <code>query</code> payload to instance{' '}
+          <code>search-for-axion-au</code> for ranked passages, scores, and canonical page URLs.
+          Generative synthesis is disabled by default so agents read verbatim site passages.
+        </p>
+        <p class="mt-4 break-all font-mono text-xs text-ink-soft">
+          https://search.axionventures.com.au/search
+        </p>
+      </article>
+
+      <article class="flex flex-col border border-obsidian bg-chalk-raised p-7">
+        <span class="label-mono text-cobalt">03 · Model Context Protocol</span>
+        <h2 class="mt-3 text-xl font-bold text-obsidian">Streamable HTTP MCP server</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Connect MCP-capable desktop clients or autonomous coding tools over Streamable HTTP to
+          expose semantic and keyword site search without custom scrapers or API credentials.
+        </p>
+        <p class="mt-4 break-all font-mono text-xs text-ink-soft">
+          https://search.axionventures.com.au/mcp
+        </p>
+      </article>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <div>
+          <h2 class="display-md text-obsidian">Usage examples</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+            Keep queries specific and read canonical URLs cleanly from returned metadata. The snippets
+            below work without authentication against public index content.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.04em] text-ink-soft">
+            Retrieve Markdown excerpts (.well-known/search)
+          </h3>
+          <pre class="mt-2 overflow-x-auto border border-obsidian bg-chalk-raised p-4 font-mono text-xs leading-relaxed text-obsidian"><code>{curlMarkdownExample}</code></pre>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.04em] text-ink-soft">
+            Query scored JSON passages (search.axionventures.com.au)
+          </h3>
+          <pre class="mt-2 overflow-x-auto border border-obsidian bg-chalk-raised p-4 font-mono text-xs leading-relaxed text-obsidian"><code>{curlJsonExample}</code></pre>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.04em] text-ink-soft">
+            Streamable HTTP MCP configuration
+          </h3>
+          <pre class="mt-2 overflow-x-auto border border-obsidian bg-chalk-raised p-4 font-mono text-xs leading-relaxed text-obsidian"><code>{mcpConfigExample}</code></pre>
+        </div>
+      </div>
+
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="border border-obsidian bg-chalk-raised p-6">
+          <h2 class="text-xl font-bold text-obsidian">Public index boundaries &amp; static feeds</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+            Only intended public pages are listed in <code>robots.txt</code> and sitemaps. API routes,
+            contact thank-you pages, newsletter confirmation links, and noindex demonstration pages are
+            excluded.
+          </p>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a href="/llms.txt" class="text-cobalt underline underline-offset-4">
+                /llms.txt
+              </a>
+              <span class="text-ink-mid"> · Concise markdown site guide and pricing summary</span>
+            </li>
+            <li>
+              <a href="/sitemap-index.xml" class="text-cobalt underline underline-offset-4">
+                /sitemap-index.xml
+              </a>
+              <span class="text-ink-mid"> · Canonical index of public pages</span>
+            </li>
+            <li>
+              <a href="/rss.xml" class="text-cobalt underline underline-offset-4">
+                /rss.xml
+              </a>
+              <span class="text-ink-mid"> · Articles and published research datasets</span>
+            </li>
+            <li>
+              <a href="/robots.txt" class="text-cobalt underline underline-offset-4">
+                /robots.txt
+              </a>
+              <span class="text-ink-mid"> · Search crawler allowances and exclusions</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="border border-obsidian bg-chalk-ash p-6">
+          <h2 class="text-lg font-bold text-obsidian">Fair use &amp; human search</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+            Agent endpoints target documented retrieval only, without server-generated chat answers.
+            Human visitors can search interactively anywhere on the site with the Search button or{' '}
+            <code>Cmd/Ctrl+K</code>.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <button
+              type="button"
+              data-search-open="desktop_nav"
+              class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[4px] bg-obsidian px-4 text-xs font-semibold text-chalk-raised hover:bg-cobalt"
+            >
+              <span>Open site search</span>
+            </button>
+            <a href="/contact" class="link-arrow">
+              <span>Report an indexing issue</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

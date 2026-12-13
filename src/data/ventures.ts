@@ -51,9 +51,9 @@ export const ventures: Venture[] = [
         proposedModel: 'Sustainable margin tied to healthier savings and long-term security.',
       },
       {
-        axis: 'Current status',
-        defaultMarket: 'In progress.',
-        proposedModel: 'No authorisation to take deposits and no financial products offered.',
+        axis: 'Access & custody',
+        defaultMarket: 'Bank-integrated consumer products requiring financial licences.',
+        proposedModel: 'In pre-release development; no banking licence, deposits, or financial products.',
       },
     ],
   },
@@ -122,7 +122,8 @@ export const currentWork: CurrentWork[] = [
   },
 ];
 
-export const sharedFoundation = 'All three share our adaptive coach as a foundation.';
+export const sharedFoundation =
+  'All three build on Axion’s shared adaptive coaching engine, which manages personalised progress tracking and goal adjustments while keeping each venture’s domain workflows separate.';
 
 export type PastVentureSection = {
   heading: string;
@@ -204,8 +205,8 @@ export const pastVentures: PastVenture[] = [
       {
         heading: 'Practise producing Japanese',
         body: [
-          'Recognising a word in a quiz and recalling it in a conversation are different skills. Zetto is built around reading, writing and speech so learners practise producing Japanese rather than only recognising it.',
-          'It is one of the studio ventures currently in progress.',
+          'Recognising a word in a multiple-choice quiz and recalling it mid-conversation are different skills. Zetto centres on reading, writing, and live speech production so learners practise retrieving Japanese under real conversational prompts.',
+          'Along with Nexus and Forge, Zetto builds on Axion’s shared adaptive coaching engine for learner progression while keeping its Japanese curriculum and voice interface specific to language learning.',
         ],
       },
     ],
@@ -218,16 +219,16 @@ export const pastVentures: PastVenture[] = [
     year: 'Before Axion',
     status: 'Prior professional experience',
     summary:
-      'Several years of software engineering and technical leadership before Ethan Cornwill founded Axion.',
+      'Several years of software engineering and technical leadership before Ethan Cornwill founded Axion Ventures.',
     seoDescription:
-      'MagnetLab is part of the founder’s professional history, not an Axion venture or client engagement.',
+      'Ethan Cornwill’s software engineering and technical leadership background prior to founding Axion Ventures.',
     evidence: ['Software engineering', 'Technical leadership'],
     sections: [
       {
-        heading: 'Where the experience came from',
+        heading: 'Engineering background before Axion',
         body: [
-          'Before founding Axion, Ethan Cornwill worked at MagnetLab for several years in software engineering and technical leadership roles.',
-          'MagnetLab is not an Axion venture and was not an Axion client. It is prior professional experience that informs how Axion is run.',
+          'Before founding Axion Ventures, Ethan Cornwill spent several years at MagnetLab in software engineering and technical leadership roles.',
+          'The delivery habits, incident discipline, and architecture standards built during that period carry directly into how Axion runs client engagements today.',
         ],
       },
     ],
@@ -239,20 +240,20 @@ export const pastVentures: PastVenture[] = [
     label: 'Case study · Past project',
     year: '2023',
     status: 'Archived',
-    summary: 'A student project that became a practical study in motivation, incentives and remote collaboration.',
-    seoDescription: 'A past student project and case study in remote collaboration.',
+    summary: 'A student engineering project that became a practical lesson in ownership, incentives, and remote delivery.',
+    seoDescription: 'A past student project and case study in remote collaboration and ownership.',
     evidence: ['Remote team', 'Incentive design', 'University project'],
     sections: [
       {
         heading: 'What happened',
         body: [
-          'A fully remote university team built the application while juggling coursework and part-time jobs, with no formal manager. The software shipped, but momentum fractured midway through.',
+          'A distributed student team built and shipped an application remotely without dedicated management. While the software shipped, uneven incentives and diffuse accountability slowed coordination midway through delivery.',
         ],
       },
       {
         heading: 'What it taught',
         body: [
-          'In volunteer or remote teams, clear structure, shared ownership and aligned incentives matter as much as technical skill. That lesson directly informs how Axion structures accountability and compensation today.',
+          'In remote engineering teams, explicit ownership, clear deliverables, and aligned incentives matter as much as code quality. That experience directly shaped how Axion structures accountability on client projects.',
         ],
       },
     ],

@@ -4,39 +4,42 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
-// FAQ grounded only in facts published on this page: the two studies listed here, what each
-// one checked, and the dataset/method/limits promise in the intro. One array drives both the
-// visible FAQ and the FAQPage JSON-LD so the two cannot drift.
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Axion Ventures empirical research studies',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, url: `${site.url}/research/agent-ready-repositories`, name: 'Repositories with agent instructions are twice as likely to have CI and tests' },
+    { '@type': 'ListItem', position: 2, url: `${site.url}/research/agent-ready-repositories-by-language`, name: 'Agent instructions by language: TypeScript leads overall, Rust leads paired files' },
+    { '@type': 'ListItem', position: 3, url: `${site.url}/research/agent-ready-repositories-by-stars`, name: 'Agent instruction files by stars: more popular repositories, same habits' },
+    { '@type': 'ListItem', position: 4, url: `${site.url}/research/agents-md-vs-claude-md`, name: 'AGENTS.md, CLAUDE.md, both or neither: what sits alongside each' },
+    { '@type': 'ListItem', position: 5, url: `${site.url}/research/mergegate-merge-protections`, name: 'How strong are GitHub merge gates in popular open-source projects?' },
+    { '@type': 'ListItem', position: 6, url: `${site.url}/research/mergegate-patterns`, name: 'Merge-gate patterns, one by one and stacked in the same projects' },
+    { '@type': 'ListItem', position: 7, url: `${site.url}/research/melton-transport-accessibility-scores`, name: 'Melton transport accessibility scores' },
+    { '@type': 'ListItem', position: 8, url: `${site.url}/research/ai-built-code-fault-index`, name: 'What goes wrong in AI-built code: fault index' },
+  ],
+};
+
 const faqEntries = [
   {
-    question: 'What research does Axion Ventures publish here?',
+    question: 'What empirical research does Axion Ventures publish here?',
     answer:
-      'Original research with the dataset, method and limits published alongside each report, so anyone can check or repeat the work. Each study is listed on this page with its date and a summary of what was checked.',
+      'Eight studies and datasets across three themes: GitHub agent-instruction adoption (200 popular repositories grouped overall, by language, by stars, and by file), pull-request merge-gate patterns (100 top active GitHub repositories), Victorian timetable accessibility scores, and recurring structural faults in AI-assisted software.',
   },
   {
-    question: 'What is the agent-ready repositories census?',
+    question: 'How can researchers reproduce the GitHub and transport datasets?',
     answer:
-      'A census dated 12 Dec 2026 of 200 new, popular public GitHub projects. Among them, projects shipping AGENTS.md, CLAUDE.md or a similar agent instruction file were twice as likely to have both CI workflows and a root test directory: 44% against 22%. The dataset and analysis script are included with the report.',
+      'Every census and benchmark page includes downloadable CSV and JSON data plus the analysis scripts, exact collection dates, and stated scope limits so independent reviewers can check calculations row by row.',
   },
   {
-    question: 'What does the MergeGate merge-protections report check?',
+    question: 'Do published repository findings prove causation?',
     answer:
-      'It checks the workflow files and public rulesets of the 100 most-starred active projects on GitHub, and how strong their merge gates are. Its published finding is that risky patterns are common, and most required checks cannot be seen from outside.',
+      'No. Observational censuses measure correlation in sampled snapshots (for example, repositories carrying agent instructions also tend to have CI workflows and tests) rather than proving that adding one file creates engineering discipline.',
   },
   {
-    question: 'Can I check or repeat this work?',
+    question: 'How can readers receive new datasets when they publish?',
     answer:
-      'Yes — that is the point of publishing the dataset, method and limits alongside each report. The census includes its dataset and analysis script, and each report states its limits so the claims can be checked rather than taken on trust.',
-  },
-  {
-    question: 'How do I get each new study?',
-    answer:
-      'Subscribe to get each new study by email. This page lists the published studies, and new work is added here with its dataset, method and limits.',
-  },
-  {
-    question: 'When were the studies on this page published?',
-    answer:
-      'Both studies currently listed here are dated 12 Dec 2026: the 200-repository agent-ready census and the MergeGate report on the 100 most-starred active GitHub projects.',
+      'Follow the RSS feed (/rss.xml) or subscribe to the research mailing list on /newsletter with one-click unsubscribe.',
   },
 ];
 const faqJsonLd = {
@@ -53,75 +56,21 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Research"
-  description="Original research from Axion Ventures, with published datasets, methods and limits so anyone can check or repeat the work."
-  breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Research', href: '/research' },
-  ]}
-  jsonLd={faqJsonLd}
+  description="Original empirical research from Axion Ventures across AI code quality, GitHub merge gates, agent instructions, and public transport data."
+  breadcrumbs={[{ name: 'Research', href: '/research' }]}
+  jsonLd={[itemListJsonLd, faqJsonLd]}
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Research</span>
     <span slot="title">Measured, published, open to checking.</span>
     <p slot="intro">
-      Original research with the dataset, method and limits published alongside each report, so
-      anyone can check or repeat the work. Subscribe to get each new study by email.
+      Empirical studies with published CSV/JSON datasets, explicit methodology, and stated limits so anyone can inspect or reproduce the work.{' '}
+      <a href="/newsletter" class="text-cobalt underline underline-offset-4">Subscribe for new research notes by email</a>.
     </p>
   </PageHeader>
 
   <section class="container-page py-14 md:py-20" aria-label="Published research">
     <div class="divide-y divide-rule border-y border-obsidian">
-      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
-        <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">10 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">PTV GTFS dataset · 9 stations · 11 bus routes</p>
-        </div>
-        <div class="md:col-span-9">
-          <h2 class="display-md text-obsidian">
-            <a
-              href="/research/melton-transport-accessibility-scores"
-              class="transition-colors group-hover:text-cobalt"
-            >
-              Melton transport accessibility scores
-            </a>
-          </h2>
-          <p class="body-copy mt-3 max-w-[60ch]">
-            Accessibility scores (0–100) for 9 Melton corridor rail stations and 11 Melton LGA
-            bus routes, regenerated from December 2026 PTV GTFS timetables. Tables, methodology,
-            limits and CSV downloads included.
-          </p>
-          <a href="/research/melton-transport-accessibility-scores" class="link-arrow mt-5">
-            <span>Read the dataset</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-      </article>
-      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
-        <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census breakdown · by stars</p>
-        </div>
-        <div class="md:col-span-9">
-          <h2 class="display-md text-obsidian">
-            <a
-              href="/research/agent-ready-repositories-by-stars"
-              class="transition-colors group-hover:text-cobalt"
-            >
-              Agent instruction files by stars: more popular repositories, same habits
-            </a>
-          </h2>
-          <p class="body-copy mt-3 max-w-[60ch]">
-            Splitting the 200-repository census into lower- and upper-star halves within each
-            language: 55 of 100 against 47 of 100 carry an agent instruction file — no
-            popularity gradient — while the CI-and-tests gap appears in both halves. Dataset
-            and analysis script included.
-          </p>
-          <a href="/research/agent-ready-repositories-by-stars" class="link-arrow mt-5">
-            <span>Read the breakdown</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-      </article>
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
           <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
@@ -143,6 +92,57 @@ const faqJsonLd = {
           </p>
           <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
             <span>Read the census</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census breakdown · By language</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/agent-ready-repositories-by-language"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Agent instructions by language: TypeScript leads adoption, Rust leads paired files
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            The same 200-repository census, regrouped by language: TypeScript ships agent
+            instruction files in 62% of repositories and Python in 36%, while Rust leads on
+            carrying both AGENTS.md and CLAUDE.md together (14 of 50). Counts and dataset included.
+          </p>
+          <a href="/research/agent-ready-repositories-by-language" class="link-arrow mt-5">
+            <span>See the breakdown</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census breakdown · by stars</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/agent-ready-repositories-by-stars"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Agent instruction files by stars: more popular repositories, same habits
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            Splitting the 200-repository census into lower- and upper-star halves within each
+            language shows 55 of 100 against 47 of 100 carrying an agent instruction file with no
+            clear popularity gradient, while the CI-and-tests gap appears in both halves. Dataset
+            and analysis script included.
+          </p>
+          <a href="/research/agent-ready-repositories-by-stars" class="link-arrow mt-5">
+            <span>Read the breakdown</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
@@ -175,32 +175,6 @@ const faqJsonLd = {
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
           <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">Census breakdown · By language</p>
-        </div>
-        <div class="md:col-span-9">
-          <h2 class="display-md text-obsidian">
-            <a
-              href="/research/agent-ready-repositories-by-language"
-              class="transition-colors group-hover:text-cobalt"
-            >
-              Agent instructions by language: TypeScript and Rust lead, Python trails
-            </a>
-          </h2>
-          <p class="body-copy mt-3 max-w-[60ch]">
-            The same 200-repository census, regrouped by language: TypeScript ships agent
-            instruction files in 62% of repositories and Python in 36%, while repositories with
-            instructions have both CI and a root test directory more often in every language.
-            Counts and dataset included.
-          </p>
-          <a href="/research/agent-ready-repositories-by-language" class="link-arrow mt-5">
-            <span>See the breakdown</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-      </article>
-      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
-        <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
           <p class="mt-1 font-mono text-[11px] text-ink-soft">MergeGate · 6 min read</p>
         </div>
         <div class="md:col-span-9">
@@ -225,6 +199,53 @@ const faqJsonLd = {
       </article>
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">MergeGate patterns · Dataset</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a href="/research/mergegate-patterns" class="transition-colors group-hover:text-cobalt">
+              Merge-gate patterns, one by one and stacked in the same projects
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            A per-pattern regrouping of the same 100-project MergeGate dataset: path-filtered
+            workflows in 50 of 77 projects, conditional jobs in 46, skipped summary gates in 42,
+            and 31 projects carrying three or more of the four risky patterns at once.
+          </p>
+          <a href="/research/mergegate-patterns" class="link-arrow mt-5">
+            <span>Read the breakdown</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">10 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">PTV GTFS dataset · 9 stations · 11 bus routes</p>
+        </div>
+        <div class="md:col-span-9">
+          <h2 class="display-md text-obsidian">
+            <a
+              href="/research/melton-transport-accessibility-scores"
+              class="transition-colors group-hover:text-cobalt"
+            >
+              Melton transport accessibility scores
+            </a>
+          </h2>
+          <p class="body-copy mt-3 max-w-[60ch]">
+            Accessibility scores (0–100) for 9 Melton corridor rail stations and 11 Melton
+            local government area (LGA) bus routes, calculated from December 2026 Public Transport Victoria
+            General Transit Feed Specification (GTFS) timetables with downloadable CSV files.
+          </p>
+          <a href="/research/melton-transport-accessibility-scores" class="link-arrow mt-5">
+            <span>Read the dataset</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </article>
+      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+        <div class="md:col-span-3">
           <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">6 Dec 2026</p>
           <p class="mt-1 font-mono text-[11px] text-ink-soft">Fault index · 145 repositories</p>
         </div>
@@ -238,34 +259,11 @@ const faqJsonLd = {
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
-            Ten faults we keep finding in AI-assisted codebases, in roughly the order they cost
-            money — what each costs later and how to check for it yourself, with the sample limits
-            stated.
+            Ten faults we keep finding in AI-assisted codebases, ordered roughly by maintenance cost,
+            including what each breaks later and how to check for it with stated sample limits.
           </p>
           <a href="/research/ai-built-code-fault-index" class="link-arrow mt-5">
             <span>Read the fault index</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-      </article>
-      <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
-        <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">12 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">MergeGate patterns · Dataset</p>
-        </div>
-        <div class="md:col-span-9">
-          <h2 class="display-md text-obsidian">
-            <a href="/research/mergegate-patterns" class="transition-colors group-hover:text-cobalt">
-              Merge-gate patterns, one by one — and stacked in the same projects
-            </a>
-          </h2>
-          <p class="body-copy mt-3 max-w-[60ch]">
-            A per-pattern regrouping of the same 100-project MergeGate dataset: path-filtered
-            workflows in 50 of 77 projects, conditional jobs in 46, skipped summary gates in 42 —
-            and 31 projects carrying three or more of the four risky patterns at once.
-          </p>
-          <a href="/research/mergegate-patterns" class="link-arrow mt-5">
-            <span>Read the breakdown</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

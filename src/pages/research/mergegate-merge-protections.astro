@@ -41,34 +41,29 @@ const downloads = [
 
 const faqEntries = [
   {
-    question: 'What did this merge-gate study actually check?',
+    question: 'How were the 100 open-source repositories selected for this benchmark?',
     answer:
-      'On 12 December 2026 we took the 100 most-starred active GitHub repositories that were not forks or archived, had more than 20,000 stars and had been pushed to in the previous six months — about 1,886 repositories matched those filters. For each project we downloaded the workflow files from its default branch and read its public rulesets: 1,605 workflow files in total, 578 of which run on pull requests. Of the 100 projects, 83 had GitHub Actions workflows and 77 had workflows that run on pull requests, and the pattern figures on this page use those 77 projects.',
+      'Eligibility required at least 20,000 stars, recent upstream commits within six months, and non-archived status without forks. Automated inspection scanned YAML CI pipelines and publicly exposed branch rulesets from December 2026 snapshots.',
   },
   {
-    question: 'Which risky merge-gate patterns are common in popular projects?',
+    question: 'What makes aggregate summary checks and path filters risky under branch rules?',
     answer:
-      'Among the 77 projects with pull-request workflows: 50 (65%) had at least one pull-request workflow filtered by changed paths, 46 (60%) had a job that only runs when a condition is met, 45 (58%) had a summary job that waits on other jobs, 42 (55%) had a summary job that is skipped when a job it waits on fails, 19 (25%) produced the same check name from more than one job, and only 9 (12%) had any workflow set up for merge queues with merge_group. One pattern we expected was rare: only 1 of the 77 had a summary job that always runs and never looks at whether the jobs it waits on passed.',
+      'Saving CI compute with conditional steps works well until protected branch policies enforce those skipped check names as merge requirements. Without fallback handling, pull requests stall indefinitely or pass prematurely behind green aggregate statuses.',
   },
   {
     question: 'Why does it matter if one of these patterns is a required check?',
     answer:
-      'None of these patterns is automatically a problem — path filters save computing time and conditional jobs avoid work that does not need doing. The risk appears when the job is also a required check: a required check from a path-filtered workflow may never report on a pull request that does not touch those paths, so the pull request sits waiting; a required summary job skipped after a failure can be treated as passing, so the merge button opens even though a test job failed; when two jobs share a check name, a pass from the wrong job can satisfy the requirement; and a required check with no merge_group trigger will not report inside a merge queue.',
+      'Path filters and conditionals save CI minutes safely until a protected branch marks them as required checks. A required check filtered by paths may hang on unrelated pull requests, a skipped summary gate can pass by default, duplicate check names can pass via the wrong job, and workflows missing merge_group stall merge queues.',
   },
   {
-    question: 'How many required checks could you actually see, and how many looked risky?',
+    question: 'How many required checks could be verified externally, and what got flagged?',
     answer:
-      'Half the sample (50 of 100 projects) had an active branch ruleset, and 27 projects listed required checks in a ruleset that applies to the default branch, giving 91 required checks we could test against the workflow files. We flagged 33 of those 91 checks (36%) for a closer look, across 16 of the 27 projects: 21 had no matching job in the workflows (six looked like external services such as CLA or coverage tools, five matched the naming pattern of reusable workflows, and 10 had no clear explanation from outside), 8 came from jobs that only run when a condition is met, and 4 were summary jobs skipped when a job they wait on fails. Five projects used a merge queue rule, and in the required checks we could see, none was missing the merge_group trigger it would need.',
+      'Public rulesets exposed 91 testable required checks across 27 projects. Of those, 33 checks across 16 projects triggered warnings: 21 without a matching local job (including 6 external services such as a contributor licence agreement (CLA) or coverage tool and 5 reusable workflows), 8 conditional jobs, and 4 skipped summary gates.',
   },
   {
-    question: 'Why can an outside audit not confirm most merge gates?',
+    question: 'Why can an outside audit not confirm classic branch protection rules?',
     answer:
-      'Required checks set through classic branch protection cannot be read from outside a repository: the GitHub API returns an authentication error, and even signed-in users normally need admin access. Rulesets are public, which is why we could see required checks for only 27 of the 100 projects. An outside audit, including this one, can find risk patterns but cannot confirm most merge gates — and a required check with no matching workflow job is often reported by an external service, so it is not proof of a broken gate. The reliable check has to run with the project’s own access, comparing its required checks against what its workflows can produce.',
-  },
-  {
-    question: 'Can I download the data, and what are the limits of this research?',
-    answer:
-      'Yes — the dataset (CSV, one row per project), the findings (JSON), the collection script and the analysis script are published on this page so anyone can repeat the work. Findings are reported in aggregate and the per-project measurements are there to be checked, not to rank or shame individual maintainers. Limits: this is an elite sample that includes curated lists, books and learning material, not just software, and popular projects likely have better engineering support than most, so treat the figures as a picture of this sample, not of GitHub as a whole. Classic branch protection is invisible, so required checks are undercounted; job names built from expressions and some matrix combinations cannot be resolved from the workflow file alone and were counted separately; organisation-level required workflows and checks from other branches are outside this pass; and percentages from 77 projects carry wide margins — for example, 65% for path-filtered workflows has a 95% confidence interval of about 54% to 75%, and because the sample was not drawn at random even that interval is optimistic.',
+      'GitHub exposes repository rulesets publicly, whereas classic branch protection settings require repository admin access to read via API. External inspection highlights structural risk patterns cleanly, while maintainer access confirms final enforcement.',
   },
 ];
 
@@ -127,8 +122,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="How strong are GitHub merge gates in popular open-source projects?"
-  description="We checked the workflow files and public rulesets of the 100 most-starred active projects on GitHub. Risky merge-gate patterns are common, and most required checks cannot be seen from outside."
+  title="How strong are GitHub merge gates in popular projects?"
+  description="Audit of CI workflow files and public rulesets across 100 top GitHub repositories shows widespread merge-gate pitfalls and limited external visibility."
   type="article"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -274,8 +269,8 @@ const jsonLd = [
         <li>
           This is an elite sample. The most-starred projects include curated lists, books and
           learning material, not just software, and popular projects likely have better engineering
-          support than most. Treat the figures as a picture of this sample, not of GitHub as a
-          whole.
+          support than most. Read these counts as a picture of this 100-project slice rather than
+          GitHub overall.
         </li>
         <li>
           Classic branch protection is invisible, as explained above, so required checks are
@@ -338,8 +333,8 @@ const jsonLd = [
         }
       </ul>
       <p>
-        Findings are reported in aggregate. The dataset records measurements per project so the
-        work can be checked and repeated, not to rank or shame individual maintainers.
+        Findings are reported in aggregate. Per-project measurements are published openly so
+        researchers can reproduce every calculation cleanly.
       </p>
 
       <div class="mt-12" aria-labelledby="mergegate-research-faq-heading">

@@ -6,29 +6,29 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'What is Axion Assure?',
+    question: 'When should I choose the A$990 Launch-Readiness Pass over an individual check?',
     answer:
-      'Axion Assure is the umbrella for our independent assurance products: SlopCheck for AI-built codebases, Bundlebound for verifying agent reports against their sources, QuarantineCheck for flaky tests, MergeGate Audit for GitHub required checks, Tender Check for Australian tender claims, and the A$490 Second Opinion. Each product keeps its own identity and job: check the code, check the documents, or check the claims.',
+      'Choose the combined pass when you need both code and supporting documents reviewed together before a release, client handover, or tender submission. If you only need a codebase scan or a single tender check, booking that standalone option is cheaper and faster.',
   },
   {
-    question: 'What does the A$990 launch-readiness pass include?',
+    question: 'Does Axion Assure include fixing the issues it finds?',
     answer:
-      'For a launch, handover or tender submission: one codebase check plus one document set checked against its sources, returned as one lead-engineer-reviewed action list in priority order within three working days. The fixed fee is A$990 excluding GST, paid 50% on booking and 50% on delivery, with one consolidated revision round within the original scope.',
+      'The fixed-fee passes deliver an evidence-backed report and prioritised action list so your team can fix issues directly. If you would like Axion to implement the fixes afterwards, we can scope that separately as a rescue sprint or engineering engagement.',
   },
   {
-    question: 'Which single check should I start with?',
+    question: 'Are the open-source tools free to run on private company repositories?',
     answer:
-      'It depends on the risk in front of you. Start with a free SlopCheck scan to know what an AI-built codebase will cost to own, Bundlebound in CI to stop agent reports inventing their sources, QuarantineCheck to prove a test is flaky before quarantining it with an owner and expiry, or Tender Check before submitting material quotes, figures and dates in a tender response.',
+      'Yes. Bundlebound and QuarantineCheck are published under the MIT licence and run offline inside your own continuous integration environment without sending source files or test outputs to Axion.',
   },
   {
-    question: 'What do the A$490 options cover?',
+    question: 'Do you sign an NDA before reviewing private code or tender drafts?',
     answer:
-      'The Second Opinion is a one-page, lead-engineer-reviewed recommendation on one build/buy, architecture or vendor-quote decision. Tender Check is a fixed-fee, lead-engineer-reviewed check of material quotes, figures and dates in one tender response against your sources. Both are A$490 excluding GST with 50% on booking and 50% on delivery; the Second Opinion includes one revision round.',
+      'Yes. We work under your NDA or our standard confidentiality terms and request only the specific repository branches or documents needed for the agreed review.',
   },
   {
-    question: 'What are the limits of an Axion Assure check?',
+    question: 'How is GST charged on Axion Assure services?',
     answer:
-      'Checks return evidence and an action list for your decision. No production changes are made without your approval, and unrelated follow-on fixes are quoted separately. Start with the free tools where they fit, and escalate to the fixed-fee passes when you need a lead-engineer-reviewed judgement.',
+      'SlopCheck automated whole-repository reports are A$79 including GST. Lead-engineer-reviewed advisory passes (Tender Check at A$490, Second Opinion at A$490, and Launch-Readiness Pass at A$990) are billed in Australian dollars excluding GST, split 50% on booking and 50% on delivery.',
   },
 ];
 
@@ -38,15 +38,15 @@ const jsonLd = [
     '@type': 'CollectionPage',
     name: 'Axion Assure',
     description:
-      'Independent software code audits, Australian tender claim checks, and AI verification tools.',
+      'Independent software code audits, Australian tender claim checks, and continuous integration verification tools.',
     url: `${site.url}/assure`,
     mainEntity: {
       '@type': 'ItemList',
       name: 'Axion Assure products',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'SlopCheck', url: `${site.url}/slopcheck` },
-        { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: 'https://github.com/Axion-AU/bundlebound' },
-        { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: 'https://github.com/Axion-AU/quarantinecheck' },
+        { '@type': 'ListItem', position: 2, name: 'Bundlebound', url: `${site.url}/bundlebound` },
+        { '@type': 'ListItem', position: 3, name: 'QuarantineCheck', url: `${site.url}/quarantine-check` },
         { '@type': 'ListItem', position: 4, name: 'MergeGate Audit', url: `${site.url}/mergegate` },
         { '@type': 'ListItem', position: 5, name: 'Tender Check', url: `${site.url}/tender-check` },
         { '@type': 'ListItem', position: 6, name: 'Second Opinion', url: `${site.url}/assess#second-opinion` },
@@ -63,11 +63,18 @@ const jsonLd = [
     url: `${site.url}/assure#launch-readiness`,
     description:
       'Fixed-fee A$990 ex GST combined codebase check and document claim check returned within three working days.',
-    offers: { '@type': 'Offer', name: 'Launch-readiness pass', price: '990', priceCurrency: 'AUD' },
+    offers: {
+      '@type': 'Offer',
+      name: 'Launch-Readiness Pass',
+      price: '990',
+      priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
+    },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    url: `${site.url}/assure`,
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
@@ -82,64 +89,58 @@ const jsonLd = [
 const products = [
   {
     name: 'SlopCheck',
-    outcome: 'Know what an AI-built codebase will cost to own.',
-    detail: 'Free scan in your browser, or a paid report on the whole repository with findings linked to the files behind them.',
-    price: 'Free · A$79 report',
+    outcome: 'Audit AI-built or existing codebases quickly.',
+    detail: 'Free scan in your browser across public GitHub repositories, private ZIP archives, or live web URLs, plus an optional A$79 incl. GST whole-repository report.',
+    price: 'Free · A$79 incl. GST',
     href: '/slopcheck',
     cta: 'See SlopCheck',
-    external: false,
   },
   {
     name: 'Bundlebound',
-    outcome: 'Stop agent reports inventing their sources.',
-    detail: 'Checks in CI that quotes, figures, dates, links and totals in your Markdown match the sources you cite. Runs offline.',
-    price: 'Free · MIT',
-    href: 'https://github.com/Axion-AU/bundlebound',
+    outcome: 'Verify AI-written reports against source files.',
+    detail: 'Checks inside continuous integration (CI) that quotes, figures, dates, links, and tables match the declared source documents. Runs offline.',
+    price: 'Free (MIT) · A$990 ex GST setup',
+    href: '/bundlebound',
     cta: 'See Bundlebound',
-    external: true,
   },
   {
     name: 'QuarantineCheck',
-    outcome: 'Stop flaky tests blocking merges, without hiding them.',
-    detail: 'Proves a test is flaky from same-commit pass and fail results, then quarantines it with an owner and expiry date.',
-    price: 'Free · MIT',
-    href: 'https://github.com/Axion-AU/quarantinecheck',
+    outcome: 'Track flaky tests with owners and expiry dates.',
+    detail: 'Identifies flaky tests from same-commit pass and fail results and tracks exceptions in CI without hiding broken required checks.',
+    price: 'Free (MIT) · Optional support',
+    href: '/quarantine-check',
     cta: 'See QuarantineCheck',
-    external: true,
   },
   {
     name: 'MergeGate Audit',
-    outcome: 'Know whether your required checks can actually block a merge.',
-    detail: 'Checks whether your GitHub required checks can actually run and block a merge. Five free audits until 26 December 2026.',
-    price: 'Free audit · A$29/mo planned',
+    outcome: 'Confirm GitHub required checks actually block merges.',
+    detail: 'Checks whether branch protection rules match active workflow job names. Five free audits until 26 December 2026.',
+    price: '5 free audits · A$29/mo ex GST planned',
     href: '/mergegate',
     cta: 'Request a free audit',
-    external: false,
   },
   {
     name: 'Second Opinion',
     outcome: 'Decide one technical question with evidence.',
-    detail: 'A one-page, lead-engineer-reviewed recommendation on a build/buy, architecture, or vendor-quote decision. 50% on booking, 50% on delivery; one revision round included.',
+    detail: 'A one-page, senior-engineer-reviewed recommendation on a build-versus-buy, architecture, or vendor-quote decision in three working days. 50% on booking, 50% on delivery; one revision round included.',
     price: 'A$490 ex GST',
-    href: '/contact?topic=second-opinion',
-    cta: 'Book a second opinion',
-    external: false,
+    href: '/assess#second-opinion',
+    cta: 'See Second Opinion',
   },
   {
     name: 'Tender Check',
-    outcome: 'Submit tender claims you can support.',
-    detail: 'A fixed-fee, lead-engineer-reviewed check of material quotes, figures and dates against your sources.',
+    outcome: 'Submit tender claims you can substantiate.',
+    detail: 'A fixed-fee, senior-engineer-reviewed verification of material quotes, figures, and dates against your source documents in three working days, with one revision round.',
     price: 'A$490 ex GST',
     href: '/tender-check',
-    cta: 'Book a claim check',
-    external: false,
+    cta: 'See Tender Check',
   },
 ];
 ---
 
 <BaseLayout
-  title="Axion Assure | AI Code Audit & Tender Verification"
-  description="Independent assurance for AI-built software, tender claims, and agent outputs in Australia: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, MergeGate Audit, and the A$990 launch pass."
+  title="Axion Assure | Code Audits & Tender Verification"
+  description="Independent verification for AI-built codebases, tender claims, and CI pipelines: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, and the A$990 pass."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -148,12 +149,12 @@ const products = [
   jsonLd={jsonLd}
 >
   <PageHeader tone="assure">
-    <span slot="meta" class="label-mono">Axion Assure · Independent checks for AI-built work</span>
-    <span slot="title">Evidence before you ship, sign, or submit.</span>
+    <span slot="meta" class="label-mono">Axion Assure · Independent code &amp; claim verification</span>
+    <span slot="title">Verify code, documents, and release gates before launch.</span>
     <p slot="intro">
-      Axion Assure brings our assurance products together under one roof. Each product keeps its
-      own identity and job: check the code, check the documents, or check the claims — then fix
-      what the evidence actually supports.
+      Axion Assure brings our automated verification tools and senior-engineer reviews together.
+      Use free browser and continuous-integration tools for rapid checks, or book a fixed-fee
+      review before shipping software or submitting a tender.
     </p>
     <a slot="intro" href="/contact?topic=assure" class="link-arrow mt-5 inline-flex">
       <span>Talk to Axion Assure</span>
@@ -178,11 +179,10 @@ const products = [
           <div class="border-t border-rule px-7 py-5 md:px-9">
             <a
               href={product.href}
-              {...(product.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               class="link-arrow inline-flex hover:text-orange-ink"
             >
               <span>{product.cta}</span>
-              <IconArrow direction={product.external ? 'up-right' : 'right'} class="arrow h-3.5 w-3.5" />
+              <IconArrow class="arrow h-3.5 w-3.5" />
             </a>
           </div>
         </article>
@@ -195,21 +195,21 @@ const products = [
     >
       <div class="surface-dark surface-assure flex flex-col justify-between bg-assure-surface p-7 text-stage-ink md:col-span-7 md:p-9">
         <div>
-          <p class="label-mono text-stage-vermilion">Combined assurance bundle</p>
+          <p class="label-mono text-stage-vermilion">Combined assurance pass</p>
           <h2 class="display-md mt-3 text-stage-ink">Launch-readiness pass</h2>
           <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
-            For a launch, handover or tender submission: we run the codebase check, verify the
-            material document claims against their sources, and return one lead-engineer-reviewed
-            action list in priority order.
+            Built for product launches, contractor handovers, or major submissions: we audit one
+            codebase, verify one supporting document set against your source records, and return a
+            single prioritised action list reviewed by a senior engineer.
           </p>
           <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
-            50% on booking, 50% on delivery. Includes one consolidated revision round within the
-            original scope. Unrelated follow-on fixes are quoted separately; no production changes
-            are made without your approval.
+            Billed 50% on booking and 50% on delivery, including one consolidated revision round
+            within the agreed scope. Follow-on engineering fixes are quoted separately, and we
+            never modify live environments without your explicit approval.
           </p>
         </div>
         <p class="mt-6 border-t border-stage-vermilion/25 pt-4 font-mono text-[11px] font-medium text-assure-muted tabular">
-          One codebase + one document set · Lead-engineer reviewed
+          One codebase + one document set · Senior-engineer reviewed
         </p>
       </div>
       <div class="flex flex-col justify-between border-t border-obsidian bg-orange p-7 text-obsidian md:col-span-5 md:border-l md:border-t-0 md:p-9">
@@ -234,9 +234,9 @@ const products = [
   <section class="container-page py-14 md:py-20" aria-labelledby="assure-faq-heading">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
-        <h2 id="assure-faq-heading" class="display-md text-obsidian">Assure questions, answered</h2>
+        <h2 id="assure-faq-heading" class="display-md text-obsidian">Common verification questions</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What Axion Assure covers, where to start, and what the fixed-fee passes include.
+          Choosing the right pass, open-source licensing, confidentiality, and GST treatment.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

@@ -7,34 +7,24 @@ import { policies } from '@/data/policies';
 
 const faqEntries = [
   {
-    question: 'What public policies does Axion publish on this page?',
+    question: 'Are these public policies the contract for client engineering or assurance engagements?',
     answer:
-      'Nine operating policies: business ethics and social responsibility; AI and automation; privacy and your data; commercial conduct; open-source software; product design and user rights; security, reliability and responsibility; responsible communications; and venture development. Where a policy describes an aim, it is labelled as such, and the terms for a particular engagement or product set out what Axion agrees to deliver.',
+      'These pages set out Axion’s standing operating principles. Individual client projects and fixed-fee assessments are governed by written scope, deliverables, and commercial terms agreed for that specific engagement.',
   },
   {
-    question: 'How does Axion disclose AI involvement and automated representatives?',
+    question: 'What analytics and third-party advertising cookies operate across Axion sites?',
     answer:
-      'Axion discloses material AI involvement where it affects how someone should interpret or rely on its work, verifies AI-assisted work in proportion to its consequences, and assigns human responsibility for the decisions and outcomes it controls. Automated systems may operate and communicate on Axion’s behalf, but a named digital representative must be identifiable as such: Axion does not impersonate people, invent credentials or present a digital representative as human. How confidential material may be handled is agreed before using it with an external AI provider.',
+      'Axion uses self-hosted Umami analytics and Google Analytics via Google Tag Manager (GTM-5N4VZ5L7) on axionventures.com.au, while SlopCheck may display third-party advertising that sets its own cookies or identifiers. Visitors can opt out of Axion analytics via Do Not Track, Global Privacy Control, or adding ?analytics=off to any page URL.',
   },
   {
-    question: 'What personal information does this website collect, and how can analytics be disabled?',
+    question: 'How does Axion handle AI disclosure and client confidentiality?',
     answer:
-      'The contact form asks for name, email address, enquiry topic and message so Axion can respond, delivered via Cloudflare infrastructure and Resend. Mailing-list subscribers are stored with Resend only after confirming by email, every message carries a one-click unsubscribe, and subscriber addresses are not sold or shared. The privacy policy states the website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager (GTM-5N4VZ5L7), and that analytics can be disabled by adding ?analytics=off to an Axion URL or enabling Do Not Track or Global Privacy Control. Retention is limited to what is needed for the work, follow-up or disputes, opt-outs, and legal obligations; access, correction, copy and deletion requests can be made by contacting Axion.',
+      'We disclose material AI involvement where it affects how work should be interpreted, size human verification to the consequence of error, and agree confidentiality rules in writing before client material is shared with external model providers.',
   },
   {
-    question: 'How are price, scope and changes agreed before work is charged?',
+    question: 'How do I report a concern about a commitment or request data deletion?',
     answer:
-      'Axion discloses prices, applicable charges, renewal terms and cancellation conditions before purchase or agreement, agrees the scope and price for client work in writing, and agrees changes before charging for them. It avoids hidden charges and cancellation processes designed to deter people from leaving. For project work, access, ownership, handover and third-party licensing terms are agreed up front, and smaller scopes or different arrangements are considered when they fit the work.',
-  },
-  {
-    question: 'How does Axion choose open-source software and disclose licences?',
-    answer:
-      'Axion looks for maintained free and open-source software before building an equivalent or introducing a proprietary dependency, and complies with licence and attribution requirements, including when it charges for software or services. Where a dependency changes what a client can do with a deliverable, the relevant licence terms are disclosed before adopting it. Axion also aims to contribute reusable fixes upstream where practical.',
-  },
-  {
-    question: 'How do I raise a concern about a policy, and are these policies an engagement contract?',
-    answer:
-      'Contact Axion directly about a policy via the contact page (topic=policy) if you think it has fallen short of a commitment or you have a question about your information. These policies are operating commitments; where an aim is described it is labelled as an aim, and the terms for a particular engagement or product set out what is agreed to be delivered — so an individual engagement is governed by its own agreed terms, not this index page alone.',
+      'Use the contact form under the Policy & legal enquiry topic or email hello@axionventures.com.au directly to request access, correction, or deletion of personal information, or to raise a compliance concern.',
   },
 ];
 
@@ -54,10 +44,9 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Public Operating Policies & Commitments"
-  description="Axion Ventures public operating commitments: business principles, AI disclosure, privacy, security, commercial terms and open-source policy."
+  description="Axion Ventures public operating commitments: business principles, AI disclosure, privacy, security, commercial terms, and open-source policy."
   headerTheme="dark"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Company', href: '/about' },
     { name: 'Public Policies', href: '/policies' },
   ]}
@@ -130,7 +119,7 @@ const faqJsonLd = {
         <div class="md:col-span-4">
           <h2 id="policies-faq-heading" class="display-md text-obsidian">Questions about these policies</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            What is published, what it does and does not cover, and how to raise a concern.
+            How operating principles, engagement contracts, analytics opt-outs, and privacy requests work.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

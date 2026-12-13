@@ -8,22 +8,22 @@ const failureModes = [
   {
     title: 'Renamed jobs leave pull requests waiting',
     detail:
-      'GitHub matches required checks by name. Rename a job, change a matrix or move it into a reusable workflow, and pull requests may wait for a check that no longer runs.',
+      'GitHub matches required checks by name. Rename a job, change a matrix, or move it into a reusable workflow, and pull requests can stall waiting for a check that no longer runs.',
   },
   {
     title: 'Path filters can block unrelated changes',
     detail:
-      'If a required workflow only runs when certain files change, other pull requests never receive the check. They stay pending and cannot merge.',
+      'If a required workflow runs only when certain files change, unrelated pull requests never receive that status check and remain unable to merge.',
   },
   {
     title: 'Merge queues need their own trigger',
     detail:
-      'A workflow needs a merge_group trigger to report its check in the merge queue. Without one, a check that works on pull requests can go missing at merge time.',
+      'Workflows need an explicit merge_group trigger to report checks in a GitHub merge queue. Without one, checks that pass on pull requests disappear at merge time.',
   },
   {
     title: 'A gate job can pass after tests fail',
     detail:
-      'A final gate job that uses if: always() must also check the results of the jobs it depends on. If it does not, it can pass even when those jobs fail.',
+      'A summary gate job using if: always() must explicitly verify the outcome of every upstream job it depends on, or it can report green even after tests fail.',
   },
 ];
 
@@ -53,34 +53,29 @@ const auditMailto = `mailto:${site.email}?subject=${encodeURIComponent(
 
 const faqEntries = [
   {
-    question: 'Why can a pull request wait forever for a required check?',
+    question: 'Does MergeGate detect checks broken by reusable workflows or dynamic matrix names?',
     answer:
-      'GitHub matches required checks by name. If a job is renamed, moved into a reusable workflow or changed in a matrix, pull requests may wait for a check that no longer runs. A required workflow that only runs for some paths can also leave other pull requests pending, because those pull requests never receive the check.',
+      'Yes. Moving a job into a reusable workflow or generating check names dynamically often alters the exact context string GitHub requires. MergeGate maps workflow outputs against your branch protection or ruleset names to catch those mismatches.',
   },
   {
-    question: 'Does a check that works on pull requests always run in a merge queue?',
+    question: 'Do we have to grant access to private source code for an audit?',
     answer:
-      'No. A workflow needs a merge_group trigger to report its check in the merge queue. Without one, a check that works on pull requests can go missing at merge time.',
+      'No. For private repositories you only need to export your branch rulesets and workflow YAML files, keeping all application source code private.',
   },
   {
-    question: 'Can a final gate job pass even when earlier jobs fail?',
+    question: 'How long does one of the free audits take?',
     answer:
-      'Yes. A gate job that uses if: always() must also check the results of the jobs it depends on. If it does not, it can pass even when those jobs fail.',
+      'We aim to deliver free audit reports within three working days of receiving your public repository link or exported workflow and ruleset configuration.',
   },
   {
-    question: 'What does a MergeGate Audit compare?',
+    question: 'What happens when a repository is already configured correctly?',
     answer:
-      'It compares the checks GitHub requires before a merge with the checks your workflows actually report. Each finding names the check and workflow involved, and a correctly configured repository returns no findings.',
+      'It returns zero findings, confirming that every required status check matches an active job across pull requests and any configured merge queues.',
   },
   {
-    question: 'Do I need to give you access to my code for an audit?',
+    question: 'Will the planned MIT scanner stay free for commercial private repositories?',
     answer:
-      'No. Send a public repository URL, or export your rulesets and workflow files for a private repository. Each free audit is prepared manually and explains every problem found in your required checks.',
-  },
-  {
-    question: 'What will MergeGate cost when it launches?',
-    answer:
-      'Paid plans are still in development. We plan a free scanner under the MIT licence that you can run locally or in your own CI, hosted monitoring at A$29/month per organisation, and a one-off engineer-reviewed audit at A$199. We will not reserve basic checks for paid plans or make the free scanner less useful to force an upgrade.',
+      'Yes. The open-source scanner is planned under the MIT licence so any team can run it locally or in private continuous integration pipelines at no cost.',
   },
 ];
 
@@ -90,10 +85,10 @@ const mergegateJsonLd = [
     '@type': 'SoftwareApplication',
     name: 'MergeGate Audit',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'GitHub Actions',
+    operatingSystem: 'Cross-platform (GitHub Actions)',
     url: `${site.url}/mergegate`,
     description:
-      'MergeGate Audit checks whether GitHub required checks match the checks your workflows report. It finds renamed jobs, path-filter problems, missing merge queue triggers and gate jobs that can pass after a failure.',
+      'MergeGate Audit checks whether GitHub required status checks match active workflow jobs, identifying renamed checks, path-filter deadlocks, missing merge_group triggers, and unsafe aggregate gates.',
     provider: { '@id': `${site.url}/#organization` },
   },
   {
@@ -110,8 +105,8 @@ const mergegateJsonLd = [
 ---
 
 <BaseLayout
-  title="MergeGate Audit: Do your GitHub required checks work?"
-  description="Check whether your GitHub required checks match your workflows. Find renamed jobs, path-filter problems, missing merge queue triggers and gate jobs that pass after a failure. Five free audits until 26 December 2026."
+  title="MergeGate Audit: Verify GitHub Required Checks"
+  description="Check whether GitHub required checks match active workflows. Catch renamed jobs, path-filter deadlocks, and unsafe gate jobs. Five free audits until 26 December 2026."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -122,11 +117,11 @@ const mergegateJsonLd = [
 >
   <PageHeader tone="assure">
     <span slot="meta" class="label-mono">Axion Assure · MergeGate Audit</span>
-    <span slot="title">Your merge rules may not be doing what you think.</span>
+    <span slot="title">Verify that your GitHub merge rules actually enforce checks.</span>
     <p slot="intro">
-      MergeGate Audit compares the checks GitHub requires before a merge with the checks your
-      workflows actually report. It finds renamed jobs, path filters that leave pull requests
-      waiting, missing merge queue triggers and gate jobs that pass after a failure.
+      MergeGate Audit compares the required status checks on your GitHub branches against the
+      checks your workflows actually report. It surfaces renamed jobs, path-filter deadlocks,
+      missing merge queue triggers, and summary gate jobs that pass silently when tests fail.
     </p>
     <a
       slot="intro"
@@ -149,11 +144,11 @@ const mergegateJsonLd = [
     </div>
 
     <div class="mt-8 border border-obsidian bg-obsidian p-7 text-chalk-raised md:p-9">
-      <p class="label-mono text-chalk-raised/70">Example findings · repository with deliberate faults</p>
+      <p class="label-mono text-chalk-raised/70">Illustrative CLI output</p>
       <pre class="mt-5 overflow-x-auto font-mono text-[12px] leading-relaxed">{sampleFindings.join('\n')}</pre>
       <p class="mt-5 max-w-[64ch] text-sm leading-relaxed text-chalk-raised/80">
-        A correctly configured repository returns no findings. Each finding names the check and
-        workflow involved, so your team can see what to fix.
+        Each finding pinpoints the required check name and the exact workflow file involved so your
+        team can fix broken branch protection rules directly.
       </p>
     </div>
 
@@ -161,14 +156,13 @@ const mergegateJsonLd = [
       <article class="border border-obsidian bg-chalk-raised p-7 md:p-9">
         <h2 class="display-md text-obsidian">Five free audits until 26 December 2026</h2>
         <p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-          We are offering five free audits while we finish building MergeGate. Each audit is
-          prepared manually and explains every problem we find in your required checks. Send us a
-          public repository URL, or export your rulesets and workflow files for a private
-          repository. You do not need to give us access to your code.
+          We are providing five free engineer-reviewed audits while completing the hosted MergeGate
+          release. Send a public repository link, or export your ruleset JSON and workflow files for
+          a private repository.
         </p>
         <p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-          To request an audit, tell us how many repositories you use, whether you use a merge
-          queue, and whether a required check has ever been stuck, renamed or removed.
+          Include how many repositories you run, whether you use a GitHub merge queue, and any
+          required checks that have stalled or changed recently.
         </p>
         <a
           href={auditMailto}
@@ -178,39 +172,35 @@ const mergegateJsonLd = [
           <IconArrow />
         </a>
         <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-          Prefer a form? <a href="/contact?topic=mergegate" class="underline decoration-orange-ink underline-offset-4">Use the contact page</a> and mention MergeGate.
+          Prefer a form? <a href="/contact?topic=mergegate" class="underline decoration-orange-ink underline-offset-4">Use the contact page</a> and select MergeGate.
         </p>
       </article>
 
       <article class="border border-obsidian bg-chalk-ash p-7 md:p-9">
-        <h2 class="display-md text-obsidian">Pricing when MergeGate launches</h2>
+        <h2 class="display-md text-obsidian">Planned pricing</h2>
         <p class="mt-3 font-mono text-[11px] font-medium text-ink-soft tabular">
-          Free scanner planned · paid plans in development
+          Free MIT scanner planned · hosted monitoring in development
         </p>
         <ul class="mt-4 space-y-4 text-sm leading-relaxed text-ink-mid">
           <li>
-            <strong class="text-obsidian">Free scanner</strong>: we plan to release the scanner
-            under the MIT licence so you can run it locally or in your own CI.
+            <strong class="text-obsidian">Free scanner</strong>: planned under the MIT licence so
+            teams can run full check verification locally or in continuous integration.
           </li>
           <li>
-            <strong class="text-obsidian">Hosted monitoring, A$29/month per organisation</strong>:
-            regular checks across your repositories, a history of changes, and alerts if a
-            required check is removed.
+            <strong class="text-obsidian">Hosted monitoring, A$29/month ex GST per organisation</strong>:
+            scheduled checks across repositories, change history, and alerts when required checks
+            drift or disappear.
           </li>
           <li>
-            <strong class="text-obsidian">Engineer-reviewed audit, A$199</strong>: a one-off audit
-            with findings checked and prioritised by an engineer.
+            <strong class="text-obsidian">Engineer-reviewed audit, A$199 ex GST</strong>: a one-off
+            audit reviewed and prioritised by an engineer.
           </li>
         </ul>
-        <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-          The paid plans are still in development. We will not reserve basic checks for paid
-          plans or make the free scanner less useful to force an upgrade.
-        </p>
       </article>
     </div>
 
     <div class="mt-8 border border-obsidian bg-chalk-raised p-7 md:p-9" aria-labelledby="mergegate-faq-heading">
-      <h2 id="mergegate-faq-heading" class="display-md text-obsidian">Questions about required checks and merge queues</h2>
+      <h2 id="mergegate-faq-heading" class="display-md text-obsidian">Questions about GitHub merge gates</h2>
       <div class="mt-5 border-t border-obsidian">
         {
           faqEntries.map((entry) => (
@@ -234,21 +224,22 @@ const mergegateJsonLd = [
     <div class="mt-8 border-t border-obsidian pt-7">
       <p class="label-mono text-ink-soft">Part of Axion Assure</p>
       <p class="mt-3 max-w-[72ch] text-sm leading-relaxed text-ink-mid">
-        SlopCheck reviews code quality. Bundlebound checks documents against their sources.
-        QuarantineCheck manages flaky tests. MergeGate checks your merge rules.
+        Combine MergeGate with our broader continuous integration and codebase verification tools:
+        SlopCheck for code quality, Bundlebound for report citations, and QuarantineCheck for flaky
+        tests.
       </p>
       <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
         <a href="/slopcheck" class="link-arrow inline-flex">
           <span>SlopCheck</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
-        <a href="https://github.com/Axion-AU/bundlebound" target="_blank" rel="noopener noreferrer" class="link-arrow inline-flex">
+        <a href="/bundlebound" class="link-arrow inline-flex">
           <span>Bundlebound</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+          <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
-        <a href="https://github.com/Axion-AU/quarantinecheck" target="_blank" rel="noopener noreferrer" class="link-arrow inline-flex">
+        <a href="/quarantine-check" class="link-arrow inline-flex">
           <span>QuarantineCheck</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+          <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
         <a href="/assure" class="link-arrow inline-flex">
           <span>All Axion Assure products</span>

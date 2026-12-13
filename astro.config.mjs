@@ -29,7 +29,12 @@ export default defineConfig({
         !page.includes('/contact/thanks') &&
         !page.includes('/404') &&
         !page.includes('/rss.xml') &&
-        !page.includes('/newsletter/confirm'),
+        !page.includes('/newsletter/confirm') &&
+        !page.includes('/newsletter/check-your-email') &&
+        !page.includes('/newsletter/link-expired') &&
+        !page.includes('/newsletter/problem') &&
+        !page.includes('/newsletter/unsubscribed') &&
+        !page.includes('/writing/tradie-redesign-snapshots/'),
       serialize: (item) => {
         const lastmod = writingLastmod.get(item.url.replace(/\/$/, ''));
         return lastmod ? { ...item, lastmod } : item;

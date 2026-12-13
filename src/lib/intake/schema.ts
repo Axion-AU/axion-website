@@ -92,7 +92,7 @@ export const NEED_OPTIONS: ReadonlyArray<OptionMeta<ClientNeed>> = [
   {
     value: 'new-product',
     label: 'Build a new product or tool',
-    description: 'Turn an operational need or product goal into working software.',
+    description: 'Design and build new web software from a clear business goal.',
   },
   {
     value: 'improve-existing',
@@ -103,7 +103,7 @@ export const NEED_OPTIONS: ReadonlyArray<OptionMeta<ClientNeed>> = [
     value: 'ai-remediation',
     label: 'Fix or harden an AI-built app',
     description:
-      'Stabilise software created with Lovable, Bolt, Replit, Cursor, or similar tools.',
+      'Stabilise software created with Claude Code, Cursor, Lovable, Bolt, Replit, or similar tools.',
   },
   {
     value: 'rescue',
@@ -113,17 +113,17 @@ export const NEED_OPTIONS: ReadonlyArray<OptionMeta<ClientNeed>> = [
   {
     value: 'fractional-support',
     label: 'Ongoing fractional technical support',
-    description: 'Keep senior engineering judgement and delivery on call without full-time hiring.',
+    description: 'Senior engineering direction and delivery on call without full-time hiring.',
   },
   {
     value: 'assessment',
     label: 'Independent technical assessment',
-    description: 'Get an honest engineering second opinion before funding a build or handover.',
+    description: 'Get an engineering second opinion before funding a build or handover.',
   },
   {
     value: 'unsure',
     label: 'Help working out what we need',
-    description: 'Describe the situation plainly and we will recommend a sensible first step.',
+    description: 'Describe the situation plainly and we will recommend a practical first step.',
   },
 ];
 

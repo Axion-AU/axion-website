@@ -6,34 +6,24 @@ import checkerDocument from '../lib/forecourt-receipt-check.html?raw';
 
 const faqEntries = [
   {
-    question: 'What does the forecourt receipt check compare?',
+    question: 'What happens if fuel prices change more than once in the same reporting period?',
     answer:
-      'It compares the site and fuel rows you expect against the receipt statuses your team recorded, for one reporting period, and lists missing and pending rows in one place. Paste tab-separated expected rows (site, fuel) and recorded receipts (site, fuel, confirmed or pending); if prices changed more than once, check each batch separately. It checks the lists you supply, not the reporting portal.',
+      'Run each price-change batch separately. Pasting one expected list and one recorded receipt list per batch keeps confirmed, pending, and missing statuses clean instead of mixing two submissions for the same site and fuel grade.',
   },
   {
-    question: 'How does the browser demo work, and is my data uploaded?',
+    question: 'How does the checker handle duplicate or conflicting receipt entries?',
     answer:
-      'The demo uses fictional sample data with one pending and one missing receipt, and you can edit the lists to see how the results change. It runs in an isolated frame and does not upload or store pasted rows. Use site nicknames; do not paste credentials, customer details or prices.',
+      'Matching is case-insensitive and duplicate entries do not double-count coverage. If the same site and fuel row appears as both confirmed and pending, it is flagged as conflicting and excluded from the confirmed total until reconciled.',
   },
   {
-    question: 'What counts as missing, pending or confirmed?',
+    question: 'How do we avoid sending customer details or live pricing credentials?',
     answer:
-      'A row is confirmed when a recorded receipt for that site and fuel is marked confirmed, pending when it is recorded as pending, and missing when no recorded receipt matches it. Matching is case-insensitive, and duplicates do not inflate coverage. Conflicting pending and confirmed entries are flagged for review and excluded from the confirmed count. Unexpected or malformed rows do not count.',
+      'Use internal site nicknames and paste only site name, fuel grade, and status (confirmed or pending). The check runs inside an isolated iframe in your browser, nothing is uploaded, and you should not email raw receipts or portal logins in an enquiry.',
   },
   {
-    question: 'What does the A$99 setup include?',
+    question: 'What happens after the A$99 ex GST spreadsheet setup?',
     answer:
-      'A one-off A$99 setup: we prepare one reusable spreadsheet template for your site and fuel list and walk you through a sample check. There is no subscription.',
-  },
-  {
-    question: 'Who is this pilot for, and what is excluded?',
-    answer:
-      'The pilot is for multi-site fuel teams already recording receipt status by hand. It excludes POS integration, portal access, submission and compliance sign-off — it checks your supplied lists, not the reporting portal. If your existing system already flags the gaps, you may not need it.',
-  },
-  {
-    question: 'How do I enquire, and do I pay upfront?',
-    answer:
-      'Enquire by email with your number of sites and how you track receipts now; no payment is taken now and we confirm fit and terms before invoicing. Please do not send receipts or credentials in your first email.',
+      'You receive one reusable spreadsheet template mapped to your site list and fuel grades plus a handover walkthrough. Because it is a one-off spreadsheet setup rather than software-as-a-service (SaaS), there is no recurring subscription.',
   },
 ];
 
@@ -42,9 +32,10 @@ const forecourtJsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Forecourt receipt check setup',
+    areaServed: 'Victoria, Australia',
     url: `${site.url}/forecourt-receipt-check`,
     description:
-      'One-off A$99 spreadsheet setup for multi-site fuel operators: compare expected site and fuel rows with recorded receipts and see missing and pending rows in one place.',
+      'One-off A$99 ex GST spreadsheet setup for multi-site fuel operators in Victoria to reconcile expected site and fuel rows against recorded receipts.',
     provider: { '@id': `${site.url}/#organization` },
     offers: [
       {
@@ -52,6 +43,7 @@ const forecourtJsonLd = [
         name: 'Forecourt receipt check setup',
         price: '99',
         priceCurrency: 'AUD',
+        valueAddedTaxIncluded: false,
       },
     ],
   },
@@ -67,23 +59,23 @@ const forecourtJsonLd = [
   },
 ];
 
-const subject = encodeURIComponent('Forecourt receipt check — A$99 setup enquiry');
+const subject = encodeURIComponent('Forecourt receipt check setup enquiry (A$99 ex GST)');
 const body = encodeURIComponent([
   'Hi Axion,',
   '',
-  'I’m interested in the A$99 forecourt receipt check setup.',
+  'We would like scope confirmation for the A$99 ex GST forecourt receipt check setup.',
   'Number of sites:',
   'How we track receipts now:',
   '',
-  'Please confirm whether this would fit our workflow. I’m not including receipt data in this enquiry.',
+  'We have left receipt files and login details out of this first message.',
 ].join('\n'));
 ---
 
 <BaseLayout
   title="Forecourt receipt check for multi-site fuel operators"
-  description="Compare expected site and fuel rows with recorded receipts. Try the browser demo, then enquire about a one-off A$99 spreadsheet setup."
+  description="Compare expected site and fuel rows against recorded receipts in your browser, with an optional A$99 ex GST reusable spreadsheet setup for Victorian operators."
   breadcrumbs={[
-    { name: 'Home', href: '/' },
+    { name: 'Tools', href: '/tools' },
     { name: 'Forecourt Receipt Check', href: '/forecourt-receipt-check' },
   ]}
   jsonLd={forecourtJsonLd}
@@ -91,21 +83,21 @@ const body = encodeURIComponent([
   <PageHeader>
     <span slot="meta" class="label-mono">Axion Ventures · Victorian forecourt pilot</span>
     <span slot="title">Which fuel price receipts are missing?</span>
-    <p slot="intro">If you check receipts across several sites by hand, compare what you expected against what your team recorded. See missing and pending rows in one place.</p>
+    <p slot="intro">Multi-site fuel teams checking receipts by hand can reconcile expected site and fuel rows against recorded statuses in one view.</p>
   </PageHeader>
 
   <section class="container-page grid gap-8 py-12 md:grid-cols-3" aria-label="Forecourt receipt checker and setup offer">
     <div class="md:col-span-2">
-      <h2 class="display-md mb-4">Try it with fictional data</h2>
-      <p class="mb-5 max-w-[65ch] text-sm leading-relaxed text-ink-mid">The sample has one pending and one missing receipt. Edit the lists in the demo to see how the results change. The checker runs in an isolated frame and does not upload or store pasted rows.</p>
+      <h2 class="display-md mb-4">Try the interactive sample</h2>
+      <p class="mb-5 max-w-[65ch] text-sm leading-relaxed text-ink-mid">The pre-loaded example has one pending and one missing receipt. Edit the tab-separated lists below to see how confirmed, pending, missing, and conflicting rows update inside your browser with nothing uploaded.</p>
       <iframe title="Interactive forecourt receipt check demo" srcdoc={checkerDocument} sandbox="allow-scripts" referrerpolicy="no-referrer" class="h-[48rem] w-full border border-obsidian bg-chalk-raised"></iframe>
     </div>
     <aside class="self-start border border-obsidian bg-chalk-raised p-6">
-      <h2 class="display-md">A$99 one-off setup</h2>
-      <p class="mt-3 text-sm leading-relaxed text-ink-mid">We’ll prepare one reusable spreadsheet template for your site and fuel list and walk you through a sample check. No subscription.</p>
-      <p class="mt-3 text-sm leading-relaxed text-ink-mid">This pilot is for teams already recording receipt status. No POS integration, portal access, submission, or compliance sign-off. If your existing system already flags the gaps, you may not need it.</p>
-      <a data-forecourt-enquiry href={`mailto:${site.email}?subject=${subject}&body=${body}`} class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline">Enquire about A$99 setup</a>
-      <p class="mt-3 text-sm leading-relaxed text-ink-mid">No payment now. We confirm fit and terms before invoicing. Please don’t send receipts or credentials in your first email.</p>
+      <h2 class="display-md">A$99 ex GST one-off setup</h2>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">We configure one reusable spreadsheet template tailored to your site and fuel list and run through a sample check with your team. There is no subscription.</p>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">Built for operators already tracking receipt statuses manually. It checks the lists you paste and excludes point-of-sale (POS) integration, regulatory portal logins, submissions, or legal compliance sign-off.</p>
+      <a data-forecourt-enquiry href={`mailto:${site.email}?subject=${subject}&body=${body}`} class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline">Enquire about A$99 ex GST setup</a>
+      <p class="mt-3 text-sm leading-relaxed text-ink-mid">No payment upfront. We confirm scope and timing before invoicing. Please omit receipts and portal credentials from your initial email.</p>
     </aside>
   </section>
 

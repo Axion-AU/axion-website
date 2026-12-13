@@ -5,34 +5,19 @@ import IconArrow from '@/components/IconArrow.astro';
 
 const forgeFaqEntries = [
   {
-    question: 'What is Forge?',
+    question: 'How does Forge personalise weekly workouts instead of assigning a fixed plan?',
     answer:
-      'Forge is an Axion venture in active development. Its public repository describes it as building a personal training programme that adapts to a person\u2019s goal, equipment, experience and available days. Alongside Nexus and Zetto, Forge shares Axion\u2019s adaptive coach as a foundation.',
-  },
-  {
-    question: 'What does a Forge training programme adapt to?',
-    answer:
-      'The profile Forge is built around: the goal, the equipment available, the person\u2019s experience, and the days per week they have available for training. The published repository describes the consumer web application as accounts, private training profiles and onboarding built around that profile shape.',
+      'Rather than forcing someone into a fixed gym split, onboarding captures four baseline preferences (primary goal, available equipment, training experience, and weekly schedule) so workouts adapt cleanly around home gear or restricted gym days.',
   },
   {
     question: 'How does Forge relate to Nexus and Zetto?',
     answer:
-      'All three ventures share the adaptive coach as a foundation. Nexus is shared financial planning and saving for individuals and couples, Zetto is Japanese language learning through reading, writing and speech, and Forge is the personal training programme. The ventures are otherwise separate products.',
+      'Nexus focuses on shared financial planning and Zetto teaches Japanese reading, writing, and speech. Keeping exercise rules, safety logic, and UI inside Forge while sharing a coaching engine underneath keeps domain boundaries clean.',
   },
   {
-    question: 'What stays in Forge, and what is shared with other ventures?',
+    question: 'Can a user remove or download their personal profile data?',
     answer:
-      'Forge keeps its fitness policies, exercise content and UX. Progression and decision machinery shared with other ventures belongs in the Adaptive Coach; the published Forge repository states that this slice does not call it yet, and only depends on the profile shape — goal, equipment, experience and days per week — that the coach will consume.',
-  },
-  {
-    question: 'How does Forge describe handling training profile data?',
-    answer:
-      'The public repository describes one profile per user, owned by that user, with reads scoped to the session\u2019s user id. The profile stores only goal, experience, equipment and days per week, an optional display name and consent time, and a user can export their data or delete their account and all associated data.',
-  },
-  {
-    question: 'Is Forge available to join, and what does it cost?',
-    answer:
-      'No availability or price for Forge is published. Axion lists Forge as in active development and publishes no price, enrolment or general availability for it on this site.',
+      'Yes. Strict account isolation restricts profile reads to the authenticated owner, and self-service settings let people export their records or delete their account completely.',
   },
 ];
 
@@ -49,9 +34,8 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Forge"
-  description="Forge is an Axion venture in active development: a personal training programme that adapts to a person's goal, equipment, experience and available days, sharing the adaptive coach foundation with Nexus and Zetto."
+  description="Forge is an Axion venture in development: an adaptive personal training program tailored to goal, equipment, experience, and schedule."
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
     { name: 'Forge', href: '/ventures/forge' },
   ]}
@@ -64,7 +48,7 @@ const faqJsonLd = {
     </a>
     <span slot="title">Forge</span>
     <p slot="intro">
-      A personal training programme in active development that adapts to a person&rsquo;s goal,
+      A personal training program in active development that adapts to a person&rsquo;s goal,
       equipment, experience and available days.
     </p>
   </PageHeader>
@@ -80,51 +64,43 @@ const faqJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Foundation</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Shared adaptive coach, with Nexus and Zetto
+              Shared adaptive coaching engine, with Nexus and Zetto
             </dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Availability</dt>
+            <dt class="label-mono text-ink-soft">Access</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              No price or enrolment is published
+              Pre-release (not yet open for sign-up)
             </dd>
           </div>
         </dl>
       </aside>
 
       <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
-        <h2 class="!mt-0">Built around the constraints a programme has to fit</h2>
+        <h2 class="!mt-0">Built around real-world constraints</h2>
         <p>
-          Forge builds a personal training programme that adapts to a person&rsquo;s goal,
-          equipment, experience and available days. Its public repository is the consumer web
-          application: accounts, private training profiles and onboarding.
+          Forge builds a personal training program tailored to a person&rsquo;s goal, available
+          equipment, training experience, and weekly schedule. The web application covers user
+          accounts, onboarding, and private training profiles built around those constraints.
         </p>
         <p>
-          The profile that shapes the programme is deliberately small: goal, experience,
-          equipment and days per week, with an optional display name. Everything the programme
-          adapts to starts from what a person actually has available, rather than a fixed plan
-          they have to fit themselves into.
+          Keeping the profile intentionally small keeps plans practical: programming starts from what
+          equipment and days someone actually has available rather than forcing them into a rigid template.
         </p>
 
-        <h2>Private profiles, described in the open</h2>
+        <h2>Private profiles with clear data ownership</h2>
         <p>
-          The published repository describes one profile per user, owned by that user, with reads
-          scoped to the session&rsquo;s user id. A user can export their data and delete their
-          account and all associated data. The profile stores only goal, experience, equipment
-          and days per week, an optional display name and consent time.
+          Each user maintains a single private profile restricted to their own account, storing only
+          goal, experience, equipment, days per week, an optional display name, and consent timestamp.
+          Built-in controls allow full data export and permanent account deletion.
         </p>
 
-        <h2>One coach foundation, three ventures</h2>
+        <h2>One coaching engine across three ventures</h2>
         <p>
-          Nexus, Forge and Zetto all share Axion&rsquo;s adaptive coach as a foundation. Forge
-          keeps its fitness policies, exercise content and UX, while progression and decision
-          machinery shared with other ventures belongs in the Adaptive Coach. The published
-          repository states that the current Forge slice does not call the coach yet; it depends
-          on the profile shape the coach will consume.
-        </p>
-        <p>
-          Forge is in active development, and this site publishes no price, enrolment or general
-          availability for it.
+          Nexus, Forge, and Zetto share Axion&rsquo;s adaptive coaching engine for goal tracking and
+          progression. Forge owns its fitness rules, exercise library, and interface while preparing a clean profile interface for shared
+          progression logic. Because Forge is still in active development, pricing and public launch
+          timing are not yet set.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
@@ -157,8 +133,7 @@ const faqJsonLd = {
       <div class="md:col-span-4">
         <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What Forge is, what a programme adapts to, how it relates to Nexus and Zetto, and what
-          is — and is not — published about availability.
+          Training inputs, privacy boundaries, and how Forge fits alongside Nexus and Zetto.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

@@ -12,7 +12,7 @@ const faults = [
   {
     name: 'The type checker is switched off',
     cost: 'Leaving strict mode off after launch removes the one tool that catches a change before your users do.',
-    check: 'Count @ts-ignore, @ts-expect-error and as any lines, then look at whether strict mode is on. Published command: grep -rn "@ts-ignore\\|@ts-expect-error\\|: any" src | wc -l.',
+    check: 'Count @ts-ignore, @ts-expect-error and as any lines, then look at whether strict mode is on. Command: grep -rn "@ts-ignore\\|@ts-expect-error\\|: any\\|as any" src | wc -l.',
   },
   {
     name: 'A committed .env file',
@@ -58,34 +58,19 @@ const faults = [
 
 const faultFaqEntries = [
   {
-    question: 'What is this fault index?',
+    question: 'Why does the order rank faults by repair cost rather than occurrence count?',
     answer:
-      'A structured index of the ten faults Axion keeps finding when reading AI-assisted codebases, each with what it costs later and how to check for it yourself. It is the reference companion to the article What actually goes wrong in AI-built code.',
+      'Axion did not log per-fault percentage frequencies across all 145 repositories. Listing faults roughly by operational and refactoring cost shows teams which defects make future changes slowest first.',
   },
   {
-    question: 'Where does the list come from?',
+    question: 'What did the 145-repository reading cover?',
     answer:
-      'Axion read an internal inventory of 145 repositories across its own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented in the article, so the claim is checkable.',
+      'A read-only inventory across studio ventures, a partner organisation, and early experiments alongside newer AI-assisted builds, establishing practical checks you can verify yourself.',
   },
   {
-    question: 'Is the order a frequency ranking?',
+    question: 'Which faults on this list can SlopCheck inspect automatically?',
     answer:
-      'No. The faults are listed roughly in the order they cost money, as published in the article. No per-fault occurrence counts are published, so this index does not claim any fault is the most common.',
-  },
-  {
-    question: 'Which of these can SlopCheck check on my repository?',
-    answer:
-      'The first seven. SlopCheck runs a free structural scan and shows the exact lines it found, with no account, reading only what you make public.',
-  },
-  {
-    question: 'What does a clean scan not prove?',
-    answer:
-      'The checklist reflects automated checks across a 40-file sample per repository, so it misses issues in unread files. Passing the sample tells you those 40 files were clean; a formal security assurance audit tests the full application at runtime.',
-  },
-  {
-    question: 'Which fault should I check first?',
-    answer:
-      'A committed .env file. A .env in the repository usually means a live key spent time in git history, and deleting the file is not the fix because the history keeps it. Rotating the key is the fix.',
+      'Static scanning inside SlopCheck Free detects structural issues, committed secrets, missing lockfiles, oversized components, and unsafe evaluation patterns directly in browser sessions. Runtime UX gaps such as blank data states or unhandled API rejections still require live user-flow verification.',
   },
 ];
 
@@ -102,9 +87,8 @@ const faqJsonLd = {
 
 <BaseLayout
   title="AI-built code fault index"
-  description="Ten faults Axion keeps finding in AI-assisted codebases from a 145-repository read-only inventory: what each costs later, how to check for it yourself, and the limits of a 40-file sample scan."
+  description="Ten recurring structural and runtime faults Axion finds in AI-assisted codebases, ordered by maintenance cost with self-check steps."
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
     { name: 'AI-built code fault index', href: '/research/ai-built-code-fault-index' },
   ]}
@@ -117,8 +101,8 @@ const faqJsonLd = {
     </a>
     <span slot="title">What goes wrong in AI-built code: fault index</span>
     <p slot="intro">
-      Ten ordinary faults that recur in AI-assisted codebases, in roughly the order they cost
-      money — what each one costs later, and how to check for it yourself.
+      Ten ordinary faults that recur in AI-assisted codebases, ordered roughly by maintenance cost,
+      including what each costs later and how to check for it yourself.
     </p>
   </PageHeader>
 
@@ -133,9 +117,9 @@ const faqJsonLd = {
             </dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Sample limit</dt>
+            <dt class="label-mono text-ink-soft">Free scan budget</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Automated checks across a 40-file sample per repository
+              Up to 250 public GitHub files or 500 private local ZIP files in browser
             </dd>
           </div>
           <div class="border-b border-rule py-4">
@@ -188,17 +172,15 @@ const faqJsonLd = {
 
         <h2>What this list is not</h2>
         <p>
-          The checklist reflects automated checks across a 40-file sample per repository, so it
-          misses issues in unread files. Passing the sample tells you those 40 files were clean,
-          whereas a formal security assurance audit tests the full application at runtime. The
-          expensive part is rarely a crash; it is the feature you keep postponing because touching
-          the code that would hold it feels risky.
+          Static repository checks inspect files within explicit file budgets and cannot execute live
+          user flows or test runtime permissions. The costly slowdown is rarely an immediate crash;
+          it is every planned change teams defer because touching brittle code feels too risky.
         </p>
 
         <h2>Check the first seven on your own repository</h2>
         <p>
-          SlopCheck runs a free structural scan of the first seven faults on this list and shows
-          you the exact lines it found. No account, and it reads only what you make public.
+          SlopCheck Free inspects up to 250 public GitHub files or 500 private local ZIP files in
+          your browser with no account required, surfacing the exact files and lines matching these checks.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">

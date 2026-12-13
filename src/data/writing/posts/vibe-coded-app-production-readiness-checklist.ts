@@ -4,11 +4,33 @@ const post: Post = {
   slug: 'vibe-coded-app-production-readiness-checklist',
   title: 'Production readiness checklist for AI-built apps (and when to refactor vs rewrite)',
   description:
-    'A practical pre-launch checklist for founders shipping apps built with Lovable, Bolt, Replit or Cursor, plus clear criteria for deciding between targeted remediation and a rebuild.',
+    'Pre-launch security, webhook, and repository checklist for Lovable, Bolt, Replit, or Cursor apps, plus clear rules for refactoring vs rebuilding.',
   date: '2026-12-09',
   category: 'Guides',
-  readingMinutes: 8,
+  readingMinutes: 3,
   targetQuery: 'vibe coding production readiness checklist',
+  faq: {
+    heading: 'Questions about launching AI-built apps',
+    headingId: 'vibe-checklist-faq-heading',
+    intro: 'Authentication checks, refactoring vs rewriting, and runtime verification limits.',
+    items: [
+      {
+        question: 'What is the highest-risk security mistake in AI-built prototypes?',
+        answer:
+          'Relying on client-side route guards or public NEXT_PUBLIC_ and VITE_ variables while omitting server-side authorisation checks or Supabase Row-Level Security policies.',
+      },
+      {
+        question: 'How do founders spot when targeted hardening is safer than starting over?',
+        answer:
+          'Keep your existing stack if migrations run cleanly, paying customers complete core sign-up or checkout paths, and defects are isolated to missing server permissions, exposed environment variables, or unhandled third-party timeout branches.',
+      },
+      {
+        question: 'Can a static scan replace live authentication and payment testing?',
+        answer:
+          'No. Static code checks surface leaked keys, missing checks, and hygiene issues, while webhook replay tests and live role-boundary verification require executing real staging accounts.',
+      },
+    ],
+  },
   blocks: [
     {
       type: 'p',
@@ -47,7 +69,7 @@ const post: Post = {
       items: [
         'Keep one package manager lockfile committed and ensure .env files with real secrets are excluded from git history (if a key was committed, rotate it).',
         'Run the type checker and automated tests from a clean checkout. A test script that echoes success or skips failing assertions gives false confidence.',
-        'Check that build artifacts and node_modules stay out of source control via .gitignore.',
+        'Check that build artefacts and node_modules stay out of source control via .gitignore.',
       ],
     },
     {
@@ -74,8 +96,8 @@ const post: Post = {
       text: 'A checklist and static code scan establish structural hygiene and visible configuration risks; they do not replace runtime testing against real accounts, load testing or a formal penetration test where compliance demands one.',
     },
     {
-      type: 'quote',
-      text: 'Run SlopCheck Free on a public GitHub repository or local private ZIP archive first, or start a guided project brief if you need an engineering second opinion or hands-on hardening.',
+      type: 'p',
+      text: 'Start by checking your repository locally with SlopCheck Free in the browser (up to 250 public GitHub files or 500 private ZIP files), or request a structured Launch-Readiness Pass if you need hands-on engineering verification.',
     },
   ],
 };

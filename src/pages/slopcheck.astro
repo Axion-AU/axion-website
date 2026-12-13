@@ -12,44 +12,44 @@ import { slopCheckAreas, slopCheckTiers } from '@/data/services';
 
 const situations = [
   {
-    title: 'Evaluating an AI-assisted or vibe-coded build',
-    detail: 'Separate working demos from production readiness across code, UI, copy and scope.',
+    title: 'Evaluating an AI-assisted build',
+    detail: 'Separate working demos from production readiness across code, interface design, copy, and product scope.',
   },
   {
     title: 'Inheriting or acquiring a codebase',
-    detail: 'Check code quality, maintainability and operational risk before taking ownership.',
+    detail: 'Check code quality, maintainability, and operational risk before taking ownership.',
   },
   {
     title: 'Checking external vendor delivery',
-    detail: 'Get an independent, evidence-backed read on repository quality before paying off a milestone.',
+    detail: 'Get an independent, evidence-backed read on repository quality before signing off a milestone.',
   },
 ];
 
 const faqEntries = [
   {
-    question: 'Is my AI-built code production ready?',
+    question: 'Which programming languages and frameworks does SlopCheck support?',
     answer:
-      'A working demo is not evidence of production readiness. SlopCheck checks four areas separately — engineering quality, interface design, copywriting and product simplicity — so a codebase can look finished while still carrying structural, accessibility or scope problems that only surface under change and real traffic.',
+      'SlopCheck supports JavaScript, TypeScript, Python, Astro, React, Next.js, and standard web stacks, along with live published web URLs for interface, accessibility, and copy checks.',
   },
   {
-    question: 'Does the free scan upload my private code?',
+    question: 'What happens if an automated whole-repository report fails or times out?',
     answer:
-      'No. A local private ZIP archive is analysed inside your own browser tab and never leaves your device. The free scan covers up to 250 prioritised public GitHub files (3 MB) or 500 local ZIP files (6 MB), with no account required.',
+      'Every paid checkout is backed by an automatic Stripe reversal if pipeline execution stalls, hits an unreadable binary archive, or fails to email your deliverable packet.',
   },
   {
-    question: 'What is the difference between the free scan and the A$79 full-tree report?',
+    question: 'Do private archives leave our computer during free browser scans?',
     answer:
-      'The free scan is capped by the browser file limits above. The A$79 full-tree report scans the whole repository (up to 1,500 files for a single repository, or 10 repositories / 2,500 files) and delivers a consolidated PDF, a prioritised remediation plan, a Markdown ticket backlog and structured JSON evidence, typically by email within 30–90 minutes.',
+      'No. Free scans unzip archives strictly inside your browser tab memory and execute static checks client-side. Only explicit paid full-tree orders upload the nominated snapshot momentarily to generate your downloadable packet.',
   },
   {
-    question: 'Can SlopCheck run in CI on pull requests?',
+    question: 'Can we run SlopCheck automatically on pull requests?',
     answer:
-      'Yes. The free SlopCheck GitHub Action (Axion-AU/slopcheck-action) checks pull requests so findings land where the code changes, not weeks later in a one-off audit.',
+      'Yes. The free SlopCheck GitHub Action (Axion-AU/slopcheck-action) runs checks directly inside your pull-request workflow so defects are caught before code is merged.',
   },
   {
-    question: 'What does SlopCheck not check?',
+    question: 'When should we choose a human engineering assessment instead of an automated scan?',
     answer:
-      'SlopCheck analyses static repository files only. Production security assurance still requires runtime testing, access reviews and human inspection of business logic — treat a clean scan as evidence about the codebase, not as a guarantee about a running system.',
+      'Automated checks locate syntax hazards, exposed secrets, and structural bloat fast, whereas an Engineering Second Opinion (A$490 ex GST) or Prototype Rescue sprint (A$2,490 ex GST) tests live user journeys, payment webhooks, and database permissions directly in a staging environment.',
   },
 ];
 
@@ -62,7 +62,7 @@ const slopcheckJsonLd = [
     operatingSystem: 'Web',
     url: slopcheck.url,
     description:
-      'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting and product simplicity.',
+      'Self-service software and AI-generated code quality assessment tool evaluating engineering quality, interface design, copywriting, and product simplicity.',
     provider: {
       '@id': `${site.url}/#organization`,
     },
@@ -79,6 +79,7 @@ const slopcheckJsonLd = [
         name: 'SlopCheck Full-Tree Report',
         price: '79',
         priceCurrency: 'AUD',
+        valueAddedTaxIncluded: true,
         url: slopcheck.reportUrl,
       },
     ],
@@ -92,26 +93,19 @@ const slopcheckJsonLd = [
     areaServed: 'Australia',
     url: slopcheck.reportUrl,
     description:
-      'One-time A$79 whole-repository assessment across engineering quality, interface design, copywriting and product simplicity, delivered as a PDF report with a Markdown ticket backlog and structured JSON evidence for one repository.',
+      'One-time A$79 incl. GST whole-repository assessment covering up to 1,500 files (or 10 repositories and 2,500 files), delivered as a PDF report with a Markdown ticket backlog and JSON evidence.',
     offers: {
       '@type': 'Offer',
       name: 'SlopCheck Full-Tree Report',
       price: '79',
       priceCurrency: 'AUD',
+      valueAddedTaxIncluded: true,
     },
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Decision Tools', item: `${site.url}/tools` },
-      { '@type': 'ListItem', position: 3, name: 'SlopCheck', item: `${site.url}/slopcheck` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    url: `${site.url}/slopcheck`,
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
@@ -125,8 +119,8 @@ const slopcheckJsonLd = [
 ---
 
 <BaseLayout
-  title="SlopCheck: Software & AI Code Quality Assessment"
-  description="Free in-browser code quality scanner and paid A$79 full-tree report. Evaluate public GitHub repositories, private ZIP archives or live web URLs across engineering, interface design, copy and simplicity."
+  title="SlopCheck: Software & AI Code Quality Audit"
+  description="Free in-browser code quality scanner and A$79 incl. GST whole-repository report. Check public GitHub repos, private ZIP archives, or live web URLs in minutes."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -136,16 +130,16 @@ const slopcheckJsonLd = [
   jsonLd={slopcheckJsonLd}
 >
   <PageHeader tone="assure">
-    <span slot="meta" class="label-mono">Axion Assure · Self-service code audit</span>
-    <span slot="title">Know whether your software is actually any good.</span>
+    <span slot="meta" class="label-mono">Axion Assure · Self-service code &amp; web audit</span>
+    <span slot="title">Check whether AI-built software is ready for customers.</span>
     <p slot="intro">
       Part of{' '}
       <a href="/assure" class="underline decoration-stage-vermilion underline-offset-4 hover:text-stage-vermilion">
         Axion Assure
       </a>
-      , SlopCheck checks public GitHub repositories, local private ZIP archives and published web
-      URLs across engineering quality, interface design, copywriting and product simplicity. Run an
-      AI-generated code audit straight in your browser without creating an account.
+      , SlopCheck scans public GitHub repositories, local private ZIP archives, and live web URLs
+      across engineering quality, interface design, copywriting, and product simplicity. Run a scan
+      straight in your browser without creating an account.
     </p>
     <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-stage-vermilion/30 pt-6">
       <a
@@ -156,7 +150,7 @@ const slopcheckJsonLd = [
         <IconArrow direction="up-right" />
       </a>
       <a href={slopcheck.reportUrl} class="link-arrow">
-        <span>Full-tree report (A$79)</span>
+        <span>Full-tree report (A$79 incl. GST)</span>
         <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
       </a>
       <a href={slopcheck.ciUrl} class="link-arrow">
@@ -194,7 +188,7 @@ const slopcheckJsonLd = [
           <p class="mt-4 text-sm leading-relaxed text-ink-mid">
             Point SlopCheck at a public GitHub URL, drop a private ZIP archive straight into your
             browser, or check a published web URL. Findings group by severity, cite exact files and
-            lines, and give you a prompt your coding agent can act on immediately.
+            lines, and include copyable prompts for your coding tool.
           </p>
           <ul class="mt-6 space-y-2.5 border-t border-rule pt-5 text-sm leading-relaxed text-ink-mid">
             <li class="flex items-start gap-3">
@@ -203,11 +197,11 @@ const slopcheckJsonLd = [
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
-              <span>Covers security risks, duplication, accessibility and unclear product copy.</span>
+              <span>Covers security risks, duplication, accessibility, and unclear product copy.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
-              <span>Creates local patches for straightforward fixes it is confident about.</span>
+              <span>Suggests focused fixes for straightforward defects.</span>
             </li>
           </ul>
           <div class="mt-7">
@@ -230,7 +224,7 @@ const slopcheckJsonLd = [
             <div class="overflow-hidden bg-chalk">
               <Image
                 src={slopcheckFreeShot}
-                alt="SlopCheck free browser scan showing prioritised engineering findings, CWE references, exact file and line citations, and copyable coding-agent prompts"
+                alt="SlopCheck free browser scan showing prioritised engineering findings, Common Weakness Enumeration references, exact file and line citations, and copyable prompts"
                 widths={[640, 960, 1280]}
                 sizes="(max-width: 768px) 100vw, 48rem"
                 class="block h-auto w-full"
@@ -249,15 +243,15 @@ const slopcheckJsonLd = [
       <div class="grid gap-10 md:grid-cols-12 md:items-start">
         <div class="md:col-span-5">
           <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-stage-vermilion uppercase">
-            02 · Full-tree report · A$79
+            02 · Full-tree report · A$79 incl. GST
           </p>
           <h2 id="paid-demo-heading" class="display-md mt-3 text-stage-ink">
             An executive brief and ordered backlog you can hand straight to an engineer.
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-stage-muted">
-            When the free scan reaches its file limit, the paid report covers the whole repository,
-            maps how modules depend on each other and gives you a prioritised list of fixes across engineering,
-            interface design, copy and product simplicity.
+            When the free scan reaches its file limit, the whole-repository report inspects up to
+            1,500 files (or 10 connected repositories / 2,500 files), maps module dependencies, and
+            delivers a prioritised remediation backlog.
           </p>
           <ul class="mt-6 space-y-2.5 border-t border-stage-vermilion/25 pt-5 text-sm leading-relaxed text-stage-ink/90">
             <li class="flex items-start gap-3">
@@ -266,7 +260,7 @@ const slopcheckJsonLd = [
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
-              <span>Tickets ordered from launch blockers to longer-term fixes.</span>
+              <span>Tickets ordered from launch blockers to longer-term cleanup.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-stage-vermilion" aria-hidden="true" />
@@ -278,7 +272,7 @@ const slopcheckJsonLd = [
               href={slopcheck.reportUrl}
               class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
             >
-              <span>Order the whole-repository report (A$79)</span>
+              <span>Order whole-repository report (A$79 incl. GST)</span>
               <IconArrow direction="up-right" />
             </a>
           </div>
@@ -303,14 +297,14 @@ const slopcheckJsonLd = [
             <figure class="border border-stage-rule bg-chalk-raised sm:mt-8">
               <Image
                 src={slopcheckReportTickets}
-                alt="Page 7 of the SlopCheck A$79 PDF report showing circular module callouts and the ordered SLOP-01 to SLOP-17 implementation backlog with effort estimates"
+                alt="Page 7 of the SlopCheck A$79 PDF report showing circular module callouts and an ordered implementation backlog with effort estimates"
                 widths={[540, 820]}
                 sizes="(max-width: 640px) 100vw, 24rem"
                 class="block h-auto w-full"
                 loading="lazy"
               />
               <figcaption class="border-t border-rule bg-chalk-raised px-4 py-2.5 font-mono text-[11px] text-ink-mid">
-                Page 07 · Ordered backlog (W1 to W3)
+                Page 07 · Ordered remediation waves
               </figcaption>
             </figure>
           </div>
@@ -325,8 +319,8 @@ const slopcheckJsonLd = [
       <div class="md:col-span-4">
         <h2 id="inspection-heading" class="display-md text-obsidian">Four areas checked</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Every finding cites the files that triggered it, what the check establishes and what it
-          cannot establish.
+          Every finding cites the exact files involved so your team can verify and fix each issue
+          directly.
         </p>
       </div>
 
@@ -360,7 +354,7 @@ const slopcheckJsonLd = [
   {/* Free vs Paid capabilities */}
   <section class="border-y border-obsidian bg-chalk-ash" aria-labelledby="tiers-heading">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Free scan and whole-repository report.">
+      <SectionHeader id="tiers-heading" title="Free scan and whole-repository report.">
         <a href={slopcheck.url} class="link-arrow">
           <span>Open SlopCheck</span>
           <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
@@ -430,8 +424,8 @@ const slopcheckJsonLd = [
       </div>
 
       <p class="mt-6 max-w-[68ch] text-xs leading-relaxed text-ink-soft">
-        SlopCheck analyses static repository files only. Production security assurance still
-        requires runtime testing, access reviews and human inspection of business logic.
+        SlopCheck analyses static source files and published page output; production security still
+        requires runtime testing, access reviews, and human inspection of business logic.
       </p>
     </div>
   </section>
@@ -442,8 +436,8 @@ const slopcheckJsonLd = [
       <div class="md:col-span-4">
         <h2 id="slopcheck-faq-heading" class="display-md text-obsidian">Questions before you scan</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What the free scan covers, what the A$79 full-tree report adds, and what static analysis
-          cannot establish.
+          Supported stacks, code privacy, refunds on failed builds, and when to step up to a human
+          review.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
@@ -476,9 +470,9 @@ const slopcheckJsonLd = [
         </h2>
         <p class="body-copy mt-4 max-w-[54ch]">
           Every report stands on its own, so you can hand the tickets to your own engineers or coding
-          agent. When you want Axion to step in and harden the codebase directly, explore our{' '}
-          <a href="/prototype-rescue">A$2,490 AI prototype rescue sprint</a>,{' '}
-          <a href="/services">On-call Forward Deployed Engineering</a> or request an{' '}
+          agent. When you want Axion to harden the codebase directly, explore our{' '}
+          <a href="/prototype-rescue">A$2,490 ex GST AI prototype rescue sprint</a>,{' '}
+          <a href="/services">on-call software engineering</a>, or an{' '}
           <a href="/assess">independent fixed-fee assessment</a>.
         </p>
       </div>

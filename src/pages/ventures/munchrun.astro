@@ -8,39 +8,21 @@ import { site } from '@/data/site';
 
 const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
 
-// FAQPage optimisation grounded only in the facts published for MunchRun above
-// (src/data/ventures.ts and this page): paused concept, no delivery service,
-// living wages, zero restaurant commission, transparent pricing.
 const faqEntries = [
   {
-    question: 'What is MunchRun?',
+    question: 'Why did Axion explore a zero-commission delivery model?',
     answer:
-      'MunchRun is a proposed food delivery business designed around living wages, commission-free restaurants and fair prices for customers. Page status: "Delivery concept · Paused" — a concept, not an operating delivery service.',
+      'High marketplace commissions force restaurants to inflate menu prices or absorb razor-thin margins while riders absorb unpredictable wait times. MunchRun explored whether local route batching could align restaurant margins, rider wages, and transparent customer delivery pricing.',
   },
   {
-    question: 'Can I order delivery from MunchRun?',
+    question: 'What technical capabilities does a dense batching model require?',
     answer:
-      'No. Development is paused and MunchRun currently offers no delivery service. This page does not take orders, sign up restaurants or riders, or state a launch date or price.',
+      'Local route batching requires tight dispatch geometry, accurate kitchen readiness windows, and clear unit-economics telemetry so orders group cleanly without cold food or idle rider waits.',
   },
   {
-    question: 'How would MunchRun treat restaurants differently?',
+    question: 'Why is MunchRun currently paused?',
     answer:
-      'The proposed model charges restaurants zero commission, instead of the high percentage commissions that force menu markups or thin margins in the default market comparison on this page.',
-  },
-  {
-    question: 'How would rider pay work?',
-    answer:
-      'MunchRun would aim to pay delivery workers a living wage, supported by dense local order batching — instead of piece-rate variability and unpredictable idle wait times. Its focus areas are dispatch routing, local batching and transparent pricing.',
-  },
-  {
-    question: 'What would customers pay?',
-    answer:
-      'The concept is one clear price for convenient delivery, instead of layered service fees, markups and opaque surcharges. No price is published: the service is paused and currently offering no delivery service.',
-  },
-  {
-    question: 'How would the business earn its margin?',
-    answer:
-      'By operating efficiently, with enough orders close together to cover labour and delivery costs at a fair price — so restaurants and riders should benefit as order volume grows. That is the stated concept; with development paused, no operating results are published here.',
+      'Development is on hold while Axion focuses studio capacity on commercial software assurance and active adaptive-coach ventures. MunchRun currently operates no delivery marketplace or driver onboarding.',
   },
 ];
 const faqJsonLd = {
@@ -56,10 +38,9 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`${munchrun.name} | Paused Delivery Concept`}
+  title={`${munchrun.name}: Paused Delivery Concept`}
   description={munchrun.description}
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
     { name: munchrun.name, href: '/ventures/munchrun' },
   ]}

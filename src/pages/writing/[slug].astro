@@ -27,219 +27,14 @@ function formatDate(iso: string) {
   });
 }
 
-// FAQ optimisation scoped to this article only — other writing posts render exactly as before.
-const isSlopcheckEvidence = post.slug === 'slopcheck-worked-codebase-evidence';
-
-const slopcheckEvidenceFaqEntries = [
-  {
-    question: 'How was SlopCheck v4.3.0 calibrated against labelled ground truth?',
-    answer:
-      'External evidence is separated into four tiers: aggregate empirical priors from public AI-generated repositories, standards scope boundaries, stratified calibration and held-out security benchmarks, and real-world open-source comparisons between the Free browser scanner and the Paid full-tree engine. The Quality Clouds prior (424 AI-generated public repositories, 21,632,176 LOC) is used solely to prioritise check families, not claimed as per-line test cases; NIST SARD and OWASP BenchmarkJava boundaries are stated explicitly because neither covers the JS/TS and Python scope tested here.',
-  },
-  {
-    question: 'What changed on OWASP BenchmarkPython across its 1,230 cases?',
-    answer:
-      'BenchmarkPython was pinned at revision f1291485 and split deterministically into a 70% calibration split (861 cases) and a 30% held-out validation split (369 cases). Baseline recall was 0% (0/317 calibration, 0/135 held-out) because the earlier engine had no dedicated Python AST/pattern security scanner. After adding that module, calibration reached 78.23% TPR across all 14 categories and 98.80% recall across the 10 supported categories; held-out validation reached 78.52% TPR overall and 98.15% recall on supported categories. Four unsupported categories (CWE-90, CWE-501, CWE-643 and CWE-611) account for almost all false negatives.',
-  },
-  {
-    question: 'What were the results on the 44-case JS/TS CWE benchmark?',
-    answer:
-      'Across nine high-impact CWE families (CWE-22, CWE-78, CWE-79, CWE-89, CWE-94, CWE-328, CWE-601, CWE-798 and CWE-918), baseline recall was 42.86% (6/14) on the 26-case calibration split and 30.00% (3/10) on the 18-case held-out split. After upgrading semantic AST and deep-pattern checks for dynamic SQL concatenation, weak MD5/SHA-1 hashes, open redirects, SSRF fetch sinks, path traversal and split secret strings, both splits reached 100.00% recall with 0.00% false-positive rate and 100.00% precision.',
-  },
-  {
-    question: 'How do the non-security quality pillars perform?',
-    answer:
-      'SlopCheck maintains 16 paired fixtures (8 calibration, 8 held-out) across Architecture and Maintainability, Interface Design, Copywriting, and Product Simplicity, each pairing a flawed fixture with a clean control. On both splits in v4.3.0 it scored 4 true positives, 0 false positives, 0 false negatives and 4 true negatives — 100% precision and recall. Code security is only one quarter of what breaks vibe-coded products, so these pillars cover the other three quarters with the same paired-fixture method.',
-  },
-  {
-    question: 'How do the Free browser scanner and Paid full-tree engine compare on real open-source apps?',
-    answer:
-      'On expressjs/express both engines reported 0 confirmed security defects (Free inspected 146/216 files; Paid 216/216). On pallets/flask, documentation-aware triage brought both engines to 0 security false positives after earlier builds flagged generic API keys in .rst documentation. On juice-shop/juice-shop the Free scanner capped at 250/1,500 paths and surfaced 7 confirmed plus 1 inferred findings, while the Paid engine analysed 1,206 text files and uncovered 23 confirmed defects plus 32 inferred risks across seven CWE classes — the file cap is the difference, not a different verdict on the same files.',
-  },
-  {
-    question: 'How can these results be reproduced, and what are the scope limits?',
-    answer:
-      'All offline fixtures run via node scripts/eval-benchmark.mjs --mode=smoke, and the full pinned external evaluation writes fresh metrics via --mode=full; live methodology tables and downloadable JSON results are published at slopcheck.axionventures.com.au/methodology/. Strong deterministic analysis covers TypeScript, JavaScript, Astro, Python and CSS. Go, Rust, C, C++, C#, Java, Ruby, PHP and Shell receive partial coverage notices, and runtime exploitability, live infrastructure permissions and domain business logic remain out of scope for static analysis.',
-  },
-];
-
-const slopcheckEvidenceFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: slopcheckEvidenceFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: entry.answer,
-    },
-  })),
-};
-
-const isSlowAfterLaunch = post.slug === 'ai-app-slow-after-launch';
-
-const slowAfterLaunchFaqEntries = [
-  {
-    question: 'Why does an app feel slower to change after launch even when page times are fine?',
-    answer:
-      'The app can still load with fine page times and no outage while a change that took an afternoon in month one now takes a week. Nothing about the software got slower: what grew is the work between deciding on a change and knowing the change is safe. That gap, not runtime speed, is the problem the article measures.',
-  },
-  {
-    question: 'What are the three parts of a change, and why do estimates go wrong?',
-    answer:
-      'Split the last change into finding where the code lives, making the edit, and working out whether the edit broke something else. The edit stays roughly the same size for years; the other two parts grow — on a codebase nobody has opened for a month you can spend an hour reading before typing the first line. Estimates go wrong because they price the edit, while finding and verification are the parts that run over.',
-  },
-  {
-    question: 'What three numbers measure the change tax each week?',
-    answer:
-      'Time to a trustworthy answer, from starting a change until you know nothing else broke and can say why — if that moment never arrives, the test suite is decoration. Files touched by one change, counted in the pull request: a one-line change touching eleven files means one fact is copied eleven times. And places one fact lives: a price in the database, a config file and a hardcoded fallback gives three answers to one question. One change a week is enough; the trend is the finding, not the number.',
-  },
-  {
-    question: 'What did the 145-repository reading find?',
-    answer:
-      'On 3 December the studio read 145 repositories across its own ventures, a partner organisation and personal projects, and six met a low bar: the code builds, the tests pass, and the codebase models a real domain behind the interface. Near misses shared the change-cost faults: a Jest suite where all nine test files failed to load still printed 149 passing tests; a 1,636-line codebase with no tests is cheap today but nothing prevents 20,000 lines with no tests in two years; and a working Rust backend with 71 passing tests alongside a legacy Python backend still in the compose file means two answers to what the software does.',
-  },
-  {
-    question: 'Why does fast-built, AI-assisted code arrive at slow-to-change early?',
-    answer:
-      'AI-assisted work is written one feature at a time, each decided in isolation with no memory of the previous commit and nothing in the generation step comparing new code to old — so you end up with four currency formatters. The usual repair makes it worse: an abstraction over the four grows options until a new developer must learn two layers before formatting a price.',
-  },
-  {
-    question: 'What should you measure first, and what can this not tell you?',
-    answer:
-      'Take the stopwatch first instead of opening the biggest file: once you can see which part is eating the week, the fix is usually obvious, because a test suite that takes two hours to run is a different problem from a fact stored in four places. The article gives a git log command counting files changed over 90 days — the files at the top are where your weeks go. This does not say whether the product is good or whether anyone wants it; it says what the next change will cost. Its closing pointer is SlopCheck, free on a public repository with no account, sampling at most 40 files and stating that limit in every finding.',
-  },
-];
-
-const slowAfterLaunchFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: slowAfterLaunchFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: entry.answer,
-    },
-  })),
-};
-
-const isWhatGoesWrong = post.slug === 'what-goes-wrong-in-ai-built-code';
-
-const whatGoesWrongFaqEntries = [
-  {
-    question: 'What actually goes wrong in AI-built code?',
-    answer:
-      'The apps usually work at first — they take payments and get users. The cost shows up later, when the second year of changes costs three times what the first did. This article lists ten recurring faults, roughly in the order they cost money, drawn from an internal inventory of 145 repositories read read-only with a documented method, alongside newer AI-assisted builds. None of them are exotic: they are ordinary neglect that stays unfixed because the app still loads.',
-  },
-  {
-    question: 'How do tests and the type checker fail in AI-built code?',
-    answer:
-      'A test suite that fails to load because of a config problem can still read as passing, which is worse than no suite because it looks like safety — run the tests yourself and read the exit code, not the summary line. The type checker is often effectively off: count the @ts-ignore, @ts-expect-error and as any lines and check whether strict mode is on. Turning strict off is a reasonable trade during a fast build; leaving it off after launch removes the tool that catches a change before users do.',
-  },
-  {
-    question: 'Why is a committed .env file the urgent check?',
-    answer:
-      'A file named .env in the repository usually means a live key spent time in git history. The fix is rotating the key. Deleting the file is not the fix, because the history keeps it.',
-  },
-  {
-    question: 'Which repository hygiene faults recur?',
-    answer:
-      'Build output committed to git — node_modules, dist, .next and build — makes every clone slow, every merge noisy, and hides which dependency was actually used. No lockfile means the next install can bring a different tree than the one that works; two lockfiles means two package managers disagree and nobody knows which built the current deploy. Both are cheap to fix now and expensive during an incident.',
-  },
-  {
-    question: 'Which code-shape faults make later changes risky?',
-    answer:
-      'One file that slowly becomes the app — sampled here at over 900 lines, owning state, layout, data fetching and formatting — makes unrelated changes collide and forces tests to mount the whole application. Raw HTML injection (dangerouslySetInnerHTML, direct innerHTML assignment) may or may not be a vulnerability, which is worth ten minutes of tracing where the string comes from. eval and new Function, rare in production code but common in generated parsing code, defeat bundling, break analysis tools, and turn any input that reaches them into executable code.',
-  },
-  {
-    question: 'Why do screens break for real users, and what are this list’s limits?',
-    answer:
-      'Screens built only for demo data have seeded numbers and no empty state, so the first real user can see a blank page or a crash — check by signing up as a new user in an incognito window away from the sample data. The same failure appears when every fetch assumes success: with no failure path, a rejected request leaves the spinner running forever. The limits are stated in the article: these are automated checks across a 40-file sample per repository, so unread files are missed, and passing that sample is not a full-application security assurance audit. The article closes by pointing to SlopCheck’s free structural scan, which shows the exact lines found, needs no account, and reads only what you make public.',
-  },
-];
-
-const whatGoesWrongFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: whatGoesWrongFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: entry.answer,
-    },
-  })),
-};
-
-const isVibeChecklist = post.slug === 'vibe-coded-app-production-readiness-checklist';
-
-const faqEntries = [
-  {
-    question: 'What should you check before launching an app built with AI coding tools?',
-    answer:
-      'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. The article works through an ordered check of the failure boundaries that break once real customers, payments and multiple changes arrive: authentication, authorisation and client-side trust; data integrity, payments and failure paths; and repository hygiene and repeatable builds. It is written for founders shipping apps built with Lovable, Bolt, Replit or Cursor.',
-  },
-  {
-    question: 'How do you check authentication and client-side trust?',
-    answer:
-      'Verify that every protected route and API handler enforces authorisation on the server, in addition to hiding buttons or checking session state in the browser. Check environment variables prefixed with VITE_ or NEXT_PUBLIC_: anything exposed there ships in the public JavaScript bundle, so service-role keys, webhook secrets and database admin credentials must live strictly on the server. With managed backends such as Supabase or Firebase, verify Row-Level Security (RLS) or Firestore rules explicitly deny unauthenticated reads and cross-tenant writes.',
-  },
-  {
-    question: 'Which payment and failure paths need testing?',
-    answer:
-      'Test webhook handlers such as Stripe checkout events for signature verification, idempotency on duplicate retries, and clean failure recovery when downstream delivery fails. Confirm empty states, network timeouts and 4xx/5xx API responses show clear recovery paths instead of infinite loading spinners or unhandled exceptions, and verify input validation and length bounds exist on every public POST endpoint alongside browser form controls.',
-  },
-  {
-    question: 'What repository hygiene makes builds repeatable?',
-    answer:
-      'Keep one package manager lockfile committed and ensure .env files with real secrets are excluded from git history — if a key was committed, rotate it. Run the type checker and automated tests from a clean checkout: a test script that echoes success or skips failing assertions gives false confidence. Check that build artifacts and node_modules stay out of source control via .gitignore.',
-  },
-  {
-    question: 'When should you harden an AI-built app in place rather than rebuild it?',
-    answer:
-      'Harden and refactor in place when the core data model is sound, user workflows work, and faults sit in isolated boundaries: missing server-side auth checks, exposed client secrets, oversized components, missing tests or brittle third-party error handling. Consider a selective rebuild of specific modules (or the whole system) only when the fundamental data model cannot represent real business rules, authentication and tenancy are tangled through every query with no test safety net, or dependency/runtime lock-in blocks basic operational requirements. Full rewrites frequently waste months rebuilding edge cases the existing app already handles while introducing new bugs.',
-  },
-  {
-    question: 'What can this checklist not verify, and what is the first step?',
-    answer:
-      'A checklist and static code scan establish structural hygiene and visible configuration risks; they do not replace runtime testing against real accounts, load testing or a formal penetration test where compliance demands one. The article closes by pointing to the first move: run SlopCheck free on a public GitHub repository or local private ZIP archive first, or start a guided project brief if you need an engineering second opinion or hands-on hardening.',
-  },
-];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: entry.answer,
-    },
-  })),
-};
-
-const postFaqJsonLd = post.faq
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: post.faq.items.map((entry) => ({
-        '@type': 'Question',
-        name: entry.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: entry.answer,
-        },
-      })),
-    }
-  : null;
+const pageUrl = `${site.url}/writing/${post.slug}`;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: post.title,
   description: post.description,
+  articleSection: post.category,
   image: new URL(post.ogImage ?? '/og.png', site.url).toString(),
   datePublished: post.date,
   dateModified: post.date,
@@ -254,21 +49,37 @@ const articleJsonLd = {
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
-    '@id': `${site.url}/writing/${post.slug}`,
+    '@id': pageUrl,
   },
 };
+
+const postFaqJsonLd = post.faq
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      url: pageUrl,
+      mainEntity: post.faq.items.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
+        },
+      })),
+    }
+  : null;
 ---
 
 <BaseLayout
   title={post.title}
   description={post.description}
+  image={post.ogImage ?? '/og.png'}
   type="article"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Writing', href: '/writing' },
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
-  jsonLd={isSlopcheckEvidence ? [articleJsonLd, slopcheckEvidenceFaqJsonLd] : isSlowAfterLaunch ? [articleJsonLd, slowAfterLaunchFaqJsonLd] : isWhatGoesWrong ? [articleJsonLd, whatGoesWrongFaqJsonLd] : isVibeChecklist ? [articleJsonLd, faqJsonLd] : postFaqJsonLd ? [articleJsonLd, postFaqJsonLd] : articleJsonLd}
+  jsonLd={postFaqJsonLd ? [articleJsonLd, postFaqJsonLd] : articleJsonLd}
   publishedTime={post.date}
   modifiedTime={post.date}
 >
@@ -408,130 +219,6 @@ const articleJsonLd = {
   </article>
 
   {
-    isSlopcheckEvidence && (
-      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="slopcheck-evidence-faq-heading">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <h2 id="slopcheck-evidence-faq-heading" class="display-md text-obsidian">Questions about the SlopCheck benchmark calibration</h2>
-            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-              The article above in brief: how the benchmarks were split, what calibration
-              changed on each suite, and where the stated limits sit.
-            </p>
-          </div>
-          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-            {slopcheckEvidenceFaqEntries.map((entry) => (
-              <details class="group border-b border-rule">
-                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                    {entry.question}
-                  </h3>
-                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                    <span class="group-open:hidden">+</span>
-                    <span class="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-  {
-    isSlowAfterLaunch && (
-      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="ai-slow-faq-heading">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <h2 id="ai-slow-faq-heading" class="display-md text-obsidian">Questions about why apps get slower to change</h2>
-            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-              The article above in brief: where change time actually goes, three numbers to
-              measure it weekly, and what measuring cannot prove.
-            </p>
-          </div>
-          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-            {slowAfterLaunchFaqEntries.map((entry) => (
-              <details class="group border-b border-rule">
-                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                    {entry.question}
-                  </h3>
-                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                    <span class="group-open:hidden">+</span>
-                    <span class="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-  {
-    isWhatGoesWrong && (
-      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="what-goes-wrong-faq-heading">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <h2 id="what-goes-wrong-faq-heading" class="display-md text-obsidian">Questions about faults in AI-built code</h2>
-            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-              The ten faults above in brief: what they are, how to check for them yourself, and
-              what this checklist does not cover.
-            </p>
-          </div>
-          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-            {whatGoesWrongFaqEntries.map((entry) => (
-              <details class="group border-b border-rule">
-                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                    {entry.question}
-                  </h3>
-                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                    <span class="group-open:hidden">+</span>
-                    <span class="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-  {
-    isVibeChecklist && (
-      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="vibe-checklist-faq-heading">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <h2 id="vibe-checklist-faq-heading" class="display-md text-obsidian">Questions about production readiness for AI-built apps</h2>
-            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-              The checklist above in brief: what to verify before launch, when to harden in place
-              rather than rebuild, and what a checklist cannot prove.
-            </p>
-          </div>
-          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-            {faqEntries.map((entry) => (
-              <details class="group border-b border-rule">
-                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                    {entry.question}
-                  </h3>
-                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                    <span class="group-open:hidden">+</span>
-                    <span class="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-  {
     post.faq && (
       <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby={post.faq.headingId}>
         <div class="grid gap-10 md:grid-cols-12">
@@ -574,7 +261,7 @@ const articleJsonLd = {
           <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
         </a>
         <a href="/prototype-rescue" class="link-arrow">
-          <span>A$2,490 prototype rescue</span>
+          <span>A$2,490 ex GST prototype rescue</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
         <a href="/assure" class="link-arrow">

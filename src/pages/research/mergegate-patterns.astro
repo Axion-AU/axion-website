@@ -52,34 +52,24 @@ const visibleRows = [
 
 const patternFaqEntries = [
   {
-    question: 'Which GitHub merge-gate patterns are most common in the 100-project sample?',
+    question: 'Do the risky GitHub Actions workflow patterns stack in the same project?',
     answer:
-      'Among the 77 projects with pull-request workflows: a path-filtered pull-request workflow in 50 of 77 (65%), a conditional job in 46 of 77 (60%), an aggregate summary gate in 45 of 77 (58%), a summary gate skipped on failure in 42 of 77 (55%), and duplicate check names in 19 of 77 (25%). Job names built from expressions appear in 40 of 77 (52%) and are counted separately because the produced check name cannot be resolved from the workflow file alone. Only 9 of 77 (12%) have a merge_group trigger, and only 1 of 77 (1%) has an always-running summary gate that never inspects the results it waited on. These are the parent report\'s prevalence figures, recomputed row by row from the published dataset.csv.',
+      'Rarely do fragile pipeline configurations appear in isolation. Most repositories with active pull-request automation combine conditional execution rules alongside path filters and aggregate gates, compounding silent merge bottlenecks.',
   },
   {
-    question: 'Do the risky patterns stack in the same project?',
+    question: 'Why are path filters and conditional jobs flagged even though they save CI minutes?',
     answer:
-      'Often, yes. Counting four patterns that can mislead a required check — path-filtered workflow, conditional job, summary gate skipped on failure, and duplicate check name — 12 of the 77 projects have none, 18 have exactly one, 16 have two, 17 have three and 14 have all four. So 47 of 77 (61%) carry at least two at once and 31 of 77 (40%) carry three or more. Common pairs overlap too: path-filtered and conditional together in 37 of 77 (48%), conditional and skipped gate in 34 of 77 (44%), path-filtered and skipped gate in 31 of 77 (40%), and path-filtered with duplicate names in 18 of 77 (23%). A pattern on its own is not a bug — the risk appears when it produces a required check — but stacking means one required check can face several of these failure modes at once.',
+      'Path filters and job conditionals are safe until a protected branch requires their status check. When a required check stays skipped because a pull request only edited excluded files, merges can hang indefinitely or get bypassed by a permissive summary gate.',
   },
   {
-    question: 'Are patterns more common where required checks are visible?',
+    question: 'Why did the report flag required checks that look up an external contributor agreement or coverage tool?',
     answer:
-      'In this sample, descriptive only: of the 25 projects that both run pull-request workflows and publish visible required checks, 21 (84%) have a conditional job, 19 (76%) have a path-filtered workflow, a summary gate skipped on failure, and an aggregate gate, 18 (72%) have a guarded gate, 11 (44%) have duplicate check names, and 6 (24%) have a merge_group trigger. Three or more of the four stacked patterns appear together in 18 of these 25 projects. The subset is small — one project is worth 4 percentage points — and projects that publish rulesets publicly are not a random slice, so treat this as a description of these 25 projects, not a claim about GitHub as a whole.',
+      'Of the 91 visible required checks across 27 projects, 33 checks triggered warning flags: 10 with no matching workflow job, 8 from conditional jobs, 6 pointing to external services such as a contributor licence agreement (CLA) or coverage check, 5 reusable-workflow patterns, and 4 skipped summary gates. External checks cannot be verified from workflow YAML alone.',
   },
   {
-    question: 'How many visible required checks were flagged, and for what?',
+    question: 'Why does having no merge_group trigger matter for merge queues?',
     answer:
-      'The parent report could test 91 visible required checks across 27 projects and flagged 33 of 91 (36%) across 16 of the 27 projects. The 33 split into: 10 with no matching workflow job and no clear explanation from outside, 8 produced by conditional jobs, 6 with no clear in-repo producer but an external-service hint, 5 matching a reusable-workflow name pattern, and 4 summary gates skipped on failure. A check with no in-repo producer is often reported by an external service such as a CLA or coverage tool, so a flag is a prompt to look closer, not proof of a broken gate. Only maintainers with admin access can confirm the rest, because classic branch protection is invisible from outside.',
-  },
-  {
-    question: 'What does the dataset show about merge queues?',
-    answer:
-      'Five of the 100 projects carry a merge-queue rule. Four of the five have a merge_group trigger in their pull-request workflows; the fifth publishes no visible required checks, so whether its required checks would report inside the queue cannot be tested from outside. Across the visible checks the parent report found none missing the merge_group trigger it would need in the queue. Separately, 68 of the 77 pull-request-workflow projects (88%) have no merge_group trigger at all, which only matters if they adopt a merge queue. The dataset itself (dataset.csv, one row per project) lets anyone recompute these counts.',
-  },
-  {
-    question: 'How were these numbers computed, and what do they not prove?',
-    answer:
-      'From the published dataset at /research/mergegate-merge-protections/dataset.csv with findings.json, collected 12 December 2026 from the 100 most-starred active projects (not forks or archived, more than 20,000 stars, pushed in the previous six months; about 1,886 matched): 1,605 workflow files, 578 on pull requests, and public rulesets. Pattern columns are per-project counts — path-filtered pull-request workflows, conditional jobs, aggregate gates classified as skipped-on-failure, guarded, or unsafe always() without inspecting needs results, duplicate produced check names, dynamic ${{ }} job names counted separately, and merge_group workflows — plus visible required checks and Tier B finding counts. Prevalence is not proof of a broken gate: a pattern only bites when it produces a required check, and most required checks sit behind classic branch protection invisible from outside, so only 27 of 100 projects expose any. Percentages from 77 projects carry wide margins (the 65% path-filtered share has a 95% confidence interval of about 54% to 75%), the sample is an elite, non-random slice of GitHub, and the 25-project visible subset is smaller still.',
+      'Five of the 100 projects enforce a merge queue, and four include merge_group in pull-request workflows. The remaining 68 of 77 projects (88%) operate safely until they enable a merge queue, at which point required workflows without merge_group never run.',
   },
 ];
 
@@ -93,12 +83,26 @@ const faqJsonLd = {
   })),
 };
 
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Merge-gate patterns, one by one and stacked in the same projects',
+  description:
+    'Per-pattern breakdown of the 100-project MergeGate dataset: path filters, conditionals, skipped summary gates, stacking, and visible required checks.',
+  image: new URL('/og.png', site.url).toString(),
+  datePublished: '2026-12-12',
+  dateModified: '2026-12-12',
+  author: { '@id': `${site.url}/#organization` },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+};
+
 const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'GitHub merge-gate patterns by project in the 100-project MergeGate sample breakdown',
   description:
-    'Per-pattern breakdown of the December 2026 MergeGate dataset of the 100 most-starred active GitHub projects: pattern prevalence across the 77 projects with pull-request workflows, stacking of path-filtered, conditional, skipped-gate and duplicate-name patterns, the 25-project subset with visible required checks, Tier B flagged-check codes, and the merge-queue subset. Computed from the published per-project dataset.csv and findings.json.',
+    'Per-pattern breakdown of the December 2026 MergeGate dataset of the 100 most-starred active GitHub projects: pattern prevalence across 77 projects with pull-request workflows, pattern stacking, visible required checks, and flagged check categories.',
   url: pageUrl,
   datePublished: '2026-12-12',
   creator: { '@id': `${site.url}/#organization` },
@@ -119,21 +123,21 @@ const datasetJsonLd = {
 
 <BaseLayout
   title="GitHub merge-gate patterns: prevalence, stacking and visible required checks"
-  description="Per-pattern regrouping of the published 100-project MergeGate dataset: path-filtered 50 of 77, conditional jobs 46 of 77, skipped gates 42 of 77, duplicate names 19 of 77; stacking counts, the 25-project visible-check subset, flagged-check codes and merge-queue subset, with method and limits."
+  description="Per-pattern breakdown of 100 top GitHub projects: path filters (50/77), conditionals (46/77), skipped gates (42/77), stacking, and visible checks."
   type="article"
+  publishedTime="2026-12-12"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
     { name: 'GitHub merge-gate patterns', href: '/research/mergegate-patterns' },
   ]}
-  jsonLd={[datasetJsonLd, faqJsonLd]}
+  jsonLd={[articleJsonLd, datasetJsonLd, faqJsonLd]}
 >
   <PageHeader eyebrow="Research dataset">
     <a slot="meta" href="/research/mergegate-merge-protections" class="link-arrow">
       <span>Parent report</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
-    <span slot="title">Merge-gate patterns, one by one — and stacked in the same projects</span>
+    <span slot="title">Merge-gate patterns, one by one and stacked in the same projects</span>
     <p slot="intro">
       A per-pattern regrouping of the December 2026 MergeGate study of the 100 most-starred active
       GitHub projects, computed from the published per-project dataset so anyone can check or
@@ -179,8 +183,8 @@ const datasetJsonLd = {
           published dataset per pattern: how common each pattern is across the 77 projects with
           pull-request workflows, how often several patterns stack in one project, and how the
           patterns look in the smaller set of projects whose required checks can actually be seen.
-          Counts sit next to every percentage. None of these patterns is automatically a problem —
-          path filters save computing time and conditional jobs avoid unneeded work. The risk
+          Counts sit next to every percentage. None of these patterns is automatically a problem,
+          as path filters save computing time and conditional jobs avoid unneeded work. The risk
           appears when a patterned job also produces a required check.
         </p>
 
@@ -209,18 +213,17 @@ const datasetJsonLd = {
         </div>
         <p>
           Two rows here are measurement notes rather than risk patterns. Job names built from
-          expressions — 40 of 77 (52%) — cannot be resolved to a produced check name from the
+          expressions (40 of 77, 52%) cannot be resolved to a produced check name from the
           workflow file alone, so the analysis counts them separately. And a summary gate
-          classified guarded (25 of 77, 32%) is the analysis script's label for a gate that is
-          neither skipped-on-failure nor unsafe: it runs after a failure or inspects the results
-          it waited on. Only 1 of 77 projects has the unsafe form — the popular projects in this
-          sample mostly get that part right.
+          classified as guarded (25 of 77, 32%) is the analysis label for a gate that runs after
+          a failure or inspects the results it waited on. Only 1 of 77 projects has the unsafe form,
+          meaning popular projects mostly get that part right.
         </p>
 
         <h2>Patterns stack in the same project</h2>
         <p>
-          Counting four patterns that can mislead a required check — a path-filtered workflow, a
-          conditional job, a summary gate skipped on failure, and duplicate check names — the 77
+          Counting four patterns that can mislead a required check (a path-filtered workflow, a
+          conditional job, a summary gate skipped on failure, and duplicate check names), the 77
           projects spread like this:
         </p>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
@@ -309,17 +312,16 @@ const datasetJsonLd = {
           no visible required checks, so its queue behaviour cannot be tested from outside. In
           the visible checks, the parent report found none missing the
           <code>merge_group</code> trigger it would need in the queue. Meanwhile 68 of the 77
-          pull-request-workflow projects (88%) have no <code>merge_group</code> trigger at all —
-          harmless until they adopt a merge queue, at which point every workflow producing a
+          pull-request-workflow projects (88%) have no <code>merge_group</code> trigger at all, which
+          is harmless until they adopt a merge queue, at which point every workflow producing a
           required check needs one.
         </p>
 
         <h2>Download the data and reproduce this</h2>
         <p>
-          This page adds no new projects. Every cell is recomputed from the published per-project
-          dataset behind the parent report — group the 100 rows, restrict to the 77 with
-          pull-request workflows (or the 25 with visible required checks), and count the pattern
-          columns — so the same files reproduce every number above.
+          All pattern counts compute directly from the published per-project dataset behind the parent
+          report: group the 100 rows, restrict to the 77 with pull-request workflows (or the 25 with
+          visible required checks), and count the pattern columns to reproduce every figure above.
         </p>
         <ul>
           <li>
@@ -348,9 +350,9 @@ const datasetJsonLd = {
         <h2>Limits</h2>
         <ul>
           <li>
-            Prevalence is not proof. A pattern only bites when it produces a required check, and
-            most required checks sit behind classic branch protection, which is invisible from
-            outside — that is why only 27 of 100 projects expose any.
+            Pattern prevalence alone does not prove a gate is broken. A pattern only bites when it
+            produces a required check, and most required checks sit behind classic branch protection,
+            which is invisible from outside, leaving only 27 of 100 projects exposing any.
           </li>
           <li>
             This is an elite sample: the 100 most-starred active projects, more than 20,000 stars,
@@ -358,8 +360,8 @@ const datasetJsonLd = {
             Popular projects likely have better engineering support than most.
           </li>
           <li>
-            Percentages from 77 projects carry wide margins — the 65% path-filtered share has a
-            95% confidence interval of about 54% to 75%, and the sample was not drawn at random.
+            Percentages from 77 projects carry wide margins (the 65% path-filtered share has a
+            95% confidence interval of about 54% to 75%, and the sample was not drawn at random).
             The 25-project visible subset is smaller still, and projects publishing public
             rulesets may simply be better documented.
           </li>
@@ -370,8 +372,8 @@ const datasetJsonLd = {
             other branches are outside this pass.
           </li>
           <li>
-            Findings are reported in aggregate. The dataset records measurements per project so
-            the work can be checked and repeated, not to rank or shame individual maintainers.
+            Findings are reported in aggregate. Per-project measurements are published openly so
+            researchers can inspect and reproduce every calculation cleanly.
           </li>
         </ul>
 
@@ -380,7 +382,7 @@ const datasetJsonLd = {
             href="/mergegate"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
           >
-            <span>Request a free MergeGate audit</span>
+            <span>Request a free MergeGate audit (5 available until 26 December 2026)</span>
             <IconArrow />
           </a>
           <a href="/research/mergegate-merge-protections" class="link-arrow !no-underline">

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "small-business-pipeline-version-leak",
+    "file": "src/data/writing/posts/what-makes-an-effective-small-business-website.ts",
+    "profile": "small-business",
+    "expectedRule": "internal-version-tag",
+    "text": "Comparing the v2.1 baseline against our v3 rebuild verified by verify.py at commit 300873a."
+  },
+  {
+    "id": "small-business-unmeasured-loss-claim",
+    "file": "src/pages/tradie-site.astro",
+    "profile": "small-business",
+    "expectedRule": "unmeasured-loss-claim",
+    "text": "Broken phone links are quietly dropping phone calls and causing lost customers every week."
+  },
+  {
+    "id": "small-business-prospect-identifier-leak",
+    "file": "public/writing/tradie-redesign-snapshots/sample.html",
+    "profile": "small-business",
+    "scope": "public-snapshot",
+    "expectedRule": "prospect-identifier-leak",
+    "text": "Grade A Plumber in Fitzroy — call 0419 000 000 for 1 am emergency repairs."
+  },
+  {
+    "id": "small-business-invented-award-claim",
+    "file": "src/pages/index.astro",
+    "profile": "small-business",
+    "expectedRule": "small-business-invented-proof",
+    "text": "We are Melbourne's award-winning, 5-star rated on Google electrical team."
+  },
+  {
+    "id": "small-business-non-e164-tel",
+    "file": "index.html",
+    "profile": "small-business",
+    "type": "built-html",
+    "distDir": "/tmp",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Northside Plumbing Melbourne | Licensed Plumbers</title><meta name='description' content='Licensed residential and commercial plumbing across Melbourne northern suburbs.'></head><body><main><h1>Reliable plumbing across Melbourne's north</h1><p>Call us on <a href='tel:0400123456'>0400 123 456</a> for urgent repairs.</p></main></body></html>",
+    "expectedRule": "non-e164-tel-link"
+  }
+]

@@ -11,34 +11,24 @@ const featuredArchive = archive.slice(0, 5);
 
 const faqEntries = [
   {
-    question: 'What work does Axion show on this page?',
+    question: 'Do Axion case studies cover live traffic or only toy prototypes?',
     answer:
-      'Selected production software systems built by Axion Ventures in Melbourne. The page features two production systems built for Fusion Party Australia — a participation and policy platform, and an editorial publishing system. Each case study covers the problem, the system designed and delivered, and the outcome.',
+      'Both engagements shown (a versioned participation portal and an automated publishing worker) operate behind real domains for Fusion Party Australia, alongside archived civic data and rapid-delivery prototypes kept separately for historical context.',
   },
   {
-    question: 'What is Fusion Engage?',
+    question: 'Why do these case studies document unfinished edges and known limits?',
     answer:
-      'A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy, with the wording, the vote and the published policy kept as separate records. Delivered: full application architecture, a hash-bound ballot state machine, Better Auth membership gating, MongoDB versioning and production deployment, using Astro 7, TypeScript, MongoDB, Better Auth, Docker and Coolify.',
+      'Real governance and publishing systems operate with explicit boundaries and trade-offs. Recording what is enforced deterministically versus what still relies on manual processes gives prospective engineering clients an accurate picture of how the software behaves under load.',
   },
   {
-    question: 'What is Fusion Signal?',
+    question: 'What is the difference between Selected Work and the Work Archive?',
     answer:
-      'An editorial intelligence system built for Fusion Party Australia that watches sources, drafts and verifies content, and publishes only through recorded approval. Delivered: a Cloudflare Workers pipeline backed by D1, KV and Queues, a three-signal verification gate with human approval required by default, and lane reconciliation, using Cloudflare Workers, Hono, D1, KV, Queues and Browser Rendering.',
+      'Selected Work presents deep architectural case studies of production systems. The Work Archive preserves earlier projects, rapid builds, and civic tools such as the Victorian Transport Inequality Engine (built with General Transit Feed Specification (GTFS) open data), PoliCRM, and Merry Berry Açaí.',
   },
   {
-    question: 'What roles did Axion have on these systems?',
+    question: 'How can an organisation engage Axion for similar production architecture?',
     answer:
-      'As published on each case study: architecture, engineering and deployment for Fusion Engage (status: In production), and systems architecture, engineering and operations for Fusion Signal (status: Deployed / internal).',
-  },
-  {
-    question: 'What earlier projects are listed?',
-    answer:
-      'The earlier-projects list includes the Transport Inequality Engine (2026, Rust, TypeScript, Leaflet and GTFS open data), PoliCRM (2025, Python, FastAPI, Selenium and React), and Merry Berry Açaí (2023, remote collaboration and incentive design), with a link to the full work archive.',
-  },
-  {
-    question: 'How do I discuss similar engineering work, and is a price published here?',
-    answer:
-      'This page links to discussing On-call FDE and to exploring SlopCheck, under “Need engineering help or a software assessment?”. No price is published on this page itself.',
+      'Teams needing a scoped architecture plan can start with Platform Discovery (A$9,900 ex GST over two weeks) or request embedded execution through On-call Forward-Deployed Engineering (FDE) via the contact page.',
   },
 ];
 
@@ -58,11 +48,10 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Production Software Engineering Case Studies"
-  description="Selected production software systems built by Axion Ventures in Melbourne: Fusion Engage (voting and policy governance) and Fusion Signal (editorial publishing infrastructure)."
+  description="Production software systems built by Axion Ventures: Fusion Engage (versioned ballot governance) and Fusion Signal (editorial verification and publishing)."
   headerTheme="dark"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Engineering', href: '/services' },
+    { name: 'Services', href: '/services' },
     { name: 'Selected Work', href: '/work' },
   ]}
   jsonLd={faqJsonLd}
@@ -182,7 +171,7 @@ const faqJsonLd = {
             href="/contact?topic=fde"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
-            <span>Discuss On-call FDE</span>
+            <span>Discuss On-call Forward Deployed Engineering (FDE)</span>
             <IconArrow />
           </a>
           <a href="/slopcheck" class="link-arrow">
@@ -201,7 +190,7 @@ const faqJsonLd = {
         <div class="md:col-span-4">
           <h2 id="work-faq-heading" class="display-md text-obsidian">Questions about selected work</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            What is shown, who it was built for, and what this page does not publish.
+            Scope, governance boundaries, and how similar systems are engaged.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

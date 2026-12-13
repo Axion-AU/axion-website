@@ -246,7 +246,33 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       }
     </nav>
 
-    <div class="hidden shrink-0 items-center md:flex">
+    <div class="hidden shrink-0 items-center gap-2.5 md:flex">
+      <button
+        type="button"
+        data-search-open="desktop_nav"
+        aria-label="Search Axion Ventures (Command+K)"
+        class:list={[
+          'inline-flex h-10 cursor-pointer items-center gap-2 rounded-[4px] border px-3 text-[13px] font-medium transition-colors',
+          dark
+            ? 'border-stage-rule-strong bg-stage-surface text-stage-ink hover:border-stage-ink hover:bg-stage-elevated'
+            : 'border-rule-strong bg-chalk-raised text-obsidian hover:border-obsidian hover:bg-chalk-ash',
+        ]}
+      >
+        <svg viewBox="0 0 20 20" fill="none" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+        <span>Search</span>
+        <kbd
+          data-search-kbd
+          class:list={[
+            'rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] leading-none',
+            dark ? 'border-stage-rule text-stage-muted' : 'border-rule-strong text-ink-soft',
+          ]}
+        >
+          ⌘K
+        </kbd>
+      </button>
       <a
         href="/contact"
         class:list={[
@@ -260,8 +286,25 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       </a>
     </div>
 
-    {/* Mobile Expandable Navigation */}
-    <details id="mobile-nav" class="group relative md:hidden">
+    {/* Mobile Search & Expandable Navigation */}
+    <div class="flex items-center gap-2 md:hidden">
+      <button
+        type="button"
+        data-search-open="mobile_nav"
+        aria-label="Search Axion Ventures"
+        class:list={[
+          'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border transition-colors',
+          dark
+            ? 'border-stage-rule-strong bg-stage-surface text-stage-ink hover:border-stage-ink'
+            : 'border-rule-strong bg-chalk-raised text-obsidian hover:border-obsidian',
+        ]}
+      >
+        <svg viewBox="0 0 20 20" fill="none" class="h-4 w-4" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+      </button>
+      <details id="mobile-nav" class="group relative">
       <summary
         class:list={[
           'flex h-11 cursor-pointer list-none items-center gap-2.5 rounded-[4px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.02em] [&::-webkit-details-marker]:hidden',
@@ -418,10 +461,23 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
           }
         </nav>
 
+        <button
+          type="button"
+          data-search-open="mobile_nav"
+          class:list={[
+            'mt-4 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border px-4 font-mono text-xs font-semibold transition-colors',
+            dark
+              ? 'border-stage-rule-strong bg-stage text-stage-ink hover:border-stage-ink'
+              : 'border-obsidian bg-chalk text-obsidian hover:bg-chalk-ash',
+          ]}
+        >
+          <span>Search site</span>
+        </button>
+
         <a
           href="/contact"
           class:list={[
-            'mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] px-4 text-[14px] font-semibold transition-colors',
+            'mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] px-4 text-[14px] font-semibold transition-colors',
             dark
               ? 'bg-stage-vermilion text-stage hover:bg-stage-ink'
               : 'bg-cobalt text-chalk-raised hover:bg-obsidian',
@@ -432,6 +488,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
         </a>
       </div>
     </details>
+    </div>
   </div>
 
   {/* Desktop Backdrop */}

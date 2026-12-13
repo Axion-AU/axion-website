@@ -7,57 +7,40 @@ import ExperienceStrip from '@/components/ExperienceStrip.astro';
 import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
-import { currentWork, sharedFoundation } from '@/data/ventures';
-
-const homeJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${site.url}/#website`,
-  name: site.legalName,
-  alternateName: site.name,
-  url: site.url,
-  description: site.description,
-  publisher: {
-    '@id': `${site.url}/#organization`,
-  },
-};
+import { currentWork } from '@/data/ventures';
 
 const faqEntries = [
   {
-    question: 'What is Axion Ventures?',
+    question: 'Do we need an internal CTO or engineering team before working with Axion?',
     answer:
-      'Axion Ventures is a Melbourne software engineering studio and assurance practice offering On-call Forward Deployed Engineering, AI prototype rescue, and Axion Assure. Alongside client engineering and assessments, it is an independent venture studio in Melbourne building Nexus, Forge and Zetto.',
+      'No. Many founders and operations leaders come to us with a working prototype, a contractor quote, or a live system and no senior engineer on staff. We translate business constraints into clear technical choices and document everything so your team never depends on us indefinitely.',
   },
   {
-    question: 'What does On-call Forward Deployed Engineering cover?',
+    question: 'What is the difference between SlopCheck, a fixed-fee assessment, and ongoing engineering?',
     answer:
-      'Engineering capacity that stays in context: Axion works alongside your team as a technical partner, learns how your organisation operates, and helps decide what is worth building. The published areas are deciding what to build, building and shipping, hardening and rescue, and maintaining and evolving software — continuity without full-time hiring overhead, from five-day AI prototype rescue sprints and SLC product scope reviews to fixed-fee technical assessments.',
+      'SlopCheck is a self-service automated scan (A$0 in-browser or A$79 incl. GST for a whole-repository report). Fixed-fee assessments (A$490 ex GST second opinion or A$9,900 ex GST platform discovery) add human engineering judgement to answer a specific architecture, vendor, or rescue question. Ongoing engineering and our A$2,490 ex GST five-day rescue sprint deliver hands-on fixes and new features.',
   },
   {
-    question: 'How does SlopCheck work, and what does it cost?',
+    question: 'How do you handle confidentiality and private codebases?',
     answer:
-      'SlopCheck is a self-service software assessment and part of Axion Assure. Run a free in-browser scan on a public GitHub repository or a private local ZIP archive, or order an A$79 whole-repository report directly.',
+      'In-browser ZIP scans with SlopCheck stay in your browser memory and are never uploaded. For human-reviewed assessments and engineering work, we sign your NDA or use standard written confidentiality terms and request only least-privilege, read-only access to start.',
   },
   {
-    question: 'What does SlopCheck check?',
+    question: 'Can Axion work alongside our existing developers or agencies?',
     answer:
-      'Four areas: engineering quality — does the codebase hold together under change and real traffic? Interface design — is the layout clear, accessible and consistent? Copywriting — does your public copy say what you mean, in plain language? And product simplicity — does the product stay focused on what users need to do?',
+      'Yes. We regularly review contractor builds, stabilise specific bottlenecks, or establish automated testing and deployment pipelines alongside in-house developers or external agencies. All code, infrastructure, and accounts stay registered in your name.',
   },
   {
-    question: 'What production systems has Axion built?',
+    question: 'Where in Australia do you work, and how quickly can we start?',
     answer:
-      'Fusion Engage is a production participation and policy platform where proposal wording, member ballots and ratified policy are kept as separate records. Fusion Signal provides editorial intake, verification and controlled publishing infrastructure. The Transport Inequality Engine provides live public accessibility scoring across Melbourne\u2019s PTV GTFS network.',
-  },
-  {
-    question: 'What ventures is Axion building alongside client work?',
-    answer:
-      'Nexus, Forge and Zetto. Nexus is shared financial planning and saving for individuals and couples. Forge is in active development. Zetto is Japanese language learning through reading, writing and speech. All three share the adaptive coach foundation.',
+      'We are based in Melbourne and work remotely with organisations across Australia during AEST and AEDT business hours. We aim to reply within two business days and can usually begin fixed-fee reviews within a few days of receiving repository access.',
   },
 ];
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  url: site.url,
   mainEntity: faqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
@@ -69,34 +52,34 @@ const faqJsonLd = {
 };
 ---
 
-<BaseLayout title={site.legalName} description={site.description} headerTheme="dark" jsonLd={[homeJsonLd, faqJsonLd]}>
+<BaseLayout title={site.legalName} description={site.description} headerTheme="dark" jsonLd={faqJsonLd}>
   {/* 1. Interactive Obsidian Stage Hero */}
   <AxionHeroStage client:load />
 
   <ExperienceStrip />
 
-  {/* 2. On-call Forward Deployed Engineering (Cobalt / Engineering Tint) */}
+  {/* 2. On-call Software Engineering (Cobalt / Engineering Tint) */}
   <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="fde-heading">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-12 md:grid-cols-12 md:gap-12">
         <div class="md:col-span-5">
           <p class="label-mono text-cobalt-deep">Engineering</p>
           <h2 id="fde-heading" class="display-lg mt-3 text-obsidian">
-            Engineering capacity that stays in context.
+            Senior engineering embedded with your team.
           </h2>
           <p class="body-copy mt-5 max-w-[44ch]">
-            Axion works alongside your team as a technical partner. We learn how your organisation
-            operates, help decide what is worth building and step in with senior engineering when
-            needed.
+            Axion partners with your team as fractional technical leadership and senior engineering
+            capacity. We learn how your business operates, help decide what is worth building, and
+            deliver reliable software.
           </p>
           <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-mid">
-            Continuity without full-time hiring overhead, from{' '}
+            Support scales up or down without full-time hiring overhead, from{' '}
             <a href="/prototype-rescue" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
               five-day AI prototype rescue sprints
             </a>{' '}
             and{' '}
             <a href="/slc" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
-              SLC product scope reviews
+              Simple, Lovable, Complete (SLC) product scope reviews
             </a>{' '}
             to{' '}
             <a href="/assess" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
@@ -109,7 +92,7 @@ const faqJsonLd = {
               href="/services"
               class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt-deep"
             >
-              <span>See on-call engineering</span>
+              <span>See engineering services</span>
               <IconArrow />
             </a>
             <a href="/contact?topic=fde" class="link-arrow">
@@ -148,12 +131,12 @@ const faqJsonLd = {
           <div>
             <p class="label-mono text-obsidian">Axion Assure</p>
             <h2 id="slopcheck-heading" class="display-lg mt-3 text-obsidian">
-              Know what you are standing on.
+              Verify codebases and tender claims before launch.
             </h2>
             <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-obsidian">
-              SlopCheck is a self-service software assessment. Run a free in-browser scan on a
-              public GitHub repository or private local ZIP archive, or order an A$79 whole-repository
-              report directly.
+              SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
+              public GitHub repository, private local ZIP archive, or live web URL, or order an
+              A$79 incl. GST whole-repository report.
             </p>
             <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-orange-ink-dark">
               Part of{' '}
@@ -164,7 +147,8 @@ const faqJsonLd = {
               <a href="/tender-check" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
                 Australian tender and grant claim checks
               </a>{' '}
-              and free open-source tools that check AI-written reports and flaky tests in CI.
+              and free open-source continuous integration tools that verify report citations and
+              flaky tests.
             </p>
           </div>
           <div class="mt-8 flex flex-wrap items-center gap-6">
@@ -213,8 +197,8 @@ const faqJsonLd = {
           <p class="label-mono text-cobalt">Production proof</p>
           <h2 id="proof-heading" class="display-lg mt-3 text-obsidian">Fusion Engage</h2>
           <p class="body-copy mt-4 max-w-[44ch]">
-            A production participation and policy platform where proposal wording, member ballots
-            and ratified policy are kept as separate records.
+            A live participation and policy platform where proposal wording, member ballots, and
+            ratified policy are stored as separate versioned records.
           </p>
           <a href="/work/fusion-engage" class="link-arrow mt-6">
             <span>Read the case study</span>
@@ -250,7 +234,7 @@ const faqJsonLd = {
               Fusion Signal
             </h3>
             <p class="mt-1 text-sm text-ink-mid">
-              Editorial intake, verification and controlled publishing infrastructure.
+              Editorial intake, source verification, and human-approved publishing infrastructure.
             </p>
           </div>
           <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
@@ -265,7 +249,7 @@ const faqJsonLd = {
               Transport Inequality Engine
             </h3>
             <p class="mt-1 text-sm text-ink-mid">
-              Live public accessibility scoring across Melbourne&rsquo;s PTV GTFS network.
+              Live public transport accessibility scoring across Victoria&rsquo;s timetable network.
             </p>
           </div>
           <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
@@ -283,13 +267,13 @@ const faqJsonLd = {
             An independent venture studio in Melbourne.
           </h2>
           <p class="body-copy mt-4 max-w-[54ch]">
-            Alongside client engineering and assessments, Axion is building Nexus, Forge and Zetto.
-            {sharedFoundation}
+            Alongside client engineering and assessments, Axion is developing Nexus, Forge, and
+            Zetto. All three share our adaptive coaching engine as a foundation.
           </p>
         </div>
         <div class="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
           <a href="/ventures" class="link-arrow">
-            <span>See what we're working on</span>
+            <span>See what we&rsquo;re working on</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/about" class="link-arrow">
@@ -315,15 +299,15 @@ const faqJsonLd = {
       </ul>
     </div>
   </section>
+
   {/* FAQ */}
   <section class="border-t border-obsidian" aria-labelledby="home-faq-heading">
     <div class="container-page py-14 md:py-20">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-4">
-          <h2 id="home-faq-heading" class="display-md text-obsidian">Questions about Axion</h2>
+          <h2 id="home-faq-heading" class="display-md text-obsidian">Common questions</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            What the studio does, how SlopCheck works, and what it is building alongside client
-            work.
+            Practical details on working with Axion, confidentiality, pricing tiers, and timelines.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

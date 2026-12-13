@@ -6,34 +6,29 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'What is an AI prototype rescue sprint?',
+    question: 'What if more than one workflow in my AI-built app is broken?',
     answer:
-      'A fixed-scope engineering sprint to take one critical workflow in an AI-built prototype from demo to usable. Prototypes built with Lovable, Bolt, Replit, Cursor or Claude Code often demo well until a real user has to complete the job, so the sprint finishes one workflow — intake, payment, onboarding, reporting, or support — end to end, with the data path and checks finished.',
+      'We focus each five-day sprint on the single workflow blocking customers or pilots most, such as onboarding, checkout, or form intake. Fixing one core data path end to end usually resolves shared authentication and validation bugs too; additional workflows can be scoped afterwards if needed.',
   },
   {
-    question: 'What does the A$2,490 rescue sprint deliver?',
+    question: 'Do we keep ownership of all changes and commits?',
     answer:
-      'One critical user workflow working end to end in a staging branch or demo, with simplified copy, navigation and steps for that workflow; the smallest code changes needed to complete the real data path and permission checks; happy-path, failed/duplicate submission and recovery coverage where applicable; and a short handover note listing what shipped and what remains before launch. The fixed fee is A$2,490 excluding GST for one workflow over five working days.',
+      'Yes. We work directly in a branch on your own repository so every commit, test, and handover note remains in your account under your name.',
   },
   {
-    question: 'What do I need to send to scope a rescue sprint?',
+    question: 'Can you rescue a project exported from Lovable, Bolt, or Replit without GitHub history?',
     answer:
-      'Repository or export access, the one workflow that must work, and any deadline or pilot date. The fixed scope is confirmed in writing before starting.',
+      'Yes. You can send a ZIP export or repository invite. Setting up a clean Git repository and repeatable staging deployment is part of stabilising the workflow.',
   },
   {
-    question: 'How is the sprint paid for?',
+    question: 'How do we know when the sprint is finished?',
     answer:
-      '50% on booking and 50% on delivery. The fee includes one consolidated revision round within the original scope, and no production changes are made without your approval.',
+      'Before starting, we agree acceptance criteria in writing for that single workflow. The sprint concludes when those checks pass on staging and we deliver the handover note detailing what shipped and what remains before launch.',
   },
   {
-    question: 'What is not included in a rescue sprint?',
+    question: 'What happens after day five if we want help with the rest of the app?',
     answer:
-      'One workflow only. No whole-app redesign, migration, certification, or live release is included unless separately scoped. Existing customer obligations take priority.',
-  },
-  {
-    question: 'What if I am not sure what to fix first?',
-    answer:
-      'Start with the A$490 second opinion: one technical decision, one page, and a clear salvage-or-rebuild recommendation in three working days. A free SlopCheck scan is also linked from this page as a smaller first step.',
+      'There is no lock-in. You can continue building in-house using the handover notes, book another focused sprint, or move into ongoing fractional engineering support.',
   },
 ];
 
@@ -46,12 +41,20 @@ const jsonLd = [
     provider: { '@id': `${site.url}/#organization` },
     areaServed: 'Australia',
     url: `${site.url}/prototype-rescue`,
-    description: 'Fixed-scope engineering sprint to take one critical workflow in an AI-built prototype from demo to usable.',
-    offers: { '@type': 'Offer', name: 'AI Prototype Rescue Sprint', price: '2490', priceCurrency: 'AUD' },
+    description:
+      'Fixed-scope A$2,490 ex GST engineering sprint to turn one critical workflow in an AI-built prototype into reliable software over five working days.',
+    offers: {
+      '@type': 'Offer',
+      name: 'AI Prototype Rescue Sprint',
+      price: '2490',
+      priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
+    },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    url: `${site.url}/prototype-rescue`,
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
@@ -64,17 +67,17 @@ const jsonLd = [
 ];
 
 const deliverables = [
-  'One critical user workflow working end to end in a staging branch or demo.',
-  'Simplified copy, navigation and steps for that workflow.',
-  'The smallest code changes needed to complete the real data path and permission checks.',
-  'Happy-path, failed/duplicate submission and recovery coverage where applicable.',
-  'A short handover note listing what shipped and what remains before launch.',
+  'One critical user workflow working end to end in a staging branch or preview.',
+  'Clearer copy, navigation, and step order for that workflow.',
+  'Targeted fixes to complete the real database path, validation, and permission checks.',
+  'Automated tests covering normal completion, failed submissions, and duplicate requests.',
+  'A concise handover note listing what shipped and what remains before full launch.',
 ];
 ---
 
 <BaseLayout
-  title="AI Prototype Rescue Sprint | Fix Vibe-Coded Apps (A$2,490)"
-  description="Fixed-scope A$2,490 ex GST sprint in Australia to fix one critical workflow in an AI-built app from Lovable, Bolt, Replit, Cursor or Claude Code in five working days."
+  title="AI Prototype Rescue Sprint (A$2,490 ex GST)"
+  description="Fixed-scope A$2,490 ex GST five-day sprint in Australia to turn one critical workflow in an AI-built app into working, deployable software."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -85,12 +88,12 @@ const deliverables = [
 >
   <PageHeader tone="engineering">
     <span slot="meta" class="label-mono">Engineering · Fixed-scope sprint · A$2,490 ex GST · 5 working days</span>
-    <span slot="title">Turn one demo workflow into a usable product step.</span>
+    <span slot="title">Turn one demo workflow into a reliable product step.</span>
     <p slot="intro">
-      Prototypes built with Lovable, Bolt, Replit, Cursor or Claude Code often demo well until a
-      real user has to complete the job. We take one critical workflow — intake, payment,
-      onboarding, reporting, or support — and deliver it end to end, with the data path and checks
-      finished.
+      Prototypes built with Lovable, Bolt, Replit, Cursor, or Claude Code often look ready in a
+      demo until real users test edge cases. In five working days, we take one critical workflow,
+      such as intake, payment, onboarding, reporting, or support, and harden its code, permissions,
+      and data path end to end.
     </p>
     <a slot="intro" href="/contact?topic=prototype-rescue" class="link-arrow mt-5 inline-flex">
       <span>Scope a rescue sprint</span>
@@ -126,19 +129,22 @@ const deliverables = [
             <div>
               <p class="label-mono text-ink-soft">What to send</p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                Repository or export access, the one workflow that must work, and any deadline or
-                pilot date. We confirm the fixed scope in writing before starting.
+                Repository or ZIP export access, the single workflow that must work reliably, and
+                any launch or pilot deadline. We confirm the exact scope and dates in writing before
+                starting.
               </p>
             </div>
             <div>
-              <p class="label-mono text-ink-soft">Boundaries</p>
+              <p class="label-mono text-ink-soft">Scope and payment terms</p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                One workflow only. No whole-app redesign, migration, certification, or live release
-                is included unless separately scoped. Existing customer obligations take priority.
+                Covers one critical workflow on a staging branch. Full-app redesigns, platform
+                migrations, compliance certification, and live production releases are scoped
+                separately.
               </p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                50% on booking, 50% on delivery. Includes one consolidated revision round within the
-                original scope. No production changes are made without your approval.
+                Billed 50% on booking and 50% on delivery, including one consolidated revision round
+                within the agreed scope. We never push changes straight to your live environment
+                without sign-off.
               </p>
             </div>
           </div>
@@ -156,8 +162,9 @@ const deliverables = [
           <p class="label-mono text-cobalt-deep">Alternative entry point</p>
           <h2 class="display-md mt-3 text-obsidian">Start smaller if needed</h2>
           <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-            Not sure what to fix first? Start with the A$490 second opinion: one technical decision,
-            one page, and a clear salvage-or-rebuild recommendation in three working days.
+            Not sure what to fix first? Start with our A$490 ex GST engineering second opinion for
+            a written salvage-or-rebuild recommendation in three working days, or run a free
+            in-browser SlopCheck scan on your repository first.
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-5 border-t border-cobalt/20 pt-5">
@@ -166,7 +173,7 @@ const deliverables = [
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slc" class="link-arrow">
-            <span>How we scope with SLC</span>
+            <span>How we scope with Simple, Lovable, Complete (SLC)</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slopcheck" class="link-arrow">
@@ -182,9 +189,9 @@ const deliverables = [
   <section class="container-page py-14 md:py-20" aria-labelledby="prototype-rescue-faq-heading">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
-        <h2 id="prototype-rescue-faq-heading" class="display-md text-obsidian">Rescue sprint questions, answered</h2>
+        <h2 id="prototype-rescue-faq-heading" class="display-md text-obsidian">Practical rescue questions</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What the sprint delivers, what to send, and where the boundaries sit.
+          Multiple broken flows, code ownership, ZIP exports, and acceptance criteria.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

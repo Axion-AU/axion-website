@@ -9,34 +9,24 @@ const nexus = ventures.find((item) => item.slug === 'nexus')!;
 
 const faqEntries = [
   {
-    question: 'What is shared financial planning for individuals and couples?',
+    question: 'How is a shared Nexus workspace different from an ordinary budgeting app?',
     answer:
-      'Nexus is a proposed Axion venture for shared financial planning and saving for individuals and couples: a proposed way to manage money together, build savings and work towards financial independence.',
+      'Most personal finance tools either track one individual bank feed or give a single administrator total visibility. Nexus centres on a shared planning workspace where couples or households control exactly which balances and goals they share.',
   },
   {
-    question: 'What problem does Nexus address?',
+    question: 'How does Nexus intend to fund operations without selling financial data or running ads?',
     answer:
-      'Managing money as a household often means piecing together individual bank accounts, spreadsheets and spending trackers. These tools can show where money went while giving people little help planning together or building reserves.',
+      'The planned business model ties revenue to healthier long-term household savings and sustained membership value rather than lead-generation credit referrals, advertising impressions, or behavioural data brokerage.',
   },
   {
-    question: 'What would Nexus build?',
+    question: 'How does Nexus relate to Axion’s shared coaching engine?',
     answer:
-      'Nexus brings shared planning and saving into one experience while letting people decide which information and decisions they share. The design unit is a shared workspace where each person keeps agency over what they share, rather than single-user account tracking or one-admin household control.',
+      'Alongside Forge and Zetto, Nexus builds on Axion’s shared adaptive coaching engine for goal progression while keeping household privacy controls and financial planning workflows strictly within Nexus.',
   },
   {
-    question: 'How would Nexus make money without advertising or selling data?',
+    question: 'Does Nexus accept customer deposits or distribute financial products today?',
     answer:
-      'We want Nexus to benefit when its customers build savings and become more financially secure. The aim is a commercially sustainable model in which healthier customer balances support the business, without selling user data, running ads, or profiting from household debt. The published model is aligned incentives, no advertising.',
-  },
-  {
-    question: 'Can you join Nexus, deposit money with it, or buy a financial product from it today?',
-    answer:
-      'No. Nexus is listed as In progress, has no authorisation to take deposits and offers no financial products. This page publishes no price, enrolment step or availability date; the contact route is an enquiry about Nexus, not sign-up or a financial product offer.',
-  },
-  {
-    question: 'What design principles does the Nexus page publish?',
-    answer:
-      'The page lists shared planning, privacy-preserving design and aligned incentives. Its stated test is whether it creates enough real value that customers, workers and the business all come out ahead.',
+      'No. Nexus is in active development inside Axion Ventures, holds no banking licence or authorisation to take deposits, and offers no regulated financial products.',
   },
 ];
 
@@ -55,10 +45,9 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`${nexus.name} | Shared Financial Planning Venture`}
+  title={`${nexus.name}: Shared Financial Planning Venture`}
   description={nexus.description}
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
     { name: nexus.name, href: '/ventures/nexus' },
   ]}
@@ -100,7 +89,7 @@ const faqJsonLd = {
             <dd class="mt-2 text-sm text-obsidian">Aligned incentives, no advertising</dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Stack</dt>
+            <dt class="label-mono text-ink-soft">Focus areas</dt>
             <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
               {nexus.stack.map((item) => <span class="block">{item}</span>)}
             </dd>

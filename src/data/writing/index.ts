@@ -12,7 +12,7 @@ export const posts: Post[] = [
   aiAppSlow,
   productionReadiness,
   workedEvidence,
-].sort((a, b) => (a.date < b.date ? 1 : -1));
+].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? 1 : -1));
 
 export function getPost(slug: string): Post | undefined {
   return posts.find((p) => p.slug === slug);

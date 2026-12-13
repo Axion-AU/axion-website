@@ -6,29 +6,29 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'What does the A$490 tender claim check cover?',
+    question: 'What document formats can we send for a tender claim check?',
     answer:
-      'One tender, RFT or grant response checked claim by claim against your source documents. You receive a schedule marking each material claim as supported, unsupported, or needs evidence, with exact source references for every material quote, figure and date, plus a short list of wording changes that remove unsupported claims before submission.',
+      'Send Word (.docx), PDF, or Markdown drafts along with your supporting source documents such as past project summaries, CVs, financial schedules, or policy records. We verify claims across the exact files you supply without needing access to your internal systems.',
   },
   {
-    question: 'What do I need to send for a claim check?',
+    question: 'How do you protect confidential pricing and tender materials?',
     answer:
-      'The draft response, the brief or criteria, and the source documents you rely on. We work from the files you supply; no account access is needed.',
+      'All tender drafts and source documents remain confidential under written terms or your mutual NDA. Submitted files are used solely for your review and are never shared or reused.',
   },
   {
-    question: 'How long does it take, and how is it billed?',
+    question: 'Can you turn a claim check around faster for an imminent submission deadline?',
     answer:
-      'Three working days for one response, at a fixed fee of A$490 excluding GST. Payment is 50% on booking and 50% on delivery, and the check includes one consolidated revision round within the original scope, ending with a final read-through after your edits.',
+      'Standard turnaround is three working days from receiving all files. If your tender deadline is closer, mention the submission date in your enquiry and we will confirm upfront whether we can accommodate a shorter window.',
   },
   {
-    question: 'Is this bid writing or legal advice?',
+    question: 'How is this different from hiring a tender writer?',
     answer:
-      'No. This is a fact and consistency check only — not bid writing, legal advice, or a guarantee of award. Sensitive material stays within the engagement and is not reused.',
+      'Tender writers draft persuasive prose; we audit factual accuracy before submission. We flag unsupported figures, mismatched dates, or overstated credentials and suggest minimal factual edits so your response holds up under evaluator scrutiny.',
   },
   {
-    question: 'Who checks the claims, and how?',
+    question: 'What happens after we update our response based on Tender Check findings?',
     answer:
-      'Bundlebound, our open-source checker, does the first pass against your sources. Your documents are then reviewed by our lead engineer before delivery, separating supported claims from wording that needs evidence or removal.',
+      'Send back your amended Word or PDF draft once edits are applied. A lead engineer performs a final pass to verify every flagged claim now aligns cleanly with supporting evidence before you upload to the procurement portal.',
   },
 ];
 
@@ -42,21 +42,19 @@ const jsonLd = [
     areaServed: 'Australia',
     url: `${site.url}/tender-check`,
     description:
-      'Fixed-fee Australian tender, RFT, and grant submission review verifying that quotes, figures and delivery claims match your source documents.',
-    offers: { '@type': 'Offer', name: 'Tender and Grant Claim Check', price: '490', priceCurrency: 'AUD' },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Axion Assure', item: `${site.url}/assure` },
-      { '@type': 'ListItem', position: 3, name: 'Tender Check', item: `${site.url}/tender-check` },
-    ],
+      'Fixed-fee A$490 ex GST Australian tender, Request for Tender (RFT), and grant submission review verifying quotes, figures, and delivery claims against source documents.',
+    offers: {
+      '@type': 'Offer',
+      name: 'Tender and Grant Claim Check',
+      price: '490',
+      priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
+    },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    url: `${site.url}/tender-check`,
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
@@ -70,15 +68,15 @@ const jsonLd = [
 
 const deliverables = [
   'A claim-by-claim schedule: supported, unsupported, or needs evidence.',
-  'Exact source references for every material quote, figure and date.',
-  'A short list of wording changes that remove unsupported claims before submission.',
-  'A final read-through after your edits, within the original scope.',
+  'Exact source references for every material quote, figure, and date.',
+  'A concise list of wording edits that resolve unsupported claims before submission.',
+  'A final read-through after your edits, within the agreed scope.',
 ];
 ---
 
 <BaseLayout
-  title="Australian Tender & Grant Claim Review Service (A$490)"
-  description="Independent Australian tender, RFT and grant claim verification against your source documents. Fixed-fee A$490 ex GST, reviewed by a lead engineer in three working days."
+  title="Australian Tender & Grant Claim Review (A$490 ex GST)"
+  description="Independent Australian tender, Request for Tender (RFT), and grant claim verification against your source documents. Fixed-fee A$490 ex GST in three working days."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -89,12 +87,12 @@ const deliverables = [
 >
   <PageHeader tone="assure">
     <span slot="meta" class="label-mono">Axion Assure · Document check · A$490 ex GST · 3 working days</span>
-    <span slot="title">Submit tender claims you can support.</span>
+    <span slot="title">Submit tender claims you can substantiate.</span>
     <p slot="intro">
-      Evaluators penalise unsupported figures, borrowed credentials and dates that do not line up in
-      Australian tender, RFT and grant submissions. Send us one response and the sources behind it.
-      We verify the material claims against those sources and return a practical correction list
-      before you submit.
+      Evaluators penalise unsupported figures, overstated credentials, and mismatched dates in
+      Australian tender, Request for Tender (RFT), and grant submissions. Send us your draft and
+      source records. We verify every material claim against those sources and return a practical
+      correction list before you submit.
     </p>
     <a slot="intro" href="/contact?topic=tender-check" class="link-arrow mt-5 inline-flex">
       <span>Start a claim check</span>
@@ -130,19 +128,19 @@ const deliverables = [
             <div>
               <p class="label-mono text-ink-soft">What to send</p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                The draft response, the brief or criteria, and the source documents you rely on.
-                We work from the files you supply; no account access is needed.
+                The draft response, the tender brief or criteria, and the source documents you rely
+                on. We work strictly from the files you supply.
               </p>
             </div>
             <div>
-              <p class="label-mono text-ink-soft">Boundaries</p>
+              <p class="label-mono text-ink-soft">Boundaries and billing</p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                This is a fact and consistency check, not bid writing, legal advice, or a guarantee
-                of award. Sensitive material stays within the engagement and is not reused.
+                This is a factual verification service: it is not bid writing, legal advice, or a
+                guarantee of contract award.
               </p>
               <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                50% on booking, 50% on delivery. Includes one consolidated revision round within the
-                original scope. No production changes are made without your approval.
+                Billed 50% on booking and 50% on delivery, including one consolidated revision round
+                within the original scope.
               </p>
             </div>
           </div>
@@ -157,22 +155,23 @@ const deliverables = [
 
       <article class="flex flex-col justify-between border border-obsidian bg-assure-tint p-7 md:p-9">
         <div>
-          <p class="label-mono text-orange-ink">Deterministic + human review</p>
-          <h2 class="display-md mt-3 text-obsidian">Why source-check it?</h2>
+          <p class="label-mono text-orange-ink">Automated checks + senior review</p>
+          <h2 class="display-md mt-3 text-obsidian">Why verify claims against sources?</h2>
           <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-            AI drafting makes it easy to produce a polished response with a figure, date or credential
-            that came from nowhere. We check every claim against your sources, then an engineer reviews the result to separate
-            supported claims from wording that needs evidence or removal.
+            AI-assisted drafting can introduce plausible-sounding statistics, project dates, or
+            credentials that do not appear in your actual records. We run automated source checks
+            first, then a senior engineer reviews each finding to separate backed claims from
+            wording that needs evidence or removal.
           </p>
           <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
-            Bundlebound, our open-source checker, does the first pass. Your documents are
-            reviewed by our lead engineer before delivery.
+            Our open-source tool <a href="/bundlebound" class="font-semibold text-obsidian underline underline-offset-4">Bundlebound</a>{' '}
+            powers the automated citation and numeric matching pass before human review.
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-5 border-t border-orange-ink/20 pt-5">
-          <a href="https://github.com/Axion-AU/bundlebound" target="_blank" rel="noopener noreferrer" class="link-arrow">
-            <span>See Bundlebound on GitHub</span>
-            <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+          <a href="/bundlebound" class="link-arrow">
+            <span>See how Bundlebound works</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/assure#launch-readiness" class="link-arrow">
             <span>Need code + tender check? Launch pass</span>
@@ -189,7 +188,7 @@ const deliverables = [
       <div class="md:col-span-4">
         <h2 id="tender-check-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What the fixed-fee claim check covers, what to send, and what this check does not do.
+          Accepted file formats, NDAs, tight submission deadlines, and billing terms.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

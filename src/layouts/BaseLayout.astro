@@ -8,6 +8,7 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import SearchBootstrap from '@/components/SearchBootstrap.astro';
 import { site } from '@/data/site';
 
 interface BreadcrumbItem {
@@ -89,12 +90,19 @@ const organisation = {
   sameAs: site.socials.map((social) => social.href),
 };
 
-const breadcrumbSchema =
+const normalizedBreadcrumbs =
   breadcrumbs && breadcrumbs.length > 0
+    ? breadcrumbs[0]?.href === '/'
+      ? breadcrumbs
+      : [{ name: 'Home', href: '/' }, ...breadcrumbs]
+    : null;
+
+const breadcrumbSchema =
+  normalizedBreadcrumbs && normalizedBreadcrumbs.length > 0
     ? {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbs.map((crumb, index) => ({
+        itemListElement: normalizedBreadcrumbs.map((crumb, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: crumb.name,
@@ -108,7 +116,9 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${site.url}/#website`,
   name: site.legalName,
+  alternateName: site.name,
   url: site.url,
+  description: site.description,
   inLanguage: 'en-AU',
   publisher: { '@id': `${site.url}/#organization` },
 };
@@ -118,6 +128,7 @@ const extraSchemas = [
   ...(breadcrumbSchema ? [breadcrumbSchema] : []),
   ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
 ];
+const usesDefaultOg = image === '/og.png';
 ---
 
 <!doctype html>
@@ -138,8 +149,8 @@ const extraSchemas = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {usesDefaultOg && <meta property="og:image:width" content="1200" />}
+    {usesDefaultOg && <meta property="og:image:height" content="630" />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -276,11 +287,28 @@ const extraSchemas = [
           return stored;
         }
 
+        function searchAssistedContext(eventName) {
+          if (String(eventName).indexOf('search_') === 0) return {};
+          try {
+            var raw = sessionStorage.getItem('axion.search.last_click');
+            if (!raw) return {};
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.ts !== 'number' || Date.now() - parsed.ts > 1800000) {
+              return {};
+            }
+            if (typeof parsed.target_path === 'string' && parsed.target_path) {
+              return { search_assisted: true, search_target: parsed.target_path };
+            }
+          } catch (e) {}
+          return {};
+        }
+
         function track(name, detail) {
           if (optedOut()) return;
           var data = Object.assign(
             { page: window.location.pathname },
             attribution(),
+            searchAssistedContext(name),
             detail || {},
           );
           try {
@@ -373,5 +401,6 @@ const extraSchemas = [
       </main>
       <Footer />
     </div>
+    <SearchBootstrap />
   </body>
 </html>

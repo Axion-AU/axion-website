@@ -18,9 +18,9 @@ const STAGES = [
   {
     index: '03',
     title: 'Generate',
-    tag: 'one Take · N deliveries',
+    tag: '1 draft package · N deliveries',
     detail:
-      'Produces one Take with separate account/platform deliveries. Every generated item stays a draft until explicit approval is recorded.',
+      'Produces one draft package (Take) with separate account and platform deliveries. Every generated item stays a draft until explicit approval is recorded.',
   },
   {
     index: '04',

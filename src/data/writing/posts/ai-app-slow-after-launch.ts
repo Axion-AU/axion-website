@@ -9,6 +9,28 @@ const post: Post = {
   category: 'Engineering',
   readingMinutes: 6,
   targetQuery: 'why is my app getting slower to change',
+  faq: {
+    heading: 'Questions about change slowdowns',
+    headingId: 'slow-after-launch-faq-heading',
+    intro: 'Measuring change friction, broken test signals, and when to refactor before scaling features.',
+    items: [
+      {
+        question: 'What causes an app to get harder to modify even when runtime speed is fine?',
+        answer:
+          'Runtime latency stays flat while human comprehension and verification work grow. As duplicated rules, fragile configuration, and missing tests accumulate, locating the right code and confirming nothing broke takes longer than typing the edit itself.',
+      },
+      {
+        question: 'How do misleading test suites slow teams down more than having no tests?',
+        answer:
+          'A test command that reports green counts when test files fail to load gives teams false confidence, causing regressions that only appear after deployment.',
+      },
+      {
+        question: 'Can a static scan diagnose why changes take longer?',
+        answer:
+          'Automated static checks surface bloated files, duplicated formatting helpers, and missing safety checks straight in the browser. Pairing structural findings with commit history reveals which hot files slow releases down most.',
+      },
+    ],
+  },
   blocks: [
     {
       type: 'p',
@@ -42,28 +64,28 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'One change a week is enough. The trend is the finding, not the number. Something that climbs for a month is a decision you want to make before it has climbed for six.',
+      text: 'One change a week is enough. Watch the direction over a full month rather than any single week. If change time keeps climbing across four weeks, address it before it compounds across six months.',
     },
     { type: 'h2', text: 'What the reading turned up' },
     {
       type: 'p',
-      text: 'On 3 December we read 145 repositories across our own ventures, a partner organisation and personal projects. Six met a bar that ought to be low: the code builds, the tests pass, and the codebase models a real domain behind the interface.',
+      text: 'On 3 December we inspected 145 repositories across internal software builds, a partner organisation, and early studio experiments. Six met a baseline bar: the code builds cleanly, automated tests execute and pass, and the codebase models a real domain behind the user interface.',
     },
     {
       type: 'p',
-      text: 'Most of the rest were prototypes and abandoned ideas, which is what a personal GitHub account looks like. The useful part is the near misses and what they had in common.',
+      text: 'Most of the remaining repositories were early prototypes or retired experiments. The clearest warning signs showed up in the near misses:',
     },
     {
       type: 'p',
-      text: 'Nexus, one of ours, had a Jest suite where all nine test files failed to load. The run still printed a count of 149 passing tests. A number like that is worse than no number. It answers a question for you, and the answer is wrong.',
+      text: 'One JavaScript suite reported 149 passing tests in its summary even though all nine underlying test files had failed to load. A misleading green counter answers the wrong question for an engineer about to merge.',
     },
     {
       type: 'p',
-      text: 'zetto was 1,636 lines across 13 files with no tests. That is small enough to be cheap today. Nothing in it prevents 20,000 lines with no tests in two years, and the first test gets more expensive every week it is postponed.',
+      text: 'Another early prototype sat at 1,636 lines across 13 files with zero automated tests. Adding checks at 1,600 lines is straightforward; waiting until a codebase reaches 20,000 lines makes retrofitting test coverage dramatically slower.',
     },
     {
       type: 'p',
-      text: 'PoliCRM had the opposite fault. A working Rust backend with 71 passing tests, and a legacy Python backend still in the compose file. Two backends are two answers to what the software does, so every change starts with a question that has nothing to do with the change.',
+      text: 'In PoliCRM (now retired), a working Rust backend with 71 passing tests sat alongside a legacy Python backend still wired into the container configuration, forcing engineers to verify which service owned each workflow before every edit.',
     },
     { type: 'h2', text: 'Why fast-built code arrives here early' },
     {
@@ -102,7 +124,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'If you want a second opinion before hiring anyone, SlopCheck reads a public repository and reports the structural things that make change expensive. It samples at most 40 files and cannot see what it did not read. Every finding states that limit. The scan is free and needs no account.',
+      text: 'If you want an immediate second opinion on structure before hiring an engineer, SlopCheck Free checks up to 250 public GitHub files or 500 private local ZIP files directly in your browser without an account and lists which paths were inspected.',
     },
   ],
 };
