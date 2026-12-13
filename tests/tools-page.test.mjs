@@ -36,3 +36,8 @@ test('/tools FAQ answers stay grounded in the published tool cards', () => {
   assert.ok(page.includes('Markdown brief for legal counsel'));
   assert.ok(page.includes('id="tools-faq-heading"'));
 });
+
+test('/tools links the forecourt pilot (previously orphaned)', () => {
+  assert.ok(page.includes('href="/forecourt-receipt-check"'));
+  assert.ok(page.includes("name: 'Forecourt receipt check setup'"));
+});

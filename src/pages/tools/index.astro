@@ -18,6 +18,7 @@ const collectionSchema = {
     { '@type': 'SoftwareApplication', name: 'QuarantineCheck flaky test quarantine', url: `${site.url}/quarantine-check` },
     { '@type': 'SoftwareApplication', name: 'Bundlebound evidence integrity verification', url: `${site.url}/bundlebound` },
     { '@type': 'WebApplication', name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker', url: `${site.url}/adm-check` },
+    { '@type': 'WebApplication', name: 'Forecourt receipt check setup', url: `${site.url}/forecourt-receipt-check` },
   ],
 };
 
@@ -25,7 +26,7 @@ const faqEntries = [
   {
     question: 'What free tools does Axion Ventures offer on this page?',
     answer:
-      'Five free tools are listed above: the Repair, refactor or rebuild decision tool, SlopCheck Free, QuarantineCheck, Bundlebound, and the APP 1.7–1.9 ADM Disclosure Checker. They are designed to make a decision in your browser or run local evidence checks without sending report documents to an external AI service.',
+      'Six tools are listed above: the Repair, refactor or rebuild decision tool, SlopCheck Free, QuarantineCheck, Bundlebound, the APP 1.7–1.9 ADM Disclosure Checker, and the Forecourt receipt check pilot (free browser demo; optional one-off A$99 setup). They are designed to make a decision in your browser or run local evidence checks without sending report documents to an external AI service.',
   },
   {
     question: 'Which tool helps decide whether to repair, refactor or rebuild?',
@@ -140,6 +141,16 @@ const toolsJsonLd = [collectionSchema, faqSchema];
       </div>
       <a href="/adm-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Run the ADM checker</span><IconArrow />
+      </a>
+    </article>
+    <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
+      <div class="md:col-span-8">
+        <p class="label-mono text-orange-ink">Pilot · Multi-site fuel teams</p>
+        <h2 class="display-md mt-3 text-obsidian">Forecourt receipt check setup</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Compare the site and fuel rows you expect against recorded receipts for one reporting period, and see missing and pending rows in one place — in your browser, with sample data. One-off A$99 setup, no subscription.</p>
+      </div>
+      <a href="/forecourt-receipt-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
+        <span>See the pilot</span><IconArrow />
       </a>
     </article>
   </section>
