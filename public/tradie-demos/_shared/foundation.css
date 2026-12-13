@@ -98,6 +98,13 @@ img {
   height: auto;
 }
 
+/* Discoverability/CWV guard (DISCOVERABILITY-STANDARD.md section 5):
+   images with explicit width/height attributes keep their aspect ratio
+   before load (no layout shift); below-fold images take loading=lazy. */
+img[width][height] {
+  height: auto;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;

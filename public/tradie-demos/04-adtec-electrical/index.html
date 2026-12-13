@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Adtec Electrical | Carlton Electrician for Period &amp; Terrace Homes</title>
 <meta name="description" content="Adtec Electrical in Carlton provides electrical repairs, upgrades and installations with a focus on period and terrace homes, plus after-hours emergency cover. Call 0401 04 3159.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://axion-au.github.io/tradie-spec-demos/sites/04-adtec-electrical/">
+<meta name="theme-color" content="#9C4221">
 <meta property="og:title" content="Adtec Electrical | Carlton Electrician">
 <meta property="og:description" content="Electrical services across Carlton and inner Melbourne, with a special focus on period and terrace homes. Call 0401 04 3159.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://axion-au.github.io/tradie-spec-demos/sites/04-adtec-electrical/">
+<meta property="og:site_name" content="Adtec Electrical">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Adtec Electrical | Carlton Electrician for Period &amp; Terrace Homes">
+<meta name="twitter:description" content="Adtec Electrical in Carlton provides electrical repairs, upgrades and installations with a focus on period and terrace homes, plus after-hours emergency cover. Call 0401 04 3159.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F2E26'/%3E%3Cpath d='M16 7v18M10 13l6-6 6 6' stroke='%23F6F2EB' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%23D97745'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,383 +27,109 @@
 {
   "@context": "https://schema.org",
   "@type": "Electrician",
+  "@id": "https://axion-au.github.io/tradie-spec-demos/sites/04-adtec-electrical/#business",
   "name": "Adtec Electrical",
+  "url": "https://axion-au.github.io/tradie-spec-demos/sites/04-adtec-electrical/",
   "telephone": "+61401043159",
   "email": "info@adtecelectrical.com.au",
   "areaServed": "Carlton and Inner Melbourne VIC",
-  "founder": {
-    "@type": "Person",
-    "name": "Adam Vitale"
-  },
   "description": "Carlton electrician servicing period and terrace homes, residences and businesses across inner Melbourne, with after-hours emergency assistance."
 }
 </script>
 <style>
 :root {
   color-scheme: light;
-  --background: #F6F2EB;
-  --foreground: #18231D;
-  --surface: #FFFFFF;
-  --surface-foreground: #18231D;
-  --surface-alt: #1F2E26;
-  --surface-alt-foreground: #F6F2EB;
-  --primary: #9C4221;
-  --primary-foreground: #FFFFFF;
-  --primary-hover: #7E341A;
-  --secondary: #E8E1D5;
-  --secondary-foreground: #18231D;
-  --secondary-hover: #DBD1C0;
-  --muted: #ECE6DC;
-  --muted-foreground: #46534C;
-  --accent: #1F2E26;
-  --accent-foreground: #F6F2EB;
-  --border: rgba(24, 35, 29, 0.14);
-  --border-strong: rgba(24, 35, 29, 0.28);
-  --ring: #9C4221;
-  --font-display: "Bitter", Georgia, serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --background: #F6F2EB; --foreground: #18231D;
+  --surface: #FFFFFF; --surface-foreground: #18231D;
+  --surface-alt: #1F2E26; --surface-alt-foreground: #F6F2EB;
+  --primary: #9C4221; --primary-foreground: #FFFFFF; --primary-hover: #7E341A;
+  --secondary: #E8E1D5; --secondary-foreground: #18231D; --secondary-hover: #DBD1C0;
+  --muted: #EFE9DD; --muted-foreground: #4A4234;
+  --accent: #9C4221; --accent-foreground: #FFFFFF;
+  --border: rgba(24,35,29,0.18); --border-strong: rgba(24,35,29,0.36); --ring: #1F2E26;
+  --font-display: "Bitter", Georgia, serif; --font-body: "Source Sans 3", system-ui, sans-serif;
 }
 
-.heritage-header {
-  border-bottom: 1px solid var(--border);
-}
+body { padding-bottom: 4.5rem; }
+.topbar { border-bottom: 1px solid var(--border); background-color: var(--surface); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 4rem; padding-block: var(--space-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--surface-foreground); }
+.brand-logo-img { display: block; height: 30px; width: auto; max-width: 180px; }
+.topbar-meta { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; color: var(--accent); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.8rem; background-color: var(--surface); }
+.chip-bar { width: 0.5rem; height: 0.5rem; border-radius: 999px; background-color: var(--accent); flex: none; }
+.on-dark-chip { color: var(--surface-alt-foreground); background-color: transparent; border-color: rgba(255,255,255,0.45); }
+.section { padding-block: var(--space-10); }
+.section h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-3); }
+.section .lede { color: var(--muted-foreground); max-width: 62ch; margin: 0 0 var(--space-6); }
+.hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.1rem, 5vw, 3.3rem); margin: 0 0 var(--space-4); }
+.hero-lede { font-size: 1.125rem; line-height: 1.55; color: var(--muted-foreground); max-width: 58ch; margin: 0 0 var(--space-6); }
+.eyebrow { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; color: var(--accent); margin: 0 0 var(--space-3); }
+.card { background-color: var(--surface); color: var(--surface-foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.card h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.card p { margin: 0; color: var(--muted-foreground); }
+.grid2 { display: grid; gap: var(--space-4); }
+.grid3 { display: grid; gap: var(--space-4); }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.callband { background-color: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-5); text-align: center; }
+.callband h2 { color: var(--primary-foreground); margin-top: 0; }
+.callband p { color: var(--primary-foreground); opacity: 0.92; max-width: 56ch; margin-inline: auto; }
+.footer-note-fix { margin-top: var(--space-4); }
+a.social-link { font-weight: 700; }
 
-.heritage-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 4.25rem;
-}
+.hero { text-align: center; padding-block: var(--space-12) var(--space-8); border-bottom: 1px solid var(--border); }
+.hero .hero-lede { margin-inline: auto; }
+.hero .cta-group { justify-content: center; }
+.director-rule { border-top: 3px double var(--primary); border-bottom: 3px double var(--primary); padding-block: var(--space-4); margin-block: var(--space-6); text-align: center; }
+.director-rule p { margin: 0; font-family: var(--font-display); font-size: 1.25rem; }
+.period-panel { background-color: var(--surface-alt); color: var(--surface-alt-foreground); border-radius: var(--radius-lg); padding: var(--space-6); }
+.period-panel h3 { font-family: var(--font-display); color: var(--surface-alt-foreground); margin-top: 0; }
+.period-panel p, .period-panel li { color: var(--surface-alt-foreground); }
+.row-list { display: grid; gap: var(--space-4); }
+@media (min-width: 760px) { .row-list { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
 
-.wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  text-decoration: none;
-}
-
-.wordmark-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-.wordmark-sub {
-  display: none;
-  font-size: 0.9375rem;
-  color: var(--muted-foreground);
-}
-
-@media (min-width: 640px) {
-  .wordmark-sub {
-    display: inline;
-  }
-}
-
-.editorial-opener {
-  padding-block: var(--space-10) var(--space-10);
-}
-
-@media (min-width: 768px) {
-  .editorial-opener {
-    padding-block: var(--space-16) var(--space-12);
-  }
-}
-
-.opener-layout {
-  display: grid;
-  gap: var(--space-8);
-}
-
-@media (min-width: 820px) {
-  .opener-layout {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    align-items: end;
-    gap: var(--space-12);
-  }
-}
-
-.editorial-opener h1 {
-  font-size: clamp(2.25rem, 4.8vw, 3.375rem);
-  line-height: 1.07;
-  letter-spacing: -0.02em;
-  max-width: 19ch;
-  margin-bottom: var(--space-4);
-}
-
-.editorial-opener .lede {
-  font-size: 1.1875rem;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-  max-width: 48ch;
-  margin-bottom: var(--space-6);
-}
-
-.director-note {
-  border-top: 2px solid var(--primary);
-  padding-top: var(--space-4);
-  display: grid;
-  gap: var(--space-3);
-  font-size: 0.9375rem;
-  color: var(--muted-foreground);
-}
-
-.director-note strong {
-  display: block;
-  color: var(--foreground);
-  font-size: 1rem;
-}
-
-.focus-section {
-  padding-block: var(--space-4) var(--space-12);
-}
-
-.focus-grid {
-  display: grid;
-  gap: var(--space-5);
-}
-
-@media (min-width: 820px) {
-  .focus-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-}
-
-.panel-bottle {
-  background-color: var(--surface-alt);
-  color: #F6F2EB;
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.panel-bottle-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-3);
-}
-
-.panel-bottle h2 {
-  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
-  line-height: 1.2;
-  color: #FFFFFF;
-  margin: 0;
-}
-
-.panel-bottle p {
-  color: #D2DDD6;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.panel-bottle-note {
-  padding-top: var(--space-4);
-  border-top: 1px solid rgba(246, 242, 235, 0.2);
-  font-size: 0.9375rem;
-  color: #E6ECE8;
-}
-
-.companion-stack {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.panel-limestone {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-}
-
-.panel-limestone h3 {
-  font-size: 1.25rem;
-  margin-bottom: var(--space-2);
-}
-
-.panel-limestone p {
-  color: var(--muted-foreground);
-  margin: 0;
-}
-
-.contact-section {
-  padding-block: var(--space-10) var(--space-12);
-  background-color: var(--surface-alt);
-  color: #F6F2EB;
-}
-
-.contact-wrap {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .contact-wrap {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  }
-}
-
-.contact-wrap h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: #FFFFFF;
-  margin-bottom: var(--space-3);
-}
-
-.contact-wrap p {
-  color: #D2DDD6;
-  max-width: 48ch;
-  margin: 0;
-}
-
-.contact-card {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(246, 242, 235, 0.2);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-}
-
-.contact-row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.contact-row span {
-  font-size: 0.875rem;
-  color: #C7D4CC;
-}
-
-.contact-row a {
-  font-weight: 600;
-  color: #FFFFFF;
-  word-break: break-word;
-}
-
-.contact-card .copy-btn {
-  border-color: rgba(246, 242, 235, 0.42);
-  color: #F6F2EB;
-  justify-self: start;
-}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header class="heritage-header">
-  <div class="container heritage-header-inner">
-    <a class="wordmark" href="#main-content">
-      <span class="wordmark-name">Adtec Electrical</span>
-      <span class="wordmark-sub">Carlton &amp; inner Melbourne</span>
-    </a>
-    <a class="btn btn-primary btn-sm tel-num" href="tel:+61401043159">Call 0401 04 3159</a>
-  </div>
-</header>
-
-<main id="main-content">
-  <section class="editorial-opener">
-    <div class="container opener-layout">
-      <div>
-        <h1>Carlton electricians for period and terrace homes.</h1>
-        <p class="lede">Electrical repairs, upgrades, and installations across Carlton and inner Melbourne, with particular experience in older terrace properties and after-hours callouts.</p>
-        <div class="cta-group">
-          <a class="btn btn-primary btn-lg tel-num" href="tel:+61401043159">Call 0401 04 3159</a>
-          <a class="btn btn-secondary btn-lg" href="mailto:info@adtecelectrical.com.au?subject=Electrical%20enquiry">Email Adtec</a>
-        </div>
-      </div>
-
-      <aside class="director-note" aria-label="Practice details">
-        <div>
-          <strong>Director: Adam Vitale</strong>
-          <span>Based in Carlton, servicing inner Melbourne homes and businesses.</span>
-        </div>
-        <div>
-          <strong>After-hours emergencies</strong>
-          <span>Available outside standard hours for urgent electrical issues.</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="focus-section" aria-labelledby="services-heading">
-    <div class="container">
-      <h2 id="services-heading" class="sr-only">Electrical services</h2>
-      <div class="focus-grid">
-        <article class="panel-bottle">
-          <div>
-            <div class="panel-bottle-head">
-              <h2>Period and terrace homes</h2>
-              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <path d="M6 31V16a12 12 0 0 1 24 0v15" stroke="#D97745" stroke-width="2"/>
-                <path d="M18 4v12M14 16h8M18 16v5" stroke="#F6F2EB" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="18" cy="23.5" r="2.2" fill="#D97745"/>
-              </svg>
-            </div>
-            <p>Electrical repairs, upgrades, and installations tailored to older inner-city period and terrace homes, respecting heritage plasterwork and older layouts.</p>
-          </div>
-          <div class="panel-bottle-note">Servicing Carlton and inner Melbourne.</div>
-        </article>
-
-        <div class="companion-stack">
-          <article class="panel-limestone">
-            <h3>Homes and businesses</h3>
-            <p>Electrical work for homes and businesses across Carlton and inner Melbourne.</p>
-          </article>
-          <article class="panel-limestone">
-            <h3>After-hours emergencies</h3>
-            <p>Urgent electrical help outside standard hours when power faults or safety issues cannot wait.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact-section" aria-labelledby="contact-heading">
-    <div class="container contact-wrap">
-      <div>
-        <h2 id="contact-heading">Speak directly with Adam Vitale</h2>
-        <p>Call 0401 04 3159 to discuss electrical work on a terrace home, book a visit in Carlton or inner Melbourne, or arrange after-hours help.</p>
-      </div>
-      <div class="contact-card">
-        <div class="contact-row">
-          <span>Phone (including after-hours emergencies)</span>
-          <a class="tel-num" href="tel:+61401043159">0401 04 3159</a>
-        </div>
-        <div class="contact-row">
-          <span>Email</span>
-          <a href="mailto:info@adtecelectrical.com.au?subject=Electrical%20enquiry">info@adtecelectrical.com.au</a>
-        </div>
-        <div class="contact-row">
-          <span>Service area</span>
-          <strong>Carlton and inner Melbourne</strong>
-        </div>
-        <button type="button" class="copy-btn js-only" data-copy-phone="0401 04 3159" data-label="Copy phone number" data-status-id="copy-status-04">
-          <span data-copy-label>Copy phone number</span>
-        </button>
-        <span id="copy-status-04" class="sr-only" aria-live="polite"></span>
-      </div>
-    </div>
-  </section>
+<header class="topbar"><div class="container topbar-inner">
+<a class="brand" href="#main-content">Adtec Electrical</a>
+<div class="topbar-meta"><a class="btn btn-primary tel-num" href="tel:+61401043159">Call 0401 04 3159</a></div>
+</div></header>
+<main id="main-content" class="site-main">
+<section class="hero"><div class="container" style="max-width:46rem">
+<p class="eyebrow">Carlton electrician</p>
+<h1>Carlton electricians for period and terrace homes.</h1>
+<p class="hero-lede">Electrical services in Carlton with a special focus on period and terrace homes in the inner city. Speak directly with the director, Adam Vitale.</p>
+<div class="cta-group"><a class="btn btn-primary btn-lg tel-num" href="tel:+61401043159">Call 0401 04 3159</a><a class="btn btn-outline btn-lg" href="mailto:info@adtecelectrical.com.au">Email Adtec Electrical</a></div>
+<div class="director-rule"><p>Directed by Adam Vitale</p><p style="font-family:var(--font-body);font-size:1rem;color:var(--muted-foreground);margin-top:var(--space-2)">A Grade Electricians, leading the team on every project.</p></div>
+</div></section>
+<section class="section"><div class="container">
+<h2>Electrical services</h2>
+<p class="lede">One electrician to call for electrical needs in Carlton and the inner city, with care for older homes.</p>
+<div class="row-list">
+<div class="period-panel"><h3>Period and terrace homes</h3>
+<p>Adtec Electrical brings expertise to period and terrace homes in the inner city, with a special focus on this housing.</p>
+<ul><li>Period and terrace homes in the inner city</li><li>Care with the wiring and fittings older homes carry</li><li>General electrical needs for Melbourne suburbs</li></ul>
+</div>
+<div class="card"><h3>After-hours service</h3><p>In case of emergencies, the after-hours service is readily available. Call 0401 04 3159 any time electrical trouble turns up.</p>
+<p style="margin-top:var(--space-4)"><a class="btn btn-primary tel-num" href="tel:+61401043159">Call 0401 04 3159</a></p></div>
+</div>
+<div class="callband" style="margin-top:var(--space-6)">
+<h2>Speak directly with Adam Vitale</h2>
+<p>Carlton based electrical services. Call or email to talk through your job.</p>
+<p><a class="btn btn-primary btn-lg tel-num" href="tel:+61401043159">Call 0401 04 3159</a> <a class="btn btn-outline btn-lg" href="mailto:info@adtecelectrical.com.au" style="color:#FFFFFF;border-color:#FFFFFF">info@adtecelectrical.com.au</a></p>
+</div>
+</div></section>
 </main>
-
 <footer class="preview-footer">
   <div class="container">
     <p class="axion-owner-note">A note from Axion for the business owner: this page is built to be found on Google and by AI assistants like ChatGPT, with $0 spent on ads. Details are in our email. Reply yes to make it yours.</p>
     <p>Unofficial website preview prepared by Axion for Adtec Electrical. This is a starting point built from your public listing. Questions or changes: <a href="mailto:hello@axionventures.com.au">hello@axionventures.com.au</a>.</p>
   </div>
 </footer>
-
 <div class="sticky-call">
   <a class="btn btn-primary tel-num" href="tel:+61401043159">Call 0401 04 3159</a>
 </div>
+<script defer src="../_shared/site.js"></script>
 </body>
 </html>

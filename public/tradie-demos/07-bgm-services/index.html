@@ -3,23 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>BGM Services | Concreting, Paving &amp; Home Maintenance in Thornbury</title>
 <meta name="description" content="BGM Services provides concreting, paving, tiling, landscaping, roof repairs, renovations and home maintenance across Thornbury and surrounds. Call 0457 73 3417.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/">
+<meta name="theme-color" content="#A02708">
 <meta property="og:title" content="BGM Services | Concreting &amp; Maintenance in Thornbury">
 <meta property="og:description" content="Locally owned mobile service in Thornbury for concreting, paving, roofing repairs and home maintenance. Call 0457 73 3417.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/">
+<meta property="og:site_name" content="BGM Services">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/assets/logo.png">
+<meta property="og:image:width" content="158">
+<meta property="og:image:height" content="156">
+<meta property="og:image:alt" content="BGM Services logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BGM Services | Concreting, Paving &amp; Home Maintenance in Thornbury">
+<meta name="twitter:description" content="BGM Services provides concreting, paving, tiling, landscaping, roof repairs, renovations and home maintenance across Thornbury and surrounds. Call 0457 73 3417.">
+<meta name="twitter:image" content="https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/assets/logo.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262320'/%3E%3Crect x='7' y='9' width='18' height='4' rx='1' fill='%23E07843'/%3E%3Crect x='7' y='15' width='12' height='4' rx='1' fill='%23F5F3EF'/%3E%3Crect x='7' y='21' width='18' height='4' rx='1' fill='%23F5F3EF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": "GeneralContractor",
+  "@id": "https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/#business",
   "name": "BGM Services",
+  "url": "https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/",
+  "logo": "https://axion-au.github.io/tradie-spec-demos/sites/07-bgm-services/assets/logo.png",
   "telephone": "+61457733417",
   "email": "maintenancebgm@yahoo.com.au",
   "areaServed": "Thornbury VIC",
@@ -30,448 +46,120 @@
 <style>
 :root {
   color-scheme: light;
-  --background: #F5F3EF;
-  --foreground: #262320;
-  --surface: #FFFFFF;
-  --surface-foreground: #262320;
-  --surface-alt: #262320;
-  --surface-alt-foreground: #F5F3EF;
-  --primary: #9A4318;
-  --primary-foreground: #FFFFFF;
-  --primary-hover: #7C3411;
-  --secondary: #E6E1D9;
-  --secondary-foreground: #262320;
-  --secondary-hover: #D9D2C7;
-  --muted: #EBE7E0;
-  --muted-foreground: #524B45;
-  --accent: #9A4318;
-  --accent-foreground: #FFFFFF;
-  --border: rgba(38, 35, 32, 0.14);
-  --border-strong: rgba(38, 35, 32, 0.28);
-  --ring: #9A4318;
-  --font-display: "Epilogue", system-ui, -apple-system, sans-serif;
-  --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
+  --background: #F5F3EF; --foreground: #262320;
+  --surface: #FFFFFF; --surface-foreground: #262320;
+  --surface-alt: #262320; --surface-alt-foreground: #F5F3EF;
+  --primary: #A02708; --primary-foreground: #FFFFFF; --primary-hover: #7C3411;
+  --secondary: #E6E1D9; --secondary-foreground: #262320; --secondary-hover: #D9D2C7;
+  --muted: #EDE8E0; --muted-foreground: #544A3E;
+  --accent: #A02708; --accent-foreground: #FFFFFF;
+  --border: rgba(38,35,32,0.16); --border-strong: rgba(38,35,32,0.34); --ring: #A02708;
+  --font-display: "Epilogue", system-ui, sans-serif; --font-body: "Public Sans", system-ui, sans-serif;
 }
 
-.workshop-header {
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
+body { padding-bottom: 4.5rem; }
+.topbar { border-bottom: 1px solid var(--border); background-color: var(--surface); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 4rem; padding-block: var(--space-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--surface-foreground); }
+.brand-logo-img { display: block; height: 30px; width: auto; max-width: 180px; }
+.topbar-meta { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; color: var(--accent); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.8rem; background-color: var(--surface); }
+.chip-bar { width: 0.5rem; height: 0.5rem; border-radius: 999px; background-color: var(--accent); flex: none; }
+.on-dark-chip { color: var(--surface-alt-foreground); background-color: transparent; border-color: rgba(255,255,255,0.45); }
+.section { padding-block: var(--space-10); }
+.section h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-3); }
+.section .lede { color: var(--muted-foreground); max-width: 62ch; margin: 0 0 var(--space-6); }
+.hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.1rem, 5vw, 3.3rem); margin: 0 0 var(--space-4); }
+.hero-lede { font-size: 1.125rem; line-height: 1.55; color: var(--muted-foreground); max-width: 58ch; margin: 0 0 var(--space-6); }
+.eyebrow { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; color: var(--accent); margin: 0 0 var(--space-3); }
+.card { background-color: var(--surface); color: var(--surface-foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.card h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.card p { margin: 0; color: var(--muted-foreground); }
+.grid2 { display: grid; gap: var(--space-4); }
+.grid3 { display: grid; gap: var(--space-4); }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.callband { background-color: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-5); text-align: center; }
+.callband h2 { color: var(--primary-foreground); margin-top: 0; }
+.callband p { color: var(--primary-foreground); opacity: 0.92; max-width: 56ch; margin-inline: auto; }
+.footer-note-fix { margin-top: var(--space-4); }
+a.social-link { font-weight: 700; }
 
-.workshop-header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 4.25rem;
-  padding-block: var(--space-2);
-}
+.hero { padding-block: var(--space-10); border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; gap: var(--space-8); align-items: center; }
+@media (min-width: 840px) { .hero-grid { grid-template-columns: minmax(0,1.2fr) minmax(0,0.8fr); } }
+.emblem-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; }
+.emblem-card img { display: block; margin-inline: auto; height: auto; max-width: 150px; width: 100%; }
+.tier-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-8); }
+.tier-head .tier-no { font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 1.5rem; }
+.svc-chips { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.svc-chips li { background-color: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.45rem 0.9rem; font-weight: 600; }
+.form-card { background-color: var(--surface-alt); color: var(--surface-alt-foreground); border-radius: var(--radius-lg); padding: var(--space-6); margin-top: var(--space-8); }
+.form-card h2 { color: var(--surface-alt-foreground); margin-top: 0; }
+.form-card p { color: var(--surface-alt-foreground); opacity: 0.92; }
+.form-card label { color: var(--surface-alt-foreground); }
 
-.brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.125rem;
-  letter-spacing: -0.02em;
-}
-
-.brand-logo-emblem {
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-}
-
-.header-nav {
-  display: none;
-  gap: var(--space-6);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.header-nav a {
-  text-decoration: none;
-  color: var(--muted-foreground);
-}
-
-.header-nav a:hover {
-  color: var(--foreground);
-}
-
-@media (min-width: 720px) {
-  .header-nav {
-    display: flex;
-  }
-}
-
-.hero-workshop {
-  padding-block: var(--space-10) var(--space-10);
-  border-bottom: 1px solid var(--border);
-}
-
-@media (min-width: 768px) {
-  .hero-workshop {
-    padding-block: var(--space-16) var(--space-12);
-  }
-}
-
-.hero-workshop h1 {
-  font-size: clamp(2.125rem, 4.8vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  max-width: 21ch;
-  margin-bottom: var(--space-4);
-}
-
-.hero-workshop p {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-  max-width: 52ch;
-  margin-bottom: var(--space-6);
-}
-
-.hero-facts {
-  margin-top: var(--space-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-8);
-  font-size: 0.9375rem;
-  color: var(--muted-foreground);
-}
-
-.hero-facts strong {
-  color: var(--foreground);
-  font-weight: 600;
-}
-
-.services-tiers {
-  padding-block: var(--space-12);
-  display: grid;
-  gap: var(--space-10);
-}
-
-.tier-lead {
-  background-color: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  padding: var(--space-6) var(--space-8);
-}
-
-.tier-head {
-  margin-bottom: var(--space-5);
-}
-
-.tier-head h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-1);
-}
-
-.tier-head p {
-  color: var(--muted-foreground);
-  margin: 0;
-}
-
-.tier-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-6);
-}
-
-@media (min-width: 720px) {
-  .tier-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.tier-grid h3 {
-  font-size: 1.1875rem;
-  margin-bottom: var(--space-2);
-}
-
-.tier-grid p {
-  color: var(--muted-foreground);
-  font-size: 0.96875rem;
-  margin: 0;
-}
-
-.tier-secondary .tier-grid li {
-  border-top: 1px solid var(--border-strong);
-  padding-top: var(--space-4);
-}
-
-.joblist-band {
-  background-color: var(--muted);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding-block: var(--space-12);
-}
-
-.joblist-grid {
-  display: grid;
-  gap: var(--space-8);
-  align-items: start;
-}
-
-@media (min-width: 820px) {
-  .joblist-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: var(--space-10);
-  }
-}
-
-.joblist-copy h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: -0.025em;
-  margin-bottom: var(--space-3);
-}
-
-.joblist-copy p {
-  color: var(--muted-foreground);
-  margin-bottom: var(--space-4);
-}
-
-.joblist-form {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-}
-
-.form-row-2 {
-  display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 560px) {
-  .form-row-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-}
-
-.ironbark-band {
-  background-color: var(--surface-alt);
-  color: #F5F3EF;
-  padding-block: var(--space-10);
-}
-
-.ironbark-inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-@media (min-width: 720px) {
-  .ironbark-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.ironbark-inner h2 {
-  font-size: 1.5rem;
-  color: #FFFFFF;
-  margin-bottom: var(--space-1);
-}
-
-.ironbark-inner p {
-  color: #D6CFC7;
-  margin: 0;
-}
-
-.ironbark-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.ironbark-actions .copy-btn {
-  border-color: rgba(245, 243, 239, 0.42);
-  color: #F5F3EF;
-}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header class="workshop-header">
-  <div class="container workshop-header-inner">
-    <a class="brand-lockup" href="#main-content">
-      <img class="brand-logo-emblem" src="./assets/logo.png" width="158" height="156" alt="">
-      <span>BGM Services</span>
-    </a>
-    <nav class="header-nav" aria-label="Page sections">
-      <a href="#services">Services</a>
-      <a href="#job-list">Send a job list</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-primary btn-sm tel-num" href="tel:+61457733417">Call 0457 73 3417</a>
-  </div>
-</header>
-
-<main id="main-content">
-  <section class="hero-workshop">
-    <div class="container">
-      <h1>Concreting, paving, and home maintenance in Thornbury.</h1>
-      <p>Locally owned mobile trade service for Thornbury and surrounding suburbs, handling driveways and outdoor concrete alongside roof repairs, painting, plastering, and carpentry.</p>
-      <div class="cta-group">
-        <a class="btn btn-primary btn-lg tel-num" href="tel:+61457733417">Call 0457 73 3417</a>
-        <a class="btn btn-secondary btn-lg" href="#job-list">Email a job list</a>
-      </div>
-      <div class="hero-facts">
-        <div><strong>Service area:</strong> Thornbury and surrounds</div>
-        <div><strong>Model:</strong> Mobile service, locally owned and operated</div>
-        <div><strong>Hours:</strong> Open 24 hours</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" aria-label="Services">
-    <div class="container services-tiers">
-      <div class="tier-lead">
-        <div class="tier-head">
-          <h2>Concreting and outdoor work</h2>
-          <p>Core structural and outdoor surface jobs around residential properties.</p>
-        </div>
-        <ul class="tier-grid">
-          <li>
-            <h3>Concreting</h3>
-            <p>Concrete paths, driveways, and small slabs poured and finished around the home.</p>
-          </li>
-          <li>
-            <h3>Paving and tiling</h3>
-            <p>Outdoor courtyard paving plus internal floor and wall tiling repairs or installations.</p>
-          </li>
-          <li>
-            <h3>Landscaping and gardening</h3>
-            <p>Garden clean-ups, yard preparation, and practical outdoor tidying around your property.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="tier-secondary">
-        <div class="tier-head">
-          <h2>Repairs and improvements around the house</h2>
-          <p>One contact when several indoor and exterior jobs need sorting together.</p>
-        </div>
-        <ul class="tier-grid">
-          <li>
-            <h3>Roof repairs and restorations</h3>
-            <p>Fixing active roof leaks and restoring weathered roofing so the house stays watertight.</p>
-          </li>
-          <li>
-            <h3>Renovations and improvements</h3>
-            <p>Practical residential upgrades, room refreshes, and general home improvement jobs.</p>
-          </li>
-          <li>
-            <h3>Painting, plastering, and carpentry</h3>
-            <p>Interior and exterior painting, plaster patching, and timber repairs or framing work.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="job-list" class="joblist-band" aria-labelledby="joblist-heading">
-    <div class="container joblist-grid">
-      <div class="joblist-copy">
-        <h2 id="joblist-heading">Send through your list of jobs</h2>
-        <p>If you have a mix of concreting, maintenance, or repair tasks, send a brief outline with your suburb and we can prepare a quote or arrange a look.</p>
-        <p>Prefer to write directly? Email <a href="mailto:maintenancebgm@yahoo.com.au?subject=Quote%20request%20-%20BGM%20Services">maintenancebgm@yahoo.com.au</a> or call <a class="tel-num" href="tel:+61457733417">0457 73 3417</a>.</p>
-      </div>
-
-      <form class="joblist-form" data-mailto-form data-mailto-email="maintenancebgm@yahoo.com.au" data-business-name="BGM Services" novalidate>
-        <p class="form-error" data-form-error hidden role="alert"></p>
-
-        <div class="form-row-2">
-          <div class="field">
-            <label for="bgm-service">Main job type</label>
-            <select id="bgm-service" name="service" class="select">
-              <option value="Concreting">Concreting</option>
-              <option value="Paving and tiling">Paving and tiling</option>
-              <option value="Landscaping and gardening">Landscaping and gardening</option>
-              <option value="Roof repairs and restorations">Roof repairs and restorations</option>
-              <option value="Renovations and improvements">Renovations and improvements</option>
-              <option value="Painting, plastering and carpentry">Painting, plastering and carpentry</option>
-              <option value="Multiple maintenance jobs">Multiple maintenance jobs</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="bgm-suburb">Your suburb</label>
-            <input id="bgm-suburb" name="suburb" type="text" class="input" placeholder="e.g. Thornbury" required>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="bgm-phone">Best phone number (optional)</label>
-          <input id="bgm-phone" name="caller_phone" type="tel" class="input" placeholder="e.g. 0400 000 000">
-        </div>
-
-        <div class="field">
-          <label for="bgm-details">What needs doing?</label>
-          <textarea id="bgm-details" name="details" class="textarea" placeholder="List the jobs, approximate size, or anything urgent." required></textarea>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Prepare email quote</button>
-          <a class="field-hint" href="mailto:maintenancebgm@yahoo.com.au?subject=Quote%20request%20-%20BGM%20Services">Open blank email instead</a>
-        </div>
-
-        <div class="form-result" data-form-result hidden>
-          <p>Your email app should open with this draft ready to send (and you can attach photos before sending):</p>
-          <pre data-mailto-summary style="white-space:pre-wrap;font-family:inherit;margin:0 0 0.75rem"></pre>
-          <div class="cta-group">
-            <a class="btn btn-secondary btn-sm" data-mailto-fallback href="mailto:maintenancebgm@yahoo.com.au">Open in email app</a>
-            <button type="button" class="btn btn-ghost btn-sm" data-copy-summary>Copy message text</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <section id="contact" class="ironbark-band" aria-labelledby="contact-heading">
-    <div class="container ironbark-inner">
-      <div>
-        <h2 id="contact-heading">Ready for a quote in Thornbury?</h2>
-        <p>Call 0457 73 3417 or email maintenancebgm@yahoo.com.au for concreting, paving, or property maintenance.</p>
-      </div>
-      <div class="ironbark-actions">
-        <a class="btn btn-lg tel-num" style="background:#FFFFFF;color:#262320" href="tel:+61457733417">Call 0457 73 3417</a>
-        <button type="button" class="copy-btn js-only" data-copy-phone="0457 73 3417" data-label="Copy number" data-status-id="copy-status-07">
-          <span data-copy-label>Copy number</span>
-        </button>
-      </div>
-      <span id="copy-status-07" class="sr-only" aria-live="polite"></span>
-    </div>
-  </section>
+<header class="topbar"><div class="container topbar-inner">
+<a class="brand" href="#main-content"><img class="brand-logo-img" src="./assets/logo.png" width="158" height="156" alt="" style="height:36px" loading="eager" decoding="async"> <span>BGM Services</span></a>
+<div class="topbar-meta"><a class="btn btn-primary tel-num" href="tel:+61457733417">Call 0457 73 3417</a></div>
+</div></header>
+<main id="main-content" class="site-main">
+<section class="hero"><div class="container hero-grid">
+<div>
+<p class="eyebrow">Thornbury concreting and maintenance</p>
+<h1>Concreting, paving, and home maintenance in Thornbury.</h1>
+<p class="hero-lede">A locally owned and operated mobile trade service in Thornbury with 26 services, from concreting and paving through to roof repairs and renovations. Send a job list by email, or call.</p>
+<div class="cta-group"><a class="btn btn-primary btn-lg tel-num" href="tel:+61457733417">Call 0457 73 3417</a><a class="btn btn-outline btn-lg" href="mailto:maintenancebgm@yahoo.com.au">Email a job list</a></div>
+<p style="color:var(--muted-foreground);margin-top:var(--space-4)">Service area: Thornbury and surrounds. Model: mobile service, locally owned and operated. Hours: Open 24 hours.</p>
+</div>
+<div class="emblem-card"><img src="./assets/logo.png" width="158" height="156" alt="BGM Services emblem" loading="eager" decoding="async"><p style="color:var(--muted-foreground);margin:var(--space-3) 0 0">BGM Services, Thornbury</p></div>
+</div></section>
+<section class="section"><div class="container">
+<h2>Services, in the order BGM lists them</h2>
+<p class="lede">Concreting leads the list. Everything from outdoor concrete work through to bathroom and kitchen renovations sits on one page, ready to copy into a job list email.</p>
+<div class="tier-head"><span class="tier-no">01</span><h3 style="margin:0;font-family:var(--font-display)">Concreting and outdoor work</h3></div>
+<ul class="svc-chips">
+<li>Concreting</li><li>Tiling</li><li>Landscaping</li><li>Wheel Stop Installations</li><li>Heritage Building Restoration</li><li>Roof Tile Pointing</li><li>Roof Flexipoint</li><li>Paving</li><li>Handyman</li><li>Ride On Mowing</li><li>Gardening</li>
+</ul>
+<div class="tier-head"><span class="tier-no">02</span><h3 style="margin:0;font-family:var(--font-display)">Repairs and improvements around the house</h3></div>
+<ul class="svc-chips">
+<li>Construct &amp; Repair Services</li><li>Home Renovations &amp; Improvements</li><li>Resolving Water Damage Issues</li><li>Painting &amp; Plastering Services</li><li>Carpentry Services</li><li>Plumbing Services</li><li>Home Maintenance</li><li>Bathroom Renovations</li><li>Kitchen Renovations</li><li>Roof Restorations</li><li>Roof Repairs</li><li>TV Installations</li><li>Brick Laying</li><li>Hand Railing Installations</li><li>Stair Nose Installations</li>
+</ul>
+<div class="form-card">
+<h2>Send through your list of jobs</h2>
+<p>If you have a mix of concreting, maintenance, or repair tasks, send a brief outline with your suburb and we can prepare a quote or arrange a look. Prefer to write directly? Email maintenancebgm@yahoo.com.au or call 0457 73 3417.</p>
+<form class="joblist-form" data-mailto-form data-mailto-email="maintenancebgm@yahoo.com.au" data-business-name="BGM Services" novalidate>
+<p class="form-error" data-form-error hidden role="alert"></p>
+<div class="field"><label for="bgm-service">Main job type</label><select id="bgm-service" name="service" class="select"><option value="Concreting">Concreting</option><option value="Paving and tiling">Paving and tiling</option><option value="Landscaping and gardening">Landscaping and gardening</option><option value="Roof repairs and restorations">Roof repairs and restorations</option><option value="Renovations and improvements">Renovations and improvements</option><option value="Painting, plastering and carpentry">Painting, plastering and carpentry</option><option value="Multiple maintenance jobs">Multiple maintenance jobs</option></select></div>
+<div class="field"><label for="bgm-suburb">Your suburb</label><input id="bgm-suburb" name="suburb" type="text" class="input" placeholder="e.g. Thornbury" required></div>
+<div class="field"><label for="bgm-phone">Best phone number (optional)</label><input id="bgm-phone" name="caller_phone" type="tel" class="input" placeholder="e.g. 0400 000 000"></div>
+<div class="field"><label for="bgm-details">What needs doing?</label><textarea id="bgm-details" name="details" class="textarea" placeholder="List the jobs, approximate size, or anything urgent." required></textarea></div>
+<div class="cta-group"><button type="submit" class="btn btn-primary btn-lg">Prepare email quote</button><a class="field-hint" href="mailto:maintenancebgm@yahoo.com.au?subject=Quote%20request%20-%20BGM%20Services" style="color:#FFFFFF">Open blank email instead</a></div>
+<div class="form-result" data-form-result hidden>
+<p>Your email app should open with this draft ready to send (and you can attach photos before sending):</p>
+<pre data-mailto-summary style="white-space:pre-wrap;font-family:inherit;margin:0 0 0.75rem"></pre>
+<div class="cta-group"><a class="btn btn-secondary btn-sm" data-mailto-fallback href="mailto:maintenancebgm@yahoo.com.au">Open in email app</a><button type="button" class="btn btn-ghost btn-sm" data-copy-summary>Copy message text</button></div>
+</div>
+</form>
+</div>
+<div class="callband" style="margin-top:var(--space-6)">
+<h2>Ready for a quote in Thornbury?</h2>
+<p>Call 0457 73 3417 or email maintenancebgm@yahoo.com.au for concreting, paving, or property maintenance.</p>
+<p><a class="btn btn-primary btn-lg tel-num" href="tel:+61457733417">Call 0457 73 3417</a> <button type="button" class="btn btn-outline btn-lg copy-btn" data-copy-phone="0457 73 3417" style="color:#FFFFFF;border-color:#FFFFFF">Copy number</button></p>
+</div>
+</div></section>
 </main>
-
 <footer class="preview-footer">
   <div class="container">
     <p class="axion-owner-note">A note from Axion for the business owner: this page is built to be found on Google and by AI assistants like ChatGPT, with $0 spent on ads. Details are in our email. Reply yes to make it yours.</p>
     <p>Unofficial website preview prepared by Axion for BGM Services. This is a starting point built from your public listing. Questions or changes: <a href="mailto:hello@axionventures.com.au">hello@axionventures.com.au</a>.</p>
   </div>
 </footer>
-
 <div class="sticky-call">
   <a class="btn btn-primary tel-num" href="tel:+61457733417">Call 0457 73 3417</a>
 </div>
+<script defer src="../_shared/site.js"></script>
 </body>
 </html>

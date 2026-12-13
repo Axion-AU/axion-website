@@ -3,23 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Metro Landscape Irrigation | Landscaping &amp; Irrigation in Fitzroy</title>
 <meta name="description" content="Metro Landscape Irrigation provides landscape irrigation systems, garden design and sustainable landscaping in Fitzroy and surrounds. Call 0418 38 2325.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://axion-au.github.io/tradie-spec-demos/sites/06-metro-landscape-irrigation/">
+<meta name="theme-color" content="#16423C">
 <meta property="og:title" content="Metro Landscape Irrigation | Fitzroy">
 <meta property="og:description" content="Landscape irrigation and sustainable garden design across Fitzroy and surrounds. Call 0418 38 2325.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://axion-au.github.io/tradie-spec-demos/sites/06-metro-landscape-irrigation/">
+<meta property="og:site_name" content="Metro Landscape Irrigation">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Metro Landscape Irrigation | Landscaping &amp; Irrigation in Fitzroy">
+<meta name="twitter:description" content="Metro Landscape Irrigation provides landscape irrigation systems, garden design and sustainable landscaping in Fitzroy and surrounds. Call 0418 38 2325.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316423C'/%3E%3Cpath d='M16 6c5 6 7 10 7 14a7 7 0 1 1-14 0c0-4 2-8 7-14z' fill='%23F3F6F4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/foundation.css">
 <script defer src="../_shared/site.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": "Landscaper",
+  "@id": "https://axion-au.github.io/tradie-spec-demos/sites/06-metro-landscape-irrigation/#business",
   "name": "Metro Landscape Irrigation",
+  "url": "https://axion-au.github.io/tradie-spec-demos/sites/06-metro-landscape-irrigation/",
   "telephone": "+61418382325",
   "areaServed": "Fitzroy VIC",
   "description": "Landscape irrigation systems, garden design and sustainable landscaping in Fitzroy and surrounds."
@@ -28,295 +38,95 @@
 <style>
 :root {
   color-scheme: light;
-  --background: #F3F6F4;
-  --foreground: #122622;
-  --surface: #FFFFFF;
-  --surface-foreground: #122622;
-  --surface-alt: #16423C;
-  --surface-alt-foreground: #F3F6F4;
-  --primary: #16423C;
-  --primary-foreground: #FFFFFF;
-  --primary-hover: #0F2F2B;
-  --secondary: #DCE6E1;
-  --secondary-foreground: #122622;
-  --secondary-hover: #CCDBD3;
-  --muted: #E5ECE8;
-  --muted-foreground: #3D524C;
-  --accent: #2B6153;
-  --accent-foreground: #FFFFFF;
-  --border: rgba(18, 38, 34, 0.14);
-  --border-strong: rgba(18, 38, 34, 0.28);
-  --ring: #16423C;
-  --font-display: "Source Serif 4", Georgia, serif;
-  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+  --background: #F3F6F4; --foreground: #122622;
+  --surface: #FFFFFF; --surface-foreground: #122622;
+  --surface-alt: #16423C; --surface-alt-foreground: #F3F6F4;
+  --primary: #16423C; --primary-foreground: #FFFFFF; --primary-hover: #0F2F2B;
+  --secondary: #DCE6E1; --secondary-foreground: #122622; --secondary-hover: #CCDBD3;
+  --muted: #E4ECE8; --muted-foreground: #3E554D;
+  --accent: #2B6153; --accent-foreground: #FFFFFF;
+  --border: rgba(18,38,34,0.16); --border-strong: rgba(18,38,34,0.34); --ring: #16423C;
+  --font-display: "Source Serif 4", Georgia, serif; --font-body: "Work Sans", system-ui, sans-serif;
 }
 
-.botanical-header {
-  border-bottom: 1px solid var(--border);
-}
+body { padding-bottom: 4.5rem; }
+.topbar { border-bottom: 1px solid var(--border); background-color: var(--surface); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 4rem; padding-block: var(--space-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--surface-foreground); }
+.brand-logo-img { display: block; height: 30px; width: auto; max-width: 180px; }
+.topbar-meta { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; color: var(--accent); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.8rem; background-color: var(--surface); }
+.chip-bar { width: 0.5rem; height: 0.5rem; border-radius: 999px; background-color: var(--accent); flex: none; }
+.on-dark-chip { color: var(--surface-alt-foreground); background-color: transparent; border-color: rgba(255,255,255,0.45); }
+.section { padding-block: var(--space-10); }
+.section h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-3); }
+.section .lede { color: var(--muted-foreground); max-width: 62ch; margin: 0 0 var(--space-6); }
+.hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.1rem, 5vw, 3.3rem); margin: 0 0 var(--space-4); }
+.hero-lede { font-size: 1.125rem; line-height: 1.55; color: var(--muted-foreground); max-width: 58ch; margin: 0 0 var(--space-6); }
+.eyebrow { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; color: var(--accent); margin: 0 0 var(--space-3); }
+.card { background-color: var(--surface); color: var(--surface-foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.card h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.card p { margin: 0; color: var(--muted-foreground); }
+.grid2 { display: grid; gap: var(--space-4); }
+.grid3 { display: grid; gap: var(--space-4); }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.callband { background-color: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-5); text-align: center; }
+.callband h2 { color: var(--primary-foreground); margin-top: 0; }
+.callband p { color: var(--primary-foreground); opacity: 0.92; max-width: 56ch; margin-inline: auto; }
+.footer-note-fix { margin-top: var(--space-4); }
+a.social-link { font-weight: 700; }
 
-.botanical-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 4.5rem;
-}
+.hero { padding-block: var(--space-10); }
+.hero-grid { display: grid; gap: var(--space-8); align-items: center; }
+@media (min-width: 840px) { .hero-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); } }
+.motif-panel { background-color: var(--surface-alt); border-radius: 999px 999px var(--radius-lg) var(--radius-lg); padding: var(--space-8) var(--space-5) var(--space-6); text-align: center; color: var(--surface-alt-foreground); }
+.motif-panel p { color: var(--surface-alt-foreground); opacity: 0.94; margin: var(--space-3) 0 0; }
+.botanical-band { background-color: var(--secondary); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-5); text-align: center; }
+.botanical-band h2 { margin-top: 0; }
 
-.brand-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.015em;
-  text-decoration: none;
-}
-
-.editorial-hero {
-  padding-block: var(--space-10) var(--space-8);
-}
-
-.editorial-intro {
-  max-width: 44rem;
-  margin-bottom: var(--space-8);
-}
-
-.editorial-intro h1 {
-  font-size: clamp(2.125rem, 4.8vw, 3.375rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-4);
-}
-
-.editorial-intro p {
-  font-size: 1.125rem;
-  line-height: 1.65;
-  color: var(--muted-foreground);
-  max-width: 52ch;
-  margin-bottom: var(--space-6);
-}
-
-.botanical-feature-band {
-  background-color: var(--surface-alt);
-  color: #F3F6F4;
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-}
-
-@media (min-width: 720px) {
-  .botanical-feature-band {
-    grid-template-columns: minmax(0, 1.3fr) auto;
-    padding: var(--space-10);
-  }
-}
-
-.botanical-pillars {
-  display: grid;
-  gap: var(--space-4);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-@media (min-width: 600px) {
-  .botanical-pillars {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6);
-  }
-}
-
-.botanical-pillars li {
-  border-top: 1px solid rgba(243, 246, 244, 0.24);
-  padding-top: var(--space-3);
-}
-
-.botanical-pillars span {
-  display: block;
-  font-size: 0.875rem;
-  color: #B4CDC3;
-  margin-bottom: var(--space-1);
-}
-
-.botanical-pillars strong {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
-.botanical-motif {
-  width: 7.5rem;
-  height: 5.5rem;
-  justify-self: start;
-}
-
-@media (min-width: 720px) {
-  .botanical-motif {
-    justify-self: end;
-  }
-}
-
-.features-section {
-  padding-block: var(--space-8) var(--space-12);
-}
-
-.feature-split {
-  display: grid;
-  gap: var(--space-8);
-}
-
-@media (min-width: 720px) {
-  .feature-split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-12);
-  }
-}
-
-.feature-block {
-  border-top: 2px solid var(--primary);
-  padding-top: var(--space-5);
-}
-
-.feature-block h2 {
-  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
-  line-height: 1.2;
-  margin-bottom: var(--space-3);
-}
-
-.feature-block p {
-  color: var(--muted-foreground);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  margin: 0;
-}
-
-.spruce-band {
-  background-color: var(--surface-alt);
-  color: #F3F6F4;
-  padding-block: var(--space-12);
-}
-
-.spruce-inner {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-}
-
-@media (min-width: 720px) {
-  .spruce-inner {
-    grid-template-columns: minmax(0, 1.25fr) auto;
-  }
-}
-
-.spruce-inner h2 {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  color: #FFFFFF;
-  margin-bottom: var(--space-2);
-}
-
-.spruce-inner p {
-  color: #CFE0D9;
-  max-width: 48ch;
-  margin: 0;
-}
-
-.spruce-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
-}
-
-.spruce-actions .copy-btn {
-  border-color: rgba(243, 246, 244, 0.45);
-  color: #F3F6F4;
-}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header class="botanical-header">
-  <div class="container botanical-header-inner">
-    <a class="brand-title" href="#main-content">Metro Landscape Irrigation</a>
-    <a class="btn btn-primary btn-sm tel-num" href="tel:+61418382325">Call 0418 38 2325</a>
-  </div>
-</header>
-
-<main id="main-content">
-  <section class="editorial-hero">
-    <div class="container">
-      <div class="editorial-intro">
-        <h1>Landscaping and irrigation built for Fitzroy gardens.</h1>
-        <p>Garden design, sustainable landscaping, and practical irrigation systems across Fitzroy and surrounding suburbs.</p>
-        <div class="cta-group">
-          <a class="btn btn-primary btn-lg tel-num" href="tel:+61418382325">Call 0418 38 2325</a>
-          <button type="button" class="copy-btn js-only" data-copy-phone="0418 38 2325" data-label="Copy number" data-status-id="copy-status-06">
-            <span data-copy-label>Copy number</span>
-          </button>
-        </div>
-        <span id="copy-status-06" class="sr-only" aria-live="polite"></span>
-      </div>
-
-      <div class="botanical-feature-band">
-        <ul class="botanical-pillars">
-          <li><span>Area</span><strong>Fitzroy and surrounds</strong></li>
-          <li><span>Water systems</span><strong>Landscape irrigation</strong></li>
-          <li><span>Approach</span><strong>Sustainable garden design</strong></li>
-        </ul>
-        <svg class="botanical-motif" viewBox="0 0 120 88" fill="none" aria-hidden="true">
-          <path d="M10 74h100" stroke="#8BB5A8" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M32 74c0-20 12-34 28-44-2 18-10 32-28 44z" stroke="#8BB5A8" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M62 74c2-16 14-28 30-34-4 15-14 26-30 34z" stroke="#8BB5A8" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M94 14c4 6 6 10 6 14a6 6 0 1 1-12 0c0-4 2-8 6-14z" stroke="#F3F6F4" stroke-width="1.5"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="features-section" aria-labelledby="services-heading">
-    <div class="container">
-      <h2 id="services-heading" class="sr-only">Services</h2>
-      <div class="feature-split">
-        <article class="feature-block">
-          <h2>Landscape irrigation</h2>
-          <p>Irrigation systems planned to keep gardens and lawns watered reliably through Melbourne summers without wasting water.</p>
-        </article>
-        <article class="feature-block">
-          <h2>Garden design and landscaping</h2>
-          <p>Residential garden design, landscaping, and maintenance in Fitzroy using sustainable methods.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="spruce-band" aria-labelledby="contact-heading">
-    <div class="container spruce-inner">
-      <div>
-        <h2 id="contact-heading">Talk through your garden or irrigation job</h2>
-        <p>Servicing Fitzroy and surrounding suburbs. Call 0418 38 2325 to arrange a chat on site.</p>
-      </div>
-      <div class="spruce-actions">
-        <a class="btn btn-lg tel-num" style="background:#FFFFFF;color:#16423C" href="tel:+61418382325">Call 0418 38 2325</a>
-        <button type="button" class="copy-btn js-only" data-copy-phone="0418 38 2325" data-label="Copy number" data-status-id="copy-status-06-b">
-          <span data-copy-label>Copy number</span>
-        </button>
-      </div>
-      <span id="copy-status-06-b" class="sr-only" aria-live="polite"></span>
-    </div>
-  </section>
+<header class="topbar"><div class="container topbar-inner">
+<a class="brand" href="#main-content">Metro Landscape Irrigation</a>
+<div class="topbar-meta"><a class="btn btn-primary tel-num" href="tel:+61418382325">Call 0418 38 2325</a></div>
+</div></header>
+<main id="main-content" class="site-main">
+<section class="hero"><div class="container hero-grid">
+<div>
+<p class="eyebrow">Fitzroy gardens and irrigation</p>
+<h1>Landscaping and irrigation built for Fitzroy gardens.</h1>
+<p class="hero-lede">Outdoor spaces in Fitzroy, with sustainability and eco-friendly methods at the centre of the work. Talk through your garden or irrigation job by phone.</p>
+<div class="cta-group"><a class="btn btn-primary btn-lg tel-num" href="tel:+61418382325">Call 0418 38 2325</a></div>
+</div>
+<div class="motif-panel">
+<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Water droplet motif" focusable="false"><circle cx="60" cy="60" r="54" fill="none" stroke="#F3F6F4" stroke-width="3" opacity="0.7"/><path d="M60 18 C 46 40, 40 52, 40 64 a20 20 0 0 0 40 0 C 80 52, 74 40, 60 18 Z" fill="#F3F6F4"/><path d="M28 92 C 42 80, 54 94, 68 82 C 78 74, 86 80, 94 72" fill="none" stroke="#F3F6F4" stroke-width="4" stroke-linecap="round"/></svg>
+<p>A droplet over garden ground, for outdoor spaces in Fitzroy.</p>
+</div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="container">
+<h2>Services</h2>
+<p class="lede">Landscape irrigation and garden work from Fitzroy, blending design with eco-friendly methods.</p>
+<div class="grid2">
+<div class="card"><h3>Landscape irrigation</h3><p>Irrigation for Fitzroy gardens, part of transforming gardens into lush, thriving green spaces with sustainable methods.</p></div>
+<div class="card"><h3>Garden design and landscaping</h3><p>Crafting outdoor spaces in Fitzroy, with attention to detail and an eye for design in every garden.</p></div>
+</div>
+<div class="botanical-band" style="margin-top:var(--space-6)">
+<h2>Talk through your garden or irrigation job</h2>
+<p style="color:var(--muted-foreground);max-width:56ch;margin-inline:auto">Metro Landscape Irrigation is based in Fitzroy. Call to talk through irrigation, garden design, or landscaping work.</p>
+<p><a class="btn btn-primary btn-lg tel-num" href="tel:+61418382325">Call 0418 38 2325</a> <button type="button" class="btn btn-outline btn-lg copy-btn" data-copy-phone="0418 38 2325">Copy number</button></p>
+</div>
+</div></section>
 </main>
-
 <footer class="preview-footer">
   <div class="container">
     <p class="axion-owner-note">A note from Axion for the business owner: this page is built to be found on Google and by AI assistants like ChatGPT, with $0 spent on ads. Details are in our email. Reply yes to make it yours.</p>
     <p>Unofficial website preview prepared by Axion for Metro Landscape Irrigation. This is a starting point built from your public listing. Questions or changes: <a href="mailto:hello@axionventures.com.au">hello@axionventures.com.au</a>.</p>
   </div>
 </footer>
-
 <div class="sticky-call">
   <a class="btn btn-primary tel-num" href="tel:+61418382325">Call 0418 38 2325</a>
 </div>
+<script defer src="../_shared/site.js"></script>
 </body>
 </html>

@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Artec Electrical | Electrician in Melbourne's North-East</title>
 <meta name="description" content="Artec Electrical provides residential and commercial electrical work across Melbourne's north-eastern suburbs: safety checks, lighting, switchboards, solar and CCTV. Call 0478 06 3091.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/">
+<meta name="theme-color" content="#16228F">
 <meta property="og:title" content="Artec Electrical | Electrician in Melbourne's North-East">
 <meta property="og:description" content="Mobile domestic and commercial electrician across Melbourne's north-eastern suburbs. Call 0478 06 3091.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/">
+<meta property="og:site_name" content="Artec Electrical">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/assets/logo.png">
+<meta property="og:image:width" content="231">
+<meta property="og:image:height" content="73">
+<meta property="og:image:alt" content="Artec Electrical logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artec Electrical | Electrician in Melbourne's North-East">
+<meta name="twitter:description" content="Artec Electrical provides residential and commercial electrical work across Melbourne's north-eastern suburbs: safety checks, lighting, switchboards, solar and CCTV. Call 0478 06 3091.">
+<meta name="twitter:image" content="https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/assets/logo.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316228F'/%3E%3Cpath d='M18 5L9 17h6l-1 10 9-12h-6l1-10z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,408 +32,158 @@
 {
   "@context": "https://schema.org",
   "@type": "Electrician",
+  "@id": "https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/#business",
   "name": "Artec Electrical",
+  "url": "https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/",
+  "logo": "https://axion-au.github.io/tradie-spec-demos/sites/03-artec-electrical/assets/logo.png",
   "telephone": "+61478063091",
+  "email": "eamon@artecelectrical.com.au",
   "areaServed": "North-Eastern Suburbs, Melbourne VIC",
+  "description": "Mobile residential and commercial electrical services across Melbourne's north-eastern suburbs including safety checks, lighting, switchboards, power, solar and CCTV.",
   "sameAs": [
     "https://www.facebook.com/artecelectricalservices"
   ],
-  "description": "Mobile residential and commercial electrical services across Melbourne's north-eastern suburbs including safety checks, lighting, switchboards, power, solar and CCTV."
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home electrical"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Safety, testing and switchboards"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cabling, security and solar"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Commercial and industrial"
+        }
+      }
+    ]
+  }
 }
 </script>
 <style>
 :root {
   color-scheme: light;
-  --background: #F5F7FB;
-  --foreground: #121722;
-  --surface: #FFFFFF;
-  --surface-foreground: #121722;
-  --surface-alt: #121722;
-  --surface-alt-foreground: #F5F7FB;
-  --primary: #16228F;
-  --primary-foreground: #FFFFFF;
-  --primary-hover: #0F186B;
-  --secondary: #E3E8F2;
-  --secondary-foreground: #121722;
-  --secondary-hover: #D3DBE9;
-  --muted: #EAEFF7;
-  --muted-foreground: #445064;
-  --accent: #2541C8;
-  --accent-foreground: #FFFFFF;
-  --border: rgba(18, 23, 34, 0.14);
-  --border-strong: rgba(18, 23, 34, 0.28);
-  --ring: #16228F;
-  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
-  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+  --background: #F5F7FB; --foreground: #121722;
+  --surface: #FFFFFF; --surface-foreground: #121722;
+  --surface-alt: #16228F; --surface-alt-foreground: #F5F7FB;
+  --primary: #16228F; --primary-foreground: #FFFFFF; --primary-hover: #101A6B;
+  --secondary: #E3E8F2; --secondary-foreground: #121722; --secondary-hover: #D3DBE9;
+  --muted: #EEF1F7; --muted-foreground: #3D465E;
+  --accent: #7A4D00; --accent-foreground: #FFFFFF;
+  --border: rgba(18,23,34,0.16); --border-strong: rgba(18,23,34,0.34); --ring: #16228F;
+  --font-display: "Archivo", system-ui, sans-serif; --font-body: "Work Sans", system-ui, sans-serif;
 }
 
-.site-header {
-  background-color: var(--surface);
-  color: var(--foreground);
-  border-bottom: 1px solid var(--border);
-}
+body { padding-bottom: 4.5rem; }
+.topbar { border-bottom: 1px solid var(--border); background-color: var(--surface); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 4rem; padding-block: var(--space-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--surface-foreground); }
+.brand-logo-img { display: block; height: 30px; width: auto; max-width: 180px; }
+.topbar-meta { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; color: var(--accent); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.8rem; background-color: var(--surface); }
+.chip-bar { width: 0.5rem; height: 0.5rem; border-radius: 999px; background-color: var(--accent); flex: none; }
+.on-dark-chip { color: var(--surface-alt-foreground); background-color: transparent; border-color: rgba(255,255,255,0.45); }
+.section { padding-block: var(--space-10); }
+.section h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-3); }
+.section .lede { color: var(--muted-foreground); max-width: 62ch; margin: 0 0 var(--space-6); }
+.hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.1rem, 5vw, 3.3rem); margin: 0 0 var(--space-4); }
+.hero-lede { font-size: 1.125rem; line-height: 1.55; color: var(--muted-foreground); max-width: 58ch; margin: 0 0 var(--space-6); }
+.eyebrow { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; color: var(--accent); margin: 0 0 var(--space-3); }
+.card { background-color: var(--surface); color: var(--surface-foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.card h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.card p { margin: 0; color: var(--muted-foreground); }
+.grid2 { display: grid; gap: var(--space-4); }
+.grid3 { display: grid; gap: var(--space-4); }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.callband { background-color: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-5); text-align: center; }
+.callband h2 { color: var(--primary-foreground); margin-top: 0; }
+.callband p { color: var(--primary-foreground); opacity: 0.92; max-width: 56ch; margin-inline: auto; }
+.footer-note-fix { margin-top: var(--space-4); }
+a.social-link { font-weight: 700; }
 
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 4.5rem;
-  padding-block: var(--space-2);
-}
+.hero { background-color: var(--surface-alt); color: var(--surface-alt-foreground); padding-block: var(--space-10); }
+.hero .hero-lede { color: var(--surface-alt-foreground); opacity: 0.92; }
+.hero .eyebrow { color: #FFFFFF; }
+.hero h1 { letter-spacing: -0.005em; word-spacing: 0.04em; }
+.bolt-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+.bolt { width: 14px; height: 26px; background-color: #FFFFFF; clip-path: polygon(55% 0, 10% 55%, 42% 55%, 30% 100%, 90% 42%, 55% 42%); }
+.bolt.dim { opacity: 0.45; }
+.dir-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 820px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+.dir-group { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.dir-group h3 { font-family: var(--font-display); margin: 0 0 var(--space-3); text-transform: uppercase; letter-spacing: 0.06em; font-size: 1rem; color: var(--primary); }
+.dir-group ul { list-style: none; margin: 0; padding: 0; }
+.dir-group li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.dir-group li:last-child { border-bottom: 0; }
+.fact-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
 
-.brand-logo-link {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.brand-logo-img {
-  height: 2.375rem;
-  width: auto;
-}
-
-.nav-links {
-  display: none;
-  align-items: center;
-  gap: var(--space-6);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--muted-foreground);
-}
-
-.nav-links a:hover {
-  color: var(--primary);
-}
-
-@media (min-width: 720px) {
-  .nav-links {
-    display: flex;
-  }
-}
-
-.hero-charcoal {
-  background-color: var(--surface-alt);
-  color: #F5F7FB;
-  border-bottom: 4px solid #2541C8;
-  padding-block: var(--space-12) var(--space-12);
-}
-
-@media (min-width: 768px) {
-  .hero-charcoal {
-    padding-block: var(--space-16) var(--space-16);
-  }
-}
-
-.hero-charcoal h1 {
-  font-size: clamp(2.125rem, 5vw, 3.375rem);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  max-width: 20ch;
-  margin-bottom: var(--space-4);
-  color: #FFFFFF;
-}
-
-.hero-charcoal p {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: #CFD6E3;
-  max-width: 52ch;
-  margin-bottom: var(--space-6);
-}
-
-.btn-on-dark {
-  background-color: #FFFFFF;
-  color: #16228F;
-  border-color: #FFFFFF;
-}
-
-.btn-on-dark:hover {
-  background-color: #E8ECF7;
-  border-color: #E8ECF7;
-}
-
-.btn-dark-outline {
-  background-color: transparent;
-  color: #F5F7FB;
-  border-color: rgba(245, 247, 251, 0.45);
-}
-
-.btn-dark-outline:hover {
-  background-color: rgba(245, 247, 251, 0.12);
-}
-
-.directory-section {
-  padding-block: var(--space-12);
-}
-
-.section-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-bottom: var(--space-8);
-}
-
-.section-intro h2 {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.section-intro p {
-  color: var(--muted-foreground);
-  max-width: 58ch;
-  margin: 0;
-}
-
-.directory-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--border-strong);
-}
-
-@media (min-width: 720px) {
-  .directory-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-10);
-  }
-}
-
-.directory-row {
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--border);
-}
-
-.directory-row h3 {
-  font-size: 1.125rem;
-  letter-spacing: -0.015em;
-  margin-bottom: var(--space-2);
-  color: var(--foreground);
-}
-
-.directory-row p {
-  margin: 0;
-  color: var(--muted-foreground);
-  font-size: 0.96875rem;
-}
-
-.specs-band {
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding-block: var(--space-10);
-}
-
-.specs-band h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-6);
-}
-
-.specs-grid {
-  display: grid;
-  gap: var(--space-6);
-}
-
-@media (min-width: 720px) {
-  .specs-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.spec-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: var(--space-1);
-}
-
-.spec-value {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--foreground);
-  margin-bottom: var(--space-1);
-}
-
-.spec-note {
-  font-size: 0.9375rem;
-  color: var(--muted-foreground);
-  margin: 0;
-}
-
-.quote-band {
-  padding-block: var(--space-12);
-}
-
-.quote-panel {
-  background-color: var(--surface-alt);
-  color: #F5F7FB;
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  display: grid;
-  gap: var(--space-6);
-}
-
-@media (min-width: 768px) {
-  .quote-panel {
-    grid-template-columns: minmax(0, 1.3fr) auto;
-    align-items: center;
-  }
-}
-
-.quote-panel h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: #FFFFFF;
-  margin-bottom: var(--space-2);
-}
-
-.quote-panel p {
-  color: #CFD6E3;
-  max-width: 48ch;
-  margin: 0;
-}
-
-.quote-panel .copy-btn {
-  border-color: rgba(245, 247, 251, 0.45);
-  color: #F5F7FB;
-}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand-logo-link" href="#main-content">
-      <img class="brand-logo-img" src="./assets/logo.png" width="231" height="73" alt="Artec Electrical">
-    </a>
-    <nav class="nav-links" aria-label="Page sections">
-      <a href="#services">Services</a>
-      <a href="#details">Details</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-primary btn-sm tel-num" href="tel:+61478063091">Call 0478 06 3091</a>
-  </div>
-</header>
-
-<main id="main-content">
-  <section class="hero-charcoal">
-    <div class="container">
-      <h1>Electrical work across Melbourne's north-east.</h1>
-      <p>Mobile residential and commercial electrician servicing Melbourne's north-eastern suburbs, from installing a new power point or LED downlight to full switchboard upgrades and solar maintenance.</p>
-      <div class="cta-group">
-        <a class="btn btn-on-dark btn-lg tel-num" href="tel:+61478063091">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Call 0478 06 3091
-        </a>
-        <a class="btn btn-dark-outline btn-lg" href="https://www.facebook.com/artecelectricalservices" target="_blank" rel="noopener">Facebook page</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="directory-section" aria-labelledby="services-heading">
-    <div class="container">
-      <div class="section-intro">
-        <h2 id="services-heading">Electrical services directory</h2>
-        <p>Domestic and commercial jobs covered across Melbourne's north-eastern suburbs. Call to discuss your job and arrange a visit.</p>
-      </div>
-
-      <ul class="directory-grid">
-        <li class="directory-row">
-          <h3>Safety checks and fault finding</h3>
-          <p>Electrical testing, fault finding, and repairs to keep homes and workplaces safe and compliant.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Lighting installations and repairs</h3>
-          <p>LED downlights, outdoor lighting, and general indoor and exterior lighting maintenance.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Switchboards and wiring</h3>
-          <p>Switchboard design, upgrades, wiring repairs, and old circuit replacements.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Power, USB, and data points</h3>
-          <p>Power sockets, USB outlets, data points, data cabling, and phone line connections.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Fans, heaters, and appliances</h3>
-          <p>Ceiling fans, exhaust fans, bathroom heaters, electric cooktops, and oven connections.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Solar and CCTV systems</h3>
-          <p>Solar installation, servicing, and repairs alongside residential and commercial CCTV setups.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Smoke alarms and test and tag</h3>
-          <p>Smoke detector installations and routine electrical test and tagging for workplaces.</p>
-        </li>
-        <li class="directory-row">
-          <h3>Intercoms and maintenance</h3>
-          <p>Audio and video intercom installations as well as ongoing residential and commercial maintenance.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="details" class="specs-band" aria-labelledby="details-heading">
-    <div class="container">
-      <h2 id="details-heading">Practical details</h2>
-      <div class="specs-grid">
-        <div>
-          <div class="spec-label">Service model</div>
-          <div class="spec-value">Mobile service</div>
-          <p class="spec-note">We come directly to your home or business across Melbourne's north-east.</p>
-        </div>
-        <div>
-          <div class="spec-label">Payment options</div>
-          <div class="spec-value">Cash, card, and EFT</div>
-          <p class="spec-note">Straightforward payment options available once the job is done.</p>
-        </div>
-        <div>
-          <div class="spec-label">Updates and work</div>
-          <div class="spec-value">Artec Electrical on Facebook</div>
-          <p class="spec-note">View posts and message us via our <a href="https://www.facebook.com/artecelectricalservices" target="_blank" rel="noopener">Facebook page</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="quote-band" aria-labelledby="contact-heading">
-    <div class="container">
-      <div class="quote-panel">
-        <div>
-          <h2 id="contact-heading">Book an electrician or ask for a quote</h2>
-          <p>Call 0478 06 3091 to talk through what needs doing, or reach out via Facebook.</p>
-        </div>
-        <div class="cta-group">
-          <a class="btn btn-on-dark btn-lg tel-num" href="tel:+61478063091">Call 0478 06 3091</a>
-          <button type="button" class="copy-btn js-only" data-copy-phone="0478 06 3091" data-label="Copy number" data-status-id="copy-status-03">
-            <span data-copy-label>Copy number</span>
-          </button>
-        </div>
-        <span id="copy-status-03" class="sr-only" aria-live="polite"></span>
-      </div>
-    </div>
-  </section>
+<header class="topbar"><div class="container topbar-inner">
+<a class="brand" href="#main-content"><img class="brand-logo-img" src="./assets/logo.png" width="231" height="73" alt="Artec Electrical" loading="eager" decoding="async"></a>
+<div class="topbar-meta"><a class="btn btn-outline" href="https://www.facebook.com/artecelectricalservices" target="_blank" rel="noopener">Facebook</a><a class="btn btn-primary tel-num" href="tel:+61478063091">Call 0478 06 3091</a></div>
+</div></header>
+<main id="main-content" class="site-main">
+<section class="hero"><div class="container">
+<div class="bolt-row" aria-hidden="true"><span class="bolt"></span><span class="bolt dim"></span><span class="bolt dim"></span></div>
+<p class="eyebrow">Melbourne north-eastern suburbs</p>
+<h1>Electrical work across Melbourne's north-east.</h1>
+<p class="hero-lede">Electrical services for homes, offices and businesses across Melbourne's north-eastern suburbs. Browse the full service list below, then call or message on Facebook.</p>
+<div class="cta-group"><a class="btn btn-primary btn-lg tel-num" href="tel:+61478063091" style="background-color:#FFFFFF;color:var(--primary)">Call 0478 06 3091</a><a class="btn btn-outline btn-lg" href="https://www.facebook.com/artecelectricalservices" target="_blank" rel="noopener" style="color:#FFFFFF;border-color:#FFFFFF">Facebook page</a></div>
+</div></section>
+<section class="section"><div class="container">
+<h2>Electrical services directory</h2>
+<p class="lede">The services Artec Electrical publishes, grouped so you can find your job quickly.</p>
+<div class="dir-grid">
+<div class="dir-group"><h3>Home electrical</h3><ul>
+<li>Domestic Electricians</li><li>Ceiling &amp; Exhaust Fan Installations</li><li>Bathroom Heater Installations</li><li>Cooktops &amp; Oven Installations</li><li>Wiring Repairs &amp; Replacements</li><li>Lighting Maintenance</li><li>Sockets, Power, Data, &amp; USB Point Installation</li><li>LED Downlight Installations</li><li>Dimmers</li><li>Outdoor Lighting Installations</li><li>Smoke Detector Installations</li><li>Phone Point Installations</li>
+</ul></div>
+<div class="dir-group"><h3>Safety, testing and switchboards</h3><ul>
+<li>Safety Checks</li><li>Fault Finding</li><li>Switchboard Design &amp; Manufacture</li><li>Control Panel Design &amp; Manufacture</li><li>Electrical Test &amp; Tagging</li><li>New or Upgraded Earthing Systems</li><li>Electrical Maintenance</li>
+</ul></div>
+<div class="dir-group"><h3>Cabling, security and solar</h3><ul>
+<li>Data Cabling Installations</li><li>CCTV Installations</li><li>Audio &amp; Video Intercom System Installations</li><li>Solar System Installation, Maintenance &amp; Repairs</li>
+</ul></div>
+<div class="dir-group"><h3>Commercial and industrial</h3><ul>
+<li>Commercial Electricians</li><li>Industrial Electricians</li><li>Electrical Maintenance</li>
+</ul><p style="color:var(--muted-foreground);margin:var(--space-3) 0 0">Mobile service across Melbourne's north-eastern suburbs.</p></div>
+</div>
+<div class="callband" style="margin-top:var(--space-6)">
+<h2>Book an electrician or ask for a quote</h2>
+<p>Call Artec Electrical, or send a message through the Facebook page.</p>
+<p><a class="btn btn-primary btn-lg tel-num" href="tel:+61478063091">Call 0478 06 3091</a> <a class="btn btn-outline btn-lg" href="https://www.facebook.com/artecelectricalservices" target="_blank" rel="noopener" style="color:#FFFFFF;border-color:#FFFFFF">Message on Facebook</a></p>
+</div>
+</div></section>
 </main>
-
 <footer class="preview-footer">
   <div class="container">
     <p class="axion-owner-note">A note from Axion for the business owner: this page is built to be found on Google and by AI assistants like ChatGPT, with $0 spent on ads. Details are in our email. Reply yes to make it yours.</p>
     <p>Unofficial website preview prepared by Axion for Artec Electrical. This is a starting point built from your public listing. Questions or changes: <a href="mailto:hello@axionventures.com.au">hello@axionventures.com.au</a>.</p>
   </div>
 </footer>
-
 <div class="sticky-call">
   <a class="btn btn-primary tel-num" href="tel:+61478063091">Call 0478 06 3091</a>
 </div>
+<script defer src="../_shared/site.js"></script>
 </body>
 </html>
