@@ -16,6 +16,50 @@ const { item } = Astro.props;
 
 // Zetto only: FAQPage optimisation grounded in the facts published for this venture
 // in src/data/ventures.ts (status, summary and evidence). Other venture pages are unchanged.
+const isMagnetlab = item.slug === 'magnetlab';
+const magnetlabFaqEntries = [
+  {
+    question: 'What is MagnetLab?',
+    answer:
+      'MagnetLab is part of founder Ethan Cornwill\'s professional history before Axion. This page lists it as prior professional experience — several years of software engineering and technical leadership before Ethan Cornwill founded Axion.',
+  },
+  {
+    question: 'Is MagnetLab an Axion venture or client?',
+    answer:
+      'No. The page states MagnetLab is not an Axion venture and was not an Axion client. It is prior professional experience that informs how Axion is run.',
+  },
+  {
+    question: 'What roles did Ethan Cornwill hold at MagnetLab?',
+    answer:
+      'Before founding Axion, Ethan Cornwill worked at MagnetLab for several years in software engineering and technical leadership roles. The evidence listed for this experience is software engineering and technical leadership.',
+  },
+  {
+    question: 'When was the MagnetLab experience?',
+    answer:
+      'The page dates it only as "Before Axion" and gives the status "Prior professional experience". No specific years are published on this page.',
+  },
+  {
+    question: 'Why does Axion publish the MagnetLab experience?',
+    answer:
+      'Because it is prior professional experience that informs how Axion is run. The page presents it as the founder\'s experience before Axion, not as a current Axion venture or client engagement.',
+  },
+  {
+    question: 'Is there a published price or enrolment step for MagnetLab?',
+    answer:
+      'No. This page publishes no price, enrolment step or availability process for MagnetLab; it records prior professional experience only. The contact route is an enquiry, not sign-up.',
+  },
+];
+const magnetlabFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/magnetlab`,
+  mainEntity: magnetlabFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+
 const isTie = item.slug === 'tie';
 const tieFaqEntries = [
   {
@@ -108,7 +152,7 @@ const zettoFaqJsonLd = {
     { name: 'Ventures', href: '/ventures' },
     { name: item.name, href: `/ventures/${item.routeSlug}` },
   ]}
-  jsonLd={isTie ? tieFaqJsonLd : isZetto ? zettoFaqJsonLd : undefined}
+  jsonLd={isMagnetlab ? magnetlabFaqJsonLd : isTie ? tieFaqJsonLd : isZetto ? zettoFaqJsonLd : undefined}
 >
   <PageHeader eyebrow={item.label}>
     <a slot="meta" href="/ventures" class="link-arrow">
@@ -166,6 +210,29 @@ const zettoFaqJsonLd = {
               )}
             </div>
           ))
+        }
+        {
+          isMagnetlab && (
+            <div class="mt-12" aria-labelledby="magnetlab-faq-heading">
+              <h2 id="magnetlab-faq-heading" class="display-md text-obsidian">Questions about MagnetLab</h2>
+              <div class="mt-5 border-t border-obsidian">
+                {magnetlabFaqEntries.map((entry) => (
+                  <details class="group border-b border-rule">
+                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                        {entry.question}
+                      </h3>
+                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                        <span class="group-open:hidden">+</span>
+                        <span class="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )
         }
         {
           isTie && (
