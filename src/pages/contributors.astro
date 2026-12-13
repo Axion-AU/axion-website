@@ -1,0 +1,231 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import OpenSourceActivity from '@/components/OpenSourceActivity.astro';
+import { site, slopcheck } from '@/data/site';
+import socialProof from '@/data/social-proof.json';
+
+const title = 'Contributors and open source';
+const description =
+  'External engineers contribute to Axion’s open-source tools under the same independent review standard as client work. Who they are, what landed, and how the figures are counted.';
+const pageUrl = `${site.url}/contributors`;
+const generatedDate = new Date(socialProof.generatedAt).toLocaleDateString('en-AU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Australia/Melbourne',
+});
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: pageUrl,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: {
+    '@type': 'Thing',
+    name: 'Open-source contributions to Axion tools',
+    description:
+      'Merged pull requests from engineers outside Axion, each reviewed independently before landing.',
+  },
+};
+
+// Testing practice per tool, verified against the repositories on the
+// generation date in src/data/social-proof.json. Update alongside the data.
+const testingNotes: Record<string, string> = {
+  quarantinecheck:
+    '35 unit tests using only the Python standard library, including synthetic JUnit fixtures for pytest, Vitest, Playwright and Go, plus a demo script covering five end-to-end scenarios.',
+  bundlebound:
+    '58 unit tests and a benchmark harness. Development cases are labelled; a held-out set is kept apart so results are not tuned against it. CI runs on every push.',
+  'slopcheck-action':
+    'A Node test suite plus a smoke test of 110 assertions over a deliberately risky fixture repository.',
+  slopcheck:
+    'A corpus of fixture applications and calibration against the OWASP BenchmarkPython suite: 1,230 labelled cases split into calibration and held-out validation sets, with the method published in the repository.',
+  'axion-website':
+    'Page-level and data tests for the public pages and the figures on this page, run locally and in CI on pull requests.',
+};
+---
+
+<BaseLayout
+  title={`${title} | ${site.legalName}`}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Contributors', href: '/contributors' },
+  ]}
+  jsonLd={[pageSchema]}
+>
+  <PageHeader>
+    <span slot="meta" class="label-mono">Open source · External contributions</span>
+    <span slot="title">Engineers outside Axion have improved our tools. You can read their work.</span>
+    <p slot="intro">
+      Axion publishes working tools for checking AI-built software. Outside engineers contribute to
+      them through scoped public issues. Every contribution is reviewed independently before it
+      lands: we check out the change, run the tests ourselves and probe the edge cases the pull
+      request did not cover. AI assistance is welcome. The standard applied to the result is the
+      same either way.
+    </p>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-labelledby="contributors-heading">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="contributors-heading" class="display-md text-obsidian">
+          Who has contributed, and what landed
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          Each line links to the merged change. Contributors are volunteers; a merged contribution
+          is not a commercial relationship and we do not present it as one.
+        </p>
+        <a href="/writing/first-external-contributions" class="link-arrow mt-6">
+          <span>How we reviewed the first five</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <OpenSourceActivity variant="full" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-ash" aria-labelledby="tools-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="tools-heading" class="display-md text-obsidian">The tools themselves</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            The same checking discipline we sell commercially is applied to these repositories.
+            QuarantineCheck, Bundlebound and the SlopCheck Action are free and MIT-licensed.
+            SlopCheck’s free scan runs in your browser; the full-tree report is paid. This
+            site’s own repository is public.
+          </p>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <ul class="divide-y divide-rule border-y border-rule">
+            {
+              socialProof.repositories.map((repo) => (
+                <li class="py-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">
+                      <a
+                        href={repo.url}
+                        class="underline decoration-cobalt underline-offset-4 hover:text-cobalt"
+                      >
+                        {repo.name}
+                      </a>
+                    </h3>
+                    <p class="font-mono text-[11px] text-ink-soft tabular">
+                      {repo.externalMergedPrs} external {repo.externalMergedPrs === 1 ? 'merge' : 'merges'}
+                      {repo.latestRelease && (
+                        <>
+                          {' · '}
+                          <a href={repo.latestRelease.url} class="underline underline-offset-4 hover:text-cobalt">
+                            {repo.latestRelease.tag}
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-mid">{repo.description}</p>
+                  <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-soft">
+                    {testingNotes[repo.name]}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian" aria-labelledby="contribute-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="contribute-heading" class="display-md text-obsidian">Contribute</h2>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <div class="body-copy max-w-[62ch]">
+            <p>
+              Open issues are scoped before they are published: the problem, the expected behaviour
+              and the tests that will prove it. If you take one on, run the repository’s test suite
+              locally and say what you ran in your pull request. Fixtures must be synthetic. Never
+              commit real test data, customer data or credentials.
+            </p>
+            <p>
+              <a
+                href="https://github.com/Axion-AU/.github/blob/main/CONTRIBUTING.md"
+                class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
+              >
+                Organisation contribution guidelines
+              </a>{' '}
+              state the standard in full, including our position on AI-assisted contributions.
+            </p>
+          </div>
+          <ul class="mt-6 divide-y divide-rule border-t border-rule">
+            <li class="flex items-baseline justify-between gap-6 py-4">
+              <a
+                href="https://github.com/Axion-AU/quarantinecheck/issues?q=is%3Aopen+label%3A%22help+wanted%22"
+                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
+              >
+                QuarantineCheck help-wanted issues
+              </a>
+              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
+            </li>
+            <li class="flex items-baseline justify-between gap-6 py-4">
+              <a
+                href="https://github.com/Axion-AU/bundlebound/issues?q=is%3Aopen+label%3A%22help+wanted%22"
+                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
+              >
+                Bundlebound help-wanted issues
+              </a>
+              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
+            </li>
+            <li class="flex items-baseline justify-between gap-6 py-4">
+              <a
+                href="https://github.com/Axion-AU/slopcheck-action/issues?q=is%3Aopen+label%3A%22help+wanted%22"
+                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
+              >
+                SlopCheck Action help-wanted issues
+              </a>
+              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
+            </li>
+          </ul>
+          <p class="mt-8 text-sm leading-relaxed text-ink-mid">
+            Figures and testing descriptions on this page were generated and verified {generatedDate}
+            from the GitHub API and the repositories themselves. Star and fork counts are not
+            presented as evidence of use. If anything here disagrees with a linked repository, the
+            repository is right and we will fix the page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-dark surface-assure border-t border-stage-rule-strong bg-stage">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-7">
+          <h2 class="display-md text-stage-ink">Check your own codebase the same way.</h2>
+          <p class="mt-4 max-w-[54ch] text-sm leading-relaxed text-assure-muted">
+            Start with a free in-browser scan of a public repository, or order the A$79
+            whole-repository report directly.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
+          <a href={slopcheck.url} class="link-arrow !text-stage-ink">
+            <span>Run the free SlopCheck scan</span>
+            <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/contact?topic=assure" class="link-arrow !text-stage-ink">
+            <span>Talk to Axion Assure</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

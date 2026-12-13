@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-13T22:27:57.550Z",
+  "source": "GitHub API (api.github.com), Axion-originated repositories; external = merged-PR author excluding finneh4249 and bot accounts",
+  "totals": {
+    "externalMergedPrs": 5,
+    "externalContributors": 5,
+    "repositoriesWithExternalMerges": 3,
+    "stars": 0,
+    "forks": 5
+  },
+  "repositories": [
+    {
+      "name": "quarantinecheck",
+      "url": "https://github.com/Axion-AU/quarantinecheck",
+      "description": "Deterministic quarantine checks for agent-generated software and artefacts",
+      "stars": 0,
+      "forks": 3,
+      "latestRelease": null,
+      "externalMergedPrs": 3
+    },
+    {
+      "name": "bundlebound",
+      "url": "https://github.com/Axion-AU/bundlebound",
+      "description": "Offline GitHub Action that checks AI-generated Markdown against its sources",
+      "stars": 0,
+      "forks": 1,
+      "latestRelease": {
+        "tag": "v0.1.0",
+        "publishedAt": "2026-12-12T00:37:07Z",
+        "url": "https://github.com/Axion-AU/bundlebound/releases/tag/v0.1.0"
+      },
+      "externalMergedPrs": 1
+    },
+    {
+      "name": "slopcheck-action",
+      "url": "https://github.com/Axion-AU/slopcheck-action",
+      "description": "Slopcheck: structural risk scan for AI-built repos, posted as a pull-request comment",
+      "stars": 0,
+      "forks": 1,
+      "latestRelease": {
+        "tag": "v1.0.2",
+        "publishedAt": "2026-12-05T12:22:32Z",
+        "url": "https://github.com/Axion-AU/slopcheck-action/releases/tag/v1.0.2"
+      },
+      "externalMergedPrs": 1
+    },
+    {
+      "name": "slopcheck",
+      "url": "https://github.com/Axion-AU/slopcheck",
+      "description": "Free in-browser and full-tree AI & conventional software quality assessment (public GitHub repos & local private ZIPs)",
+      "stars": 0,
+      "forks": 0,
+      "latestRelease": null,
+      "externalMergedPrs": 0
+    },
+    {
+      "name": "axion-website",
+      "url": "https://github.com/Axion-AU/axion-website",
+      "description": "Axion Ventures — On-call Forward Deployed Engineering, SlopCheck & Melbourne venture studio",
+      "stars": 0,
+      "forks": 0,
+      "latestRelease": null,
+      "externalMergedPrs": 0
+    }
+  ],
+  "recentMerges": [
+    {
+      "repository": "slopcheck-action",
+      "number": 7,
+      "title": "Filter ignore-paths before sampling and show the excluded file count",
+      "author": "Tejaa11",
+      "authorUrl": "https://github.com/Tejaa11",
+      "url": "https://github.com/Axion-AU/slopcheck-action/pull/7",
+      "mergedAt": "2026-12-13T22:16:16Z"
+    },
+    {
+      "repository": "bundlebound",
+      "number": 12,
+      "title": "fix(dates): read FY2025-26 as one financial-year period",
+      "author": "Beehtrix",
+      "authorUrl": "https://github.com/Beehtrix",
+      "url": "https://github.com/Axion-AU/bundlebound/pull/12",
+      "mergedAt": "2026-12-13T22:16:00Z"
+    },
+    {
+      "repository": "quarantinecheck",
+      "number": 8,
+      "title": "test: cover the JUnit shapes real runners emit",
+      "author": "shreyashnpc",
+      "authorUrl": "https://github.com/shreyashnpc",
+      "url": "https://github.com/Axion-AU/quarantinecheck/pull/8",
+      "mergedAt": "2026-12-13T22:14:32Z"
+    },
+    {
+      "repository": "quarantinecheck",
+      "number": 9,
+      "title": "Recognise JUnit retry elements as same-commit flake evidence",
+      "author": "ktwu1997",
+      "authorUrl": "https://github.com/ktwu1997",
+      "url": "https://github.com/Axion-AU/quarantinecheck/pull/9",
+      "mergedAt": "2026-12-13T22:14:10Z"
+    },
+    {
+      "repository": "quarantinecheck",
+      "number": 7,
+      "title": "Report invalid entries in quarantine manifests",
+      "author": "RiyanshJaiswal",
+      "authorUrl": "https://github.com/RiyanshJaiswal",
+      "url": "https://github.com/Axion-AU/quarantinecheck/pull/7",
+      "mergedAt": "2026-12-13T22:13:48Z"
+    }
+  ]
+}
