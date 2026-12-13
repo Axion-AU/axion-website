@@ -18,8 +18,15 @@ test('fictional sample distinguishes missing and pending rows', () => {
   assert.match(render(), /^4 of 6 expected rows marked confirmed\.\nPending receipt · Central · Diesel\nMissing receipt · South · Diesel$/);
 });
 
-test('matching is case insensitive and duplicate receipts do not inflate coverage', () => {
-  assert.match(render(' North\tU91 ', 'north\tu91\tconfirmed\r\nNORTH\tU91\tpending'), /^1 of 1.*\nDuplicate receipt/);
+test('matching is case insensitive and matching duplicate receipts count only once', () => {
+  assert.match(render(' North\tU91 ', 'north\tu91\tconfirmed\r\nNORTH\tU91\tconfirmed'), /^1 of 1.*\nDuplicate receipt/);
+});
+
+test('conflicting receipts are excluded from confirmed regardless of row order', () => {
+  for (const [first, second] of [['confirmed', 'pending'], ['pending', 'confirmed']]) {
+    const recorded = ['north\tu91\t' + first, 'NORTH\tU91\t' + second, 'north\tDiesel\tconfirmed'].join('\n');
+    assert.match(render('North\tU91\nNorth\tDiesel', recorded), /^1 of 2.*\nDuplicate receipt.*\nConflicting receipt statuses.*North · U91$/);
+  }
 });
 
 test('empty and malformed expected rows produce an actionable warning', () => {
