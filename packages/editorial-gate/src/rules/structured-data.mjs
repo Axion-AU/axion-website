@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasSchemaType, htmlToText, jsonLdNodes, normalizedFaqQuestion } from '../extract.mjs';
 
 function collectJsonLdUrls(node, out = []) {
   if (!node || typeof node !== 'object') return out;
@@ -87,10 +88,14 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
 
   const seenIds = new Set();
   let breadcrumbCount = 0;
-  let faqPageBlock = null;
+  const faqPages = [];
+  const schemaNodes = [...jsonLdNodes(page.jsonLdBlocks)];
+  const schemaById = new Map(schemaNodes.filter((node) => typeof node['@id'] === 'string').map((node) => [node['@id'], node]));
+  const resolveSchemaReference = (node) => node && typeof node === 'object' && typeof node['@id'] === 'string'
+    ? schemaById.get(node['@id']) ?? node
+    : node;
 
-  for (const block of page.jsonLdBlocks) {
-    if (!block || typeof block !== 'object') continue;
+  for (const block of schemaNodes) {
     if (block['@id']) {
       const id = String(block['@id']);
       if (seenIds.has(id)) {
@@ -98,14 +103,14 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
       }
       seenIds.add(id);
     }
-    if (block['@type'] === 'BreadcrumbList') {
+    if (hasSchemaType(block, 'BreadcrumbList')) {
       breadcrumbCount += 1;
     }
-    if (block['@type'] === 'FAQPage') {
-      faqPageBlock = block;
-    }
+    if (hasSchemaType(block, 'FAQPage')) faqPages.push(block);
+  }
 
-    if (opts.requireAbsoluteJsonLdUrls !== false) {
+  if (opts.requireAbsoluteJsonLdUrls !== false) {
+    for (const block of page.jsonLdBlocks) {
       for (const { key, val } of collectJsonLdUrls(block)) {
         if (!/^https?:\/\//i.test(val) && !val.startsWith('#')) {
           findings.push({ file, rule: 'relative-jsonld-url', match: `${key}: ${val}` });
@@ -118,12 +123,54 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
     findings.push({ file, rule: 'duplicate-breadcrumb-schema', match: `count=${breadcrumbCount}` });
   }
 
-  if (faqPageBlock && Array.isArray(faqPageBlock.mainEntity)) {
-    const visibleQs = new Set(page.faqItems.map((f) => f.question.toLowerCase()));
-    for (const q of faqPageBlock.mainEntity) {
-      const name = String(q?.name ?? '').trim();
-      if (name && visibleQs.size > 0 && !visibleQs.has(name.toLowerCase())) {
-        findings.push({ file, rule: 'faq-schema-visible-mismatch', match: name });
+  if (faqPages.length > 1) {
+    findings.push({ file, rule: 'duplicate-faq-page-schema', match: `count=${faqPages.length}` });
+  }
+  if (page.faqItems.length > 0 && faqPages.length === 0) {
+    findings.push({ file, rule: 'faq-schema-missing', match: `${page.faqItems.length} visible FAQ items have no FAQPage schema` });
+  }
+  if (faqPages.length > 0) {
+    const visibleByQuestion = new Map();
+    const schemaQuestions = new Set();
+    for (const item of page.faqItems) {
+      const key = normalizedFaqQuestion(item.question);
+      if (visibleByQuestion.has(key)) {
+        findings.push({ file, rule: 'duplicate-visible-faq-question', match: item.question });
+      }
+      visibleByQuestion.set(key, item);
+    }
+    for (const faqPage of faqPages) {
+      const questions = Array.isArray(faqPage.mainEntity) ? faqPage.mainEntity : [faqPage.mainEntity];
+      if (!questions.length) {
+        findings.push({ file, rule: 'invalid-faq-schema-item', match: 'FAQPage.mainEntity is empty' });
+      }
+      for (const question of questions) {
+        const resolvedQuestion = resolveSchemaReference(question);
+        const resolvedAnswer = resolveSchemaReference(resolvedQuestion?.acceptedAnswer);
+        const name = typeof resolvedQuestion?.name === 'string' ? resolvedQuestion.name : '';
+        const text = resolvedAnswer?.text;
+        const answer = typeof text === 'string' ? htmlToText(text) : '';
+        const key = normalizedFaqQuestion(name);
+        if (!key || !answer || !hasSchemaType(resolvedQuestion, 'Question') ||
+            !hasSchemaType(resolvedAnswer, 'Answer')) {
+          findings.push({ file, rule: 'invalid-faq-schema-item', match: name || '(missing question)' });
+          continue;
+        }
+        if (schemaQuestions.has(key)) {
+          findings.push({ file, rule: 'duplicate-schema-faq-question', match: name });
+        }
+        schemaQuestions.add(key);
+        const visible = visibleByQuestion.get(key);
+        if (!visible) {
+          findings.push({ file, rule: 'faq-schema-visible-mismatch', match: name });
+        } else if (visible.answer !== answer) {
+          findings.push({ file, rule: 'faq-schema-answer-mismatch', match: name });
+        }
+      }
+    }
+    for (const [key, item] of visibleByQuestion) {
+      if (!schemaQuestions.has(key)) {
+        findings.push({ file, rule: 'visible-faq-schema-mismatch', match: item.question });
       }
     }
   }

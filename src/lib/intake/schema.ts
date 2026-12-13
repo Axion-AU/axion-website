@@ -112,7 +112,7 @@ export const NEED_OPTIONS: ReadonlyArray<OptionMeta<ClientNeed>> = [
   },
   {
     value: 'fractional-support',
-    label: 'Ongoing fractional technical support',
+    label: 'Ongoing engineering support',
     description: 'Senior engineering direction and delivery on call without full-time hiring.',
   },
   {

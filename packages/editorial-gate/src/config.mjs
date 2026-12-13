@@ -52,6 +52,7 @@ export async function loadGateConfig(configPath, cwd = process.cwd()) {
     ? resolve(cwd, configPath)
     : resolve(cwd, 'editorial-gate.config.mjs');
 
+  if (configPath && !existsSync(resolvedPath)) throw new Error(`Missing editorial configuration: ${resolvedPath}`);
   let userConfig = {};
   if (existsSync(resolvedPath)) {
     const mod = await import(pathToFileURL(resolvedPath).href);
@@ -63,6 +64,9 @@ export async function loadGateConfig(configPath, cwd = process.cwd()) {
   return {
     rootDir: userConfig.rootDir ? resolve(cwd, userConfig.rootDir) : cwd,
     profile: profile.id,
+    configFilePath: existsSync(resolvedPath) ? resolvedPath : null,
+    attestationPublicKey: userConfig.attestationPublicKey ?? null,
+    additionalHtml: userConfig.additionalHtml ?? {},
     siteName: userConfig.siteName ?? 'Website',
     siteUrl: userConfig.siteUrl ?? '',
     currencyPrefix: userConfig.currencyPrefix ?? profile.currencyPrefix,
@@ -70,7 +74,7 @@ export async function loadGateConfig(configPath, cwd = process.cwd()) {
     publicCopyFiles: userConfig.publicCopyFiles ?? [],
     snapshotDir: userConfig.snapshotDir ?? null,
     snapshotUrlPrefix: userConfig.snapshotUrlPrefix ?? null,
-    llmsTxtPath: userConfig.llmsTxtPath ?? 'public/llms.txt',
+    llmsTxtPath: userConfig.llmsTxtPath ?? null,
     distDir: userConfig.distDir ?? 'dist/client',
     astroConfigPath: userConfig.astroConfigPath ?? 'astro.config.mjs',
     headersFile: userConfig.headersFile ?? '_headers',

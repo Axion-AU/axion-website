@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'what-makes-an-effective-small-business-website',
   title: 'What makes an effective small-business website',
   description:
-    'How trade-specific identity, verified contact details, checked contrast, and fast static HTML turn a single page into a dependable enquiry channel.',
+    'What ten Melbourne trade website demos showed about phone links, mobile layouts, colour contrast and page speed.',
   date: '2026-12-13',
   category: 'Guides',
   readingMinutes: 6,
@@ -17,29 +17,14 @@ const post: Post = {
       'What local customers look for on a single-page site, why static HTML remains reliable, and what the ten-demonstration test suite measured.',
     items: [
       {
-        question: 'Can a single-page website work as well as a multi-page site for a local trade business?',
+        question: 'When should a local business add separate service pages?',
         answer:
-          'Yes. When a homeowner needs a plumber, electrician, or roofer, they mainly check four things: what work the business handles, which suburbs it covers, whether the operator appears genuine, and how to call or request a quote. Putting those answers clearly on one accessible page removes navigation steps without sacrificing mobile speed or search readability.',
+          'Consider separate pages when each service needs its own useful detail, such as different coverage areas, examples or frequently asked questions. Keep a single page when it answers customers clearly without making them search through thin pages.',
       },
       {
-        question: 'Why avoid synthetic photography on local trade websites?',
+        question: 'What happens if a visitor has no email app configured?',
         answer:
-          'AI-generated photos of clean roofs, decks, or switchboards risk representing workmanship the tradesperson did not perform. Where an existing public logo is available from business listings, harmonising typography, palette hierarchy, and layout around that real mark establishes genuine brand recognition until the business supplies its own project photography.',
-      },
-      {
-        question: 'Which contact details fail most often on small-business landing pages?',
-        answer:
-          'Mismatched click-to-call href attributes against visible phone numbers, inconsistent national versus +61 link formatting, expired or unverified email addresses, and quote promises in static copy that lack an interactive enquiry path.',
-      },
-      {
-        question: 'Why use static HTML and CSS instead of React or Next.js for local business sites?',
-        answer:
-          'A straightforward brochure and enquiry page rarely needs client-side application state or complex package toolchains. Plain semantic HTML paired with shared CSS tokens and minimal progressive-enhancement JavaScript keeps bundle weight tiny, eliminates framework upgrades, and supports strong Core Web Vitals on constrained mobile networks.',
-      },
-      {
-        question: 'What did Axion test across the ten demonstrations, and what remains outside scope?',
-        answer:
-          'Because all ten pages were offline noindex demonstrations rather than live trading domains, evaluation focused strictly on pre-launch engineering checks: contrast compliance, +61 dialler parity, mobile overflow at narrow phone sizes, and Lighthouse performance scores rather than search impressions or booked jobs.',
+          'An email-draft form may not open a usable draft. Offer a working phone number as another way to make contact, or use a server-backed form if you need submissions to arrive directly.',
       },
     ],
   },
@@ -50,7 +35,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Across ten single-page web demonstrations prepared for prospective local trade businesses in Melbourne, we set out to test what separates a generic baseline template from a commercially credible small-business website. Our focus stayed deliberately constrained: clear customer journeys, trade-specific visual identity, verified factual details, full accessibility, and lightweight static engineering.',
+      text: 'Across ten single-page web demonstrations prepared for prospective local trade businesses in Melbourne, we set out to test what separates a generic baseline template from a commercially credible small-business website. Our focus stayed deliberately constrained: clear customer journeys, trade-specific visual identity, verified factual details, selected accessibility checks, and lightweight static engineering.',
     },
     {
       type: 'h2',
@@ -74,15 +59,15 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Nothing undermines small-business credibility faster than a broken phone link, an unverified email address, or a page promising online quotes that offers nowhere to type one. Before shipping any layout, contact details must be checked against what works end to end:',
+      text: 'Nothing undermines small-business credibility faster than a broken phone link, an unverified email address, or a page promising online quotes that offers nowhere to type one. For these demonstrations we checked the contact details and the actions available to visitors:',
     },
     {
       type: 'ul',
       items: [
-        'Exact click-to-call parity: every tel link matches the displayed number digit for digit in international E.164 format (+61), paired on desktop with a progressive-enhancement copy-number button for visitors dialling from a handset.',
+        'Exact click-to-call parity: every tel link matches the displayed number digit for digit in international E.164 format (+61), with a copy-number button for desktop visitors dialling from a handset.',
         'Only working channels published: unverified or unreachable email domains are excluded rather than left as dead buttons, directing visitors to confirmed phone or social channels instead.',
-        'Actionable enquiry options: where a business offers online estimates, the page provides an accessible form capturing the service needed, suburb, and job notes cleanly into a ready-to-send email draft without needing backend server infrastructure.',
-        'Factual restraint: every page relies solely on verified public business details such as trading name, area served, listed scope, and verified contact channels, with zero fabricated testimonials, star ratings, or claims.',
+        'Actionable enquiry options: where a business offers online estimates, the form opens a prefilled draft in the visitor’s email app with the service needed, suburb and job notes. The visitor must send it, and can call where a phone number is provided.',
+        'Factual restraint: every page relies solely on verified public business details such as trading name, area served, listed scope, and verified contact channels.',
       ],
     },
     {
@@ -152,7 +137,7 @@ const post: Post = {
       title: '3. Coastal roof restoration: backing promises with working intake',
       focus: 'Zero-backend estimate workflow',
       summary:
-        'Instead of mentioning online estimates in static text, the tailored design includes an accessible form collecting service type, suburb, optional phone number, and brief roof notes cleanly via a client-side email builder.',
+        'The form opens a prefilled email draft with the service type, suburb, optional phone number and roof notes. The visitor needs an email app and must send the draft, or can call the listed number.',
       beforeHref: '/writing/tradie-redesign-snapshots/peninsula-roofer-before.html',
       afterHref: '/writing/tradie-redesign-snapshots/peninsula-roofer-after.html',
       desktopBefore: {
@@ -250,7 +235,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, document landmark hygiene, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, as all ten demonstration sites remain unofficial noindex, nofollow previews.',
+      text: 'This comparison measures technical, accessibility, and structural outcomes in controlled local audits: contrast ratios, the presence of main page landmarks, contact link parity, responsive viewport width down to 320px, and Lighthouse scores across 22 desktop and mobile runs. It does not measure live Google Search rankings, organic traffic, or real customer conversion rates, because the demonstrations are unofficial previews. The four anonymised comparisons linked here are publicly available and marked noindex, nofollow.',
     },
     {
       type: 'p',

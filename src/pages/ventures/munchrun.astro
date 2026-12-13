@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
 import { site } from '@/data/site';
 
@@ -10,19 +9,9 @@ const munchrun = ventures.find((item) => item.slug === 'munchrun')!;
 
 const faqEntries = [
   {
-    question: 'Why did Axion explore a zero-commission delivery model?',
+    question: 'How might nearby orders be delivered efficiently?',
     answer:
-      'High marketplace commissions force restaurants to inflate menu prices or absorb razor-thin margins while riders absorb unpredictable wait times. MunchRun explored whether local route batching could align restaurant margins, rider wages, and transparent customer delivery pricing.',
-  },
-  {
-    question: 'What technical capabilities does a dense batching model require?',
-    answer:
-      'Local route batching requires tight dispatch geometry, accurate kitchen readiness windows, and clear unit-economics telemetry so orders group cleanly without cold food or idle rider waits.',
-  },
-  {
-    question: 'Why is MunchRun currently paused?',
-    answer:
-      'Development is on hold while Axion focuses studio capacity on commercial software assurance and active adaptive-coach ventures. MunchRun currently operates no delivery marketplace or driver onboarding.',
+      'Grouping nearby orders depends on knowing when each kitchen will have food ready, so riders can collect and deliver orders without long waits.',
   },
 ];
 const faqJsonLd = {
@@ -72,10 +61,6 @@ const faqJsonLd = {
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Service availability</dt>
-            <dd class="mt-2 text-sm text-obsidian">Currently offers no delivery service.</dd>
-          </div>
-          <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Target model</dt>
             <dd class="mt-2 text-sm text-obsidian">Living wages, zero restaurant commission</dd>
           </div>
@@ -101,18 +86,8 @@ const faqJsonLd = {
         <h2>What we would build</h2>
         <p>{munchrun.proposal}</p>
 
-        <VentureModelToggle
-          client:visible
-          name={munchrun.name}
-          rows={munchrun.comparison}
-          statusNote={munchrun.availability}
-        />
-
         <h2>How the business would work</h2>
         <p>{munchrun.economics}</p>
-
-        <h2>Current status</h2>
-        <p>{munchrun.availability}</p>
 
         <div aria-labelledby="munchrun-faq-heading">
           <h2 id="munchrun-faq-heading">Questions about MunchRun</h2>

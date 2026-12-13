@@ -5,19 +5,9 @@ import IconArrow from '@/components/IconArrow.astro';
 
 const forgeFaqEntries = [
   {
-    question: 'How does Forge personalise weekly workouts instead of assigning a fixed plan?',
+    question: 'Can I sign up for Forge?',
     answer:
-      'Rather than forcing someone into a fixed gym split, onboarding captures four baseline preferences (primary goal, available equipment, training experience, and weekly schedule) so workouts adapt cleanly around home gear or restricted gym days.',
-  },
-  {
-    question: 'How does Forge relate to Nexus and Zetto?',
-    answer:
-      'Nexus focuses on shared financial planning and Zetto teaches Japanese reading, writing, and speech. Keeping exercise rules, safety logic, and UI inside Forge while sharing a coaching engine underneath keeps domain boundaries clean.',
-  },
-  {
-    question: 'Can a user remove or download their personal profile data?',
-    answer:
-      'Yes. Strict account isolation restricts profile reads to the authenticated owner, and self-service settings let people export their records or delete their account completely.',
+      'Forge is still in development and is not yet open for sign-up. You can contact Axion with questions about the project.',
   },
 ];
 
@@ -62,12 +52,6 @@ const faqJsonLd = {
             <dd class="mt-2 text-sm font-medium text-obsidian">In active development</dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Foundation</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">
-              Shared adaptive coaching engine, with Nexus and Zetto
-            </dd>
-          </div>
-          <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Access</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
               Pre-release (not yet open for sign-up)
@@ -77,7 +61,7 @@ const faqJsonLd = {
       </aside>
 
       <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
-        <h2 class="!mt-0">Built around real-world constraints</h2>
+        <h2 class="!mt-0">Training that fits your week</h2>
         <p>
           Forge builds a personal training program tailored to a person&rsquo;s goal, available
           equipment, training experience, and weekly schedule. The web application covers user
@@ -90,25 +74,20 @@ const faqJsonLd = {
 
         <h2>Private profiles with clear data ownership</h2>
         <p>
-          Each user maintains a single private profile restricted to their own account, storing only
-          goal, experience, equipment, days per week, an optional display name, and consent timestamp.
-          Built-in controls allow full data export and permanent account deletion.
+          The current design gives each account a separate profile for its goal, experience,
+          equipment and available training days. Data export and account deletion are planned, and
+          their scope will be confirmed before launch.
         </p>
 
-        <h2>One coaching engine across three ventures</h2>
-        <p>
-          Nexus, Forge, and Zetto share Axion&rsquo;s adaptive coaching engine for goal tracking and
-          progression. Forge owns its fitness rules, exercise library, and interface while preparing a clean profile interface for shared
-          progression logic. Because Forge is still in active development, pricing and public launch
-          timing are not yet set.
-        </p>
+        <h2>Availability</h2>
+        <p>Forge is still in development. Pricing and public launch timing are not yet set.</p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
           <a
             href="/contact"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
           >
-            <span>Get in touch</span>
+            <span>Ask about Forge</span>
             <IconArrow />
           </a>
           <a href="/ventures" class="link-arrow !no-underline">
@@ -133,7 +112,7 @@ const faqJsonLd = {
       <div class="md:col-span-4">
         <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Training inputs, privacy boundaries, and how Forge fits alongside Nexus and Zetto.
+          Availability and how to enquire about the project.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

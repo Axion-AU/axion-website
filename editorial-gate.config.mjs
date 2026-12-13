@@ -29,9 +29,13 @@ export default {
     'X-Robots-Tag: noindex, nofollow',
   ],
   attestationPath: '.editorial-review-attestation.json',
-  authorModel: process.env.EDITORIAL_AUTHOR_MODEL ?? 'gemini-4-neon',
-  reviewerBackend: process.env.EDITORIAL_REVIEWER_BACKEND ?? 'codex',
-  reviewerModel: process.env.EDITORIAL_REVIEWER_MODEL ?? 'gpt-5.4-codex',
+  additionalHtml: { 'newsletter/confirm.html': '.astro/editorial-ssr/newsletter/confirm.html' },
+  authorModel: 'gemini-4-neon,openai/gpt-6',
+  reviewerBackend: 'opencode',
+  reviewerModel: 'opencode-go/claude-haiku-5-5',
+  attestationPublicKey: `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAIHNs8tF4ue2J1ZL2LP99iFvLZbtKQJj5fNlMbs1EfCA=
+-----END PUBLIC KEY-----`,
   allowlist: [
     'analyze.py',
     'Contributor License Agreement',

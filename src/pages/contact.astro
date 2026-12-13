@@ -18,12 +18,12 @@ const faqEntries = [
   {
     question: 'What if an issue is urgent or we have a tight deadline?',
     answer:
-      'Include your target date in the message or email subject line. We prioritise clear scoping for time-sensitive production issues and confirm realistic availability honestly before you book.',
+      'Include your deadline in the form or email subject line. We will tell you whether we can help in time.',
   },
   {
     question: 'Do I have to pay or share repository access in the first step?',
     answer:
-      'No. Initial conversations carry no fee or obligation, and you never need to paste passwords, API keys, or sensitive personal records into the form.',
+      'The initial enquiry is free and requires no access to your code. If access is needed later, we will discuss confidentiality first. Please do not paste passwords, API keys or sensitive personal records into the form.',
   },
 ];
 
@@ -54,10 +54,11 @@ const faqJsonLd = {
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">{availability.label}</span>
-    <span slot="title">Tell us what you&rsquo;re deciding or building.</span>
+    <span slot="title">Contact Axion Ventures.</span>
     <p slot="intro">
-      Complete a short project brief, send a direct message, or email us about on-call engineering,
-      fixed-fee technical reviews, AI prototype rescue, tender claim checks, or studio ventures.
+      Tell us what you are deciding or building. Complete a project brief or email us about
+      engineering, fixed-fee technical reviews, AI prototype rescue, SlopCheck support, tender
+      claim checks, or studio ventures.
     </p>
   </PageHeader>
 
@@ -83,8 +84,7 @@ const faqJsonLd = {
             <li class="grid grid-cols-[2rem_1fr] gap-3">
               <span class="index-condensed text-base text-orange-ink">03</span>
               <p class="text-sm leading-relaxed text-ink-mid">
-                If another specialist or simpler option is a better fit for your problem, we tell you
-                plainly.
+                If another specialist is a better fit, we will tell you what kind of help to look for.
               </p>
             </li>
           </ol>

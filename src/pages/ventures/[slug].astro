@@ -17,38 +17,23 @@ const { item } = Astro.props;
 const isTie = item.slug === 'tie';
 const tieFaqEntries = [
   {
-    question: 'Why does the Transport Inequality Engine combine GTFS schedules with land-use population weighting?',
+    question: 'What does a score of 100 mean?',
     answer:
-      'Pure geographic averages treat parkland or industrial zones the same as housing. Weighting scores by residential land use keeps well-served train corridors from hiding under-served residential pockets.',
+      'In the published scoring method, 100 represents frequent services throughout the day, seven days a week. Scores use timetable data and do not measure real-time delays.',
   },
   {
-    question: 'How does the engine measure suburb-to-suburb trips outside the CBD?',
+    question: 'Where can I check how a score is calculated?',
     answer:
-      'In addition to central business district (CBD) radial lines, the scoring model tracks orbital and cross-suburb bus and rail connections alongside individual route performance across Victoria.',
-  },
-  {
-    question: 'Are user street addresses stored or logged during lookups?',
-    answer:
-      'No. Street address lookups geocode through OpenStreetMap Nominatim without saving user addresses, and all stop scores trace back to a dated Public Transport Victoria (PTV) General Transit Feed Specification (GTFS) snapshot.',
+      'The Fusion Transport Score methodology explains the measures, timetable snapshot and limitations behind each score.',
   },
 ];
 
 const isZetto = item.slug === 'zetto';
 const zettoFaqEntries = [
   {
-    question: 'Why does Zetto emphasise spoken and written recall over flashcard recognition?',
+    question: 'Can I use Zetto now?',
     answer:
-      'Passive recognition in multiple-choice drills rarely transfers to spoken conversation. Zetto combines reading, handwriting or kana input, and real-time speech prompts so learners practise active recall.',
-  },
-  {
-    question: 'Does Zetto share user data or workflows with Nexus and Forge?',
-    answer:
-      'Each product stays separate at the user account and content layer: financial workflows stay inside Nexus and Japanese lessons stay inside Zetto, while relying on shared spaced-progression mechanics underneath.',
-  },
-  {
-    question: 'What is Zetto’s current release stage?',
-    answer:
-      'Zetto is actively in development inside Axion Ventures ahead of any public release or pricing announcement. Teams interested in following progress can enquire via Contact.',
+      'Zetto is in development and is not yet available for public use. There is no release date or pricing announcement.',
   },
 ];
 
@@ -96,15 +81,19 @@ const faqJsonLd =
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Year</dt>
+            <dt class="label-mono text-ink-soft">{item.slug === 'magnetlab' ? 'Period' : 'Year'}</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian tabular">{item.year}</dd>
           </div>
+          {item.slug !== 'magnetlab' && (
+            <div class="border-b border-rule py-4">
+              <dt class="label-mono text-ink-soft">Status</dt>
+              <dd class="mt-2 text-sm font-medium text-obsidian">{item.status}</dd>
+            </div>
+          )}
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Status</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">{item.status}</dd>
-          </div>
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Evidence</dt>
+            <dt class="label-mono text-ink-soft">
+              {isTie ? 'Technology' : item.slug === 'magnetlab' ? 'Roles' : 'Project details'}
+            </dt>
             <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
               {item.evidence.map((tech) => <span class="block">{tech}</span>)}
             </dd>
@@ -167,7 +156,7 @@ const faqJsonLd =
             href="/contact"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
           >
-            <span>Get in touch</span>
+            <span>{isZetto ? 'Ask about Zetto' : 'Get in touch'}</span>
             <IconArrow />
           </a>
           <a href="/ventures" class="link-arrow !no-underline">

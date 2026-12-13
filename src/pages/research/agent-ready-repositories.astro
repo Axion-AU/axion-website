@@ -4,6 +4,9 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
+const title = 'Agent instruction files and maintenance in 200 GitHub repositories';
+const description = 'In a sample of 200 GitHub repositories, 45 of 102 with root agent instructions had both CI workflows and a root test directory, compared with 22 of 98 without.';
+
 const rows = [
   { signal: 'Both CI workflows and a root test directory', agent: 44, plain: 22 },
   { signal: 'CI workflows present', agent: 90, plain: 72 },
@@ -12,6 +15,8 @@ const rows = [
   { signal: 'Contributing guide', agent: 69, plain: 39 },
   { signal: 'Dependency lockfile', agent: 82, plain: 55 },
   { signal: 'Licence file', agent: 98, plain: 90 },
+  { signal: 'README', agent: 100, plain: 99 },
+  { signal: 'Git ignore file', agent: 99, plain: 93 },
   { signal: 'Security policy at root', agent: 44, plain: 34 },
   { signal: 'Changelog', agent: 41, plain: 33 },
   { signal: 'Examples directory', agent: 31, plain: 18 },
@@ -29,34 +34,9 @@ const pageUrl = `${site.url}/research/agent-ready-repositories`;
 
 const faqEntries = [
   {
-    question: 'Why did the December 2026 sample target recent repositories between 2,500 and 5,000 stars?',
+    question: 'How do I rerun the analysis?',
     answer:
-      'Focusing on actively growing repositories created after January 2024 captures modern team habits rather than legacy codebases frozen years earlier. Capping popularity below five thousand stars avoids skewed megaprojects while keeping enough activity across TypeScript, Python, Go, and Rust for balanced comparison.',
-  },
-  {
-    question: 'Could some repositories without a root file still use agent prompts elsewhere?',
-    answer:
-      'Yes. Nested configuration inside package subfolders or private IDE dotfiles was excluded from root inspection. Any uncounted prompt setups sitting in the baseline group would make real-world differences look slightly smaller rather than exaggerated.',
-  },
-  {
-    question: 'Do CI workflow counts reflect strict automated test coverage?',
-    answer:
-      'Counting workflows and root test folders confirms structural intent rather than assertion depth or branch coverage. Teams using agent instructions also showed stronger housekeeping across lockfiles, security advisories, and contributor guides overall.',
-  },
-  {
-    question: 'Does briefing an agent cause better maintenance?',
-    answer:
-      'This census cannot show causation. Teams that document instructions for agents probably maintain stronger workflows and tests anyway. With roughly 100 repositories per group, gaps under 10 percentage points remain suggestive, and visible file presence does not measure test quality.',
-  },
-  {
-    question: 'Can researchers reproduce the summary statistics from the published files?',
-    answer:
-      'Every count and percentage compiles deterministically from the downloadable spreadsheet, raw JSON records, and open-source Python aggregation script included below. Quarterly snapshots using identical sampling thresholds allow longitudinal tracking over time.',
-  },
-  {
-    question: 'Where should engineering leaders start before adopting coding agents?',
-    answer:
-      'Document build scripts, test execution commands, and protected boundaries inside version control first. Reliable regression suites and enforced continuous integration catch defective patches reliably regardless of whether humans or models authored them.',
+      'Download agent-ready-repositories-2026.json and agent-ready-repositories-analysis.py to the same folder. Run python3 agent-ready-repositories-analysis.py in that folder to print the counts and write a fresh CSV.',
   },
 ];
 
@@ -64,10 +44,8 @@ const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline:
-      'Repositories with agent instructions are twice as likely to have CI and tests',
-    description:
-      'Axion studied 200 new, popular public GitHub repositories. Those with agent instruction files were twice as likely to have both CI workflows and a root test directory: 44% against 22%.',
+    headline: title,
+    description,
     datePublished: '2026-12-12',
     author: { '@id': `${site.url}/#organization` },
     publisher: { '@id': `${site.url}/#organization` },
@@ -76,7 +54,7 @@ const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'Agent-ready repository census, December 2026',
+    name: 'Agent instruction file study, December 2026',
     description:
       'Maintenance signals for 200 new, popular public GitHub repositories in TypeScript, Python, Go and Rust, collected 12 December 2026. Each record shows whether the repository ships an agent instruction file and which basic maintenance signals are present at its root.',
     url: pageUrl,
@@ -109,30 +87,28 @@ const jsonLd: Record<string, unknown>[] = [
 ---
 
 <BaseLayout
-  title="Agent-ready repositories: CI, tests and maintenance"
-  description="Census of 200 recent GitHub repositories: those with root agent instructions were twice as likely to ship both CI workflows and root tests (44% vs 22%)."
+  title={title}
+  description={description}
   type="article"
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
-    { name: 'Agent-ready repository census', href: '/research/agent-ready-repositories' },
+    { name: 'Agent instruction file study', href: '/research/agent-ready-repositories' },
   ]}
   jsonLd={jsonLd}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Axion research · 12 December 2026</span>
-    <span slot="title">
-      Repositories with agent instructions are twice as likely to have CI and tests.
-    </span>
+    <span slot="title">{title}</span>
     <p slot="intro">
-      We studied 200 new, popular public GitHub projects. Half ship instructions for coding
-      agents, such as AGENTS.md or CLAUDE.md. Those projects were twice as likely to have both
-      CI workflows and a root test directory: 44% against 22%.
+      Of the 102 repositories with a root agent instruction file, 45 had both continuous
+      integration (CI) workflows and a root test directory. Of the 98 without an instruction
+      file, 22 had both. That is 44% against 22% in this sample.
     </p>
   </PageHeader>
 
-  <section class="container-page py-12 md:py-16" aria-label="Census findings">
+  <section class="container-page py-12 md:py-16" aria-label="Study findings">
     <div class="grid gap-6 md:grid-cols-3">
       <article class="border border-obsidian bg-chalk-raised p-7">
         <p class="display-md text-obsidian">44% vs 22%</p>
@@ -148,7 +124,7 @@ const jsonLd: Record<string, unknown>[] = [
         </p>
       </article>
       <article class="border border-obsidian bg-chalk-raised p-7">
-        <p class="display-md text-obsidian">7.2 vs 5.6</p>
+        <p class="display-md text-obsidian">7.15 vs 5.62</p>
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">
           Average score out of nine basic maintenance signals, with and without agent
           instructions.
@@ -159,18 +135,10 @@ const jsonLd: Record<string, unknown>[] = [
     <div class="mt-10 max-w-[72ch]">
       <h2 class="display-md text-obsidian">What we found</h2>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        Projects with agent instructions scored higher across all nine root maintenance signals we
-        tracked (continuous integration workflows, root test directory, documentation directory,
-        contributing guide, dependency lockfile, licence file, security policy, changelog, and
-        examples directory), averaging 7.2 signals against 5.6 without agent files. Median
-        popularity was almost identical in both groups at roughly 4,300 stars.
-      </p>
-      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        This does not prove that briefing an agent causes better maintenance. Teams that bother
-        to write instructions for an agent probably bother with other things too. The finding
-        still matters, because it cuts against the assumption that agent-assisted projects are
-        automatically sloppy. In this sample, the projects that brief their agents are also the
-        projects with the clearest maintenance structure.
+        Each repository earned one point for each of nine features. We counted CI workflows, a
+        root test directory, a licence, a README, a contributing guide, a changelog, a lockfile,
+        a Git ignore file and a documentation directory. The averages were 7.15 with an agent
+        instruction file and 5.62 without. Both groups had a median of about 4,300 stars.
       </p>
     </div>
 
@@ -209,9 +177,11 @@ const jsonLd: Record<string, unknown>[] = [
         </tbody>
       </table>
       <p class="mt-5 max-w-[64ch] text-sm leading-relaxed text-ink-mid">
-        Projects with agent instructions also run more workflow files: a median of six against
-        three. The pattern holds within each language for tests and documentation, and for CI in
-        three of four languages. It also holds after removing projects tagged as AI projects.
+        Projects with agent instructions had a median of six workflow files, compared with
+        three without. In each of the four languages, root test directories and documentation
+        directories were more common among repositories with instructions. CI workflows were
+        more common in three languages. Excluding repositories with AI-related topics leaves
+        a similar CI gap.
         Among the rest, CI is present in 89% of repositories with agent instructions against 69%
         without.
       </p>
@@ -261,36 +231,29 @@ const jsonLd: Record<string, unknown>[] = [
         archived, created on or after 1 January 2024, pushed to since 1 June 2026, and written
         mainly in TypeScript, Python, Go or Rust. For each language we listed the 100 most
         starred matching projects and took every second one, giving 50 per language and 200 in
-        total. The sampled projects have between 2,512 and 4,998 stars, so this is a study of
-        new projects that have already found an audience, not of GitHub as a whole.
+        total. The sampled projects had between 2,512 and 4,998 stars when we collected the data.
       </p>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
         For each repository we recorded the files and directories at the root of the default
         branch, plus the workflow files under .github/workflows where that directory exists. An
         agent instruction file means AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules or a similar
-        file at the root. Instructions kept only in subdirectories are missed, so some
-        repositories counted as having no agent file may still brief agents. That would shrink
-        the observed gap, not inflate it.
-      </p>
-      <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        With about 100 repositories per group, differences smaller than roughly 10 percentage
-        points should be treated as suggestive. The large gaps, including CI with tests,
-        documentation, contributing guides and lockfiles, are well clear of that.
+        file at the root.
       </p>
 
       <h2 class="display-md mt-10 text-obsidian">Limits</h2>
       <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-mid">
         <li>
-          Correlation is not causation. Careful teams may simply do all of these things.
+          This study cannot show causation. The figures describe the 200 repositories we sampled.
         </li>
         <li>
-          We only looked at the root directory. Tests kept under src/ or inside packages are
-          missed, so the test figures understate testing in both groups. The comparison is
-          fair; the absolute level is a floor.
+          The count covers files and directories at the root, plus workflow files. It misses
+          instruction files or tests kept in subdirectories, such as <code>src/</code>. A root
+          test directory still counted if empty. We do not know how either limitation affects
+          the comparison.
         </li>
         <li>
-          Presence is not quality. A workflow file can check nothing, and a documentation
-          directory can be empty. We measured visible maintenance structure, not code quality.
+          The study counted workflow files by presence. It did not measure whether checks ran,
+          how much code tests covered, or whether anyone used the instructions.
         </li>
         <li>
           The sample favours new, popular, recently updated projects in four languages. Older
@@ -304,10 +267,9 @@ const jsonLd: Record<string, unknown>[] = [
 
       <h2 class="display-md mt-10 text-obsidian">What this means for your project</h2>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        If your team uses coding agents, the cheapest useful step is to write down how the
-        project works: how to build it, how to run the tests, and what must never change without
-        review. The census suggests the teams doing that also tend to have the checks in place
-        that catch mistakes, whoever or whatever wrote the code.
+        If your team uses coding agents, document the build and test commands and identify the
+        changes that require review. Then run those commands on a pull request to check that
+        contributors and coding agents can get the same result.
       </p>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
         Axion builds tools for exactly those checks. <a href="/slopcheck" class="underline decoration-orange-ink underline-offset-4">SlopCheck</a> reviews
@@ -319,7 +281,7 @@ const jsonLd: Record<string, unknown>[] = [
     </div>
 
     <div class="mt-10 max-w-[72ch]" aria-labelledby="agent-census-faq-heading">
-      <h2 id="agent-census-faq-heading" class="display-md text-obsidian">Questions about this census</h2>
+      <h2 id="agent-census-faq-heading" class="display-md text-obsidian">Reproducing the study</h2>
       <div class="mt-5 border-t border-obsidian">
         {
           faqEntries.map((entry) => (
@@ -341,7 +303,7 @@ const jsonLd: Record<string, unknown>[] = [
     </div>
 
     <div class="mt-12 border border-obsidian bg-obsidian p-7 text-chalk-raised md:p-9">
-      <h2 class="display-md">Get the next census</h2>
+      <h2 class="display-md">Get the next study</h2>
       <p class="mt-3 max-w-[64ch] text-sm leading-relaxed text-chalk-raised/80">
         We publish original research like this with data and methodology shown roughly once a
         month. Subscribe to get the next study in your inbox.

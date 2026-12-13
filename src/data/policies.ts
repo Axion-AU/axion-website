@@ -19,14 +19,14 @@ export const policies: Policy[] = [
     slug: 'ethics',
     number: '01',
     title: 'Business ethics and social responsibility',
-    summary: 'How we earn, compensate and reinvest.',
+    summary: 'The work we decline, how we agree pay and what we aim to invest in.',
     seoDescription:
       'Axion Ventures ethical standards covering honest client engagements, clear worker compensation, and community impact.',
     commitments: [
       'We decline work and business models that depend on deception, exploitation or keeping people dependent on a problem we claim to solve.',
       'We agree compensation and responsibilities clearly with the people who do paid work for us. We consider how pricing and operating decisions affect customers, workers and the communities in which we operate.',
     ],
-    aims: 'We want better customer and worker outcomes to support stronger businesses. We aim to use the returns to sustain livelihoods, invest in better products and take on work that benefits more people.',
+    aims: 'We aim to use returns to sustain livelihoods, invest in better products and take on work that benefits more people.',
     faq: [
       {
         question: 'When does Axion decline a client or product engagement on ethical grounds?',
@@ -34,9 +34,9 @@ export const policies: Policy[] = [
           'We refuse projects built around deceptive dark patterns, misleading claims, or artificial lock-in that keeps a buyer dependent on ongoing fees to fix avoidable problems.',
       },
       {
-        question: 'How does Axion distinguish firm commitments from longer-term aims?',
+        question: 'How can I raise an ethics concern?',
         answer:
-          'Commitments describe practices we follow across work and worker agreements today, while stated aims describe how we reinvest surplus when commercial conditions allow.',
+          'Email hello@axionventures.com.au or use the policy enquiry option on our contact form. Include the relevant work or communication and what concerns you so we can respond.',
       },
     ],
   },
@@ -44,24 +44,24 @@ export const policies: Policy[] = [
     slug: 'ai',
     number: '02',
     title: 'AI and automation',
-    summary: 'Disclosure, human accountability and digital representatives.',
+    summary: 'How we disclose AI use, review work and handle confidential information.',
     seoDescription:
       'Axion Ventures rules on disclosing material AI involvement, proportioning human review, and handling client data.',
     commitments: [
       'We disclose material AI involvement where it affects how someone should interpret or rely on our work. We verify AI-assisted work in proportion to its consequences and assign human responsibility for the decisions and outcomes we control.',
-      'Automated systems may operate and communicate on Axion’s behalf. A named digital representative must be identifiable as such. We do not impersonate people, invent credentials or present a digital representative as human.',
+      'Automated systems may operate and communicate on Axion’s behalf. We identify named automated representatives as automated. We do not impersonate people, invent credentials or present a digital representative as human.',
       'We agree how confidential material may be handled before using it with an external AI provider. We respect the decisions and approvals that belong to clients and users.',
     ],
     faq: [
       {
         question: 'How is AI involvement reviewed before client deliverables ship?',
         answer:
-          'Verification scales with risk: code, architecture findings, and public reports undergo human engineering review and automated tests proportional to operational impact, rather than shipping raw model output.',
+          'Human review and verification depend on the consequences of the work. For example, we can review whether an architecture finding is supported by the system evidence and use automated tests where they are appropriate for code.',
       },
       {
         question: 'What happens before client files or code are sent to external AI providers?',
         answer:
-          'Nothing confidential is sent without prior written agreement covering which tools or providers are permitted. Our browser-side tools such as local ZIP scans and the ADM disclosure checker keep data on your machine.',
+          'Tell us which files must stay on your systems and which providers you approve before sharing access. For SlopCheck, a free local ZIP scan runs in your browser. Ordering a paid full-tree report uploads the snapshot you select.',
       },
     ],
   },
@@ -71,13 +71,13 @@ export const policies: Policy[] = [
     title: 'Privacy and your data',
     summary: 'What the website collects and how to make a privacy request.',
     seoDescription:
-      'How Axion Ventures handles contact enquiries, newsletter double opt-in, self-hosted analytics, and data deletion requests.',
+      'How Axion Ventures handles contact enquiries, newsletter subscriptions, website analytics and cookies, and data deletion requests.',
     commitments: [
       'The contact form asks for your name, email address, enquiry topic and message so we can respond. Cloudflare provides website infrastructure and the form uses Resend to deliver enquiries to our email inbox. Hosting and email providers may process technical and delivery information as part of those services.',
-      'If you subscribe to our mailing list, we store your email address and topic choices with Resend so we can send the research, benchmarks and product notes you asked for. We only add you after you confirm by email, every message carries a one-click unsubscribe, and we do not sell or share subscriber addresses.',
+      'If you subscribe to our mailing list, we store your email address and topic choices with Resend so we can send the research, benchmarks and product notes you asked for. We only add you after you confirm by email, and every message carries a one-click unsubscribe. Resend processes subscriber addresses to deliver the newsletter. We do not sell subscriber addresses.',
       'If you submit a careers expression of interest, we collect your name, email, location, timezone, areas of expertise, preferred engagement type, optional public profile link and short introduction only when you confirm retention consent. Submissions are delivered through Cloudflare infrastructure and Resend to our Melbourne inbox, never shared with third-party recruiters, and deleted upon request.',
       'Client work and future ventures may use other service providers, including external AI providers. We disclose relevant processors and uses in the engagement or product information. We do not sell personal information.',
-      'This website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager (GTM-5N4VZ5L7). Google may process device and usage information and set cookies. SlopCheck may display advertising, and advertising providers may set cookies or use identifiers. You can disable analytics by adding ?analytics=off to an Axion URL, or by enabling Do Not Track or Global Privacy Control.',
+      'This website uses self-hosted Umami analytics and Google Analytics through Google Tag Manager. Google may process device and usage information and set cookies. SlopCheck may display advertising, and advertising providers may set cookies or use identifiers. On axionventures.com.au, you can disable these analytics scripts by adding ?analytics=off to a page URL, or by enabling Do Not Track or Global Privacy Control.',
       'We limit retention to what we need for the work, to handle follow-up or disputes, to honour opt-outs or to meet legal obligations. Contact us to request access, correction, a copy or deletion. We will explain what we can provide, any information we need to verify your identity and any reason we need to keep particular records.',
     ],
     aims: 'We favour local processing and storage where it gives people more control and fits the product. We aim to make privacy settings and exports easy to find and understand.',
@@ -85,12 +85,12 @@ export const policies: Policy[] = [
       {
         question: 'How can I disable website analytics tracking on axionventures.com.au?',
         answer:
-          'We respect browser Do Not Track and Global Privacy Control signals automatically. You can also append ?analytics=off to any Axion URL to store a local browser opt-out that suppresses both Umami and Google Tag Manager scripts.',
+          'On axionventures.com.au and www.axionventures.com.au, Do Not Track and Global Privacy Control prevent the Umami and Google Tag Manager scripts loading. You can also add ?analytics=off to a page URL. If browser storage is available, the opt-out remains on that domain until you clear site storage or visit with ?analytics=on. These controls do not describe SlopCheck advertising settings.',
       },
       {
         question: 'Does Axion store or read files tested inside local browser tools?',
         answer:
-          'No. Tools designed for local browser inspection run client-side without uploading private ZIP archives, policy drafts, or sample rows to Axion servers.',
+          'The free SlopCheck local ZIP scan processes the archive in your browser. Paid full-tree orders upload the nominated snapshot to generate the report. Check each tool’s description for how it handles inputs.',
       },
       {
         question: 'How do I request access, correction, or deletion of personal information?',
@@ -113,14 +113,14 @@ export const policies: Policy[] = [
     ],
     faq: [
       {
-        question: 'How does Axion handle GST and currency across published prices?',
+        question: 'How are assessment and engineering fees priced?',
         answer:
-          'All commercial fees are listed in Australian dollars (A$). Unless explicitly marked as GST-inclusive (such as SlopCheck Pro at A$79 incl. GST), fixed-fee assessments, engineering retainers, and tools support are quoted excluding GST.',
+          'Published prices use Australian dollars (A$). Fixed-fee assessments, engineering retainers and tool support are quoted excluding GST unless marked otherwise. SlopCheck’s full-tree report is a one-off A$79 including GST.',
       },
       {
         question: 'What happens to source code and hosting accounts if an engagement ends?',
         answer:
-          'Clients retain ownership of custom repositories, cloud accounts, and credentials agreed under their scope of work, with written handover notes so another engineer can take over cleanly without lock-in.',
+          'Ownership of custom repositories and accounts, access to them and handover are agreed in the written scope. The agreement sets out what Axion will hand over and what happens to Axion-managed access when the engagement ends.',
       },
     ],
   },
@@ -130,7 +130,7 @@ export const policies: Policy[] = [
     title: 'Open-source software',
     summary: 'Reuse, licensing and contributions.',
     seoDescription:
-      'Axion Ventures open-source policy covering dependency selection, MIT licence compliance, client disclosures, and upstream fixes.',
+      'Axion Ventures open-source policy covering dependency selection, licence and attribution requirements, client disclosures, and upstream fixes.',
     commitments: [
       'We look for maintained free and open-source software before building an equivalent or introducing a proprietary dependency. We comply with licence and attribution requirements, including when we charge for software or services.',
       'Where a dependency changes what a client can do with a deliverable, we disclose the relevant licence terms before adopting it. We choose licences for our own products according to the product and its obligations.',
@@ -153,9 +153,9 @@ export const policies: Policy[] = [
     slug: 'product-design',
     number: '06',
     title: 'Product design and user rights',
-    summary: 'Accessibility, portability and control.',
+    summary: 'How we approach accessibility, cancellation and access to your data.',
     seoDescription:
-      'Axion Ventures standards for plain-language product choices, accessible interfaces, easy cancellation, and user data exports.',
+      'How Axion Ventures considers accessibility and privacy, avoids obstructive cancellation, and explains data access and export limits.',
     commitments: [
       'We use clear language for consequential choices. We avoid manipulative defaults, obstructive cancellation and artificial dependency.',
       'We consider accessibility and privacy when designing and testing a product. Before launch we explain how users can access or export their data and what limitations apply.',
@@ -163,14 +163,14 @@ export const policies: Policy[] = [
     aims: 'We favour interoperable formats, useful exports, understandable interfaces and defaults that limit unnecessary data sharing.',
     faq: [
       {
-        question: 'What does Axion test before launching user-facing workflows?',
+        question: 'Can I take my data with me if I leave?',
         answer:
-          'We check semantic HTML, keyboard navigation, contrast targets, data export paths, and clear consent flows before public release, documenting any known accessibility gaps openly.',
+          'Export options vary by product. If you need to move to another service, ask us which records you can download and which file formats it accepts before you sign up.',
       },
       {
-        question: 'Why does Axion avoid obstructive subscription cancellation steps?',
+        question: 'How can I cancel a subscription?',
         answer:
-          'Users and clients should stay because a tool earns its keep, not because cancelling requires phone queues or hidden settings.',
+          'Cancellation steps and conditions depend on the product. Check its purchase or subscription terms, or contact hello@axionventures.com.au if you need help finding them.',
       },
     ],
   },
@@ -178,7 +178,7 @@ export const policies: Policy[] = [
     slug: 'security',
     number: '07',
     title: 'Security, reliability and responsibility',
-    summary: 'Assurance that matches the risk.',
+    summary: 'Security controls, testing, incident responsibilities and their limits.',
     seoDescription:
       'Axion Ventures engineering approach to proportionate security controls, risk assessment, incident handling, and honest limitations.',
     commitments: [
@@ -190,12 +190,12 @@ export const policies: Policy[] = [
       {
         question: 'What happens if an engagement involves regulatory or domain risk beyond Axion’s remit?',
         answer:
-          'Technical audits (such as the APP 1.7–1.9 ADM pipeline inventory or Launch-Readiness Pass) document code facts and system boundaries, while legal compliance sign-off sits with your qualified legal counsel or specialist auditor.',
+          'We decline work when the risk falls outside our engineering or insurance scope or necessary safeguards cannot be arranged. Where a separate technical review is suitable, it can document code and system boundaries; legal compliance sign-off sits with your qualified legal counsel or specialist auditor.',
       },
       {
-        question: 'Are pre-agreed maintenance and incident paths defined before launch?',
+        question: 'How are maintenance and incident responsibilities agreed?',
         answer:
-          'Yes. Access boundaries, credential custody, backup recovery tests, and escalation responsibilities are confirmed in writing before production cutover.',
+          'Before work starts, identify who can grant access, who applies updates and who to contact if something goes wrong. Check the agreement for any testing and recovery work included in your service.',
       },
     ],
   },
@@ -205,7 +205,7 @@ export const policies: Policy[] = [
     title: 'Responsible communications',
     summary: 'Relevant outreach, honest identification and opt-outs.',
     seoDescription:
-      'Axion Ventures rules on lawful outreach, truthful sender identification, zero fabricated credentials, and one-click opt-outs.',
+      'See how Axion Ventures handles outreach, how to opt out of emails and where to raise a concern.',
     commitments: [
       'We send commercial messages only when we have a lawful basis and the message is relevant to the recipient. We identify Axion, explain why we’re writing and provide a working way to opt out.',
       'We do not use fabricated claims, credentials or relationships. We respect opt-outs and retain the minimum information needed to honour them.',
@@ -215,7 +215,7 @@ export const policies: Policy[] = [
       {
         question: 'How does Axion handle unsubscribes across direct outreach and mailing lists?',
         answer:
-          'Replying to any outreach email or clicking the one-click unsubscribe link in newsletter messages halts future sends immediately while retaining only the suppression entry needed to honour your opt-out.',
+          'To stop direct outreach, reply and ask to opt out or contact us directly. For newsletters, use the unsubscribe link in a newsletter email. We retain the minimum information needed to honour opt-outs.',
       },
       {
         question: 'Why does this policy explicitly prohibit fabricated social proof?',
@@ -240,12 +240,12 @@ export const policies: Policy[] = [
       {
         question: 'Why are paused or archived ventures like MunchRun and PoliCRM still documented publicly?',
         answer:
-          'Keeping paused concepts and retired prototypes visible shows clearly what shipped, what lessons carried forward into Axion’s current work, and which ideas are not actively accepting customers.',
+          'MunchRun is paused and offers no delivery service. PoliCRM was delivered and has since been retired. Their records remain available on the MunchRun venture page and the work archive.',
       },
       {
         question: 'What determines whether a venture moves from exploration to active commercial launch?',
         answer:
-          'Demonstrated customer demand, sustainable unit economics without predatory fees, regulatory clarity (especially in financial or regulated spaces), and dedicated engineering support capacity.',
+          'We assess evidence of customer demand, whether revenue can cover the cost of serving customers, applicable regulatory requirements and who will maintain the software. We use that evidence to proceed, revise the model or pause.',
       },
     ],
   },

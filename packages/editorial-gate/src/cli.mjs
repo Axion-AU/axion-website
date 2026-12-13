@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { resolve } from 'node:path';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import {
   collectBuiltRoutes,
   loadGateConfig,
@@ -94,7 +96,7 @@ async function main() {
     const errors = verifyAttestationFile(attestationPath, reviewableRoutes, {
       minScore: config.expectedMinPassScore,
       minAvg: config.expectedMinAvgScore,
-    });
+    }, config);
     if (errors.length > 0) {
       for (const err of errors) console.error(`[FAIL] ${err}`);
       process.exit(1);
@@ -107,7 +109,7 @@ async function main() {
   if (command !== 'help') process.exit(1);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);

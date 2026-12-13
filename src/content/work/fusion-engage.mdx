@@ -18,7 +18,7 @@ seoTitle: 'Fusion Engage: participation and policy platform'
 seoDescription: A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy.
 ---
 
-Fusion Party Australia needed one system for participation. The public needed to read proposals and
+[Fusion Engage](https://engage.fusionparty.org.au) is a participation platform for Fusion Party Australia. The party needed one system for participation. The public needed to read proposals and
 published policy, members needed to discuss and amend proposals and vote, and party officers needed
 to run ballots and publish the results. The system also had to be able to show, after the fact,
 exactly what was voted on.
@@ -45,8 +45,7 @@ a different record with different permissions.
 
 ## Keeping the wording fixed
 
-Running a vote is straightforward. Proving later that the vote applied to the wording people saw is
-harder. Every version of a proposal is hashed, and each version records the version it came from. A
+Each ballot records the exact version of the proposal that members voted on. Every version is hashed, and each version records the version it came from. A
 hash is a short fingerprint of the content; if the content changes, the fingerprint changes. A
 ballot is bound to one hash. If the wording changes before anyone votes, the binding is cleared and
 remade. Once a vote exists, the system refuses substantive edits.
@@ -98,12 +97,7 @@ on Coolify. MongoDB is accessed directly through the Node driver. Better Auth pr
 magic links, optional Google sign-in and passkeys. The interface follows Horizon, Fusion's shared
 design system.
 
-The repository contains about 425 source files and 126,000 lines of TypeScript and Astro, 54
-documented collections, 74 API route files and 109 handlers. The test suite has 108 files, and CI
-runs type checks, documentation link checks, a build, a MongoDB 8 replica set and five Playwright
-journeys. The public API serves published policy with ETags and an OpenAPI description.
-
-Those numbers indicate the size of the governance surface the system has to cover.
+Tests cover rules such as refusing substantive proposal edits after voting begins. The public API serves published policy with ETags and an OpenAPI description.
 
 ## What is not finished
 

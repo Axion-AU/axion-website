@@ -15,7 +15,8 @@ test('What-goes-wrong article carries FAQPage and Article schema without duplica
 });
 
 test('What-goes-wrong FAQ answers stay grounded in the published article', () => {
-  assert.ok(postSrc.includes('145 repositories'));
+  assert.ok(!postSrc.includes('second year of changes costs three times'));
+  assert.ok(postSrc.includes('Revoke or rotate the key'));
   assert.ok(postSrc.includes('exit code'));
   assert.ok(postSrc.includes('.env'));
   assert.ok(postSrc.includes('dangerouslySetInnerHTML'));

@@ -64,7 +64,7 @@ export default function EngageExplorer() {
           Engage Decision Path
         </span>
         <span className="font-mono text-[11px] text-cobalt-glow">
-          Click a stage to inspect invariants
+          See how a proposal becomes policy
         </span>
       </div>
 
@@ -115,13 +115,13 @@ export default function EngageExplorer() {
             {stage.detail}
           </p>
           <p className="mt-3 border-t border-rule pt-3 font-mono text-[12px] text-ink-mid">
-            Invariant: {stage.invariant}
+            Rule: {stage.invariant}
           </p>
         </div>
 
         <div className="border-t border-rule pt-4 md:col-span-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
           <p className="font-mono text-[11px] font-semibold tracking-[0.02em] text-obsidian">
-            Test hash-lock enforcement
+            Try an edit during a ballot
           </p>
           <p className="mt-1.5 text-[13px] text-ink-mid">
             Simulate editing proposal wording while a ballot on{' '}

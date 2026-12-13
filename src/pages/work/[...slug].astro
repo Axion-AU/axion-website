@@ -44,77 +44,7 @@ const caseStudyJsonLd = {
   },
 };
 
-const signalFaqEntries =
-  entry.id === 'fusion-signal'
-    ? [
-        {
-          question: 'Why does Fusion Signal separate content discovery from generation?',
-          answer:
-            'Polling every feed and calling a language model inside a single Cloudflare Worker invocation would exceed platform subrequest and execution limits. Separating queue-based polling from per-story generation isolates slow model calls so feed ingestion stays predictable.',
-        },
-        {
-          question: 'How do multi-layer checks block unreviewed AI drafts from going live?',
-          answer:
-            'Draft posts remain unpublished by default until a human approves them. Optional auto-approval stays disabled unless turned on for low-risk topics, requiring independent evaluator agreement alongside keyword and structural text validation.',
-        },
-        {
-          question: 'What happens if an external social network API times out mid-publish?',
-          answer:
-            'Each account and network lane is claimed conditionally in Cloudflare D1. Mastodon and Bluesky receive idempotency keys for safe retries, while ambiguous Facebook timeouts place the delivery into operator quarantine rather than blindly posting duplicates.',
-        },
-        {
-          question: 'Which operational caveats apply to the publishing pipeline?',
-          answer:
-            'Token spending uses activity rate budgets rather than a hard dollar cutoff, automated reply monitoring is paused, metrics focus on post-level aggregates, and human editors verify factual claims before release.',
-        },
-      ]
-    : [];
 
-const engageFaqEntries =
-  entry.id === 'fusion-engage'
-    ? [
-        {
-          question: 'How do cryptographic hashes tie ballots to exact proposal revisions?',
-          answer:
-            'Every draft revision computes a content fingerprint linked to its parent version. Opening a vote locks onto that specific fingerprint; once the first member votes, the backend rejects any wording edits.',
-        },
-        {
-          question: 'What stops concurrent edits or retries from corrupting a ballot or amendment?',
-          answer:
-            'Amendments store their base revision, anchor surrounding paragraphs for clean rebasing, and flag stale or conflicting edits for an officer to resolve precedence. Retried ballot-binding requests are idempotent so duplicates cannot spawn a second binding.',
-        },
-        {
-          question: 'How are voting eligibility and notification side effects kept consistent?',
-          answer:
-            'One shared eligibility rule drives proposal visibility, voting access, and email audiences. Governance commits first, then writes notification rows to a deferred email queue (outbox) that re-checks member eligibility at send time so email failures cannot roll back a decision.',
-        },
-        {
-          question: 'Which areas of Fusion Engage remain incomplete or provisional?',
-          answer:
-            'On a clean database the 78 seeded items are sample proposals rather than adopted policy. Legacy admin endpoints still use coarse role checks, the deferred notification scheduler is not yet live in production, vote secrecy relies on deployment settings, and accessibility is a written requirement yet to undergo a formal audit.',
-        },
-      ]
-    : [];
-
-const faqEntries = signalFaqEntries.length > 0 ? signalFaqEntries : engageFaqEntries;
-const faqHeading = entry.id === 'fusion-signal' ? 'Questions about Fusion Signal' : 'Questions about Fusion Engage';
-const faqSectionId = entry.id === 'fusion-signal' ? 'fusion-signal-faq-heading' : 'fusion-engage-faq-heading';
-
-const faqJsonLd =
-  faqEntries.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqEntries.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      }
-    : null;
 ---
 
 <BaseLayout
@@ -127,7 +57,7 @@ const faqJsonLd =
     { name: 'Selected Work', href: '/work' },
     { name: entry.data.title, href: `/work/${entry.id}` },
   ]}
-  jsonLd={[caseStudyJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])]}
+  jsonLd={caseStudyJsonLd}
 >
   <header class="surface-dark engineering-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-cobalt text-stage-ink">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
@@ -139,6 +69,7 @@ const faqJsonLd =
         </span>
       </div>
       <p class="lede mt-6 max-w-[60ch] !text-engineering-muted">{entry.data.summary}</p>
+      {entry.id === 'fusion-engage' && <a href="https://engage.fusionparty.org.au" class="link-arrow mt-5">Visit Fusion Engage <IconArrow direction="up-right" /></a>}
     </div>
   </header>
 
@@ -193,31 +124,7 @@ const faqJsonLd =
         <div class="article mt-12 max-w-[68ch]">
           <Content />
         </div>
-        {
-          faqEntries.length > 0 && (
-            <section class="mt-14 max-w-[68ch] border-t border-obsidian pt-10" aria-labelledby={faqSectionId}>
-              <h2 id={faqSectionId} class="display-md text-obsidian">
-                {faqHeading}
-              </h2>
-              <div class="mt-6">
-                {faqEntries.map((faq) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {faq.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )
-        }
+
       </div>
     </div>
   </div>
@@ -245,7 +152,7 @@ const faqJsonLd =
           </a>
 
           <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
-            <p class="text-sm text-ink-mid">Explore the rest of Axion Ventures:</p>
+            <p class="text-sm text-ink-mid">Interested in a similar system? <a href="/contact" class="underline">Contact Axion</a>.</p>
             <div class="flex flex-wrap gap-6">
               <a href="/ventures" class="link-arrow">
                 <span>Explore studio ventures</span>

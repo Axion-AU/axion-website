@@ -19,17 +19,17 @@ const faqEntries = [
   {
     question: 'Can you implement the recommendations afterwards if we choose?',
     answer:
-      'Yes, though there is no obligation to use us. Every assessment is written as a standalone, portable brief you can hand to your own team, your existing contractor, or Axion.',
+      'Yes. Your team or any contractor can use the one-page Second Opinion recommendation or the costed Platform Discovery brief. If you want Axion to help implement it, we can agree a separate scope and quote.',
   },
   {
     question: 'How should I choose between the A$490 second opinion and A$9,900 platform discovery?',
     answer:
-      'Choose the second opinion when you have one focused question, such as validating a vendor quote or picking an architecture path. Choose platform discovery when multiple parts of a live or stalled system are failing and you need a full system map and costed roadmap.',
+      'If you are replacing a payment provider and already know where payments are handled, a Second Opinion can help you judge the vendor’s quote. If you first need to trace how the change affects billing, customer records and reports, Platform Discovery can map those dependencies and estimate the work.',
   },
   {
     question: 'What happens if the scope expands during a Second Opinion or Platform Discovery?',
     answer:
-      'No unquoted overtime or surprise hours apply. If our kickoff inspection uncovers additional modules, extra repositories, or legacy integrations beyond the written brief, we raise a separate written option for you to approve or decline.',
+      'If we discover work outside the brief, such as another repository the project depends on, you can keep the original scope or approve a separate written quote before the extra work begins.',
   },
 ];
 
@@ -98,7 +98,7 @@ const startSteps = [
 ---
 
 <BaseLayout
-  title="Software Second Opinion & Technical Assessment (A$490)"
+  title="Engineering Second Opinion & Platform Discovery"
   description="Independent engineering second opinion on a software quote or architecture decision in Australia. A$490 ex GST in 3 working days, or A$9,900 ex GST platform discovery."
   headerTheme="dark"
   breadcrumbs={[
@@ -122,35 +122,6 @@ const startSteps = [
     </a>
   </PageHeader>
 
-  {/* SlopCheck cross-link (Axion Assure warm tint) */}
-  <section class="border-b border-obsidian bg-assure-tint" aria-label="SlopCheck self-service software assessment">
-    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-8">
-      <div>
-        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
-          Looking for an immediate automated codebase check?
-        </h2>
-        <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
-          SlopCheck runs free in your browser on public GitHub repositories, local ZIP archives, or
-          live web URLs, or you can order an automated A$79 incl. GST whole-repository report online.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-5">
-        <a href={slopcheck.url} class="link-arrow">
-          <span>Open SlopCheck</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/assure" class="link-arrow">
-          <span>Axion Assure</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/prototype-rescue" class="link-arrow">
-          <span>A$2,490 ex GST prototype rescue</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="container-page py-12 md:py-16" aria-label="Fixed-fee assessment options">
     <div class="grid gap-6 md:grid-cols-2">
       {
@@ -164,7 +135,7 @@ const startSteps = [
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                   <h2 class="display-md text-stage-ink">{tier.title}</h2>
                   <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-stage-cobalt tabular">
-                    {tier.price}
+                    {tier.price} <span class="text-sm font-semibold">ex GST</span>
                   </span>
                 </div>
                 <p class="mt-2 font-mono text-[11px] font-medium text-engineering-muted tabular">
@@ -224,6 +195,35 @@ const startSteps = [
       <p class="max-w-[56ch] text-sm leading-relaxed text-ink-soft">
         {assessmentNotes.certification}
       </p>
+    </div>
+  </section>
+
+  {/* SlopCheck cross-link (Axion Assure warm tint) */}
+  <section class="border-b border-obsidian bg-assure-tint" aria-label="SlopCheck self-service software assessment">
+    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-8">
+      <div>
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Looking for an immediate automated codebase check?
+        </h2>
+        <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
+          SlopCheck runs free in your browser on public GitHub repositories, local ZIP archives, or
+          live web URLs, or you can order an automated A$79 incl. GST whole-repository report online.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href={slopcheck.url} class="link-arrow">
+          <span>Open SlopCheck</span>
+          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/assure" class="link-arrow">
+          <span>Explore code and document checks</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/prototype-rescue" class="link-arrow">
+          <span>Fix one workflow with the A$2,490 ex GST rescue sprint</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
     </div>
   </section>
 

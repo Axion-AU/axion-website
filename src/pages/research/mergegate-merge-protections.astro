@@ -41,29 +41,19 @@ const downloads = [
 
 const faqEntries = [
   {
-    question: 'How were the 100 open-source repositories selected for this benchmark?',
+    question: 'What should I check when a required check does not match a local workflow job?',
     answer:
-      'Eligibility required at least 20,000 stars, recent upstream commits within six months, and non-archived status without forks. Automated inspection scanned YAML CI pipelines and publicly exposed branch rulesets from December 2026 snapshots.',
+      'Check whether it comes from an external service, reusable workflow or another branch. A name missing from the local workflow files is a reason to investigate, not proof that the check is broken.',
   },
   {
-    question: 'What makes aggregate summary checks and path filters risky under branch rules?',
+    question: 'How can I confirm which checks are required on my repository?',
     answer:
-      'Saving CI compute with conditional steps works well until protected branch policies enforce those skipped check names as merge requirements. Without fallback handling, pull requests stall indefinitely or pass prematurely behind green aggregate statuses.',
+      'Review repository rulesets and classic branch protection settings with maintainer access, then compare each required check name with the job that reports it. Public rulesets were visible in this study, while classic branch protection was outside the public data we checked.',
   },
   {
-    question: 'Why does it matter if one of these patterns is a required check?',
+    question: 'What should change when a repository uses a merge queue?',
     answer:
-      'Path filters and conditionals save CI minutes safely until a protected branch marks them as required checks. A required check filtered by paths may hang on unrelated pull requests, a skipped summary gate can pass by default, duplicate check names can pass via the wrong job, and workflows missing merge_group stall merge queues.',
-  },
-  {
-    question: 'How many required checks could be verified externally, and what got flagged?',
-    answer:
-      'Public rulesets exposed 91 testable required checks across 27 projects. Of those, 33 checks across 16 projects triggered warnings: 21 without a matching local job (including 6 external services such as a contributor licence agreement (CLA) or coverage tool and 5 reusable workflows), 8 conditional jobs, and 4 skipped summary gates.',
-  },
-  {
-    question: 'Why can an outside audit not confirm classic branch protection rules?',
-    answer:
-      'GitHub exposes repository rulesets publicly, whereas classic branch protection settings require repository admin access to read via API. External inspection highlights structural risk patterns cleanly, while maintainer access confirms final enforcement.',
+      'Check that each workflow producing a required check also includes the merge_group trigger. The study found five projects with a merge-queue rule, and none of the visible required checks in that subset lacked the trigger.',
   },
 ];
 
@@ -73,7 +63,7 @@ const jsonLd = [
     '@type': 'Article',
     headline: 'How strong are GitHub merge gates in popular open-source projects?',
     description:
-      'We checked the workflow files and public rulesets of the 100 most-starred active projects on GitHub. Risky merge-gate patterns are common, and most required checks cannot be seen from outside.',
+      'We checked workflow files and public rulesets across 100 popular GitHub projects. Public rulesets exposed required checks in 27 projects; classic branch protection was outside the public data.',
     image: new URL('/og.png', site.url).toString(),
     datePublished: '2026-12-12',
     author: {
@@ -123,7 +113,7 @@ const jsonLd = [
 
 <BaseLayout
   title="How strong are GitHub merge gates in popular projects?"
-  description="Audit of CI workflow files and public rulesets across 100 top GitHub repositories shows widespread merge-gate pitfalls and limited external visibility."
+  description="Audit of workflow files and public rulesets across 100 popular GitHub projects. Public rulesets exposed required checks in 27; classic branch protection was not visible."
   type="article"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -145,8 +135,8 @@ const jsonLd = [
   <article class="container-page py-14 md:py-20">
     <div class="article mx-auto max-w-[68ch]">
       <p>
-        The short answer: the risky patterns are common, outright broken gates are hard to prove
-        from outside, and most required checks cannot be seen at all without admin access.
+        Public default-branch rulesets exposed required checks in 27 of the 100 projects. The
+        audit could not count checks configured through classic branch protection.
       </p>
 
       <h2>What we found</h2>
@@ -231,7 +221,7 @@ const jsonLd = [
         missing the <code>merge_group</code> trigger it would need in the queue.
       </p>
 
-      <h2>The bigger finding: most gates are invisible</h2>
+      <h2>Public rulesets showed required checks for 27 projects</h2>
       <p>
         Required checks set through classic branch protection cannot be read from outside a
         repository. The GitHub API returns an authentication error, and even signed-in users
@@ -239,8 +229,8 @@ const jsonLd = [
         for only 27 of the 100 projects.
       </p>
       <p>
-        That means an outside audit, including this one, can find risk patterns but cannot confirm
-        most merge gates. The reliable check has to run with the project's own access, comparing
+        An outside audit can find risk patterns in published workflows but cannot confirm settings
+        that are not public. The reliable check has to run with the project's own access, comparing
         its required checks against what its workflows can produce.
       </p>
 
@@ -289,9 +279,8 @@ const jsonLd = [
           this pass.
         </li>
         <li>
-          Percentages from 77 projects carry wide margins. For example, 65% for path-filtered
-          workflows has a 95% confidence interval of about 54% to 75%, and the sample was not
-          drawn at random, so even that interval is optimistic.
+          These descriptive counts come from a sample selected by popularity and recent activity,
+          so they should not be generalised to GitHub overall.
         </li>
       </ul>
 

@@ -7,12 +7,7 @@ const faqEntries = [
   {
     question: 'Why does subscribing require clicking a confirmation link by email?',
     answer:
-      'Double opt-in stops anyone else adding your address without permission. Your email and chosen topics are stored in Resend only after you click the confirmation button, and confirmation links expire after seven days.',
-  },
-  {
-    question: 'Can I choose only research updates or specific topics?',
-    answer:
-      'Yes. Select any combination of research and benchmarks, software assurance, or new tools and products before subscribing. Leaving every box unticked subscribes you to all three topics.',
+      'Double opt-in prevents someone else adding you to the list without your confirmation. Resend processes your address to send the confirmation email. After you confirm, your address is added to the subscriber list. Confirmation links expire after seven days.',
   },
   {
     question: 'Can I read updates without giving an email address?',
@@ -22,7 +17,7 @@ const faqEntries = [
   {
     question: 'How do unsubscribes and data removal work?',
     answer:
-      'Every newsletter email includes a one-click unsubscribe link. Once you opt out, emails stop immediately and Axion retains only the minimum record needed to keep your address suppressed.',
+      'Every newsletter email includes a one-click unsubscribe link. When you opt out, your contact is marked unsubscribed so future mailing list emails stop. See our privacy policy for data requests and retention.',
   },
 ];
 
@@ -51,7 +46,7 @@ const faqJsonLd = {
     <span slot="title">Research notes and engineering updates.</span>
     <p slot="intro">
       Original findings from the software we audit and the tools we build: broken merge protections,
-      common patterns in AI-generated code, and reproducible benchmarks sent directly as they publish.
+      common patterns in AI-generated code, and reproducible benchmarks sent roughly monthly.
     </p>
   </PageHeader>
 
@@ -61,7 +56,7 @@ const faqJsonLd = {
         <h2 class="display-md">What lands in your inbox</h2>
         <ul class="body-copy mt-6 flex list-disc flex-col gap-3 pl-5">
           <li>
-            <strong>Research first.</strong> Quantified findings from SlopCheck, Bundlebound,
+            <strong>Research and benchmarks.</strong> Quantified findings from SlopCheck, Bundlebound,
             QuarantineCheck and MergeGate, with data and methods you can reproduce.
           </li>
           <li>
@@ -74,8 +69,7 @@ const faqJsonLd = {
           </li>
         </ul>
         <p class="body-copy mt-6">
-          Roughly once a month, and only when we have something worth your time. Choose the topics
-          you care about and we will stick to them. Every email identifies Axion, says why you are
+          We send updates roughly once a month. Choose the topics you care about. Every email identifies Axion, says why you are
           receiving it and carries a one-click unsubscribe.
         </p>
       </div>
@@ -83,8 +77,8 @@ const faqJsonLd = {
         <div class="border border-obsidian p-6 md:p-8">
           <h2 class="text-lg font-bold">Subscribe</h2>
           <p class="mt-2 text-sm leading-relaxed opacity-80">
-            We will email you a confirmation link. You are only on the list once you confirm, and
-            we never sell or share your address.
+            We use Resend to send your confirmation link and newsletter emails. You join the list
+            only after you confirm. We do not sell your address.
           </p>
           <div class="mt-6">
             <NewsletterForm source="newsletter-page" />

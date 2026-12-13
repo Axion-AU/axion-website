@@ -40,6 +40,13 @@ export interface PolicyCheckReport {
   items: PolicyCheckItem[];
 }
 
+export const wordingStatus: Record<PolicyCheckStatus, string> = {
+  gap: 'Possible gap',
+  present: 'Wording detected',
+  review: 'Review wording',
+  not_triggered: 'Not triggered by these inputs',
+};
+
 export const SAMPLE_ADM_SYSTEMS: AdmSystemInput[] = [
   {
     id: 'credit-hold-engine',
@@ -222,7 +229,7 @@ export function checkPolicyDisclosures(
       clause: 'APP 1.8(a)',
       title: 'Kinds of personal information used in automated computer programs',
       status: 'gap',
-      summary: `Missing explicit statement of the kinds of personal information used in operating your ${inScopeSystems.length} in-scope computer program(s).`,
+      summary: `The scan did not detect wording on the kinds of personal information used in operating your ${inScopeSystems.length} in-scope computer program(s).`,
       matchedTerms: admContext,
     });
   }
@@ -335,7 +342,7 @@ export function renderEvidenceMarkdown(
 ): string {
   const evaluated = systems.map(evaluateAdmSystem);
   const lines: string[] = [
-    '# Technical ADM Systems Inventory & APP 1.8 Disclosure Gap Draft',
+    '# Technical ADM Systems Inventory & APP 1.8 Wording Review',
     '',
     '> **Notice:** Generated client-side by Axion Ventures’ deterministic APP 1.7–1.9 technical inventory checker.',
     '> This is an **engineering inventory draft for legal counsel review, not legal advice**.',
@@ -349,7 +356,7 @@ export function renderEvidenceMarkdown(
     '',
     '## Policy Disclosure Checks',
     ...report.items.map(
-      (item) => `- **${item.clause}: ${item.title}** [${item.status.toUpperCase()}]: ${item.summary}`,
+      (item) => `- **${item.clause}: ${item.title}** [${wordingStatus[item.status]}]: ${item.summary}`,
     ),
     '',
     '## Technical Systems Inventory',

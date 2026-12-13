@@ -15,9 +15,9 @@ const post: Post = {
     intro: 'Authentication checks, refactoring vs rewriting, and runtime verification limits.',
     items: [
       {
-        question: 'What is the highest-risk security mistake in AI-built prototypes?',
+        question: 'Which security checks should I run first?',
         answer:
-          'Relying on client-side route guards or public NEXT_PUBLIC_ and VITE_ variables while omitting server-side authorisation checks or Supabase Row-Level Security policies.',
+          'Start with server-side authorisation for protected routes and private data. Then check cross-tenant access, review public environment variables for secrets, and test payment or webhook boundaries if your app uses them.',
       },
       {
         question: 'How do founders spot when targeted hardening is safer than starting over?',
@@ -34,7 +34,7 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. Most founders can fix these codebases with an ordered check of the failure boundaries that break once real customers, payments and multiple changes arrive.',
+      text: 'AI coding tools make it cheap to reach a working prototype and surprisingly easy to ship fragile assumptions into production. This checklist helps founders identify what needs fixing before launch and decide whether to refactor or rebuild.',
     },
     {
       type: 'h2',
@@ -44,8 +44,8 @@ const post: Post = {
       type: 'ul',
       items: [
         'Verify that every protected route and API handler enforces authorisation on the server, in addition to hiding buttons or checking session state in the browser.',
-        'Check environment variables prefixed with VITE_ or NEXT_PUBLIC_: anything exposed there ships in the public JavaScript bundle. Confirm service-role keys, webhook secrets and database admin credentials live strictly on the server.',
-        'If using managed backends such as Supabase or Firebase, verify Row-Level Security (RLS) or Firestore rules explicitly deny unauthenticated reads and cross-tenant writes.',
+        'Check environment variables prefixed with VITE_ or NEXT_PUBLIC_: these prefixes make values available to browser code. Confirm service-role keys, webhook secrets and database admin credentials live strictly on the server.',
+        'If using managed backends such as Supabase or Firebase, verify Row-Level Security (RLS) or Firestore rules prevent signed-out users from accessing private records and prevent users from reading or changing another tenant’s records.',
       ],
     },
     {
@@ -78,7 +78,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Founders often assume a messy AI-built codebase requires starting again from scratch. In practice, full rewrites frequently waste months rebuilding edge cases the existing app already handles while introducing new bugs.',
+      text: 'Founders often assume a messy AI-built codebase requires starting again from scratch. A full rewrite can take substantial time to reproduce existing behaviour and may introduce new bugs.',
     },
     {
       type: 'ul',
@@ -97,7 +97,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Start by checking your repository locally with SlopCheck Free in the browser (up to 250 public GitHub files or 500 private ZIP files), or request a structured Launch-Readiness Pass if you need hands-on engineering verification.',
+      text: 'Start by checking your repository locally with SlopCheck Free in the browser (up to 250 public GitHub files or 500 files in a private ZIP archive), or request an Axion Assure Launch-Readiness Pass (A$990 excluding GST), which audits one codebase, checks one supporting document set and returns a prioritised action list. The separate Prototype Rescue Sprint implements an agreed repair for A$2,490 excluding GST.',
     },
   ],
 };

@@ -13,7 +13,9 @@ test('/policies carries FAQPage schema with visible FAQ alongside breadcrumbs', 
 });
 
 test('/policies FAQ answers stay grounded in the published policy facts', () => {
-  assert.ok(page.includes('GTM-5N4VZ5L7'));
+  assert.ok(page.includes('Google Tag Manager'));
+  assert.ok(page.includes('SlopCheck may display third-party advertising'));
+  assert.ok(page.includes('until you clear site storage or visit with ?analytics=on'));
   assert.ok(page.includes('?analytics=off'));
   assert.ok(page.includes('self-hosted Umami analytics'));
   assert.ok(page.includes('Do Not Track'));

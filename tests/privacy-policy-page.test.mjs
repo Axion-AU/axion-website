@@ -25,7 +25,10 @@ test('Privacy policy FAQ and commitments stay grounded in published facts', () =
   assert.match(combined, /Cloudflare/);
   assert.match(combined, /Resend/);
   assert.match(combined, /self-hosted Umami analytics/);
-  assert.match(combined, /GTM-5N4VZ5L7/);
+  assert.match(combined, /Google Tag Manager/);
+  assert.match(combined, /Resend processes subscriber addresses to deliver the newsletter/);
+  assert.match(combined, /These controls do not describe SlopCheck advertising settings/);
+  assert.match(combined, /Paid full-tree orders upload the nominated snapshot/);
   assert.match(combined, /\?analytics=off/);
   assert.match(combined, /Do Not Track/);
   assert.match(combined, /Global Privacy Control/);

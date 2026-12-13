@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'ai-app-slow-after-launch',
   title: 'Why your app gets slower to change after launch',
   description:
-    'Nothing about the software got slower. The work between deciding on a change and knowing it is safe did. Three numbers to measure it, and what a 145-repository read found.',
+    'Learn why app changes can take longer after launch, what to measure this week, and what Axion found in a review of 145 repositories.',
   date: '2026-12-06',
   category: 'Engineering',
   readingMinutes: 6,
@@ -15,19 +15,19 @@ const post: Post = {
     intro: 'Measuring change friction, broken test signals, and when to refactor before scaling features.',
     items: [
       {
-        question: 'What causes an app to get harder to modify even when runtime speed is fine?',
+        question: 'How can I compare changes of different sizes?',
         answer:
-          'Runtime latency stays flat while human comprehension and verification work grow. As duplicated rules, fragile configuration, and missing tests accumulate, locating the right code and confirming nothing broke takes longer than typing the edit itself.',
+          'Compare changes of similar scope and record time spent finding the code, making the edit, and verifying it. Note differences in complexity and team familiarity before drawing conclusions.',
       },
       {
-        question: 'How do misleading test suites slow teams down more than having no tests?',
+        question: 'How can I tell if the test suite actually loaded?',
         answer:
-          'A test command that reports green counts when test files fail to load gives teams false confidence, causing regressions that only appear after deployment.',
+          'Read the test runner output for load errors, check the exit code, and make a known assertion fail temporarily to confirm the runner catches it.',
       },
       {
         question: 'Can a static scan diagnose why changes take longer?',
         answer:
-          'Automated static checks surface bloated files, duplicated formatting helpers, and missing safety checks straight in the browser. Pairing structural findings with commit history reveals which hot files slow releases down most.',
+          'A static scan can flag structural patterns for inspection. Review each finding in context and compare frequently changed files with recorded time spent locating, editing and verifying changes.',
       },
     ],
   },
@@ -38,7 +38,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Nothing about the software got slower. What grew is the work between deciding on a change and knowing the change is safe. That gap is the whole problem, and it can be measured.',
+      text: 'The extra time may go into finding the right code, making the change and checking that related behaviour still works. Measure those steps to see where your team is spending time.',
     },
     { type: 'h2', text: 'The typing is the cheap part' },
     {
@@ -58,13 +58,13 @@ const post: Post = {
       type: 'ul',
       items: [
         'Time to a trustworthy answer. Start the clock when you begin a change. Stop it when you know nothing else broke and can say why you know. If that moment never arrives, the test suite is decoration.',
-        'Files touched by one change. Count them in the pull request. A one-line change that touches eleven files means one fact is copied eleven times, and the twelfth copy is the one somebody will forget.',
+        'Files touched by one change. Count them in the pull request, then inspect the diff for duplicated rules or unclear ownership. Some changes legitimately span implementation, tests and configuration.',
         'Places one fact lives. A price stored in the database, in a config file and in a hardcoded fallback gives three answers to one question. You will not know which one a customer saw.',
       ],
     },
     {
       type: 'p',
-      text: 'One change a week is enough. Watch the direction over a full month rather than any single week. If change time keeps climbing across four weeks, address it before it compounds across six months.',
+      text: 'Record comparable changes over several weeks and look for a trend. A single change can be misleading when its scope or complexity differs from the others.',
     },
     { type: 'h2', text: 'What the reading turned up' },
     {
@@ -81,16 +81,16 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Another early prototype sat at 1,636 lines across 13 files with zero automated tests. Adding checks at 1,600 lines is straightforward; waiting until a codebase reaches 20,000 lines makes retrofitting test coverage dramatically slower.',
+      text: 'Another early prototype sat at 1,636 lines across 13 files with zero automated tests. Adding tests early can make later changes easier to verify, although the effort depends on the code and its dependencies.',
     },
     {
       type: 'p',
-      text: 'In PoliCRM (now retired), a working Rust backend with 71 passing tests sat alongside a legacy Python backend still wired into the container configuration, forcing engineers to verify which service owned each workflow before every edit.',
+      text: 'In a retired CRM project, a working Rust backend with 71 passing tests sat alongside a legacy Python backend still wired into the container configuration, making service ownership harder to identify when verifying a change.',
     },
     { type: 'h2', text: 'Why fast-built code arrives here early' },
     {
       type: 'p',
-      text: 'AI-assisted work gets written one feature at a time. Each feature is decided in isolation with no memory of the previous commit, so you end up with four currency formatters. Nothing in the generation step compares new code to old.',
+      text: 'Features added without checking existing helpers can duplicate rules, such as currency formatting. AI-assisted work is one way a team may add code quickly enough for those overlaps to go unnoticed.',
     },
     {
       type: 'p',
@@ -107,7 +107,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'This command gives you a map of where change time goes in a repository:',
+      text: 'This command lists the files most frequently changed in the past 90 days:',
     },
     {
       type: 'code',
@@ -115,16 +115,16 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The files at the top of that list are where your weeks go. If the first file appears in most of your commits and it is 900 lines long, the output has just given you the change tax for the quarter.',
+      text: 'The list counts appearances in commit history, not time spent. Compare it with your notes on finding, editing and verifying changes before deciding which files deserve attention.',
     },
     { type: 'h2', text: 'What this does not tell you' },
     {
       type: 'p',
-      text: 'None of it says whether the product is good, or whether anyone wants it. It says what the next change will cost. That is a narrower question, and it is the one that decides whether a project survives once the novelty of launching has worn off.',
+      text: 'None of it says whether the product is good, or whether anyone wants it. It can help you understand the work involved in the next change. That is a narrower question, and it is the one that decides whether a project survives once the novelty of launching has worn off.',
     },
     {
       type: 'p',
-      text: 'If you want an immediate second opinion on structure before hiring an engineer, SlopCheck Free checks up to 250 public GitHub files or 500 private local ZIP files directly in your browser without an account and lists which paths were inspected.',
+      text: 'If you want an immediate second opinion on structure before hiring an engineer, SlopCheck Free checks up to 250 public GitHub files or 500 files in a private local ZIP archive directly in your browser without an account and lists which paths were inspected.',
     },
   ],
 };

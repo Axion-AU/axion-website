@@ -9,42 +9,42 @@ const itemListJsonLd = {
   '@type': 'ItemList',
   name: 'Axion Ventures empirical research studies',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, url: `${site.url}/research/agent-ready-repositories`, name: 'Repositories with agent instructions are twice as likely to have CI and tests' },
-    { '@type': 'ListItem', position: 2, url: `${site.url}/research/agent-ready-repositories-by-language`, name: 'Agent instructions by language: TypeScript leads overall, Rust leads paired files' },
-    { '@type': 'ListItem', position: 3, url: `${site.url}/research/agent-ready-repositories-by-stars`, name: 'Agent instruction files by stars: more popular repositories, same habits' },
-    { '@type': 'ListItem', position: 4, url: `${site.url}/research/agents-md-vs-claude-md`, name: 'AGENTS.md, CLAUDE.md, both or neither: what sits alongside each' },
+    { '@type': 'ListItem', position: 1, url: `${site.url}/research/agent-ready-repositories`, name: 'Agent instruction files, CI and root test directories in a 200-repository sample' },
+    { '@type': 'ListItem', position: 2, url: `${site.url}/research/agent-ready-repositories-by-language`, name: 'Agent instruction files by language in a 200-repository sample' },
+    { '@type': 'ListItem', position: 3, url: `${site.url}/research/agent-ready-repositories-by-stars`, name: 'Agent instruction files across GitHub star groups' },
+    { '@type': 'ListItem', position: 4, url: `${site.url}/research/agents-md-vs-claude-md`, name: 'AGENTS.md and CLAUDE.md presence, CI and root test directories' },
     { '@type': 'ListItem', position: 5, url: `${site.url}/research/mergegate-merge-protections`, name: 'How strong are GitHub merge gates in popular open-source projects?' },
     { '@type': 'ListItem', position: 6, url: `${site.url}/research/mergegate-patterns`, name: 'Merge-gate patterns, one by one and stacked in the same projects' },
     { '@type': 'ListItem', position: 7, url: `${site.url}/research/melton-transport-accessibility-scores`, name: 'Melton transport accessibility scores' },
     { '@type': 'ListItem', position: 8, url: `${site.url}/research/ai-built-code-fault-index`, name: 'What goes wrong in AI-built code: fault index' },
+    { '@type': 'ListItem', position: 9, url: `${site.url}/research/ai-crawler-census`, name: 'Crawler requests to axionventures.com.au, counted weekly' },
   ],
 };
 
 const faqEntries = [
   {
-    question: 'What empirical research does Axion Ventures publish here?',
+    question: 'Which reports use separate datasets?',
     answer:
-      'Eight studies and datasets across three themes: GitHub agent-instruction adoption (200 popular repositories grouped overall, by language, by stars, and by file), pull-request merge-gate patterns (100 top active GitHub repositories), Victorian timetable accessibility scores, and recurring structural faults in AI-assisted software.',
+      'The agent-instruction pages are four views of one 200-repository GitHub sample. The two MergeGate reports use the same 100-project sample. The transport scores, AI-built-code fault index and crawler census each cover separate data.',
   },
   {
-    question: 'How can researchers reproduce the GitHub and transport datasets?',
+    question: 'What files are available to check the GitHub and MergeGate results?',
     answer:
-      'Every census and benchmark page includes downloadable CSV and JSON data plus the analysis scripts, exact collection dates, and stated scope limits so independent reviewers can check calculations row by row.',
+      'The agent-instruction study publishes CSV and JSON data plus an analysis script. MergeGate publishes its project dataset, findings JSON and collection and analysis scripts. The transport report publishes separate rail and bus CSV files; it does not include a rerun script.',
   },
   {
-    question: 'Do published repository findings prove causation?',
+    question: 'Do the repository comparisons show that instruction files cause better maintenance?',
     answer:
       'No. Observational censuses measure correlation in sampled snapshots (for example, repositories carrying agent instructions also tend to have CI workflows and tests) rather than proving that adding one file creates engineering discipline.',
   },
   {
-    question: 'How can readers receive new datasets when they publish?',
+    question: 'How can I hear when a new dataset is published?',
     answer:
       'Follow the RSS feed (/rss.xml) or subscribe to the research mailing list on /newsletter with one-click unsubscribe.',
   },
   {
-    question: 'What does the AI crawler census measure?',
-    answer:
-      'Crawler requests to axionventures.com.au from Cloudflare edge logs: a dashboard snapshot from 13 December 2026 (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and a weekly Analytics SQL series by category (AI Search: no rows returned, 4, 654; AI Crawler: no rows returned, 55, 138; Search Engine Crawler: no rows returned, 64, 138, across three Monday-Sunday weeks). The dataset, method and limits are published with it; citations and rankings are measured separately.',
+    question: 'What does a crawler request count tell me?',
+    answer: 'It records a page fetch. It does not establish that the page was indexed, cited or referred a visitor. The crawler report publishes a dashboard snapshot and separately queried full-week counts, with the dashboard window length documented as unknown.',
   },
 ];
 const faqJsonLd = {
@@ -67,9 +67,9 @@ const faqJsonLd = {
 >
   <PageHeader>
     <span slot="meta" class="label-mono text-ink-soft">Research</span>
-    <span slot="title">Measured, published, open to checking.</span>
+    <span slot="title">Axion Ventures research</span>
     <p slot="intro">
-      Empirical studies with published CSV/JSON datasets, explicit methodology, and stated limits so anyone can inspect or reproduce the work.{' '}
+      Original studies and dataset breakdowns on GitHub repositories, software quality, Victorian transport and crawler activity. Each report describes its sample and method, with downloadable data where available.{' '}
       <a href="/newsletter" class="text-cobalt underline underline-offset-4">Subscribe for new research notes by email</a>.
     </p>
   </PageHeader>
@@ -114,13 +114,13 @@ const faqJsonLd = {
               href="/research/agent-ready-repositories"
               class="transition-colors group-hover:text-cobalt"
             >
-              Repositories with agent instructions are twice as likely to have CI and tests
+              In this 200-repository sample, agent instructions track with CI and root test directories
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
-            Among 200 new, popular public GitHub projects, those shipping AGENTS.md, CLAUDE.md
-            or a similar file were twice as likely to have both CI workflows and a root test
-            directory: 44% against 22%. Dataset and analysis script included.
+            In the 200 sampled public GitHub repositories, 45 of 102 with a root agent instruction file
+            had both CI workflows and a root test directory, compared with 22 of 98 without. The study
+            counts files and directories, not whether tests run or instructions improve outcomes.
           </p>
           <a href="/research/agent-ready-repositories" class="link-arrow mt-5">
             <span>Read the census</span>
@@ -139,7 +139,7 @@ const faqJsonLd = {
               href="/research/agent-ready-repositories-by-language"
               class="transition-colors group-hover:text-cobalt"
             >
-              Agent instructions by language: TypeScript leads adoption, Rust leads paired files
+              Agent instruction files by language: TypeScript and Rust findings
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
@@ -164,14 +164,13 @@ const faqJsonLd = {
               href="/research/agent-ready-repositories-by-stars"
               class="transition-colors group-hover:text-cobalt"
             >
-              Agent instruction files by stars: more popular repositories, same habits
+              Agent instruction files across lower- and upper-star groups
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
-            Splitting the 200-repository census into lower- and upper-star halves within each
-            language shows 55 of 100 against 47 of 100 carrying an agent instruction file with no
-            clear popularity gradient, while the CI-and-tests gap appears in both halves. Dataset
-            and analysis script included.
+            Within each language, 55 of 100 repositories in the lower-star halves and 47 of 100
+            in the upper-star halves had an agent instruction file. The descriptive split also
+            found a CI-and-root-test-directory difference in both groups.
           </p>
           <a href="/research/agent-ready-repositories-by-stars" class="link-arrow mt-5">
             <span>Read the breakdown</span>
@@ -190,7 +189,7 @@ const faqJsonLd = {
               href="/research/agents-md-vs-claude-md"
               class="transition-colors group-hover:text-cobalt"
             >
-              AGENTS.md, CLAUDE.md, both or neither: what sits alongside each
+              AGENTS.md and CLAUDE.md alongside CI and root test directories
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
@@ -241,9 +240,10 @@ const faqJsonLd = {
             </a>
           </h2>
           <p class="body-copy mt-3 max-w-[60ch]">
-            A per-pattern regrouping of the same 100-project MergeGate dataset: path-filtered
-            workflows in 50 of 77 projects, conditional jobs in 46, skipped summary gates in 42,
-            and 31 projects carrying three or more of the four risky patterns at once.
+            Of the 100 projects reviewed, 77 had pull-request workflows. In that group, 50 had a
+            path-filtered workflow, 46 had a conditional job, 42 had a summary gate skipped after
+            a dependency failure, and 47 showed at least two of four patterns: path filters,
+            conditional jobs, skipped summary gates and duplicate check names.
           </p>
           <a href="/research/mergegate-patterns" class="link-arrow mt-5">
             <span>Read the breakdown</span>

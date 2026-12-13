@@ -4,33 +4,26 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { currentWork, sharedFoundation, pastVentures } from '@/data/ventures';
+import { currentWork, pastVentures } from '@/data/ventures';
+import { site } from '@/data/site';
 
 const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
 const archivedVentures = pastVentures.filter(
   (v) => v.slug !== 'tie' && v.slug !== 'zetto' && v.slug !== 'magnetlab'
 );
 
+const portfolioJsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Axion software ventures and civic technology', url: `${site.url}/ventures`, description: 'Independent software ventures and civic technology projects from Axion Ventures.', publisher: { '@id': `${site.url}/#organization` } };
+
 const faqEntries = [
   {
-    question: 'Why does Axion build independent ventures alongside client engineering?',
+    question: 'Which projects can I use today?',
     answer:
-      'Commercial client work funds independent software exploration, while building our own products keeps our architecture, testing, and quality tooling grounded in real shipping software.',
+      'Fusion Transport Score is live. Nexus, Forge and Zetto are in development, while MunchRun is paused and has no delivery service.',
   },
   {
-    question: 'What does the shared adaptive coaching foundation do across Nexus, Forge, and Zetto?',
+    question: 'Where can I learn how the transport scores are calculated?',
     answer:
-      'Each venture keeps its own domain rules and interface (household financial planning, fitness training programs, and Japanese language production), while sharing a shared coaching engine underneath that tracks progress and adapts pacing.',
-  },
-  {
-    question: 'Can the Transport Inequality Engine data or methodology be reused?',
-    answer:
-      'Yes. The engine runs on public Public Transport Victoria General Transit Feed Specification (GTFS) timetables with its full methodology published openly alongside the live tool.',
-  },
-  {
-    question: 'Where can teams read how Axion evaluates new venture ideas?',
-    answer:
-      'Our criteria for selecting, funding, and pausing internal ventures are documented on the venture-development policy page.',
+      'The live Fusion Transport Score tool publishes its methodology alongside the scores. It uses Public Transport Victoria timetable data.',
   },
 ];
 
@@ -50,17 +43,16 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Software Ventures & Civic Tech"
-  description="Independent software ventures built in Melbourne by Axion Ventures: Nexus, Forge, and Zetto on a shared coaching engine, plus the live Transport Inequality Engine."
+  description="Independent software ventures in financial planning, fitness and language learning, alongside a live Victorian public transport accessibility tool."
   headerTheme="dark"
   breadcrumbs={[{ name: 'Ventures', href: '/ventures' }]}
-  jsonLd={faqJsonLd}
+  jsonLd={[portfolioJsonLd, faqJsonLd]}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Ventures · Studio portfolio</span>
-    <span slot="title">Better alternatives for everyday systems.</span>
+    <span slot="title">Independent software ventures and civic technology.</span>
     <p slot="intro">
-      Alongside commercial engineering and assessments, Axion builds products designed so
-      customer and community outcomes align with business sustainability.
+      Explore Fusion Transport Score, a live public transport tool, and our projects in development for financial planning, fitness and language learning.
     </p>
   </PageHeader>
 
@@ -107,16 +99,7 @@ const faqJsonLd = {
   {/* Current ventures */}
   <section class="border-b border-obsidian bg-chalk-ash" aria-label="Current work">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Current work.">
-        <a href="/policies/venture-development" class="link-arrow">
-          <span>How we decide what to build</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-      </SectionHeader>
-
-      <p class="mt-5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
-        {sharedFoundation}
-      </p>
+      <SectionHeader title="Current work." />
 
       <div class="mt-10 grid gap-8 md:grid-cols-3">
         {
@@ -164,8 +147,7 @@ const faqJsonLd = {
           </a>
         </SectionHeader>
         <p class="body-copy mt-5 max-w-[44ch]">
-          Past prototypes and projects kept on record for the engineering and operational lessons
-          they produced.
+          Earlier projects and the live public transport tool.
         </p>
       </div>
       <div class="md:col-span-6 md:col-start-7">
@@ -216,7 +198,7 @@ const faqJsonLd = {
         <div class="md:col-span-4">
           <h2 id="ventures-faq-heading" class="display-md text-obsidian">Questions about Axion ventures</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            How active products, shared foundations, and open civic tools fit together.
+            Learn about our independent projects and the live transport tool.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

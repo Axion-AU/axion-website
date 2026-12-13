@@ -11,24 +11,19 @@ const featuredArchive = archive.slice(0, 5);
 
 const faqEntries = [
   {
-    question: 'Do Axion case studies cover live traffic or only toy prototypes?',
+    question: 'Who uses the systems in these case studies?',
     answer:
-      'Both engagements shown (a versioned participation portal and an automated publishing worker) operate behind real domains for Fusion Party Australia, alongside archived civic data and rapid-delivery prototypes kept separately for historical context.',
+      'Fusion Engage has a public website and a member account area for Fusion Party Australia. Fusion Signal is deployed for the party’s internal publishing work.',
   },
   {
-    question: 'Why do these case studies document unfinished edges and known limits?',
+    question: 'Do these systems still need human decisions?',
     answer:
-      'Real governance and publishing systems operate with explicit boundaries and trade-offs. Recording what is enforced deterministically versus what still relies on manual processes gives prospective engineering clients an accurate picture of how the software behaves under load.',
-  },
-  {
-    question: 'What is the difference between Selected Work and the Work Archive?',
-    answer:
-      'Selected Work presents deep architectural case studies of production systems. The Work Archive preserves earlier projects, rapid builds, and civic tools such as the Victorian Transport Inequality Engine (built with General Transit Feed Specification (GTFS) open data), PoliCRM, and Merry Berry Açaí.',
+      'Yes. In Fusion Engage, officers resolve competing amendments. In Fusion Signal, human review is required by default and staff investigate uncertain publishing outcomes.',
   },
   {
     question: 'How can an organisation engage Axion for similar production architecture?',
     answer:
-      'Teams needing a scoped architecture plan can start with Platform Discovery (A$9,900 ex GST over two weeks) or request embedded execution through On-call Forward-Deployed Engineering (FDE) via the contact page.',
+      'Teams can enquire through Contact about Platform Discovery, a two-week engagement for A$9,900 ex GST, or ongoing engineering support.',
   },
 ];
 
@@ -48,7 +43,7 @@ const faqJsonLd = {
 
 <BaseLayout
   title="Production Software Engineering Case Studies"
-  description="Production software systems built by Axion Ventures: Fusion Engage (versioned ballot governance) and Fusion Signal (editorial verification and publishing)."
+  description="Software engineering case studies from Axion Ventures, including a platform for discussing proposals, voting and publishing policy, and an editorial publishing system."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Services', href: '/services' },
@@ -58,7 +53,7 @@ const faqJsonLd = {
 >
   <PageHeader tone="engineering">
     <span slot="meta" class="label-mono">Engineering · Production systems</span>
-    <span slot="title">Selected engineering work.</span>
+    <span slot="title">Software engineering case studies.</span>
     <p slot="intro">
       Two production systems built for Fusion Party Australia: a participation and policy platform,
       and an editorial publishing system. Each case study covers the problem, the system designed and
@@ -107,8 +102,8 @@ const faqJsonLd = {
               <p class="body-copy mt-4 max-w-[60ch]">{entry.data.summary}</p>
               <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
                 {entry.id === 'fusion-engage'
-                  ? 'Delivered: full application architecture, hash-bound ballot state machine, Better Auth membership gating, MongoDB versioning and production deployment.'
-                  : 'Delivered: Cloudflare Workers pipeline backed by D1, KV and Queues, a three-signal verification gate with human approval required by default, and lane reconciliation.'}
+                  ? 'Delivered: a public site and member area that ties ballots to a specific proposal version and lets eligible members vote.'
+                  : 'Delivered: an editorial system that checks draft content, records approval and helps staff investigate uncertain publishing outcomes.'}
               </p>
               <a href={`/work/${entry.id}`} class="link-arrow mt-6">
                 <span>See how it was built</span>

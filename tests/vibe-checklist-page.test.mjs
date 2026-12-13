@@ -20,5 +20,7 @@ test('Vibe-checklist FAQ answers stay grounded in the published article', () => 
   assert.ok(postSrc.includes('idempotency'));
   assert.ok(postSrc.includes('lockfile'));
   assert.ok(postSrc.includes('SlopCheck'));
-  assert.ok(!postSrc.includes('A$'));
+  assert.ok(postSrc.includes('A$990 excluding GST'));
+  assert.ok(postSrc.includes('another tenant’s records'));
+  assert.ok(postSrc.includes('available to browser code'));
 });

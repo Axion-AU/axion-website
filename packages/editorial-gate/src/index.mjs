@@ -1,10 +1,10 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, renameSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { loadGateConfig, resolveProfile } from './config.mjs';
 import { extractBuiltHtml, extractSourceProse } from './extract.mjs';
-import { computeRouteContentHash, computeTextContentHash } from './hash.mjs';
+import { computeRouteContentHash, computeTextContentHash, computeReviewFingerprint } from './hash.mjs';
 import { checkAustralianEnglish } from './rules/australian-english.mjs';
-import { checkCommercialConsistency } from './rules/commercial-consistency.mjs';
+import { checkCommercialConsistency, checkOfferRegistry } from './rules/commercial-consistency.mjs';
 import { checkFaqDuplication, checkLlmsTxtDuplication } from './rules/duplication.mjs';
 import { checkJargon } from './rules/jargon-guard.mjs';
 import { checkProhibitedLanguage } from './rules/prohibited-language.mjs';
@@ -14,6 +14,9 @@ import {
   normalizeModelFamily,
   reviewRouteWithIndependentModel,
   verifyAttestationFile,
+  verifyAttestationEntry,
+  signAttestationRecord,
+  verifyAttestationRecordSignature,
 } from './reviewer/independent-review.mjs';
 import { RUBRIC_VERSION, evaluateRubricResult } from './reviewer/rubric.mjs';
 
@@ -239,14 +242,19 @@ export function collectBuiltRoutes(config) {
   const pages = [];
   const reviewableRoutes = [];
 
-  for (const file of htmlFiles) {
-    const relFile = relative(distDir, file);
+  if (!htmlFiles.length) throw new Error(`No built HTML in ${distDir}`);
+  const inputs = new Map(htmlFiles.map(file => [relative(distDir, file), file]));
+  for (const [route, path] of Object.entries(config.additionalHtml ?? {})) {
+    if (inputs.has(route)) throw new Error(`Duplicate route: ${route}`);
+    inputs.set(route, resolve(config.rootDir, path));
+  }
+  for (const [relFile, file] of inputs) {
     const rawHtml = readFileSync(file, 'utf8');
     const page = extractBuiltHtml(rawHtml, relFile);
     pages.push({ file, relFile, page });
 
     const isSnapshot = config.snapshotUrlPrefix ? relFile.startsWith(config.snapshotUrlPrefix) : false;
-    const isSkipped = (config.skipReviewPaths ?? []).some((p) => relFile === p || relFile.startsWith(p));
+    const isSkipped = (config.skipReviewPaths ?? []).some((p) => relFile === p || (p.endsWith('/') && relFile.startsWith(p)));
     if (!page.isRedirect && !isSnapshot && !isSkipped) {
       reviewableRoutes.push({
         route: relFile,
@@ -256,25 +264,15 @@ export function collectBuiltRoutes(config) {
     }
   }
 
+  if (!reviewableRoutes.length) throw new Error('No reviewable HTML pages found');
   if (config.llmsTxtPath) {
-    const llmsAbs = resolve(config.rootDir, config.llmsTxtPath);
-    if (existsSync(llmsAbs)) {
-      const llmsText = readFileSync(llmsAbs, 'utf8');
-      reviewableRoutes.push({
-        route: config.llmsTxtPath,
-        page: {
-          route: config.llmsTxtPath,
-          title: 'llms.txt',
-          metaDescription: '',
-          h1Texts: [],
-          nonFaqText: llmsText,
-          visibleText: llmsText,
-          faqItems: [],
-          jsonLdBlocks: [],
-        },
-        contentHash: computeTextContentHash(llmsText),
-      });
+    const documentText = readFileSync(resolve(config.rootDir, config.llmsTxtPath), 'utf8');
+    const builtText = readFileSync(join(distDir, 'llms.txt'), 'utf8');
+    if (!documentText.trim() || documentText !== builtText) {
+      throw new Error('Built llms.txt is empty or differs from its source');
     }
+    const page = { route: config.llmsTxtPath, title: 'llms.txt', documentText };
+    reviewableRoutes.push({ route: page.route, page, contentHash: computeRouteContentHash(page) });
   }
 
   return { distDir, pages, reviewableRoutes };
@@ -344,8 +342,10 @@ export function runBuiltChecks(config) {
       continue;
     }
 
+    findings.push(...checkOfferRegistry(page, config.commercialRegistry));
+    const prose = [page.title, page.metaDescription, page.visibleProseWithoutCode, page.chromeText].join('\n');
     findings.push(
-      ...checkProhibitedLanguage(page.visibleProseWithoutCode, {
+      ...checkProhibitedLanguage(prose, {
         file: relFile,
         scope: 'public-copy',
         checkEmDash: true,
@@ -353,19 +353,19 @@ export function runBuiltChecks(config) {
       }),
     );
     findings.push(
-      ...checkAustralianEnglish(page.visibleProseWithoutCode, {
+      ...checkAustralianEnglish(prose, {
         file: relFile,
         allowlist: config.allowlist,
       }),
     );
     findings.push(
-      ...checkJargon(page.visibleProseWithoutCode, {
+      ...checkJargon(prose, {
         file: relFile,
         jargonRules: config.jargonRules,
       }),
     );
     findings.push(
-      ...checkCommercialConsistency(page.visibleProseWithoutCode, {
+      ...checkCommercialConsistency(prose, {
         file: relFile,
         currencyPrefix: config.currencyPrefix,
         forbiddenClaimRules: config.forbiddenClaimRules,
@@ -373,6 +373,7 @@ export function runBuiltChecks(config) {
     );
     findings.push(
       ...checkFaqDuplication(page.faqItems, page.nonFaqText, {
+        bodyBlocks: page.nonFaqBlocks,
         file: relFile,
       }),
     );
@@ -395,12 +396,35 @@ export function runBuiltChecks(config) {
 export async function runIndependentReview(config, opts = {}) {
   const { reviewableRoutes } = collectBuiltRoutes(config);
   const attestationPath = resolve(config.rootDir, config.attestationPath);
+  for (const [name, requested, configured] of [
+    ['authorModel', opts.authorModel, config.authorModel],
+    ['reviewerBackend', opts.reviewerBackend, config.reviewerBackend],
+    ['reviewerModel', opts.reviewerModel, config.reviewerModel],
+  ]) {
+    if (requested !== undefined && requested !== configured) {
+      throw new Error(`${name} is pinned by editorial-gate.config.mjs and cannot be overridden on the command line.`);
+    }
+  }
   const authorModel = opts.authorModel ?? config.authorModel;
   const reviewerBackend = opts.reviewerBackend ?? config.reviewerBackend;
   const reviewerModel = opts.reviewerModel ?? config.reviewerModel;
   const concurrency = Math.max(1, Number(opts.concurrency ?? 4));
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) throw new Error('Review concurrency must be an integer from 1 to 8.');
+  if (opts.updateAttestation) {
+    const keyFile = process.env.EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE;
+    if (!config.attestationPublicKey || !keyFile || !existsSync(keyFile)) {
+      throw new Error('Updating attestations requires a trusted attestation public key and EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE.');
+    }
+    const probe = { attestationKeyTest: true };
+    if (!verifyAttestationRecordSignature(
+      probe,
+      signAttestationRecord(probe, readFileSync(keyFile, 'utf8')),
+      config.attestationPublicKey,
+    )) throw new Error('EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE does not match the trusted attestation public key.');
+  }
 
   assertCrossModelReviewer(authorModel, reviewerModel);
+  const reviewFingerprint = computeReviewFingerprint(config);
 
   let existing = { rubricVersion: RUBRIC_VERSION, routes: {} };
   if (existsSync(attestationPath)) {
@@ -412,40 +436,39 @@ export async function runIndependentReview(config, opts = {}) {
   }
 
   const routeFilter = opts.route ? new Set(opts.route.split(',').map((s) => s.trim())) : null;
+  if (routeFilter) {
+    const knownRoutes = new Set(reviewableRoutes.map((item) => item.route));
+    const unknownRoutes = [...routeFilter].filter((route) => !knownRoutes.has(route));
+    if (unknownRoutes.length) throw new Error(`Unknown review route(s): ${unknownRoutes.join(', ')}`);
+  }
   const targets = reviewableRoutes.filter((item) => {
     if (routeFilter && !routeFilter.has(item.route)) return false;
     if (opts.changedOnly) {
       const prev = existing.routes?.[item.route];
-      if (
-        prev &&
-        prev.contentHash === item.contentHash &&
-        prev.passed === true &&
-        existing.rubricVersion === RUBRIC_VERSION
-      ) {
-        try {
-          assertCrossModelReviewer(prev.authorModel, prev.reviewerModel);
-          return false;
-        } catch {
-          return true;
-        }
-      }
+      if (existing.reviewFingerprint === reviewFingerprint &&
+          verifyAttestationEntry(prev, item.contentHash, reviewFingerprint, {
+            minScore: config.expectedMinPassScore, minAvg: config.expectedMinAvgScore,
+          }, config.attestationPublicKey)) return false;
     }
     return true;
   });
 
   const results = [];
+  const failures = [];
   let cursor = 0;
 
   async function worker() {
     while (cursor < targets.length) {
       const item = targets[cursor];
       cursor += 1;
+      try {
       const review = await reviewRouteWithIndependentModel(item.page, {
         siteName: config.siteName,
         authorModel,
         reviewerBackend,
         reviewerModel,
       });
+      validateReviewOutput(review);
       const evaluation = evaluateRubricResult(review, {
         minScore: config.expectedMinPassScore,
         minAvg: config.expectedMinAvgScore,
@@ -455,10 +478,12 @@ export async function runIndependentReview(config, opts = {}) {
         contentHash: item.contentHash,
         authorModel,
         authorFamily: normalizeModelFamily(authorModel),
+        authorFamilies: authorModel.split(',').map((name) => normalizeModelFamily(name.trim())),
         reviewerBackend,
         reviewerModel,
         reviewerFamily: normalizeModelFamily(reviewerModel),
         rubricVersion: RUBRIC_VERSION,
+        reviewFingerprint,
         scores: review.scores,
         lowest: evaluation.lowest,
         avg: evaluation.avg,
@@ -474,10 +499,14 @@ export async function runIndependentReview(config, opts = {}) {
         existing.rubricVersion = RUBRIC_VERSION;
         existing.routes = existing.routes ?? {};
         existing.routes[item.route] = {
+          route: record.route,
           contentHash: record.contentHash,
           authorModel: record.authorModel,
+          authorFamily: record.authorFamily,
+          authorFamilies: record.authorFamilies,
           reviewerBackend: record.reviewerBackend,
           reviewerModel: record.reviewerModel,
+          reviewerFamily: record.reviewerFamily,
           scores: record.scores,
           lowest: record.lowest,
           avg: record.avg,
@@ -485,27 +514,49 @@ export async function runIndependentReview(config, opts = {}) {
           blocking_issues: record.blocking_issues,
           summary: record.summary,
           reviewedAt: record.reviewedAt,
+          reviewFingerprint,
+          suggested_fixes: record.suggested_fixes,
         };
+        const keyFile = process.env.EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE;
+        if (!keyFile || !existsSync(keyFile)) throw new Error('EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE must point to the trusted Ed25519 private key when updating attestations.');
+        existing.routes[item.route].signature = signAttestationRecord(existing.routes[item.route], readFileSync(keyFile, 'utf8'));
+        if (!verifyAttestationRecordSignature(
+          Object.fromEntries(Object.entries(existing.routes[item.route]).filter(([key]) => key !== 'signature')),
+          existing.routes[item.route].signature,
+          config.attestationPublicKey,
+        )) throw new Error('The configured private key does not match the trusted attestation public key.');
+        persistAttestation();
+      }
+      } catch (error) {
+        failures.push(`${item.route}: ${error.message}`);
       }
     }
   }
 
+  function persistAttestation() {
+    const validSet = new Set(reviewableRoutes.map((r) => r.route));
+    for (const [route, entry] of Object.entries(existing.routes ?? {})) {
+      const current = reviewableRoutes.find((item) => item.route === route);
+      if (!validSet.has(route) || !current || !verifyAttestationRecordSignature(
+        Object.fromEntries(Object.entries(entry).filter(([key]) => key !== 'signature')),
+        entry.signature,
+        config.attestationPublicKey,
+      )) delete existing.routes[route];
+      else if (entry.contentHash !== current.contentHash || entry.reviewFingerprint !== reviewFingerprint) delete existing.routes[route];
+    }
+    const sortedRoutes = Object.fromEntries(Object.entries(existing.routes ?? {}).sort(([a], [b]) => a.localeCompare(b)));
+    existing.rubricVersion = RUBRIC_VERSION;
+    existing.reviewFingerprint = reviewFingerprint;
+    const tempPath = `${attestationPath}.tmp`;
+    writeFileSync(tempPath, `${JSON.stringify({ rubricVersion: RUBRIC_VERSION, reviewFingerprint, routes: sortedRoutes }, null, 2)}\n`, 'utf8');
+    renameSync(tempPath, attestationPath);
+  }
+
   await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, targets.length)) }, () => worker()));
 
-  if (opts.updateAttestation) {
-    // Prune routes that no longer exist in build
-    const validSet = new Set(reviewableRoutes.map((r) => r.route));
-    for (const key of Object.keys(existing.routes ?? {})) {
-      if (!validSet.has(key)) delete existing.routes[key];
-    }
-    const sortedRoutes = Object.fromEntries(
-      Object.entries(existing.routes ?? {}).sort(([a], [b]) => a.localeCompare(b)),
-    );
-    writeFileSync(
-      attestationPath,
-      `${JSON.stringify({ rubricVersion: RUBRIC_VERSION, routes: sortedRoutes }, null, 2)}\n`,
-      'utf8',
-    );
+  if (failures.length) {
+    const suffix = opts.updateAttestation ? ' Completed signed results were checkpointed.' : '';
+    throw new AggregateError(failures.map((message) => new Error(message)), `Independent review had ${failures.length} route failure(s).${suffix}`);
   }
 
   return {

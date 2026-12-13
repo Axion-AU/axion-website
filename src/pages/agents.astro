@@ -70,9 +70,9 @@ const mcpConfigExample = `{
         <span class="label-mono text-cobalt">02 · Public Retrieval API</span>
         <h2 class="mt-3 text-xl font-bold text-obsidian">Hybrid vector &amp; keyword JSON</h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-mid">
-          Send a <code>POST</code> request with a JSON <code>query</code> payload to instance{' '}
-          <code>search-for-axion-au</code> for ranked passages, scores, and canonical page URLs.
-          Generative synthesis is disabled by default so agents read verbatim site passages.
+          Send a <code>POST</code> request with a JSON <code>query</code> payload for ranked site
+          passages, scores, and canonical page URLs. The endpoint returns retrieved passages without
+          generating an answer.
         </p>
         <p class="mt-4 break-all font-mono text-xs text-ink-soft">
           https://search.axionventures.com.au/search
@@ -128,9 +128,11 @@ const mcpConfigExample = `{
         <div class="border border-obsidian bg-chalk-raised p-6">
           <h2 class="text-xl font-bold text-obsidian">Public index boundaries &amp; static feeds</h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-mid">
-            Only intended public pages are listed in <code>robots.txt</code> and sitemaps. API routes,
-            contact thank-you pages, newsletter confirmation links, and noindex demonstration pages are
-            excluded.
+            The search index is intended for public site content, though coverage can lag behind
+            publication. The sitemap lists public pages and excludes status and demonstration pages.
+            The <code>robots.txt</code> file gives crawlers access rules, including exclusions for
+            API and newsletter status routes. These files serve different purposes and do not
+            guarantee that every public page appears in search results.
           </p>
           <ul class="mt-4 space-y-2.5 text-sm">
             <li>
@@ -161,10 +163,9 @@ const mcpConfigExample = `{
         </div>
 
         <div class="border border-obsidian bg-chalk-ash p-6">
-          <h2 class="text-lg font-bold text-obsidian">Fair use &amp; human search</h2>
+          <h2 class="text-lg font-bold text-obsidian">Search the website</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-mid">
-            Agent endpoints target documented retrieval only, without server-generated chat answers.
-            Human visitors can search interactively anywhere on the site with the Search button or{' '}
+            Visitors can search interactively anywhere on the site with the Search button or{' '}
             <code>Cmd/Ctrl+K</code>.
           </p>
           <div class="mt-4 flex flex-wrap gap-4">

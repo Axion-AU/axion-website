@@ -16,5 +16,8 @@
     "./extract": "./src/extract.mjs",
     "./hash": "./src/hash.mjs",
     "./config": "./src/config.mjs"
+  },
+  "dependencies": {
+    "parse5": "8.1.1"
   }
 }

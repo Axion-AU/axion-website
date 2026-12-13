@@ -15,17 +15,17 @@ const faqEntries = [
   {
     question: 'How do you decide whether an AI-generated feature should be removed or deferred?',
     answer:
-      'We test each feature against the main job a paying customer comes to complete. Features that add setup steps, duplicate existing flows, or introduce unmaintained integrations without helping that core task are removed or deferred so maintenance stays manageable.',
+      'We map each feature to the customer task it supports and check its dependencies. For example, a dashboard that repeats an existing report can be deferred, while a payment confirmation needed to complete checkout stays in scope. Features with no clear user or operational need are candidates for removal.',
   },
   {
     question: 'Does applying SLC mean rewriting the entire AI-generated codebase?',
     answer:
-      'Rarely. Most AI-built prototypes already have usable components and screens. Cutting dead routes and finishing one or two end-to-end journeys is usually faster and cheaper than starting again from scratch.',
+      'That depends on the existing code and the workflow you need to finish. We inspect the relevant routes, data paths, tests and deployment setup, then compare targeted repair with a rebuild before recommending either.',
   },
   {
     question: 'What happens if security or privacy gaps are found during scoping?',
     answer:
-      'Critical authentication, data-leak, or payment-handling flaws are treated as release blockers regardless of how polished the interface looks. We list those fixes first before adding or polishing features.',
+      'We document the affected workflow, the evidence and the risk, then agree the next scope with you before work proceeds. A finding may change the release plan if the agreed acceptance criteria cannot be met safely.',
   },
   {
     question: 'Which booking option fits best after an SLC review?',

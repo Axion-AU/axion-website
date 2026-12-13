@@ -4,9 +4,10 @@ import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
+const title = 'AGENTS.md and CLAUDE.md in 200 GitHub repositories';
 const pageUrl = `${site.url}/research/agents-md-vs-claude-md`;
 
-// Every cell below is computed from the published census CSV
+// Every cell below is computed from the published study CSV
 // (/research/agent-ready-repositories-2026.csv): the 200 rows grouped by the
 // `agent_files`, `ci_workflows`, `root_test_dir` and `hygiene_score` fields.
 // Groups: AGENTS.md only (47), CLAUDE.md only (13), both files (42), neither (98).
@@ -20,19 +21,9 @@ const groupRows = [
 
 const fileFaqEntries = [
   {
-    question: 'Why do many engineering teams maintain both AGENTS.md and CLAUDE.md side by side?',
+    question: 'How do the groups handle repositories with a third instruction file?',
     answer:
-      'Open-source contributors rely on diverse coding assistants across editors and CLI tools, so shipping shared universal instructions alongside tool-specific guardrails helps teams enforce consistent conventions without duplicating core architecture notes.',
-  },
-  {
-    question: 'Do repositories shipping both AGENTS.md and CLAUDE.md have stronger maintenance signals?',
-    answer:
-      'Yes, descriptively. Repositories carrying both files show 98% CI workflow presence (41 of 42) and average 7.4 of 9 root maintenance signals, compared with 72% CI and 5.6 signals where neither file is present. Because the CLAUDE.md-only group contains only 13 projects, individual percentages carry wider noise.',
-  },
-  {
-    question: 'Does adding both instruction files cause teams to write better tests?',
-    answer:
-      'No causal claim is supported. Careful engineering teams often adopt repository documentation, CI checks, and agent instruction files together.',
+      'They are grouped by the presence of AGENTS.md and CLAUDE.md alone. Two of the 42 repositories in the both-files group had a third file, one with GEMINI.md and one with .cursorrules.',
   },
 ];
 
@@ -49,7 +40,7 @@ const faqJsonLd = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'AGENTS.md, CLAUDE.md, both or neither: what sits alongside each',
+  headline: title,
   description:
     'Comparison of CI workflows, root test directories, and maintenance signals across 200 GitHub repositories grouped by AGENTS.md and CLAUDE.md presence.',
   image: new URL('/og.png', site.url).toString(),
@@ -63,9 +54,9 @@ const articleJsonLd = {
 const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: 'AGENTS.md vs CLAUDE.md in the December 2026 agent-ready census breakdown',
+  name: 'AGENTS.md vs CLAUDE.md in the December 2026 agent-ready study breakdown',
   description:
-    'Breakdown of the December 2026 Axion census of 200 new, popular public GitHub repositories by agent instruction file present at the root: AGENTS.md only (47), CLAUDE.md only (13), both files (42) or neither (98).',
+    'Breakdown of the December 2026 Axion study of 200 new, popular public GitHub repositories by agent instruction file present at the root: AGENTS.md only (47), CLAUDE.md only (13), both files (42) or neither (98).',
   url: pageUrl,
   datePublished: '2026-12-12',
   creator: { '@id': `${site.url}/#organization` },
@@ -85,7 +76,7 @@ const datasetJsonLd = {
 ---
 
 <BaseLayout
-  title="AGENTS.md vs CLAUDE.md: what the 200-repository census shows"
+  title={title}
   description="AGENTS.md-only (47), CLAUDE.md-only (13), both (42), and neither (98) across 200 popular GitHub repositories, comparing CI workflows and root test directories."
   type="article"
   publishedTime="2026-12-12"
@@ -97,14 +88,14 @@ const datasetJsonLd = {
 >
   <PageHeader eyebrow="Research dataset">
     <a slot="meta" href="/research/agent-ready-repositories" class="link-arrow">
-      <span>Parent census</span>
+      <span>Parent study</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
-    <span slot="title">AGENTS.md, CLAUDE.md, both or neither, and what sits alongside them</span>
+    <span slot="title">{title}</span>
     <p slot="intro">
-      A regrouping of the December 2026 census of 200 new, popular public GitHub repositories by
-      which agent instruction file sits at the root, computed from the published dataset so
-      anyone can check or repeat it.
+      We compared CI workflow files and root test directories across four groups of public
+      GitHub repositories. Of the 200 repositories, 47 had only AGENTS.md, 13 only CLAUDE.md,
+      42 had both files and 98 had neither.
     </p>
   </PageHeader>
 
@@ -115,7 +106,7 @@ const datasetJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Source</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Axion census of 200 public GitHub repositories, 12 December 2026
+              Axion study of 200 public GitHub repositories, 12 December 2026
             </dd>
           </div>
           <div class="border-b border-rule py-4">
@@ -133,7 +124,7 @@ const datasetJsonLd = {
           <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Parent study</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              <a href="/research/agent-ready-repositories">Agent-ready repositories census</a>
+              <a href="/research/agent-ready-repositories">Agent-ready repositories study</a>
             </dd>
           </div>
         </dl>
@@ -143,14 +134,13 @@ const datasetJsonLd = {
         <h2 class="!mt-0">How to read this table</h2>
         <p>
           The 200 repositories are split by the agent instruction files present at the root:
-          AGENTS.md only, CLAUDE.md only, both files, or neither. “Both” in the results columns
-          means the repository has CI workflows <em>and</em> a root test directory. The hygiene
-          score is the mean of nine basic maintenance signals recorded in the census. Counts sit
+          AGENTS.md only, CLAUDE.md only, both files, or neither. The average maintenance score counts nine
+          features defined in the parent study. Counts sit
           next to every percentage: the CLAUDE.md-only group has just 13 repositories, so one
           repository there is worth roughly 8 percentage points.
         </p>
 
-        <h2>CI, tests and hygiene by instruction file</h2>
+        <h2>CI, tests and maintenance by instruction file</h2>
         <div class="overflow-x-auto border border-obsidian bg-chalk-raised">
           <table class="w-full border-collapse text-left text-sm">
             <thead class="border-b border-obsidian bg-chalk">
@@ -159,8 +149,8 @@ const datasetJsonLd = {
                 <th class="px-3 py-2.5 font-semibold">Repositories</th>
                 <th class="px-3 py-2.5 font-semibold">CI workflows</th>
                 <th class="px-3 py-2.5 font-semibold">Root test directory</th>
-                <th class="px-3 py-2.5 font-semibold">Both</th>
-                <th class="px-3 py-2.5 font-semibold">Maintenance signals</th>
+                <th class="px-3 py-2.5 font-semibold">CI and a root test directory</th>
+                <th class="px-3 py-2.5 font-semibold">Mean maintenance score (out of 9)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-obsidian/15">
@@ -192,7 +182,7 @@ const datasetJsonLd = {
             just 13 repositories), both files (50%), AGENTS.md only (36%), and neither (22%).
           </li>
           <li>
-            Pooling every group with an agent file reproduces the parent census: 44% (45 of 102)
+            Pooling every group with an agent file reproduces the parent study: 44% (45 of 102)
             have both CI and a root test directory, against 22% (22 of 98) with neither file.
           </li>
           <li>
@@ -204,9 +194,9 @@ const datasetJsonLd = {
 
         <h2>Download the data and reproduce this</h2>
         <p>
-          Every cell computes directly from the published census dataset by which
-          instruction files are present, so the same CSV, JSON dataset and Python analysis script
-          behind the parent page reproduce every cell above.
+          Group the CSV by the presence of AGENTS.md and CLAUDE.md in the agent_files column to
+          check the counts in the table. The Python script reproduces the main study and
+          generates the CSV from the JSON data.
         </p>
         <ul>
           <li>
@@ -219,7 +209,7 @@ const datasetJsonLd = {
             <a href="/research/agent-ready-repositories-analysis.py">Analysis script (Python)</a>
           </li>
           <li>
-            <a href="/research/agent-ready-repositories">Parent census method and limits</a>
+            <a href="/research/agent-ready-repositories">Parent study method and limits</a>
           </li>
         </ul>
 
@@ -227,12 +217,12 @@ const datasetJsonLd = {
         <ul>
           <li>Correlation is not causation. Careful teams may simply do all of these things.</li>
           <li>
-            Presence is not quality. A workflow file can check nothing, and an empty test or docs
-            directory still counted as present in the census.
+            The study counted workflow files and root test directories by presence, including empty
+            test directories and workflows that run no checks.
           </li>
           <li>
-            Only root files were recorded. Instructions in subdirectories and tests outside a
-            root test directory are missed in both groups, so absolute test levels are a floor.
+            The grouping uses instruction files at the repository root. The test directory count
+            excludes directories elsewhere.
           </li>
           <li>
             The sample favours new, popular, recently updated projects in four languages. Older
@@ -249,7 +239,7 @@ const datasetJsonLd = {
             <IconArrow />
           </a>
           <a href="/research/agent-ready-repositories" class="link-arrow !no-underline">
-            <span>Parent census</span>
+            <span>Parent study</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
@@ -263,11 +253,6 @@ const datasetJsonLd = {
         <h2 id="agents-md-vs-claude-md-faq-heading" class="display-md text-obsidian">
           Questions about this breakdown
         </h2>
-        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          How the 200 repositories split across AGENTS.md, CLAUDE.md, both and neither, whether
-          both files looks different from one, how the numbers were computed, and what they do
-          not prove.
-        </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
         {

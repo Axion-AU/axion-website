@@ -4,7 +4,7 @@ const post: Post = {
   slug: 'what-goes-wrong-in-ai-built-code',
   title: 'What actually goes wrong in AI-built code',
   description:
-    'Ten faults we keep finding when we read AI-assisted codebases, what each one costs you later, and how to find them yourself in an afternoon.',
+    'Ten common faults in AI-assisted code, their consequences, and practical checks for finding them.',
   date: '2026-12-06',
   category: 'Engineering',
   readingMinutes: 7,
@@ -15,9 +15,9 @@ const post: Post = {
     intro: 'TypeScript escapes, git secret clean-up, empty UI states, and scan limits.',
     items: [
       {
-        question: 'Why does deleting a committed .env file fail to fix an exposed API key?',
+        question: 'How can I confirm an exposed key has been revoked?',
         answer:
-          'Removing the file only updates the latest commit; previous commits in git history keep the original secret readable. Rotate exposed keys with the provider first.',
+          'Revoke or rotate the key with its provider, then use the provider’s key management page or a safe test request to confirm the old key no longer works. Check logs for unexpected use and update dependent services.',
       },
       {
         question: 'How do developers verify if an AI-generated test suite is actually testing anything?',
@@ -27,18 +27,18 @@ const post: Post = {
       {
         question: 'Where do automated repository scans stop and live reviews begin?',
         answer:
-          'Client-side static rules highlight code patterns, leaky keys, and dependency conflicts inside browser-memory limits without accounts or uploads, whereas staged deployments verify real logins, billing callbacks, and role permissions.',
+          'Client-side static rules highlight code patterns and possible exposed keys inside browser-memory limits without accounts or uploads, whereas staged deployments verify real logins, billing callbacks, and role permissions.',
       },
     ],
   },
   blocks: [
     {
       type: 'p',
-      text: 'The apps work. That is the first thing to understand. People ship AI-assisted software, it takes payments, it gets users, and nothing catches fire. The problem shows up later, when the second year of changes costs three times what the first year did.',
+      text: 'AI-assisted apps can reach users and process payments while faults remain hidden in their code. Those faults can make later changes harder and create security or reliability risks.',
     },
     {
       type: 'p',
-      text: 'We read a lot of codebases. That includes an internal inventory of 145 repositories across our own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented, so the claim is checkable. What follows is the list of faults we keep meeting, roughly in the order they cost money.',
+      text: 'These examples draw on our experience reading software, including newer AI-assisted builds. The list is a practical guide to faults worth checking, not a measured ranking of their cost or prevalence.',
     },
     { type: 'h2', text: 'Nothing here is exotic' },
     {
@@ -48,7 +48,7 @@ const post: Post = {
     { type: 'h2', text: '1. Tests that do not exist, or do not run' },
     {
       type: 'p',
-      text: 'A test suite you cannot run is worse than no suite. It looks like safety. The common version is a suite that fails to load because of a config problem nobody noticed, so the count reads as passing.',
+      text: 'A test suite that does not run can give a misleading signal of safety. The common version is a suite that fails to load because of a config problem nobody noticed, so the count reads as passing.',
     },
     {
       type: 'p',
@@ -66,32 +66,32 @@ const post: Post = {
     { type: 'h2', text: '3. A committed .env file' },
     {
       type: 'p',
-      text: 'This is the one to check tonight. A committed .env file in the repository usually means a live secret spent time in git history. Rotating the key is the real fix; deleting the file alone leaves the secret intact in prior commits.',
+      text: 'This is the one to check tonight. A committed .env file in the repository usually means a live secret spent time in git history. Inspect tracked files and history for secrets, then rotate any exposed key. Deleting the file alone leaves the secret in prior commits.',
     },
     { type: 'h2', text: '4. Build output in the tree' },
     {
       type: 'p',
-      text: 'Generated dependency and build directories (such as node_modules, dist, .next, and build) committed to git make every clone slow and every merge noisy, often alongside a missing package lockfile.',
+      text: 'Generated dependency and build directories such as node_modules, dist, .next and build can make clones larger and merges noisy. Check tracked files with git ls-files and ignore generated output where appropriate.',
     },
     { type: 'h2', text: '5. No lockfile, or two of them' },
     {
       type: 'p',
-      text: 'No lockfile means the next install can bring a different dependency tree than the one in production. Two conflicting lockfiles means two package managers disagree about which build won.',
+      text: 'Without a lockfile the next install can bring a different dependency tree. Multiple lockfiles can leave the intended package manager unclear. Check the repository root and build instructions for one current lockfile.',
     },
     { type: 'h2', text: '6. One file that holds the app' },
     {
       type: 'p',
-      text: 'Watch for monolithic files over 900 lines where one component owns state, layout, data fetching, and formatting together. When unrelated screens live in the same file, small edits collide and every unit test must mount the whole app.',
+      text: 'Watch for monolithic files over 900 lines where one component owns state, layout, data fetching, and formatting together. When unrelated screens live in the same file, edits can collide and isolated tests may be difficult. Inspect large files to see whether unrelated responsibilities can be separated.',
     },
     { type: 'h2', text: '7. Raw HTML injection' },
     {
       type: 'p',
-      text: 'Calls to dangerouslySetInnerHTML, direct innerHTML assignment, and similar sinks often creep in from quick UI snippets. Whether they expose a cross-site scripting vulnerability depends on whether untrusted user data reaches them.',
+      text: 'Calls to dangerouslySetInnerHTML, direct innerHTML assignment, and similar sinks often creep in from quick UI snippets. Whether they expose a cross-site scripting vulnerability depends on whether untrusted user data reaches them. Search for these sinks and trace their inputs and sanitisation.',
     },
     { type: 'h2', text: '8. eval and new Function' },
     {
       type: 'p',
-      text: 'Rare in production code, common in code that was generated to solve a parsing problem quickly. It defeats bundling, breaks analysis tools, and turns any input that reaches it into executable code.',
+      text: 'Dynamic evaluation can turn input into executable code and make analysis harder. Search for eval and new Function, then trace whether untrusted input can reach them.',
     },
     { type: 'h2', text: '9. Screens that only work with the demo data' },
     {
@@ -105,7 +105,7 @@ const post: Post = {
     { type: 'h2', text: '10. No path for a failure' },
     {
       type: 'p',
-      text: 'Every fetch assumes success. There is a loading state and a success state, and nothing else. Then the third party rate limits you, the promise rejects, and the screen stays on the spinner forever. A user cannot tell that apart from a slow network, so they refresh and try again.',
+      text: 'Every fetch assumes success. There is a loading state and a success state, and nothing else. Then the third party rate limits you, the promise rejects, and the screen stays on the spinner forever. A user cannot tell that apart from a slow network, so they refresh and try again. Test timeout, rejected request and rate-limit responses to confirm the page offers a recovery path.',
     },
     { type: 'h2', text: 'What automated scanning covers' },
     {
@@ -123,7 +123,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Run SlopCheck Free on up to 250 public GitHub files or 500 private local ZIP files in your browser with no account required to flag the exact file paths and lines across structural, copy, design, and security checks.',
+      text: 'Run SlopCheck Free on up to 250 public GitHub files or 500 files in a private local ZIP archive in your browser with no account required to flag structural, copy, design, and security patterns for review. Findings identify relevant locations where applicable.',
     },
   ],
 };

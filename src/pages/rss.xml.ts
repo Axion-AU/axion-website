@@ -14,6 +14,14 @@ type FeedEntry = {
 
 const researchStudies: FeedEntry[] = [
   {
+    title: 'Crawler requests to axionventures.com.au, counted weekly',
+    url: `${site.url}/research/ai-crawler-census`,
+    description:
+      'Cloudflare edge counts of crawler requests to axionventures.com.au, with a dashboard snapshot, weekly series, dataset and method.',
+    category: 'Research',
+    date: '2026-12-13',
+  },
+  {
     title: 'Repositories with agent instructions are twice as likely to have CI and tests',
     url: `${site.url}/research/agent-ready-repositories`,
     description:
@@ -73,7 +81,7 @@ const researchStudies: FeedEntry[] = [
     title: 'What goes wrong in AI-built code: fault index',
     url: `${site.url}/research/ai-built-code-fault-index`,
     description:
-      'Ten recurring structural and reliability faults found across AI-assisted repositories, ordered roughly by maintenance cost.',
+      'Ten structural and reliability faults to check in AI-assisted code, with practical checks and scope limits.',
     category: 'Research',
     date: '2026-12-06',
   },

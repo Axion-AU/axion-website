@@ -6,19 +6,19 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'When should I choose the A$990 Launch-Readiness Pass over an individual check?',
+    question: 'Can I book a tender review without sharing my code?',
     answer:
-      'Choose the combined pass when you need both code and supporting documents reviewed together before a release, client handover, or tender submission. If you only need a codebase scan or a single tender check, booking that standalone option is cheaper and faster.',
+      'Yes. Choose Tender Check at A$490 ex GST if your only question is whether the claims in a submission match the source documents. It has the same three-working-day turnaround as the combined pass.',
   },
   {
     question: 'Does Axion Assure include fixing the issues it finds?',
     answer:
-      'The fixed-fee passes deliver an evidence-backed report and prioritised action list so your team can fix issues directly. If you would like Axion to implement the fixes afterwards, we can scope that separately as a rescue sprint or engineering engagement.',
+      'The reviews identify issues and give your team written recommendations. If you want help implementing them, we can use the findings to agree which changes belong in a separate rescue sprint or engineering engagement.',
   },
   {
     question: 'Are the open-source tools free to run on private company repositories?',
     answer:
-      'Yes. Bundlebound and QuarantineCheck are published under the MIT licence and run offline inside your own continuous integration environment without sending source files or test outputs to Axion.',
+      'Yes. The MIT licence allows both tools to run in private commercial repositories. The core checks run in your own environment. Review your runner’s artefact and logging settings before sharing any output.',
   },
   {
     question: 'Do you sign an NDA before reviewing private code or tender drafts?',
@@ -28,7 +28,7 @@ const faqEntries = [
   {
     question: 'How is GST charged on Axion Assure services?',
     answer:
-      'SlopCheck automated whole-repository reports are A$79 including GST. Lead-engineer-reviewed advisory passes (Tender Check at A$490, Second Opinion at A$490, and Launch-Readiness Pass at A$990) are billed in Australian dollars excluding GST, split 50% on booking and 50% on delivery.',
+      'The A$79 SlopCheck repository report includes GST. Prices for the engineer-led Tender Check, Second Opinion and Launch-Readiness Pass exclude GST.',
   },
 ];
 
@@ -98,7 +98,7 @@ const products = [
   {
     name: 'Bundlebound',
     outcome: 'Verify AI-written reports against source files.',
-    detail: 'Checks inside continuous integration (CI) that quotes, figures, dates, links, and tables match the declared source documents. Runs offline.',
+    detail: 'Check quotes, figures and other supported claims against supplied source documents. Run the core checks locally for free, or book optional setup for source bundles and CI rules.',
     price: 'Free (MIT) · A$990 ex GST setup',
     href: '/bundlebound',
     cta: 'See Bundlebound',
@@ -113,9 +113,9 @@ const products = [
   },
   {
     name: 'MergeGate Audit',
-    outcome: 'Confirm GitHub required checks actually block merges.',
-    detail: 'Checks whether branch protection rules match active workflow job names. Five free audits until 26 December 2026.',
-    price: '5 free audits · A$29/mo ex GST planned',
+    outcome: 'Find gaps in your GitHub merge rules.',
+    detail: 'An engineer checks whether branch rules match your workflow jobs. Five free audits until 26 December 2026.',
+    price: '5 free audits · A$29/month ex GST hosted monitoring planned',
     href: '/mergegate',
     cta: 'Request a free audit',
   },
@@ -140,7 +140,7 @@ const products = [
 
 <BaseLayout
   title="Axion Assure | Code Audits & Tender Verification"
-  description="Independent verification for AI-built codebases, tender claims, and CI pipelines: SlopCheck, Tender Check, Bundlebound, QuarantineCheck, and the A$990 pass."
+  description="Book an independent review of one codebase and one set of supporting documents for A$990 ex GST, or run Axion’s free software and document checks."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },

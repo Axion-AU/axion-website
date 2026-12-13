@@ -26,33 +26,7 @@ const itemListJsonLd = {
   })),
 };
 
-const faqEntries = [
-  {
-    question: 'What kind of topics appear in Axion’s articles?',
-    answer:
-      'Field notes from production code audits and small-business web builds across five areas: failure patterns in AI-assisted software, maintainability measurement, SlopCheck benchmark calibration, launch readiness checks, and local trade website fundamentals.',
-  },
-  {
-    question: 'Where do the empirical datasets and larger studies live?',
-    answer:
-      'Full quantitative studies and downloadable datasets are published separately under Research, while this section focuses on practical engineering guides and audit breakdowns.',
-  },
-  {
-    question: 'How can readers follow new articles without subscribing to marketing lists?',
-    answer:
-      'Subscribe via the RSS feed (/rss.xml) in any feed reader, or join the monthly research mailing list with explicit topic selection and one-click unsubscribe.',
-  },
-];
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/writing`,
-  mainEntity: faqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
+
 ---
 
 <BaseLayout
@@ -63,17 +37,17 @@ const faqJsonLd = {
     { name: 'Company', href: '/about' },
     { name: 'Writing', href: '/writing' },
   ]}
-  jsonLd={[itemListJsonLd, faqJsonLd]}
+  jsonLd={itemListJsonLd}
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Company · Engineering notes</span>
-    <span slot="title">What we find, and what it costs.</span>
+    <span slot="title">Engineering notes on AI-built software and small-business websites.</span>
     <p slot="intro">
       Practical field notes from production code reviews, software assurance benchmarks, and small-business web builds.
     </p>
     <p slot="intro" class="mt-4">
       <a href="/rss.xml" class="underline decoration-orange-ink underline-offset-4">
-        Subscribe by RSS
+        Subscribe by RSS in your feed reader
       </a>
     </p>
   </PageHeader>
@@ -121,32 +95,10 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <div class="container-page pb-4 md:pb-6" aria-labelledby="writing-faq-heading">
-    <h2 id="writing-faq-heading" class="display-md text-obsidian">Questions about this writing</h2>
-    <div class="mt-5 border-t border-obsidian">
-      {
-        faqEntries.map((entry) => (
-          <details class="group border-b border-rule">
-            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                {entry.question}
-              </h3>
-              <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                <span class="group-open:hidden">+</span>
-                <span class="hidden group-open:inline">−</span>
-              </span>
-            </summary>
-            <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-          </details>
-        ))
-      }
-    </div>
-  </div>
-
   <section class="container-page pb-14 md:pb-20" aria-label="Subscribe">
     <div class="grid gap-8 border border-obsidian p-6 md:grid-cols-12 md:p-10">
       <div class="md:col-span-6">
-        <h2 class="display-md">Read the next finding first.</h2>
+        <h2 class="display-md">Get new research by email.</h2>
         <p class="body-copy mt-4">
           New research summaries, benchmarks, and free tools sent roughly once a month with one-click
           unsubscribe.

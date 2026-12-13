@@ -1,230 +1,286 @@
-const NAMED_ENTITIES = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-  rsquo: '\u2019',
-  lsquo: '\u2018',
-  rdquo: '\u201D',
-  ldquo: '\u201C',
-  mdash: '\u2014',
-  ndash: '\u2013',
-  hellip: '\u2026',
-  copy: '\u00A9',
-  middot: '\u00B7',
-  rarr: '\u2192',
-  nearr: '\u2197',
-};
+import { parse, parseFragment } from 'parse5';
 
-/**
- * Decode common HTML entities into plain UTF-8 text.
- * @param {string} input
- * @returns {string}
- */
+const NON_CONTENT_TAGS = new Set(['script', 'style', 'noscript', 'template', 'svg']);
+const BLOCK_TAGS = new Set([
+  'address', 'article', 'aside', 'blockquote', 'body', 'br', 'caption', 'dd',
+  'details', 'dialog', 'div', 'dl', 'dt', 'fieldset', 'figcaption', 'figure',
+  'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr',
+  'iframe', 'legend', 'li', 'main', 'nav', 'ol', 'p', 'pre', 'section', 'summary',
+  'table', 'tbody', 'tfoot', 'thead', 'tr', 'ul',
+]);
+const HEADING = /^h[1-6]$/;
+const FAQ_LABEL = /(?:^|[\s_-])(?:faqs?|(?:common|frequently asked|popular) questions|questions and answers|q\s*&\s*a)(?=$|[\s_-])/i;
+
+function attr(node, name) {
+  return node.attrs?.find((item) => item.name === name)?.value;
+}
+
+function compact(text) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function isHidden(node) {
+  const inlineStyle = attr(node, 'style') ?? '';
+  const utilityClasses = new Set((attr(node, 'class') ?? '').split(/\s+/));
+  return (
+    attr(node, 'hidden') !== undefined ||
+    attr(node, 'aria-hidden')?.toLowerCase() === 'true' ||
+    (node.tagName === 'input' && attr(node, 'type')?.toLowerCase() === 'hidden') ||
+    (utilityClasses.has('hidden') && ![...utilityClasses].some((name) =>
+      /:(?:block|inline(?:-block|-flex|-grid)?|flex|grid|table|contents|flow-root)$/.test(name))) ||
+    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\s*(?:!important\s*)?(?:;|$)/i.test(inlineStyle)
+  );
+}
+
+function isExcluded(node) {
+  return NON_CONTENT_TAGS.has(node.tagName) || isHidden(node);
+}
+
+function* elements(node, { exclude = () => false } = {}) {
+  for (const child of node.childNodes ?? []) {
+    if (!child.tagName || exclude(child)) continue;
+    yield child;
+    yield* elements(child, { exclude });
+  }
+}
+
+function contentText(node) {
+  return (node.childNodes ?? []).map((child) => child.value ?? '').join('');
+}
+
+// Separators model default block layout. A line break in the HTML source itself
+// is ordinary whitespace, so an inline element never introduces a new space.
+function textBlocks(node, { exclude = () => false, skipCode = false } = {}) {
+  const parts = [];
+  function visit(current) {
+    if (isExcluded(current) || exclude(current)) return;
+    if (current.nodeName === '#text') {
+      parts.push(current.value.replace(/\s+/g, ' '));
+      return;
+    }
+    const tag = current.tagName;
+    const block = BLOCK_TAGS.has(tag);
+    if (block) parts.push('\n');
+    if (!skipCode || (tag !== 'pre' && tag !== 'code')) {
+      for (const child of current.childNodes ?? []) visit(child);
+    } else if (tag === 'code') {
+      parts.push(' ');
+    }
+    if (tag === 'td' || tag === 'th') parts.push(' ');
+    if (block) parts.push('\n');
+  }
+  visit(node);
+  return parts.join('').split('\n').map(compact).filter(Boolean);
+}
+
+function nodeText(node, opts) {
+  return textBlocks(node, opts).join(' ');
+}
+
+/** Decode character references using the HTML parser's text rules. */
 export function decodeHtmlEntities(input) {
-  return String(input ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (full, entity) => {
-    const lower = entity.toLowerCase();
-    if (lower.startsWith('#x')) {
-      const code = Number.parseInt(lower.slice(2), 16);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : full;
-    }
-    if (lower.startsWith('#')) {
-      const code = Number.parseInt(lower.slice(1), 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : full;
-    }
-    return NAMED_ENTITIES[lower] ?? full;
-  });
+  const value = String(input ?? '');
+  if (!value.includes('&')) return value;
+  const fragment = parseFragment(`<title>${value.replaceAll('<', '&lt;')}</title>`);
+  return contentText(fragment.childNodes[0]);
 }
 
-/**
- * Strip HTML tags and collapse whitespace.
- * @param {string} html
- * @returns {string}
- */
+/** Extract text from an HTML fragment, preserving inline punctuation. */
 export function htmlToText(html) {
-  let cleaned = String(html ?? '')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ');
-
-  // Remove decorative / honeypot subtrees marked aria-hidden="true" or Astro dev/hidden wrappers.
-  for (let i = 0; i < 3; i += 1) {
-    cleaned = cleaned.replace(
-      /<(div|span|p|section|aside|label|ul|ol|li)\b[^>]*\baria-hidden=["']true["'][^>]*>[\s\S]*?<\/\1>/gi,
-      ' ',
-    );
-  }
-
-  return decodeHtmlEntities(
-    cleaned
-      .replace(
-        /<\/?(?:span|a|strong|em|b|i|u|s|code|kbd|small|sub|sup|mark|abbr|time|label|slot)\b[^>]*>/gi,
-        '',
-      )
-      .replace(/<[^>]+>/g, ' '),
-  )
-    .replace(/\s+/g, ' ')
-    .trim();
+  return nodeText(parseFragment(String(html ?? '')));
 }
 
-/**
- * Extract structured page details from built HTML.
- * @param {string} rawHtml
- * @param {string} route
- */
-export function extractBuiltHtml(rawHtml, route = '/') {
-  const html = String(rawHtml ?? '');
-  const isRedirect = /<meta[^>]+http-equiv=["']?refresh["']?/i.test(html);
-
-  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
-  const title = titleMatch ? decodeHtmlEntities(titleMatch[1]).replace(/\s+/g, ' ').trim() : '';
-
-  const descMatch =
-    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ||
-    html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
-  const metaDescription = descMatch ? decodeHtmlEntities(descMatch[1]).replace(/\s+/g, ' ').trim() : '';
-
-  const robotsMatch =
-    html.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']*)["']/i) ||
-    html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']robots["']/i);
-  const robots = robotsMatch ? decodeHtmlEntities(robotsMatch[1]).trim() : '';
-
-  const canonicalMatch =
-    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)["']/i) ||
-    html.match(/<link[^>]+href=["']([^"']*)["'][^>]+rel=["']canonical["']/i);
-  const canonical = canonicalMatch ? canonicalMatch[1].trim() : '';
-
-  const docWithoutSrcdoc = html.replace(/\bsrcdoc="[^"]*"|\bsrcdoc='[^']*'/gi, '');
-
-  const h1Texts = [];
-  for (const m of docWithoutSrcdoc.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)) {
-    h1Texts.push(htmlToText(m[1]));
+/** Iterate top-level structured data nodes, including JSON-LD arrays and graphs. */
+export function* jsonLdNodes(blocks) {
+  for (const block of Array.isArray(blocks) ? blocks : [blocks]) {
+    if (!block || typeof block !== 'object') continue;
+    if (Array.isArray(block)) {
+      yield* jsonLdNodes(block);
+    } else {
+      yield block;
+      if (block['@graph']) yield* jsonLdNodes(block['@graph']);
+    }
   }
+}
 
-  const jsonLdBlocks = [];
-  const jsonLdErrors = [];
-  for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try {
-      jsonLdBlocks.push(JSON.parse(m[1]));
-    } catch (err) {
-      jsonLdErrors.push(err.message);
+export function hasSchemaType(node, type) {
+  const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+  return types.some((value) => [type, `https://schema.org/${type}`, `http://schema.org/${type}`].includes(value));
+}
+
+export function normalizedFaqQuestion(question) {
+  return compact(decodeHtmlEntities(question)).toLowerCase();
+}
+
+function extractFaq(primary, jsonLdBlocks) {
+  const schemaNodes = [...jsonLdNodes(jsonLdBlocks)];
+  const byId = new Map(schemaNodes.filter((node) => typeof node['@id'] === 'string').map((node) => [node['@id'], node]));
+  const resolveReference = (node) => node && typeof node === 'object' && typeof node['@id'] === 'string'
+    ? byId.get(node['@id']) ?? node
+    : node;
+  const schemaQuestions = new Set();
+  for (const block of schemaNodes) {
+    if (!hasSchemaType(block, 'FAQPage')) continue;
+    for (const item of Array.isArray(block.mainEntity) ? block.mainEntity : [block.mainEntity]) {
+      const question = resolveReference(item);
+      if (typeof question?.name === 'string') schemaQuestions.add(normalizedFaqQuestion(question.name));
     }
   }
 
-  const images = [];
-  for (const m of docWithoutSrcdoc.matchAll(/<img\b([^>]*)>/gi)) {
-    const attrs = m[1];
-    const srcMatch = attrs.match(/\bsrc=["']([^"']+)["']/i);
-    const hasAlt = /(?:^|\s)alt(?:=["'][^"']*["']|\s|$)/i.test(attrs);
-    images.push({ src: srcMatch ? srcMatch[1] : '', hasAlt });
-  }
-
-  const links = [];
-  for (const m of docWithoutSrcdoc.matchAll(/\bhref=["']([^"']+)["']/gi)) {
-    links.push(m[1]);
-  }
-
-  const mainMatch = docWithoutSrcdoc.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  const bodyMatch = docWithoutSrcdoc.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
-  const mainHtml = mainMatch ? mainMatch[1] : bodyMatch ? bodyMatch[1] : docWithoutSrcdoc;
-
-  // Identify FAQ items from JSON-LD and visible <details> elements
-  const faqSchemaQuestions = new Set();
-  for (const block of jsonLdBlocks) {
-    if (block && block['@type'] === 'FAQPage' && Array.isArray(block.mainEntity)) {
-      for (const q of block.mainEntity) {
-        if (q?.name) faqSchemaQuestions.add(decodeHtmlEntities(String(q.name)).trim().toLowerCase());
-      }
+  const nodes = [...elements(primary, { exclude: isExcluded })];
+  const faqHeadings = new Set(
+    nodes
+      .filter((node) => HEADING.test(node.tagName) && FAQ_LABEL.test(nodeText(node)))
+      .map((node) => attr(node, 'id'))
+      .filter(Boolean),
+  );
+  const isFaqContainer = (node) =>
+    attr(node, 'data-faq') !== undefined ||
+    FAQ_LABEL.test(attr(node, 'id') ?? '') ||
+    FAQ_LABEL.test(attr(node, 'aria-label') ?? '') ||
+    (attr(node, 'aria-labelledby') ?? '').split(/\s+/).some((id) => faqHeadings.has(id) || FAQ_LABEL.test(id));
+  function isInsideFaq(node) {
+    for (let ancestor = node.parentNode; ancestor && ancestor !== primary; ancestor = ancestor.parentNode) {
+      if (isFaqContainer(ancestor)) return true;
+      if (ancestor.childNodes?.some((child) => HEADING.test(child.tagName) && FAQ_LABEL.test(nodeText(child)))) return true;
     }
+    return false;
   }
 
   const faqItems = [];
-  let nonFaqHtml = mainHtml;
+  const excluded = new Set();
+  function add(question, answer, consumed) {
+    if (!question) return;
+    faqItems.push({ question, answer });
+    for (const node of consumed) excluded.add(node);
+  }
 
-  // Strip FAQ <details> blocks matching FAQ sections or FAQPage schema questions
-  const detailsRegex = /<details\b[^>]*>([\s\S]*?)<\/details>/gi;
-  const faqHtmlChunks = [];
-  for (const m of mainHtml.matchAll(detailsRegex)) {
-    const fullBlock = m[0];
-    const inner = m[1];
-    const summaryMatch = inner.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
-    if (!summaryMatch) continue;
-    const summaryHtml = summaryMatch[1].replace(/<span[^>]*aria-hidden=["']true["'][^>]*>[\s\S]*?<\/span>/gi, ' ');
-    const question = htmlToText(summaryHtml).replace(/(?:\s*[+\u2212-])+\s*$/, '').trim();
-    const restHtml = inner.replace(summaryMatch[0], '');
-    const answer = htmlToText(restHtml);
+  for (const node of nodes) {
+    if (excluded.has(node)) continue;
 
-    const isFaq =
-      faqSchemaQuestions.has(question.toLowerCase()) ||
-      /\?$/.test(question) ||
-      /faq/i.test(fullBlock);
+    if (node.tagName === 'details') {
+      const summary = node.childNodes.find((child) => child.tagName === 'summary' && !isExcluded(child));
+      if (!summary) continue;
+      const question = nodeText(summary);
+      if (!schemaQuestions.has(normalizedFaqQuestion(question)) && !(isInsideFaq(node) && question.endsWith('?'))) continue;
+      add(question, nodeText(node, { exclude: (child) => child === summary }), [node]);
+    } else if (node.tagName === 'dt') {
+      const question = nodeText(node);
+      if (!schemaQuestions.has(normalizedFaqQuestion(question)) && !isInsideFaq(node)) continue;
+      const siblings = node.parentNode.childNodes;
+      const answers = [];
+      for (let index = siblings.indexOf(node) + 1; index < siblings.length; index += 1) {
+        const sibling = siblings[index];
+        if (!sibling.tagName || isExcluded(sibling)) continue;
+        if (sibling.tagName !== 'dd') break;
+        answers.push(sibling);
+      }
+      add(question, answers.map((answer) => nodeText(answer)).filter(Boolean).join(' '), [node, ...answers]);
+    } else if (node.tagName === 'article') {
+      const descendants = [...elements(node, {
+        exclude: (child) => isExcluded(child) || child.tagName === 'details' || child.tagName === 'article',
+      })];
+      const heading = descendants.find((child) => HEADING.test(child.tagName));
+      if (!heading) continue;
+      const question = nodeText(heading);
+      if (!schemaQuestions.has(normalizedFaqQuestion(question)) && !(isInsideFaq(node) && question.endsWith('?'))) continue;
+      const answer = nodeText(node, {
+        exclude: (child) => child === heading || (child.tagName === 'p' && /^Question \d+ of \d+$/i.test(nodeText(child))),
+      });
+      add(question, answer, [node]);
+    }
+  }
+  return { faqItems, excluded };
+}
 
-    if (isFaq && question && answer) {
-      faqItems.push({ question, answer });
-      faqHtmlChunks.push(fullBlock);
+/** Extract public copy and structural signals from a built HTML document. */
+export function extractBuiltHtml(rawHtml, route = '/') {
+  const doc = parse(String(rawHtml ?? ''));
+  const root = doc.childNodes.find((node) => node.tagName === 'html');
+  const head = root.childNodes.find((node) => node.tagName === 'head');
+  const body = root.childNodes.find((node) => node.tagName === 'body');
+  const headNodes = head.childNodes;
+  const meta = (name) => headNodes.find(
+    (node) => node.tagName === 'meta' && attr(node, 'name')?.toLowerCase() === name,
+  );
+  const refresh = headNodes.find(
+    (node) => node.tagName === 'meta' && attr(node, 'http-equiv')?.toLowerCase() === 'refresh',
+  );
+  const titleNode = headNodes.find((node) => node.tagName === 'title');
+  const canonicalNode = headNodes.find(
+    (node) => node.tagName === 'link' && attr(node, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'),
+  );
+  const title = titleNode ? compact(contentText(titleNode)) : '';
+  const metaDescription = compact(attr(meta('description') ?? {}, 'content') ?? '');
+  const robots = compact(attr(meta('robots') ?? {}, 'content') ?? '');
+  const canonical = (attr(canonicalNode ?? {}, 'href') ?? '').trim();
+
+  const jsonLdBlocks = [];
+  const jsonLdErrors = [];
+  for (const node of elements(root, { exclude: (child) => child.tagName === 'template' })) {
+    if (node.tagName !== 'script' || attr(node, 'type')?.toLowerCase().trim() !== 'application/ld+json') continue;
+    try {
+      jsonLdBlocks.push(JSON.parse(contentText(node)));
+    } catch (error) {
+      jsonLdErrors.push(error.message);
     }
   }
 
-  for (const chunk of faqHtmlChunks) {
-    nonFaqHtml = nonFaqHtml.replace(chunk, ' ');
-  }
+  const visibleNodes = [...elements(body, { exclude: isExcluded })];
+  const main = visibleNodes.find((node) => node.tagName === 'main');
+  const primary = main ?? body;
+  const primaryNodes = main ? [...elements(main, { exclude: isExcluded })] : visibleNodes;
+  const { faqItems, excluded: faqNodes } = extractFaq(primary, jsonLdBlocks);
+  const headings = primaryNodes
+    .filter((node) => HEADING.test(node.tagName))
+    .map((node) => ({ level: node.tagName, text: nodeText(node) }));
+  const h1Texts = visibleNodes.filter((node) => node.tagName === 'h1').map((node) => nodeText(node));
 
-  // Also capture <article> or <dt>/<dd> FAQ blocks inside a FAQ section if <details> wasn't used
-  const faqSectionRegex = /<(?:section|div)\b[^>]*aria-labelledby=["'][^"']*faq[^"']*["'][^>]*>([\s\S]*?)<\/(?:section|div)>/gi;
-  for (const secMatch of nonFaqHtml.matchAll(faqSectionRegex)) {
-    const secHtml = secMatch[1];
-    if (faqItems.length === 0) {
-      for (const artMatch of secHtml.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)) {
-        const h3Match = artMatch[1].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i);
-        if (!h3Match) continue;
-        const question = htmlToText(h3Match[1]);
-        const answerHtml = artMatch[1]
-          .replace(h3Match[0], ' ')
-          .replace(/<p\b[^>]*>Question\s+\d+\s+of\s+\d+<\/p>/gi, ' ');
-        const answer = htmlToText(answerHtml);
-        if (question && answer) faqItems.push({ question, answer });
-      }
-      for (const dtMatch of secHtml.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)) {
-        const question = htmlToText(dtMatch[1]);
-        const answer = htmlToText(dtMatch[2]);
-        if (question && answer) faqItems.push({ question, answer });
-      }
-    }
-  }
+  const images = visibleNodes.filter((node) => node.tagName === 'img').map((node) => ({
+    src: attr(node, 'src') ?? '',
+    hasAlt: attr(node, 'alt') !== undefined,
+    alt: attr(node, 'alt') ?? '',
+  }));
+  // Structural checks also cover hidden navigation and links referenced in the head.
+  const links = [...elements(root, { exclude: (node) => node.tagName === 'template' })]
+    .map((node) => attr(node, 'href'))
+    .filter(Boolean);
+  const linkDetails = visibleNodes
+    .filter((node) => node.tagName === 'a' && attr(node, 'href'))
+    .map((node) => ({ href: attr(node, 'href'), text: nodeText(node) || attr(node, 'aria-label') || '' }));
+  const accessibilityText = [...new Set(visibleNodes.flatMap((node) => [
+    attr(node, 'aria-label'),
+    attr(node, 'title'),
+    attr(node, 'placeholder'),
+    node.tagName === 'input' && /^(?:button|submit|reset)$/i.test(attr(node, 'type') ?? '') ? attr(node, 'value') : '',
+  ]).filter(Boolean))];
 
-  // Remove FAQ heading/intro wrappers if clearly tagged
-  nonFaqHtml = nonFaqHtml.replace(faqSectionRegex, ' ');
+  // Extract embedded public copy separately so its headings do not count as
+  // parent-page headings and the HTML attribute never leaks into page prose.
+  const embeddedDocuments = visibleNodes.filter((node) => node.tagName === 'iframe' && attr(node, 'srcdoc') !== undefined)
+    .map((node) => ({
+      title: attr(node, 'title') ?? '',
+      text: nodeText(parse(attr(node, 'srcdoc'))),
+    }));
+  const supplementalProse = visibleNodes.filter((node) => node.tagName === 'iframe' && attr(node, 'srcdoc') !== undefined)
+    .map((node) => nodeText(parse(attr(node, 'srcdoc')), { skipCode: true }));
+  const nonFaqBlocks = textBlocks(primary, { exclude: (node) => faqNodes.has(node) });
+  const fullVisibleText = nodeText(primary);
+  const chromeText = main ? nodeText(body, { exclude: (node) => node === main }) : '';
+  const proseBlocks = primaryNodes.filter((node) => node.tagName === 'p' || node.tagName === 'li')
+    .map((node) => nodeText(node, { skipCode: true }))
+    .filter(Boolean);
 
-  // Also strip footer/header if no <main> existed
-  const stripCode = (fragment) =>
-    fragment
-      .replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, ' ')
-      .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, ' ');
-
-  const fullVisibleText = htmlToText(mainHtml);
-  const nonFaqText = htmlToText(nonFaqHtml);
-  const visibleProseWithoutCode = htmlToText(stripCode(mainHtml));
-
-  // Extract individual <p> and <li> text blocks outside <pre>/<code> for syntax-leak checks
-  const proseBlocks = [];
-  const mainNoCode = stripCode(mainHtml);
-  for (const m of mainNoCode.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    const text = htmlToText(m[2]);
-    if (text) proseBlocks.push(text);
-  }
-
-  // Extract headings inside <main>
-  const headings = [];
-  for (const m of mainHtml.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    headings.push({ level: m[1].toLowerCase(), text: htmlToText(m[2]) });
-  }
+  // A refresh directive alone must never exempt a content page from review.
+  // A bare immediate redirect may contain an explanatory link and no other copy.
+  const redirectTo = (attr(refresh ?? {}, 'content') ?? '').match(/^\s*0\s*;\s*url\s*=\s*(.+?)\s*$/i)?.[1]?.replace(/^(['"])(.*)\1$/, '$2');
+  const isRedirect = Boolean(redirectTo && h1Texts.length === 0 && !main &&
+    !nodeText(body, { exclude: (node) => node.tagName === 'a' && attr(node, 'href') === redirectTo }));
 
   return {
     route,
     isRedirect,
+    redirectTo,
     title,
     metaDescription,
     robots,
@@ -238,8 +294,13 @@ export function extractBuiltHtml(rawHtml, route = '/') {
     links,
     faqItems,
     fullVisibleText,
-    nonFaqText,
-    visibleProseWithoutCode,
+    nonFaqText: nonFaqBlocks.join(' '),
+    nonFaqBlocks,
+    chromeText,
+    linkDetails,
+    accessibilityText,
+    embeddedDocuments,
+    visibleProseWithoutCode: [nodeText(primary, { skipCode: true }), ...supplementalProse].filter(Boolean).join(' '),
     proseBlocks,
   };
 }

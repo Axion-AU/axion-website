@@ -17,27 +17,27 @@ const faqEntries = [
   {
     question: 'Do we need a test-retry step in CI before adopting QuarantineCheck?',
     answer:
-      'Only if you want automatic same-commit flake detection. Feeding two or more JUnit XML runs for the same commit (via a retry step, job rerun, or scheduled multi-run check) proves a test is flaky. On a single test run, QuarantineCheck still enforces manifest owners and expiry dates.',
+      'No. CI can supply reports from retries, reruns or scheduled jobs. QuarantineCheck flags a test as flaky only when the supplied reports show both a pass and a failure for that test on the same commit. A single report can still be checked against the quarantine manifest.',
   },
   {
     question: 'How should teams use QuarantineCheck alongside required branch checks?',
     answer:
-      'Keep your primary test suite as a required branch check and run QuarantineCheck in a reporting step to track known exceptions with owners and expiry dates. That way a valid quarantine entry never hides newly broken tests silently.',
+      'Keep the primary test job required. QuarantineCheck reports whether a matching failure has an active, documented exception. Its successful exit only means the quarantine check passed. It does not change the result of the required test job, which can still fail the pull request.',
   },
   {
     question: 'What happens on pull requests when a quarantined test expires?',
     answer:
-      'Once the expiry date passes, QuarantineCheck exits with status code 2 and fails the step with an explicit expiry notice. Entries expiring within 14 days are highlighted early in the job summary so teams can fix or renew deliberately.',
+      'An entry stops being valid on its expiry date. QuarantineCheck highlights entries approaching expiry in the job summary so the listed owner can fix the test or review the exception before it expires.',
   },
   {
     question: 'Which continuous integration frameworks and XML formats work out of the box?',
     answer:
-      'Any test suite exporting standard JUnit XML reports integrates cleanly, including Playwright, Vitest, Jest, pytest, Go test, Cargo nextest, and Maven Surefire. Only Python 3.9+ standard library modules are required on the runner.',
+      'QuarantineCheck reads JUnit XML. The repository documents setups for Playwright, Vitest, Jest, pytest, Go test, Cargo nextest and Maven Surefire; some runners need a reporter or converter to produce that format. The CLI itself uses Python 3.9 or later standard-library modules.',
   },
   {
     question: 'Does unlocking all quarantine checks require purchasing a paid plan?',
     answer:
-      'Every CLI command, schema validator, expiry enforcement hook, and GitHub Action rule ships unrestricted under the open-source MIT licence with zero per-seat fees or usage caps. Optional organisation supporter tiers (from A$29/month ex GST) fund direct workflow setup and triage guidance.',
+      'The CLI and GitHub Action are available under the MIT licence. Optional support is A$29/month ex GST, A$290/year ex GST, or A$790 ex GST one-off for organisation-wide priority triage and setup help. The annual plan costs A$58 less than twelve monthly payments.',
   },
 ];
 
@@ -72,7 +72,7 @@ const serviceSchema = {
     price: '29',
     priceCurrency: 'AUD',
     valueAddedTaxIncluded: false,
-    description: 'A$29/month ex GST per organisation, A$290/year ex GST, or A$790 ex GST one-off',
+      description: 'A$29/month ex GST per organisation, A$290/year ex GST (A$58 less than monthly billing), or A$790 ex GST one-off for priority triage and setup help',
   },
 };
 
@@ -298,7 +298,7 @@ const cliQuickStart = `python3 quarantinecheck.py \\
         <article class="flex flex-col bg-obsidian p-6">
           <p class="label-mono text-[#b9c8ff]">A$29/month ex GST per organisation</p>
           <h3 class="mt-3 text-xl font-bold text-chalk">Supporter support</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Available at A$29/month ex GST, A$290/year ex GST (two months free), or A$790 ex GST one-off, covering priority triage and setup help across all repositories in one organisation.</p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Available at A$29/month ex GST, A$290/year ex GST (A$58 less than twelve monthly payments), or A$790 ex GST one-off. Support covers priority triage and setup help across all repositories in one organisation.</p>
           <a href={supportEnquiryUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">Enquire about paid support <IconArrow /></a>
           <a href={`${repositoryUrl}#support-optional`} class="mt-3 text-sm text-chalk underline underline-offset-4 hover:text-[#b9c8ff]">Read the support terms</a>
         </article>

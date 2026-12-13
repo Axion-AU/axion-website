@@ -52,21 +52,22 @@ function ngrams(words, n) {
  * Check FAQ items against non-FAQ body text and against each other.
  * @param {{ question: string; answer: string }[]} faqItems
  * @param {string} nonFaqText
- * @param {{ file?: string; verbatimWindow?: number; bodyContainmentThreshold?: number }} [opts]
+ * @param {{ file?: string; verbatimWindow?: number; bodyBlocks?: string[] }} [opts]
  */
 export function checkFaqDuplication(faqItems, nonFaqText, opts = {}) {
   const file = opts.file ?? 'input';
   const verbatimWindow = opts.verbatimWindow ?? 12;
-  const bodyContainmentThreshold = opts.bodyContainmentThreshold ?? 0.78;
   const findings = [];
 
   if (!Array.isArray(faqItems) || faqItems.length === 0) {
     return findings;
   }
 
-  const bodyNormWords = normalizeWords(nonFaqText);
-  const bodyNgrams = ngrams(bodyNormWords, verbatimWindow);
-  const bodyContentSet = new Set(contentWords(nonFaqText));
+  // Long exact runs are strong evidence of copied prose. A page and its FAQs
+  // will naturally share names, products and technical terms, so broad token
+  // containment ratios create false positives for useful answers.
+  const bodyBlocks = opts.bodyBlocks?.length ? opts.bodyBlocks : [String(nonFaqText ?? '')];
+  const bodyNgrams = bodyBlocks.map((block) => ngrams(normalizeWords(block), verbatimWindow));
 
   const answerSets = [];
 
@@ -75,7 +76,7 @@ export function checkFaqDuplication(faqItems, nonFaqText, opts = {}) {
     const ansNgrams = ngrams(ansWords, verbatimWindow);
     let verbatimMatch = null;
     for (const gram of ansNgrams) {
-      if (bodyNgrams.has(gram)) {
+      if (bodyNgrams.some((body) => body.has(gram))) {
         verbatimMatch = gram;
         break;
       }
@@ -90,22 +91,6 @@ export function checkFaqDuplication(faqItems, nonFaqText, opts = {}) {
 
     const ansContent = [...new Set(contentWords(item.answer))];
     const qContentSet = new Set(contentWords(item.question));
-
-    if (ansContent.length >= 10 && bodyContentSet.size > 0) {
-      let inBody = 0;
-      for (const w of ansContent) {
-        if (bodyContentSet.has(w)) inBody += 1;
-      }
-      const containment = inBody / ansContent.length;
-      const novelCount = ansContent.length - inBody;
-      if (containment >= bodyContainmentThreshold && novelCount <= 5) {
-        findings.push({
-          file,
-          rule: 'faq-redundant-with-body',
-          match: `${item.question} (${Math.round(containment * 100)}% overlap, ${novelCount} novel terms)`,
-        });
-      }
-    }
 
     if (ansContent.length >= 5) {
       let inQuestion = 0;

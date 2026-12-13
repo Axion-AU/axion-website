@@ -41,12 +41,12 @@ const faqEntries = [
   {
     question: 'Why measure service headways instead of counting nearby stops?',
     answer:
-      'Stop counts treat a bus stop with two services a day the same as a railway station running every 10 minutes. Measuring scheduled wait times (headways) weighted across weekday peak (07:00–09:00 and 16:00–18:00), off-peak, Saturday hours, and 7-day consistency shows how usable the service actually is.',
+      'A stop count gives the same weight to a stop with two daily buses as a station with frequent trains. Our brief compares scheduled minutes between services across weekday peak, off-peak and Saturday periods. Actual passenger waits vary with arrival time and disruption.',
   },
   {
     question: 'What public datasets sit behind every accessibility brief?',
     answer:
-      'Scores regenerate fresh from Public Transport Victoria open schedule archives paired with official FY 2024–25 metropolitan train station entry tallies, with extract timestamps and data versions documented in an accompanying methodology note.',
+      'We use Public Transport Victoria timetable data. Where available, metropolitan station entry counts are shown separately as context. They do not contribute to the accessibility score. The brief records the timetable version and scoring method.',
   },
   {
     question: 'Can these tables be cited in council submissions, grant cases, or planning reviews?',
@@ -113,9 +113,9 @@ const transportJsonLd = [
     <span slot="meta" class="label-mono">Axion Ventures · Independent Victorian transport data</span>
     <span slot="title">Reproducible public transport evidence for Victorian suburbs and councils.</span>
     <p slot="intro">
-      Most area summaries count nearby stops without showing how long commuters actually wait. We calculate
-      stop-by-stop peak, off-peak, and Saturday wait times (headways) directly from published Public Transport Victoria
-      (PTV) General Transit Feed Specification (GTFS) timetables and deliver citable briefs in 2–3 working days.
+      The brief reports scheduled minutes between services, weekday service span and seven-day consistency from
+      Public Transport Victoria (PTV) timetable data. It measures timetable frequency, not observed passenger waits.
+      We confirm scope and delivery timing before invoicing.
     </p>
   </PageHeader>
 
@@ -239,7 +239,6 @@ const transportJsonLd = [
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
               <li>Real-time vehicle delay tracking or unverified private patronage forecasts.</li>
               <li>Certified traffic engineering, statutory planning sign-off or legal advice.</li>
-              <li>Partisan campaigning copy: every brief presents neutral timetable metrics and documented methodology.</li>
             </ul>
           </div>
         </div>
@@ -272,7 +271,7 @@ const transportJsonLd = [
       <div class="border border-obsidian bg-chalk-raised p-6">
         <span class="label-mono text-ink-soft">For planners, researchers &amp; site reviews</span>
         <h2 class="display-md mt-2">Suburb or site brief: A$79 ex GST</h2>
-        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Delivered in 2 working days</p>
+        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Target: 2 working days from confirmed scope and complete inputs</p>
         <p class="mt-3 text-sm leading-relaxed text-ink-mid">
           Stop-by-stop timetable audit for one Victorian suburb or address radius, route inventory,
           peak, off-peak, and Saturday headways, and side-by-side comparison against two benchmark corridors.
@@ -294,7 +293,7 @@ const transportJsonLd = [
       <div class="border border-obsidian bg-chalk-raised p-6">
         <span class="label-mono text-ink-soft">For councils &amp; growth-area submissions</span>
         <h2 class="display-md mt-2">LGA data pack: A$490 ex GST</h2>
-        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Delivered in 3 working days</p>
+        <p class="mt-1 text-xs font-mono text-ink-soft">Fixed fee, ex GST · Target: 3 working days from confirmed scope and complete inputs</p>
         <p class="mt-3 text-sm leading-relaxed text-ink-mid">
           Full local government area stop and route scoring regenerated from current PTV GTFS, published
           station entries, worst-served suburb and bus-route breakdown, and a reproducible methodology

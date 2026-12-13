@@ -2,31 +2,15 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
 
 const nexus = ventures.find((item) => item.slug === 'nexus')!;
 
 const faqEntries = [
   {
-    question: 'How is a shared Nexus workspace different from an ordinary budgeting app?',
+    question: 'Can I use Nexus or open an account today?',
     answer:
-      'Most personal finance tools either track one individual bank feed or give a single administrator total visibility. Nexus centres on a shared planning workspace where couples or households control exactly which balances and goals they share.',
-  },
-  {
-    question: 'How does Nexus intend to fund operations without selling financial data or running ads?',
-    answer:
-      'The planned business model ties revenue to healthier long-term household savings and sustained membership value rather than lead-generation credit referrals, advertising impressions, or behavioural data brokerage.',
-  },
-  {
-    question: 'How does Nexus relate to Axion’s shared coaching engine?',
-    answer:
-      'Alongside Forge and Zetto, Nexus builds on Axion’s shared adaptive coaching engine for goal progression while keeping household privacy controls and financial planning workflows strictly within Nexus.',
-  },
-  {
-    question: 'Does Nexus accept customer deposits or distribute financial products today?',
-    answer:
-      'No. Nexus is in active development inside Axion Ventures, holds no banking licence or authorisation to take deposits, and offers no regulated financial products.',
+      'No. Nexus is in development and is not yet available for public use.',
   },
 ];
 
@@ -79,12 +63,6 @@ const faqJsonLd = {
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Regulatory notice</dt>
-            <dd class="mt-2 text-sm text-obsidian">
-              No authorisation to take deposits; offers no financial products.
-            </dd>
-          </div>
-          <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Model</dt>
             <dd class="mt-2 text-sm text-obsidian">Aligned incentives, no advertising</dd>
           </div>
@@ -109,13 +87,6 @@ const faqJsonLd = {
 
         <h2>What we would build</h2>
         <p>{nexus.proposal}</p>
-
-        <VentureModelToggle
-          client:visible
-          name={nexus.name}
-          rows={nexus.comparison}
-          statusNote={nexus.availability}
-        />
 
         <h2>How the business would work</h2>
         <p>{nexus.economics}</p>
@@ -147,8 +118,7 @@ const faqJsonLd = {
       <div class="md:col-span-4">
         <h2 id="nexus-faq-heading" class="display-md text-obsidian">Questions about shared financial planning</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What Nexus proposes, how its model is meant to align with customers building savings, and
-          its current authorisation status.
+          Availability and the product’s current development stage.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

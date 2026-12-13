@@ -5,7 +5,7 @@ import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
 const title = 'Free software & verification tools';
-const description = 'Browser-side code audits, release checks, and open-source continuous integration (CI) tools from Axion Ventures, run locally without uploading sensitive files.';
+const description = 'Free software and verification tools from Axion Ventures, including browser checks, CI tools, a privacy policy checker, and a fuel receipt demo.';
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -24,24 +24,24 @@ const collectionSchema = {
 
 const faqEntries = [
   {
-    question: 'Do any of these browser tools upload our source code or privacy policies to Axion?',
+    question: 'What data leaves our device when we use these tools?',
     answer:
-      'No. Repair, refactor or rebuild, SlopCheck Free local ZIP scans, the APP 1.7–1.9 ADM checker, and the forecourt receipt demo execute client-side in your browser. Nothing you paste or open leaves your device unless you ask us for a paid follow-on engagement.',
+      'Repair, refactor or rebuild, local ZIP scans in SlopCheck Free, the APP checker and the forecourt demo process your inputs in the browser. A public GitHub or live website scan makes requests to that public service. QuarantineCheck and Bundlebound run in your own CI environment. Review the terms for any optional paid service before sending files.',
   },
   {
-    question: 'When should a team start with QuarantineCheck instead of Bundlebound?',
+    question: 'What evidence does QuarantineCheck need to flag a flaky test?',
     answer:
-      'Use QuarantineCheck in continuous integration (CI) when intermittent test failures block pull requests even though the underlying commit is clean. Use Bundlebound when an automated or AI report cites external source documents and you need verified citation, numeric, and table checks.',
+      'It needs JUnit XML reports for the same commit that show both a pass and a failure for the same test. CI can provide those reports from retries, reruns or scheduled jobs.',
   },
   {
     question: 'Which tools are completely free vs paired with a fixed-fee engagement?',
     answer:
-      'The repair decision guide, ADM browser checker, QuarantineCheck open-source CLI/action, and Bundlebound open-source library are free to use. Optional paid services exist when you want a deep SlopCheck tree audit (A$79 incl. GST), QuarantineCheck CI setup (from A$29/month or A$790 one-off ex GST), Bundlebound CI integration (A$990 ex GST), an APP 1.7–1.9 codebase inventory (A$149 ex GST), or a forecourt spreadsheet setup (A$99 ex GST).',
+      'The decision guide, APP checker and forecourt demo are free browser tools. QuarantineCheck and Bundlebound are free MIT-licensed tools for CI or local use. Optional services include the A$79 incl. GST SlopCheck Whole-Repository Report, QuarantineCheck support at A$29/month or A$790 one-off ex GST, Bundlebound CI setup at A$990 ex GST, an APP pipeline inventory at A$149 ex GST and a forecourt spreadsheet setup at A$99 ex GST.',
   },
   {
     question: 'Do we need an Axion Ventures account or sales call to run a check?',
     answer:
-      'No sign-up or sales call is required. Every browser tool runs immediately from this directory, and both QuarantineCheck and Bundlebound install straight into your existing GitHub Actions or Python workflow.',
+      'No sign-up or sales call is required for the browser tools. QuarantineCheck provides a Python CLI and GitHub Action. Bundlebound provides a Python CLI, GitHub Action and Python library.',
   },
 ];
 
@@ -71,8 +71,8 @@ const toolsJsonLd = [collectionSchema, faqSchema];
 >
   <PageHeader tone="dark">
     <span slot="meta" class="label-mono">Axion Ventures · Free browser &amp; CI tools</span>
-    <span slot="title">Make the next engineering decision with clear evidence.</span>
-    <p slot="intro">Focused browser and continuous integration (CI) tools for founders and engineering teams. Run technical checks locally without sending private repositories or policies off your machine.</p>
+    <span slot="title">Free software and verification tools</span>
+    <p slot="intro">Browser tools, developer checks and small business demos for engineering teams, privacy reviewers and fuel operators. Each tool page explains what it reads and how its optional paid service works.</p>
   </PageHeader>
 
   <section class="container-page space-y-6 py-12 md:py-16" aria-labelledby="available-tools">
@@ -90,8 +90,8 @@ const toolsJsonLd = [collectionSchema, faqSchema];
     <article class="grid gap-8 border border-obsidian bg-assure-tint p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
         <p class="label-mono text-orange-ink">Axion Assure · Free browser code audit</p>
-        <h2 class="display-md mt-3 text-obsidian">SlopCheck Free</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Scan a public GitHub repository, private local ZIP archive, or live web URL directly in your browser across engineering quality, interface design, copy, and product simplicity. Optional A$79 incl. GST deep scan covers larger repositories.</p>
+        <h2 class="display-md mt-3 text-obsidian">SlopCheck Free code and website scan</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Check a public GitHub repository, private local ZIP archive or live web page for code, accessibility, copy and product-scope issues. The A$79 incl. GST Whole-Repository Report covers larger repository reviews.</p>
       </div>
       <a href="/slopcheck" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Explore SlopCheck</span>

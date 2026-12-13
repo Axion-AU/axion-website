@@ -13,7 +13,7 @@ import { slopCheckAreas, slopCheckTiers } from '@/data/services';
 const situations = [
   {
     title: 'Evaluating an AI-assisted build',
-    detail: 'Separate working demos from production readiness across code, interface design, copy, and product scope.',
+    detail: 'Check an AI-assisted build for duplicated code, accessibility issues, unclear copy and features that add unnecessary complexity.',
   },
   {
     title: 'Inheriting or acquiring a codebase',
@@ -34,22 +34,22 @@ const faqEntries = [
   {
     question: 'What happens if an automated whole-repository report fails or times out?',
     answer:
-      'Every paid checkout is backed by an automatic Stripe reversal if pipeline execution stalls, hits an unreadable binary archive, or fails to email your deliverable packet.',
+      'If an automated order cannot be completed or its report cannot be delivered, the payment is automatically refunded. Contact us if the report has not arrived within the stated 30–90 minute delivery window.',
   },
   {
     question: 'Do private archives leave our computer during free browser scans?',
     answer:
-      'No. Free scans unzip archives strictly inside your browser tab memory and execute static checks client-side. Only explicit paid full-tree orders upload the nominated snapshot momentarily to generate your downloadable packet.',
+      'No. Free local ZIP scans process the archive in your browser. Ordering the paid Whole-Repository Report uploads the selected repository snapshot so the automated service can prepare and deliver the report.',
   },
   {
     question: 'Can we run SlopCheck automatically on pull requests?',
     answer:
-      'Yes. The free SlopCheck GitHub Action (Axion-AU/slopcheck-action) runs checks directly inside your pull-request workflow so defects are caught before code is merged.',
+      'Yes. The free SlopCheck GitHub Action can run checks in a pull-request workflow and report findings. Configure the action as a required status check if you want findings to block a merge.',
   },
   {
     question: 'When should we choose a human engineering assessment instead of an automated scan?',
     answer:
-      'Automated checks locate syntax hazards, exposed secrets, and structural bloat fast, whereas an Engineering Second Opinion (A$490 ex GST) or Prototype Rescue sprint (A$2,490 ex GST) tests live user journeys, payment webhooks, and database permissions directly in a staging environment.',
+      'An Engineering Second Opinion (A$490 ex GST) reviews one technical decision and returns a written recommendation. The A$2,490 ex GST Prototype Rescue sprint works on one agreed workflow in staging or preview. Neither offer is described as a live penetration test.',
   },
 ];
 
@@ -93,7 +93,7 @@ const slopcheckJsonLd = [
     areaServed: 'Australia',
     url: slopcheck.reportUrl,
     description:
-      'One-time A$79 incl. GST whole-repository assessment covering up to 1,500 files (or 10 repositories and 2,500 files), delivered as a PDF report with a Markdown ticket backlog and JSON evidence.',
+      'One-time A$79 incl. GST Whole-Repository Report. Covers one repository with up to 1,500 files, or a connected system of up to 10 repositories and 2,500 files in total. Delivered as a PDF report with a Markdown ticket backlog and JSON evidence.',
     offers: {
       '@type': 'Offer',
       name: 'SlopCheck Full-Tree Report',
@@ -120,7 +120,7 @@ const slopcheckJsonLd = [
 
 <BaseLayout
   title="SlopCheck: Software & AI Code Quality Audit"
-  description="Free in-browser code quality scanner and A$79 incl. GST whole-repository report. Check public GitHub repos, private ZIP archives, or live web URLs in minutes."
+  description="Scan a public GitHub repository, private ZIP archive or live web page in your browser for code, accessibility and copy issues. The A$79 incl. GST Whole-Repository Report covers one repository up to 1,500 files, or 10 connected repositories up to 2,500 files combined."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -131,7 +131,7 @@ const slopcheckJsonLd = [
 >
   <PageHeader tone="assure">
     <span slot="meta" class="label-mono">Axion Assure · Self-service code &amp; web audit</span>
-    <span slot="title">Check whether AI-built software is ready for customers.</span>
+    <span slot="title">Find code and website issues before launch.</span>
     <p slot="intro">
       Part of{' '}
       <a href="/assure" class="underline decoration-stage-vermilion underline-offset-4 hover:text-stage-vermilion">
@@ -183,17 +183,17 @@ const slopcheckJsonLd = [
         <div class="md:col-span-5">
           <p class="label-mono text-orange-ink">01 · Free browser scan</p>
           <h2 id="free-demo-heading" class="display-md mt-3 text-obsidian">
-            Clear findings with file-level evidence in seconds.
+            Find issues in source files or published pages.
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-ink-mid">
             Point SlopCheck at a public GitHub URL, drop a private ZIP archive straight into your
             browser, or check a published web URL. Findings group by severity, cite exact files and
-            lines, and include copyable prompts for your coding tool.
+            lines for repository scans. Live web scans report on the pages they can access.
           </p>
           <ul class="mt-6 space-y-2.5 border-t border-rule pt-5 text-sm leading-relaxed text-ink-mid">
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
-              <span>Private ZIP uploads stay strictly inside your own browser tab.</span>
+              <span>Private ZIP scans run in your browser. No source files are sent to Axion for free scans.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-orange-ink" aria-hidden="true" />
@@ -243,14 +243,14 @@ const slopcheckJsonLd = [
       <div class="grid gap-10 md:grid-cols-12 md:items-start">
         <div class="md:col-span-5">
           <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-stage-vermilion uppercase">
-            02 · Full-tree report · A$79 incl. GST
+            02 · Whole-Repository Report · A$79 incl. GST
           </p>
           <h2 id="paid-demo-heading" class="display-md mt-3 text-stage-ink">
             An executive brief and ordered backlog you can hand straight to an engineer.
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-stage-muted">
-            When the free scan reaches its file limit, the whole-repository report inspects up to
-            1,500 files (or 10 connected repositories / 2,500 files), maps module dependencies, and
+            When the free scan reaches its file limit, the Whole-Repository Report inspects one repository with up to
+            1,500 files, or up to 10 connected repositories with 2,500 files combined, maps module dependencies, and
             delivers a prioritised remediation backlog.
           </p>
           <ul class="mt-6 space-y-2.5 border-t border-stage-vermilion/25 pt-5 text-sm leading-relaxed text-stage-ink/90">

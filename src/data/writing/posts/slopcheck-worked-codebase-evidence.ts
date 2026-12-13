@@ -17,7 +17,7 @@ const post: Post = {
       {
         question: 'Why test OWASP BenchmarkPython against separate calibration and held-out splits?',
         answer:
-          'Separating 861 calibration cases (70%) from 369 stratified held-out cases (30%) prevents tuning rules directly onto test examples, showing whether Python AST detection generalises cleanly to unseen code.',
+          'Separating 861 calibration cases (70%) from 369 stratified held-out cases (30%) allows performance to be measured on OWASP BenchmarkPython cases excluded from calibration. It does not establish performance on other codebases.',
       },
       {
         question: 'Why does SlopCheck separate confirmed security defects from inferred risks?',
@@ -27,14 +27,14 @@ const post: Post = {
       {
         question: 'How does the Free browser scanner differ from the Paid full-tree engine?',
         answer:
-          'Both run deterministic rules against the files they inspect. On large repositories like OWASP Juice Shop, the Free browser scan inspects up to 250 GitHub files whereas the Paid engine covers the full text tree (1,206 files), explaining the difference in total surfaced issues.',
+          'Both use deterministic rules on the files they inspect. A clean Free result applies only to those files, so check the inspected paths in the report. The paid report can cover more of a large repository, including its full text tree.',
       },
     ],
   },
   blocks: [
     {
       type: 'p',
-      text: 'Static analysers earn credibility only when their detection limits are tested against labelled ground truth and mature production repositories. For SlopCheck v4.3.0, we separated external evidence into four distinct tiers: aggregate empirical priors from public AI-generated repositories, standards scope boundaries, stratified calibration and held-out security benchmarks, and real-world open-source comparisons between the Free browser scanner and the Paid full-tree engine.',
+      text: 'SlopCheck v4.3.0 detected 106 of 135 vulnerable cases and flagged 37 of 234 safe cases in the held-out OWASP Python benchmark. These results apply to that benchmark. Free scans inspect up to 250 public GitHub files, while paid reports can cover the full text tree of a larger repository.',
     },
     {
       type: 'h2',
@@ -58,7 +58,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'We pinned OWASP-Benchmark/BenchmarkPython at revision f1291485 (GPL-3.0, 1,230 cases across 14 Common Weakness Enumeration (CWE) categories) and partitioned expectedresults-0.1.csv into a deterministic 70% calibration split (861 cases) and a 30% held-out validation split (369 cases) stratified by category and true vulnerability label (held-out manifest SHA-256 1d098049). GPL benchmark suites are fetched temporarily at evaluation time rather than committed to the SlopCheck repository.',
+      text: 'We pinned OWASP-Benchmark/BenchmarkPython at revision f1291485 (GPL-3.0, 1,230 cases across 14 Common Weakness Enumeration (CWE) categories) and partitioned expectedresults-0.1.csv into a deterministic 70% calibration split (861 cases) and a 30% held-out validation split (369 cases) stratified by category and true vulnerability label (held-out manifest SHA-256 1d098049).',
     },
     {
       type: 'p',
@@ -93,7 +93,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Security sits alongside four non-security product quality pillars: Architecture and Maintainability, Interface Design, Copywriting, and Product Simplicity. We maintain 16 paired fixtures (8 calibration, 8 held-out), each pairing a flawed example with a clean control. On both splits in v4.3.0, SlopCheck scored 4 true positives, 0 false positives, 0 false negatives, and 4 true negatives (100% precision and recall; 1,251 ms on the held-out suite).',
+      text: 'Security sits alongside four non-security product quality pillars: Architecture and Maintainability, Interface Design, Copywriting, and Product Simplicity. The quality checks also use flawed examples and clean controls. Consult the published methodology for fixture definitions and results.',
     },
     {
       type: 'h2',
@@ -101,7 +101,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Synthetic benchmarks alone test patterns in isolation. Running both engines against pinned real repositories verifies how browser file caps interact with large applications and confirms zero false positives on idiomatic libraries:',
+      text: 'Synthetic benchmarks alone test patterns in isolation. Runs against pinned real repositories show how browser file caps affect coverage. The reported findings and reviews are specific to these revisions and scan modes:',
     },
     {
       type: 'ul',
@@ -121,7 +121,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Published calibration tables and downloadable JSON results are maintained at slopcheck.axionventures.com.au/methodology/ using SlopCheck’s automated smoke and full-corpus evaluation suites.',
+      text: 'Published calibration tables and downloadable JSON results are maintained at slopcheck.axionventures.com.au/methodology/.',
     },
   ],
 };

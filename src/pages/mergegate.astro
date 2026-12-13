@@ -70,25 +70,25 @@ const faqEntries = [
   {
     question: 'What happens when a repository is already configured correctly?',
     answer:
-      'It returns zero findings, confirming that every required status check matches an active job across pull requests and any configured merge queues.',
+      'Zero findings means the submitted branch rules and workflow files showed no issues covered by the audit. An export cannot prove what happens in every live pull request or merge queue, so your team should confirm those paths with a test change.',
   },
   {
     question: 'Will the planned MIT scanner stay free for commercial private repositories?',
     answer:
-      'Yes. The open-source scanner is planned under the MIT licence so any team can run it locally or in private continuous integration pipelines at no cost.',
+      'The current plan is to release the scanner under the MIT licence for local and private CI use. The scanner is not available yet; the free offer today is an engineer-reviewed audit.',
   },
 ];
 
 const mergegateJsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'Service',
     name: 'MergeGate Audit',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Cross-platform (GitHub Actions)',
     url: `${site.url}/mergegate`,
     description:
-      'MergeGate Audit checks whether GitHub required status checks match active workflow jobs, identifying renamed checks, path-filter deadlocks, missing merge_group triggers, and unsafe aggregate gates.',
+      'An engineer reviews a public GitHub repository or exported private branch rules and workflow files for required-check gaps. A local scanner is planned separately.',
     provider: { '@id': `${site.url}/#organization` },
   },
   {
@@ -105,8 +105,8 @@ const mergegateJsonLd = [
 ---
 
 <BaseLayout
-  title="MergeGate Audit: Verify GitHub Required Checks"
-  description="Check whether GitHub required checks match active workflows. Catch renamed jobs, path-filter deadlocks, and unsafe gate jobs. Five free audits until 26 December 2026."
+  title="MergeGate engineer-reviewed GitHub audit"
+  description="Request one of five free engineer-reviewed GitHub required-check audits using a public repository or private ruleset and workflow export. Available until 26 December 2026."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -128,7 +128,7 @@ const mergegateJsonLd = [
       href={auditMailto}
       class="mt-6 inline-flex h-11 items-center gap-2 rounded-[4px] bg-orange px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
     >
-      <span>Request a free audit</span>
+      <span>Request a free engineer-reviewed audit</span>
       <IconArrow />
     </a>
   </PageHeader>
@@ -147,8 +147,8 @@ const mergegateJsonLd = [
       <p class="label-mono text-chalk-raised/70">Illustrative CLI output</p>
       <pre class="mt-5 overflow-x-auto font-mono text-[12px] leading-relaxed">{sampleFindings.join('\n')}</pre>
       <p class="mt-5 max-w-[64ch] text-sm leading-relaxed text-chalk-raised/80">
-        Each finding pinpoints the required check name and the exact workflow file involved so your
-        team can fix broken branch protection rules directly.
+        Each finding names the affected required check and points to a workflow file when one can be
+        identified, so your team can trace the configuration that needs attention.
       </p>
     </div>
 

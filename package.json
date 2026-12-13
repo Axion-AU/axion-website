@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run qa:editorial && astro check && astro build && npm run qa:built",
+    "build": "npm run build:review && npm run qa:review:verify",
+    "build:review": "npm run qa:editorial && astro check && astro build && node scripts/capture-editorial-ssr.mjs && npm run qa:built",
     "preview": "astro preview",
     "check": "astro check",
     "qa:editorial": "node scripts/check-editorial-quality.mjs",
@@ -17,7 +18,7 @@
     "qa:review": "node packages/editorial-gate/src/cli.mjs review --config editorial-gate.config.mjs",
     "qa:review:verify": "node packages/editorial-gate/src/cli.mjs verify-attestation --config editorial-gate.config.mjs",
     "qa:search:benchmark": "node scripts/run-search-benchmark.mjs",
-    "qa": "npm run qa:editorial && npm run qa:editorial:regression && npm run build && npm run qa:review:verify && npm test",
+    "qa": "npm run qa:editorial:regression && npm run build && npm test",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "deploy": "npm run qa && wrangler deploy",
     "cf-typegen": "wrangler types"
@@ -44,6 +45,7 @@
     "@astrojs/check": "^0.9.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "parse5": "^8.1.1",
     "typescript": "^5.9.0",
     "wrangler": "^4.42.2"
   }

@@ -52,24 +52,19 @@ const visibleRows = [
 
 const patternFaqEntries = [
   {
-    question: 'Do the risky GitHub Actions workflow patterns stack in the same project?',
+    question: 'How can I check whether a required GitHub Actions check has a matching job?',
     answer:
-      'Rarely do fragile pipeline configurations appear in isolation. Most repositories with active pull-request automation combine conditional execution rules alongside path filters and aggregate gates, compounding silent merge bottlenecks.',
+      'Compare the required check name in your branch rules with the check name reported by the workflow job. Check matrix and reusable-workflow outputs as well, since they can change the reported name. The report includes workflow files and ruleset data for its sample, but maintainers need repository access to confirm their own settings.',
   },
   {
-    question: 'Why are path filters and conditional jobs flagged even though they save CI minutes?',
+    question: 'Does a required check with no matching workflow job mean the check is broken?',
     answer:
-      'Path filters and job conditionals are safe until a protected branch requires their status check. When a required check stays skipped because a pull request only edited excluded files, merges can hang indefinitely or get bypassed by a permissive summary gate.',
+      'No. A check may come from an external service or a reusable workflow. The audit flagged names that did not match local jobs for maintainer review. Confirm the source of each check before changing a branch rule.',
   },
   {
-    question: 'Why did the report flag required checks that look up an external contributor agreement or coverage tool?',
+    question: 'What should I check before enabling a GitHub merge queue?',
     answer:
-      'Of the 91 visible required checks across 27 projects, 33 checks triggered warning flags: 10 with no matching workflow job, 8 from conditional jobs, 6 pointing to external services such as a contributor licence agreement (CLA) or coverage check, 5 reusable-workflow patterns, and 4 skipped summary gates. External checks cannot be verified from workflow YAML alone.',
-  },
-  {
-    question: 'Why does having no merge_group trigger matter for merge queues?',
-    answer:
-      'Five of the 100 projects enforce a merge queue, and four include merge_group in pull-request workflows. The remaining 68 of 77 projects (88%) operate safely until they enable a merge queue, at which point required workflows without merge_group never run.',
+      'Check that every workflow responsible for a required check also listens for GitHub’s merge_group event. A workflow that only handles pull requests will not report its check for a merge queue group.',
   },
 ];
 
@@ -123,7 +118,7 @@ const datasetJsonLd = {
 
 <BaseLayout
   title="GitHub merge-gate patterns: prevalence, stacking and visible required checks"
-  description="Per-pattern breakdown of 100 top GitHub projects: path filters (50/77), conditionals (46/77), skipped gates (42/77), stacking, and visible checks."
+  description="MergeGate reviewed 100 popular GitHub projects; 77 had pull-request workflows. This report counts path filters, conditional jobs, skipped summary gates and visible checks."
   type="article"
   publishedTime="2026-12-12"
   breadcrumbs={[
@@ -137,7 +132,7 @@ const datasetJsonLd = {
       <span>Parent report</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
-    <span slot="title">Merge-gate patterns, one by one and stacked in the same projects</span>
+    <span slot="title">GitHub merge-gate patterns across 77 projects with pull-request workflows</span>
     <p slot="intro">
       A per-pattern regrouping of the December 2026 MergeGate study of the 100 most-starred active
       GitHub projects, computed from the published per-project dataset so anyone can check or
@@ -259,9 +254,11 @@ const datasetJsonLd = {
             in 31 of 77 (40%), and path-filtered with duplicate names in 18 of 77 (23%).
           </li>
           <li>
-            Stacking matters because the failure modes compose: a required check produced only by
-            a path-filtered, conditional job can fail to report for three different reasons on
-            the same pull request, and a skipped summary gate can then report success anyway.
+            These patterns can interact. A workflow-level path filter can prevent a workflow
+            starting, while a job-level condition can skip a job after the workflow starts. If a
+            required summary job is itself skipped after a dependency fails, GitHub may treat that
+            check as successful. Our overlap counts show patterns in the same project, not that
+            they affected the same required check.
           </li>
         </ul>
 
@@ -350,9 +347,9 @@ const datasetJsonLd = {
         <h2>Limits</h2>
         <ul>
           <li>
-            Pattern prevalence alone does not prove a gate is broken. A pattern only bites when it
-            produces a required check, and most required checks sit behind classic branch protection,
-            which is invisible from outside, leaving only 27 of 100 projects exposing any.
+            Pattern prevalence alone does not prove a gate is broken. Public default-branch
+            rulesets exposed required checks in 27 of 100 projects. Required checks configured
+            through classic branch protection were outside this audit, so we could not count them.
           </li>
           <li>
             This is an elite sample: the 100 most-starred active projects, more than 20,000 stars,
@@ -360,8 +357,8 @@ const datasetJsonLd = {
             Popular projects likely have better engineering support than most.
           </li>
           <li>
-            Percentages from 77 projects carry wide margins (the 65% path-filtered share has a
-            95% confidence interval of about 54% to 75%, and the sample was not drawn at random).
+            These are descriptive counts for the selected projects. The sample was chosen by
+            popularity and activity, so the percentages should not be generalised to GitHub overall.
             The 25-project visible subset is smaller still, and projects publishing public
             rulesets may simply be better documented.
           </li>
@@ -382,7 +379,7 @@ const datasetJsonLd = {
             href="/mergegate"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
           >
-            <span>Request a free MergeGate audit (5 available until 26 December 2026)</span>
+            <span>Compare your required checks with workflow jobs and receive a findings report. Five free reviews through 26 December 2026.</span>
             <IconArrow />
           </a>
           <a href="/research/mergegate-merge-protections" class="link-arrow !no-underline">
