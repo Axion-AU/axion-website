@@ -267,6 +267,75 @@ const faqSchema = {
   </section>
 
 
+  {/* Proof: public artefacts and demonstrated capability */}
+  <section class="border-b border-obsidian bg-chalk" aria-label="Proof of work">
+    <div class="container-page py-16 md:py-20">
+      <SectionHeader title="Proof, not promises.">
+        <a href="https://github.com/Axion-AU" class="link-arrow">
+          <span>Axion on GitHub</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </SectionHeader>
+
+      <p class="mt-5 max-w-[68ch] text-base leading-relaxed text-ink-mid">
+        Axion's engineering experience spans websites, applications and digital infrastructure
+        for Australian businesses and organisations. The proof below is public: audit the code,
+        read the research, run the tools. Where a claim is ours alone, we say so.
+      </p>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
+          <div>
+            <h3 class="display-md text-obsidian">SlopCheck: auditing AI-built software</h3>
+            <p class="body-copy mt-3 max-w-[52ch]">
+              We audited a corpus of AI-built repositories and published what actually breaks:
+              untested code, unenforced permission boundaries, fragile deployment. SlopCheck runs
+              the same checks on your repository and returns one prioritised fix report.
+            </p>
+          </div>
+          <a href="/slopcheck" class="link-arrow mt-6"><span>See SlopCheck</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
+        </article>
+
+        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
+          <div>
+            <h3 class="display-md text-obsidian">Published engineering research</h3>
+            <p class="body-copy mt-3 max-w-[52ch]">
+              We measured CI merge-gate patterns across 100 open-source projects and published
+              the dataset, the method and the failures, including gates that are skipped on
+              failure and required checks that do not run on pull requests.
+            </p>
+          </div>
+          <a href="/research/mergegate-patterns" class="link-arrow mt-6"><span>Read the research</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
+        </article>
+
+        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
+          <div>
+            <h3 class="display-md text-obsidian">Open source you can run today</h3>
+            <p class="body-copy mt-3 max-w-[52ch]">
+              Bundlebound, QuarantineCheck and the SlopCheck GitHub Action are public and run in
+              real CI pipelines, including via the GitHub Marketplace listing. Read the code,
+              check the releases, file an issue.
+            </p>
+          </div>
+          <a href="https://github.com/Axion-AU" class="link-arrow mt-6"><span>Browse the repositories</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
+        </article>
+
+        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
+          <div>
+            <h3 class="display-md text-obsidian">A QA standard we publish against</h3>
+            <p class="body-copy mt-3 max-w-[52ch]">
+              Every Axion build is audited before it ships: WCAG AA contrast, semantic structure,
+              structured data, mobile rendering at small widths. Our latest local-business
+              preview set passes internal accessibility and SEO audits across mobile and desktop.
+            </p>
+          </div>
+          <a href="/research" class="link-arrow mt-6"><span>See the research index</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
   {/* Engagement rhythm */}
   <section class="bg-chalk">
     <div class="container-page py-16 md:py-24">
