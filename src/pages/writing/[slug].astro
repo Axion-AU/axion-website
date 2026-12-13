@@ -28,6 +28,54 @@ function formatDate(iso: string) {
 }
 
 // FAQ optimisation scoped to this article only — other writing posts render exactly as before.
+const isSlowAfterLaunch = post.slug === 'ai-app-slow-after-launch';
+
+const slowAfterLaunchFaqEntries = [
+  {
+    question: 'Why does an app feel slower to change after launch even when page times are fine?',
+    answer:
+      'The app can still load with fine page times and no outage while a change that took an afternoon in month one now takes a week. Nothing about the software got slower: what grew is the work between deciding on a change and knowing the change is safe. That gap, not runtime speed, is the problem the article measures.',
+  },
+  {
+    question: 'What are the three parts of a change, and why do estimates go wrong?',
+    answer:
+      'Split the last change into finding where the code lives, making the edit, and working out whether the edit broke something else. The edit stays roughly the same size for years; the other two parts grow — on a codebase nobody has opened for a month you can spend an hour reading before typing the first line. Estimates go wrong because they price the edit, while finding and verification are the parts that run over.',
+  },
+  {
+    question: 'What three numbers measure the change tax each week?',
+    answer:
+      'Time to a trustworthy answer, from starting a change until you know nothing else broke and can say why — if that moment never arrives, the test suite is decoration. Files touched by one change, counted in the pull request: a one-line change touching eleven files means one fact is copied eleven times. And places one fact lives: a price in the database, a config file and a hardcoded fallback gives three answers to one question. One change a week is enough; the trend is the finding, not the number.',
+  },
+  {
+    question: 'What did the 145-repository reading find?',
+    answer:
+      'On 3 December the studio read 145 repositories across its own ventures, a partner organisation and personal projects, and six met a low bar: the code builds, the tests pass, and the codebase models a real domain behind the interface. Near misses shared the change-cost faults: a Jest suite where all nine test files failed to load still printed 149 passing tests; a 1,636-line codebase with no tests is cheap today but nothing prevents 20,000 lines with no tests in two years; and a working Rust backend with 71 passing tests alongside a legacy Python backend still in the compose file means two answers to what the software does.',
+  },
+  {
+    question: 'Why does fast-built, AI-assisted code arrive at slow-to-change early?',
+    answer:
+      'AI-assisted work is written one feature at a time, each decided in isolation with no memory of the previous commit and nothing in the generation step comparing new code to old — so you end up with four currency formatters. The usual repair makes it worse: an abstraction over the four grows options until a new developer must learn two layers before formatting a price.',
+  },
+  {
+    question: 'What should you measure first, and what can this not tell you?',
+    answer:
+      'Take the stopwatch first instead of opening the biggest file: once you can see which part is eating the week, the fix is usually obvious, because a test suite that takes two hours to run is a different problem from a fact stored in four places. The article gives a git log command counting files changed over 90 days — the files at the top are where your weeks go. This does not say whether the product is good or whether anyone wants it; it says what the next change will cost. Its closing pointer is SlopCheck, free on a public repository with no account, sampling at most 40 files and stating that limit in every finding.',
+  },
+];
+
+const slowAfterLaunchFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: slowAfterLaunchFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
+
 const isWhatGoesWrong = post.slug === 'what-goes-wrong-in-ai-built-code';
 
 const whatGoesWrongFaqEntries = [
@@ -157,7 +205,7 @@ const articleJsonLd = {
     { name: 'Writing', href: '/writing' },
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
-  jsonLd={isWhatGoesWrong ? [articleJsonLd, whatGoesWrongFaqJsonLd] : isVibeChecklist ? [articleJsonLd, faqJsonLd] : articleJsonLd}
+  jsonLd={isSlowAfterLaunch ? [articleJsonLd, slowAfterLaunchFaqJsonLd] : isWhatGoesWrong ? [articleJsonLd, whatGoesWrongFaqJsonLd] : isVibeChecklist ? [articleJsonLd, faqJsonLd] : articleJsonLd}
   publishedTime={post.date}
   modifiedTime={post.date}
 >
@@ -201,6 +249,37 @@ const articleJsonLd = {
     </div>
   </article>
 
+  {
+    isSlowAfterLaunch && (
+      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="ai-slow-faq-heading">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <h2 id="ai-slow-faq-heading" class="display-md text-obsidian">Questions about why apps get slower to change</h2>
+            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+              The article above in brief: where change time actually goes, three numbers to
+              measure it weekly, and what measuring cannot prove.
+            </p>
+          </div>
+          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+            {slowAfterLaunchFaqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
   {
     isWhatGoesWrong && (
       <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="what-goes-wrong-faq-heading">
