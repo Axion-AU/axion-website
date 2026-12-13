@@ -38,7 +38,7 @@
     },
     "about.html": {
       "route": "about.html",
-      "contentHash": "0571e03f34b941dab85165a282a0a15c0d3a447cc9dad452c7f9702d265eb7d1",
+      "contentHash": "0e9bb2479bb86206588d09564abbf3b5205ab674b231d47a1a3e20dace6720cd",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -61,18 +61,17 @@
       "avg": 4.29,
       "passed": true,
       "blocking_issues": [],
-      "summary": "The About page is clear about who Axion Ventures is, where it works and how to make contact, and its Australian English, AUD pricing and FAQ schema are consistent with the visible content. The main weaknesses are a concatenated call-to-action label, an absolute FAQ answer that sits slightly beyond the page's own staffing statement, and a few vague experience claims that would benefit from specifics. None of these are material enough to block publication.",
-      "reviewedAt": "2026-12-13T22:26:28.739Z",
+      "summary": "The About page is clear about who Axion is, where it is based, and how it works, with consistent Australian spelling, A$ pricing and no internal leakage. The four FAQs answer real questions about location, team continuity, ownership and start times, and they match the FAQPage structured data. Remaining issues are minor: a joined call-to-action label, some unglossed terms, an open-ended experience claim, and a generic closing line. None of these blocks publication.",
+      "reviewedAt": "2026-12-13T22:56:58.614Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Fix the CTA text that runs together as \"Contact AxionView ventures\" in pageCopy, so the closing call to action reads as a clear, separate action.",
-        "Soften the absolute \"Yes.\" in the FAQ \"Do the people who scope the work actually build it?\" answer. The page also says specialists from the professional network may join, so the answer should say the assessing engineers stay involved and that any specialists are confirmed in writing before the engagement begins.",
-        "Make the experience claims more specific. \"Up to 32 years\" for collaborators is vague, and \"13 years of open-source software experience\" could name the projects or link to a verifiable profile.",
-        "Remove the trailing full stop from the H2 \"The principles we work by.\" so the headings follow one style.",
-        "Tighten \"That reflects how we work: grounded engineering underneath the surface so products and teams stay dependable as they grow.\" into a more concrete statement of what the reader gets, since the phrasing is generic.",
-        "Define \"fractional\" and \"rescue sprint\" briefly in the About copy, or link to the service pages, so readers new to these terms understand what they are buying."
+        "Split the closing call-to-action so the buttons read as two separate labels (for example, \"Contact Axion\" and \"View ventures\") rather than the joined \"Contact AxionView ventures\".",
+        "Add a short plain-English gloss for \"venture builder\" and \"fractional\" in the opening paragraph or first service mention, so a new reader knows what the studio does before clicking through.",
+        "Clarify \"senior engineering collaborators with up to 32 years of experience\" by stating the typical range or the number of collaborators, since \"up to\" is an unbounded claim without supporting detail.",
+        "Tighten \"grounded engineering underneath the surface so products and teams stay dependable as they grow\" into a concrete statement of what the reader gets, since the closing line is slightly generic.",
+        "Reconsider the FAQ on engagement start times: \"typically begin within a few working days\" would be more useful with a stated range or a note on what delays the start."
       ],
-      "signature": "M99SFqFE+fRz3xLtzHpVAWmYlZ6FCMdPusOKHx4uXBUhR2k1/5q0Kvfh0Cxiz9urFY/xraRJe1rV/mQkecHXBA=="
+      "signature": "78KP/L32kRtN+3u9/RVb/pvPJiOG1chTAQgVGg8i3JnY1siEiN97VXQSZl5/hyosjXkflzldm42NUC21DBvKDA=="
     },
     "adm-check.html": {
       "route": "adm-check.html",
@@ -188,7 +187,7 @@
     },
     "assure.html": {
       "route": "assure.html",
-      "contentHash": "287a27d50444c0b5dd18624e5712eb1fdc42786fa7777a7b8ec93d819fdbe3ba",
+      "contentHash": "114867a5033848fa224f13fadf8e1e2f18cb17aaabe485dd1fb976e16053ea21",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -200,27 +199,30 @@
       "reviewerFamily": "anthropic",
       "scores": {
         "customer_first_clarity": 4,
-        "natural_australian_english": 4,
+        "natural_australian_english": 5,
         "no_internal_leakage_or_defensiveness": 5,
         "no_ai_writing_tells": 4,
         "faq_genuine_value": 4,
-        "evidence_and_honesty": 5,
+        "evidence_and_honesty": 4,
         "seo_aeo_geo_quality": 4
       },
       "lowest": 4,
       "avg": 4.29,
       "passed": true,
       "blocking_issues": [],
-      "summary": "The page is clear about who it serves, what each pass costs, and how long it takes, and its prices are consistent across the body, cards, FAQ and structured data. Monitoring is honestly marked as not yet live, and the FAQ answers add real decision value. Remaining issues are minor: a typo in the shared footer, one FAQ answer that could be more direct about whether fixes are included, and a few GitHub terms that need a plain-English gloss.",
-      "reviewedAt": "2026-12-13T22:40:52.878Z",
+      "summary": "The page is clear, specific and written in natural Australian English, with consistent AUD pricing and GST treatment across the cards, FAQs and structured data. The FAQs mostly resolve real decisions about NDAs, open-source licensing and GST, though the fixing-the-issues answer is vague. The main weaknesses are a few unsourced review and contribution claims, a not-yet-live monitoring price, and a CollectionPage list that omits the headline Launch-Readiness Pass. None of these are blocking.",
+      "reviewedAt": "2026-12-13T22:57:02.358Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Fix the missing space in the shared footer text \"read ourprivacy policy\" to \"read our privacy policy\".",
-        "Open the FAQ answer to \"Does Axion Assure include fixing the issues it finds?\" with a direct statement, such as \"No, the reviews identify issues and give written recommendations. Implementation is quoted separately if you want it.\" The current answer only says the findings can be used to agree on a separate engagement.",
-        "Tighten the \"Built for product launches, contractor handovers, or major submissions\" triad to the one or two cases a reader is most likely to match, so the card reads more directly.",
-        "Add a one-line plain-English gloss for \"required status checks\" and \"branch protection rules\" in the MergeGate card, so a founder who has not used GitHub can tell whether the audit applies to them."
+        "Replace the vague FAQ answer \"we can use the findings to agree which changes belong in a separate rescue sprint or engineering engagement\" with a direct statement of what is and is not included, for example: \"Implementation is not included. If you want help, we quote it separately after the review.\"",
+        "Add a short plain-English definition or example for \"branch protection rules\" and \"required status checks\" in the MergeGate Audit card, since a reader needs them to judge whether the audit applies to them.",
+        "Label the \"Planned monitoring A$29/month ex GST\" price as not yet available, or move it into the card body, so the price does not read as a current offer alongside the free audits.",
+        "Support or soften the unsourced claims \"outside engineering contributions reviewed before merging\" and \"senior-engineer reviewed\" with a stated review process or reviewer qualification.",
+        "Add the Launch-Readiness Pass to the CollectionPage mainEntity ItemList, since it is the page's headline offer and the Service schema currently sits outside the product list.",
+        "Reduce the repeated \"check the code, check the documents, or check the claims\" pattern in the intro paragraph to make the sentence flow more naturally.",
+        "The first FAQ repeats the Tender Check price and turnaround already shown on the card. Consider tightening it to answer only the reader question about sharing code."
       ],
-      "signature": "1PBlD2tsdsYzO17qhqoFCCabRHHxPZAqongY4z1JIhwYfWCX9bEMk4yrlLDFgAy4vKRypdnDcLxhpN76MmEqDA=="
+      "signature": "Jfrhga7PhZoeV/22+PEx3vFAzHRYomoSCPO3mkT638CZJx3XIWsPLN9uP3wqZ6j8VVuaWqMm0P3OrRoPQmq1Cw=="
     },
     "bundlebound.html": {
       "route": "bundlebound.html",
@@ -370,7 +372,7 @@
     },
     "contributors.html": {
       "route": "contributors.html",
-      "contentHash": "741f91332a26f1dda5a899fe2bbc9520cd9a10511228aa19b2e3406192808815",
+      "contentHash": "cefeeac2b3f3205639d95b4e83f05bfa6afb0c4bcf52cd23e519e3b3ac8d01c4",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -381,30 +383,31 @@
       "reviewerModel": "opencode-go/claude-haiku-5-5",
       "reviewerFamily": "anthropic",
       "scores": {
-        "customer_first_clarity": 4,
+        "customer_first_clarity": 5,
         "natural_australian_english": 5,
         "no_internal_leakage_or_defensiveness": 4,
         "no_ai_writing_tells": 4,
-        "faq_genuine_value": 4,
+        "faq_genuine_value": 5,
         "evidence_and_honesty": 4,
-        "seo_aeo_geo_quality": 5
+        "seo_aeo_geo_quality": 4
       },
       "lowest": 4,
-      "avg": 4.29,
+      "avg": 4.43,
       "passed": true,
       "blocking_issues": [],
-      "summary": "The page is clear about its purpose, the contribution pathways and the next steps, and its Australian English (licence, prioritised, labour, ex GST) is natural. Visible FAQs match the FAQPage structured data, and the title, meta description and headings suit the route. The main weaknesses are a few defensive or reveal-style sentences, an unsourced claim that every project was audited, and an unstated licence for the research datasets. None of these is blocking, so the page is publication-ready with minor edits.",
-      "reviewedAt": "2026-12-13T22:27:26.405Z",
+      "summary": "The page is clear about its purpose, audience and next steps, and it uses correct Australian spelling, A$ and GST formatting. Its contributor figures reconcile with the listed pull requests, and the FAQ answers add real decision-making value and match the FAQPage markup. The remaining issues are minor: a typo in the mailing list copy, a possible naming leak through the website repository, small metadata and heading inconsistencies, and an unsourced audit claim.",
+      "reviewedAt": "2026-12-13T23:01:03.160Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Reword \"Community participation strengthens shared public tooling rather than supplying commercial client labour.\" as a direct answer, for example \"Community participation adds shared public tooling. It is not a source of commercial client labour.\" This removes the \"rather than\" reveal and the defensive tone of the FAQ question \"Why does a for-profit business run an open-source contributor program?\"",
-        "Name the licence for the published research datasets and replication scripts. The FAQ says repositories without an explicit licence file are held back, but the \"Published Engineering Research\" card gives no licence and says only \"transparent attribution\".",
-        "Support or soften \"Every project listed below has been audited for public visibility, clear scope and explicit open-source or research terms before launch.\" Name the reviewer and date, or describe the check, so the claim has visible evidence.",
-        "Give the \"Fair Work boundary\" heading a plain-language lead, such as \"Voluntary participation and Fair Work\", so readers know what the heading covers before they reach the body.",
-        "Consider trimming the defensive phrasing in \"Community contributions never replace paid employees or contractors, and we do not offer future employment or compensation in exchange for unpaid pull requests.\" The boundary is legitimate, but one clear sentence is enough.",
-        "Remove the trailing full stop from the H1 \"Axion Contributors.\" if the template allows it. It is a minor style point and the brief specifies it."
+        "Add a space in the mailing list copy: change \"ourprivacy policy\" to \"our privacy policy\".",
+        "Consider whether the public research card should link to the \"axion-website\" repository by name, since that reads like the company's website repo. A dedicated research repository name would avoid implying website source is public.",
+        "Align the CollectionPage structured data description with the visible mission copy and the meta description, which currently describe the page differently.",
+        "Remove the trailing full stop from the H1 \"Axion Contributors.\" so it matches the title and reads as a heading.",
+        "Replace \"Community participation strengthens shared public tooling rather than supplying commercial client labour.\" with a direct statement of what contributors get, to avoid the \"rather than\" contrast pattern.",
+        "Briefly define \"MIT inbound equals outbound\" and \"quarantine manifest\" on first use for readers who are not already familiar with open-source licensing or CI tooling.",
+        "Source or qualify \"Every project listed below has been audited for public visibility, clear scope and explicit open-source or research terms before launch\" with the audit date or method."
       ],
-      "signature": "DHqnJ5XQz67l7qNso+Eww2OlwThNtOkeo5bGR/QAAMb2VVVPnaKQK2/rF5pdMX2j33yySkNqGXgwJkAGPmQLBg=="
+      "signature": "K6r4G5yDU51Yk6r9ZNUUmZreLoHhqgQKvbtTVlwxSvI3p1UaI7/LGkeus8rtMCXxxC2cUDsENaBqWcPJB2PoCQ=="
     },
     "forecourt-receipt-check.html": {
       "route": "forecourt-receipt-check.html",
@@ -445,7 +448,7 @@
     },
     "index.html": {
       "route": "index.html",
-      "contentHash": "8d042f4f4ef668fcf6ef4cecb2c2f6726ba44fdbaad27e074e41404bfd59871b",
+      "contentHash": "18fffa42dd50ae8de4b11c837666ea82bd0bba4fe7e3f0a6dfad3a0b793d1dba",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -460,27 +463,27 @@
         "natural_australian_english": 5,
         "no_internal_leakage_or_defensiveness": 5,
         "no_ai_writing_tells": 4,
-        "faq_genuine_value": 5,
+        "faq_genuine_value": 4,
         "evidence_and_honesty": 4,
-        "seo_aeo_geo_quality": 4
+        "seo_aeo_geo_quality": 5
       },
       "lowest": 4,
       "avg": 4.43,
       "passed": true,
       "blocking_issues": [],
-      "summary": "This is a clear, well-structured page for a Melbourne engineering studio. It states its purpose, audience and next steps, uses consistent Australian spelling and A$ GST pricing, and its FAQ answers are specific and match the FAQPage structured data. The main weaknesses are a missing space in the H1, a Melbourne-versus-Victoria scope mismatch for one venture, and a few unsupported or unexplained claims about confidentiality and the shared coaching engine.",
-      "reviewedAt": "2026-12-13T22:27:21.764Z",
+      "summary": "The page is clear, well written in Australian English, and free of internal leakage. Its pricing is internally consistent, with ex-GST and incl-GST figures reconciling across the chrome, FAQ and structured data, and the FAQPage markup matches the visible questions. The main weaknesses are one FAQ sentence that attaches a rescue-sprint price to ongoing engineering, an inconsistent scope for the Transport Inequality Engine, and several unexplained product terms (SlopCheck, SLC, quarantine) that a reader needs in order to act. None of these is blocking.",
+      "reviewedAt": "2026-12-13T22:57:03.537Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Fix the missing space in the H1 and pageCopy, which reads \"software.Verify before launch.\" Add a space or a line break between the two sentences.",
-        "Reconcile the Transport Inequality Engine description. The homepage card says \"Victoria's timetable network\" while the venture list says \"Melbourne public transport\" and \"built on public timetable data\". Use one scope.",
-        "Qualify the absolute claim in the confidentiality FAQ that in-browser ZIP scans \"are never uploaded\". Name the specific behaviour that makes this true, or point to the security policy that supports it.",
-        "Gloss \"least-privilege, read-only access\" in plain English, for example \"access limited to what the work needs, with read-only permissions to start\". Also expand \"Simple, Lovable, Complete (SLC)\" on first use, since its purpose is not explained.",
-        "The shared \"adaptive coaching engine\" claim for Nexus, Forge and Zetto has no supporting evidence. Either explain what the engine is or remove the claim.",
-        "The \"Ongoing engineering\" FAQ answer gives no price, while the sentence groups it with prices. State that ongoing engineering is quoted per engagement so readers are not left expecting a figure.",
-        "The heading \"Production systems and engineering background.\" sits beside a bare \"MagnetLabBackground\" link with an empty-alt logo. Give the link a readable label, such as \"MagnetLab background\"."
+        "In the FAQ 'What is the difference between SlopCheck, a fixed-fee assessment, and ongoing engineering?', the answer attaches A$2,739 incl. GST to 'Ongoing engineering and our five-day rescue sprint'. No price is stated for ongoing engineering anywhere on the page, so split the sentence: 'Our five-day rescue sprint is A$2,739 including GST (A$2,490 ex GST). Ongoing engineering is quoted per engagement.' Also add one line on which option suits which situation, since the answer currently lists options without guiding the choice.",
+        "The Transport Inequality Engine is described as a 'Melbourne' scoring engine in the card and the chrome, but as scoring 'across Victoria's timetable network' in the ventures section. Use one scope consistently.",
+        "The hero H1 'Build reliable software.Verify before launch.' has no space after the full stop in the extracted text. Check whether this is a rendering artefact and, if not, add the space.",
+        "'SlopCheck' and 'slop' appear without a plain-English explanation on the homepage. A short clause such as 'a self-service audit that flags common faults in AI-generated code' would help readers decide before clicking through.",
+        "'Simple, Lovable, Complete (SLC)' and 'flaky-test quarantine' are not explained on the homepage. Add a brief gloss the first time each appears.",
+        "The Nexus, Forge and Zetto card text says they all 'share our adaptive coaching engine as a foundation', but none of the cards explain what that engine does. Either explain it in one clause or drop the claim.",
+        "The confidentiality FAQ says in-browser ZIP scans are 'never uploaded'. This is a strong privacy claim with no supporting detail on the page. Link it to the Security or Privacy policy, or state how the claim is verified."
       ],
-      "signature": "ZGzfP1HbpSlZ5NCN7vb1XApIelhilke1c+qoCjbmY/WAt+Z0HnGfZMgMLobQW0RUeesP3+mlIvmNo/9zc4esCA=="
+      "signature": "owZEh0TNXGMqRAc7MLqlYUS37V2/eHL2yXHD9obQ3u2LHaurMzhiA+jzk5mgaD9MFV/k7tvwWmrIFXUgq1xaAw=="
     },
     "mergegate.html": {
       "route": "mergegate.html",
@@ -2170,7 +2173,7 @@
     },
     "work.html": {
       "route": "work.html",
-      "contentHash": "4c603354ea2df77284fd395ee5be8dbf25d2fc8e79ebf9a8432f483414fe933f",
+      "contentHash": "750a7caf36a2de2cdb21257eb68ac9161f233d9ca0426ad2b1a4abfbed061d59",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -2184,27 +2187,25 @@
         "customer_first_clarity": 4,
         "natural_australian_english": 5,
         "no_internal_leakage_or_defensiveness": 5,
-        "no_ai_writing_tells": 4,
+        "no_ai_writing_tells": 5,
         "faq_genuine_value": 4,
         "evidence_and_honesty": 4,
         "seo_aeo_geo_quality": 4
       },
       "lowest": 4,
-      "avg": 4.29,
+      "avg": 4.43,
       "passed": true,
       "blocking_issues": [],
-      "summary": "The page is clear, uses Australian English and AUD formatting well, and gives readers useful next steps. Its FAQ answers are structured data that matches the visible text, though the first answer is thin and the third partly repeats pricing from site navigation. The main gaps are a few vague claims, such as \"verifies content\" and the \"Deployed / internal\" label, and a breadcrumb in the schema that does not appear on the page.",
-      "reviewedAt": "2026-12-13T22:35:07.797Z",
+      "summary": "The page is clear, uses Australian spelling and A$ pricing consistently, and avoids em-dash connectors, clichés and internal leakage. The FAQs answer real questions, and the FAQPage markup matches the visible questions and answers exactly. The main gaps are that Platform Discovery is not described enough for a reader to act on, and the outcome and contributor claims are not tied to visible evidence on this route.",
+      "reviewedAt": "2026-12-13T22:57:15.630Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Name the audience directly in the first FAQ answer, for example: \"Fusion Party Australia members use Fusion Engage through a public website and member account area. Party staff use Fusion Signal for internal publishing work.\"",
-        "Explain \"Platform Discovery\" in one clause where it first appears in the FAQ, for example: \"a two-week scoping engagement to plan a build\", so readers know what they are buying.",
-        "Replace the ambiguous status label \"Deployed / internal\" on the Fusion Signal card with a plain statement, such as \"Live for Fusion Party Australia staff\", so readers can tell who has access.",
-        "Specify what \"verifies content\" means for Fusion Signal, such as which checks are run against source material, so the capability claim is concrete and checkable.",
-        "Add a visible breadcrumb matching the BreadcrumbList structured data (Home > Services > Selected Work), or remove the unseen trail from the schema.",
-        "Consider sharpening the phrase \"The wording, the vote and the published policy are kept as separate records\" to say what the separation protects, such as the audit trail for members."
+        "In the third FAQ answer, add a short line on what Platform Discovery produces (for example, a scoped plan or architecture recommendation), so a reader can judge the A$9,900 ex GST offer before enquiring.",
+        "The contributor claim that five outside engineers merged changes after independent review should link directly to the supporting record on the contributors page, or carry a short note that the figures are detailed there.",
+        "Align the BreadcrumbList with the navigation: the visible menu places Selected Work under \"Proof & tools\", while the structured data lists Services as its parent. Either make the visible path match or change the breadcrumb.",
+        "Consider adding a measured outcome, or stating that outcomes are qualitative, in the \"Delivered:\" lines for Fusion Engage and Fusion Signal, so the claims are clearly scoped."
       ],
-      "signature": "whRLcmE80OhyFJGrdwzLXnL8dJlZgwtiLkCmGSXye8cBj4NsWzz9Qj5gawJPXZy3o4oglKUVIUOEwGK1bu8hBA=="
+      "signature": "FLi44JPOR5BPPQeNre/biCi6/mfQyPI2PnuuXkF7zDL+B/7NuJWeNmG6q8ozBVr45zOFUeqHKhWjjCTlFdn0Bw=="
     },
     "work/archive.html": {
       "route": "work/archive.html",
@@ -2322,7 +2323,7 @@
     },
     "writing.html": {
       "route": "writing.html",
-      "contentHash": "56534790e10229b3bc66cf3c3afd6763e43c9b3fa9d001f2f8d9358e03544ab2",
+      "contentHash": "2001d1bfea5730472a01ed1aae281a6ab725c5b426fdbe2e4f5b509f637a6c28",
       "authorModel": "gemini-4-neon,openai/gpt-6",
       "authorFamily": "google",
       "authorFamilies": [
@@ -2334,7 +2335,7 @@
       "reviewerFamily": "anthropic",
       "scores": {
         "customer_first_clarity": 4,
-        "natural_australian_english": 5,
+        "natural_australian_english": 4,
         "no_internal_leakage_or_defensiveness": 5,
         "no_ai_writing_tells": 5,
         "faq_genuine_value": 5,
@@ -2342,21 +2343,20 @@
         "seo_aeo_geo_quality": 4
       },
       "lowest": 4,
-      "avg": 4.57,
+      "avg": 4.43,
       "passed": true,
       "blocking_issues": [],
-      "summary": "This is a clean, well-structured writing index in Australian English with consistent pricing and no internal leakage. The main issues are non-blocking: several joined words from text extraction, a vague sentence in one card summary, and unglossed benchmark jargon in the listings. The FAQ omission is legitimate and the ItemList matches the five visible articles. The page meets the passing threshold.",
-      "reviewedAt": "2026-12-13T22:50:42.802Z",
+      "summary": "The writing index is clear about what it covers, who it is for, and the next step (read an article or subscribe), and it contains no internal leakage, AI-style filler or pricing contradictions. The main defects are text-joining artefacts in the body copy (missing spaces such as \"includingwhether\") and a few teaser phrases that could be sharper. The structured data (Organization, WebSite, BreadcrumbList and an ItemList matching the six visible articles) agrees with the visible page, and the page legitimately omits FAQs. No blocking issues were found.",
+      "reviewedAt": "2026-12-13T22:57:20.623Z",
       "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
       "suggested_fixes": [
-        "Fix the joined words in pageCopy: \"includingwhether\" and \"andhow\" in the research paragraph, and \"OWASP BenchmarkPython\" in the SlopCheck card, by restoring spaces or separators.",
-        "Rewrite the Why your app gets slower to change after launch summary. \"What to time this week\" is vague. Try \"when to schedule changes\" or name the specific timing advice.",
-        "Briefly gloss \"SlopCheck\" and \"CWE tuning baseline\" in the card summary, or link to the methodology, so readers know what the benchmark measures before they open it.",
-        "Add one line of method to the \"structural review of 145 repositories\" teaser (for example, the selection criteria or time period) so the figure can be judged from the listing.",
-        "Align the BreadcrumbList with the visible label. The page shows \"Company · Engineering notes\" but the structured data links Company to /about. Consider a visible breadcrumb or matching the label.",
-        "Consider adding a short plain-English line under the subscribe form on how often and what kind of content readers will get, since the form already describes this in the list of topics."
+        "Restore the missing spaces where text runs together in the body copy: \"includingwhether repositories\" and \"andhow strong GitHub merge gates\" in the research note, \"OWASP BenchmarkPython\" in the SlopCheck card, and \"ourprivacy policy\" in the subscribe note. These read as typos if they reach the live page.",
+        "Rewrite the Launch-Readiness-adjacent teaser for \"Why your app gets slower to change after launch\" so the phrase \"what to time this week\" says what it means, for example \"when to schedule changes\".",
+        "Briefly define or link \"CWE\" and \"held out\" in the SlopCheck calibration card so the teaser reads clearly to non-specialist founders.",
+        "Consider adding a one-line description to the \"Get new research by email\" block that states what the first email will contain, so the subscribe step is easier to act on.",
+        "The structured data has no FAQPage, which matches the page (no visible FAQs), so no change is needed there. If a founder is named in the Organization schema, consider showing a short byline or about line on the page so the schema is visibly supported."
       ],
-      "signature": "f89Aw2i0OVjTUn2xorSJMcxW3ugj/F3Fd58yGKE29RQfU7r3rEezPRHyeD0kb+JRe46gcNKPqXBJPo6FQtY+Bg=="
+      "signature": "RogOjJLY3ErDwYMTYx+E53Uj5WXL62ICbR1SLp/+Zqw90sFKiiLwqxKzdlozb4Rgj8XVyYAfYtJ+/hHxMSALBQ=="
     },
     "writing/ai-app-slow-after-launch.html": {
       "route": "writing/ai-app-slow-after-launch.html",
@@ -2393,6 +2393,44 @@
         "The evidence section is well bounded (a convenience sample, a build-health focus rather than delivery times, and six repositories meeting the bar). Keep that framing when the page is shared or summarised, so the 145-repository figure is not read as a delivery benchmark."
       ],
       "signature": "ppN2kYoYLwni6Oc0EjAInuRcPPkDd10yA0VoM/s6IInr1H7yhX1ydiQG2so3xTeP0VA9WTwCdBZgJ8jSazSCBw=="
+    },
+    "writing/first-external-contributions.html": {
+      "route": "writing/first-external-contributions.html",
+      "contentHash": "ba43a7fbada985a7e3186ea8243bffa21e80f68538ce84e3af1fdf97277982d4",
+      "authorModel": "gemini-4-neon,openai/gpt-6",
+      "authorFamily": "google",
+      "authorFamilies": [
+        "google",
+        "openai"
+      ],
+      "reviewerBackend": "opencode",
+      "reviewerModel": "opencode-go/claude-haiku-5-5",
+      "reviewerFamily": "anthropic",
+      "scores": {
+        "customer_first_clarity": 4,
+        "natural_australian_english": 5,
+        "no_internal_leakage_or_defensiveness": 4,
+        "no_ai_writing_tells": 4,
+        "faq_genuine_value": 5,
+        "evidence_and_honesty": 4,
+        "seo_aeo_geo_quality": 4
+      },
+      "lowest": 4,
+      "avg": 4.29,
+      "passed": true,
+      "blocking_issues": [],
+      "summary": "The article is clear, specific and honest about scope: it names the five merges, gives before-and-after test counts that agree across sections, and states the limits of the evidence (no GitHub stars, volunteer contributors). Its spelling and register are properly Australian, and it has no em-dash connectors or internal leakage. The main weaknesses are one unmeasured generalisation about AI-written versus human-written code, a few fragment-style lines, and some headings that are less descriptive than they could be. None of these materially harms a reader, so the page passes.",
+      "reviewedAt": "2026-12-13T22:59:04.089Z",
+      "reviewFingerprint": "2716de49667152d2c2a2d8cb6ae4640182c556662a0f5bda8f7b9689cf0bec37",
+      "suggested_fixes": [
+        "In \"On AI assistance\", the claim \"Human-written code fails those questions regularly. AI-written code passes them regularly.\" is an unmeasured generalisation presented as fact. Either cite the sample behind it or soften it to the authors' observation from these five changes.",
+        "In \"The contributors are named with links to their work on our contributors page\", the individual contributor names in the body are not linked. Link each handle, or reword the sentence to say where the contributors are listed.",
+        "Replace \"does not prove that anyone uses these tools in anger\" with plainer wording such as \"does not show that anyone relies on these tools in production\", which is easier to read for non-specialists.",
+        "The fragment \"Scoped issues, small fixes, evidence for every claim.\" reads as a rhetorical triad. A full sentence such as \"The five merges are small, each fixes a scoped issue, and every claim is backed by evidence.\" would read more naturally.",
+        "Make the section headings more descriptive, for example \"Five changes that landed\" instead of \"What landed\", so readers scanning the page can tell what each section covers.",
+        "Consider adding a short plain-English explanation of \"flaky-test quarantine\" and \"JUnit retry records\" near first use, so readers who are not CI specialists can follow the article."
+      ],
+      "signature": "cTpi6oiEQSc3dU965Ook1fb9hJk9SC1KojD0R3FmWZp9OTo7GFsRaAX33W+NwpRkvz1gosnIukwL+6ZDs2NEDA=="
     },
     "writing/slopcheck-worked-codebase-evidence.html": {
       "route": "writing/slopcheck-worked-codebase-evidence.html",

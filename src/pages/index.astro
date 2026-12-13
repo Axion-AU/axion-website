@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import AxionHeroStage from '@/components/interactive/AxionHeroStage';
 import ExperienceStrip from '@/components/ExperienceStrip.astro';
+import OpenSourceActivity from '@/components/OpenSourceActivity.astro';
 import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
@@ -147,7 +148,12 @@ const faqJsonLd = {
                 Australian tender and grant claim checks
               </a>{' '}
               and free open-source continuous integration tools that verify report citations and
-              flaky tests.
+              flaky tests. Outside engineers also contribute to those tools under the same independent
+              review standard described below, listed on our{' '}
+              <a href="/contributors" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+                contributors page
+              </a>
+              .
             </p>
           </div>
           <div class="mt-8 flex flex-wrap items-center gap-6">
@@ -188,7 +194,29 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* 4. Selected Production Proof */}
+  {/* 4. Open-source contributions */}
+  <section class="border-b border-obsidian bg-chalk" aria-labelledby="open-source-heading">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+        <div class="md:col-span-5">
+          <p class="label-mono text-cobalt">Open source</p>
+          <h2 id="open-source-heading" class="display-lg mt-3 text-obsidian">
+            Outside engineers are improving our tools.
+          </h2>
+          <p class="body-copy mt-5 max-w-[44ch]">
+            Five engineers have merged changes into QuarantineCheck, Bundlebound and the SlopCheck
+            Action. AI-assisted contributions are welcome and held to the same standard as any
+            other: the change is checked out, tested and probed before it lands.
+          </p>
+        </div>
+        <div class="md:col-span-7">
+          <OpenSourceActivity variant="strip" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Selected Production Proof */}
   <section class="border-b border-obsidian bg-chalk" aria-labelledby="proof-heading">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
