@@ -44,6 +44,18 @@
     })(copyButtons[i]);
   }
 
+  /* 1b. Lazy-load below-hero photography (v3.4): images after the first
+     in <main> load lazily; the first (hero/logo) keeps default priority. */
+  var mainImgs = document.querySelectorAll('main img');
+  for (var k = 1; k < mainImgs.length; k++) {
+    if (!mainImgs[k].hasAttribute('loading')) {
+      mainImgs[k].setAttribute('loading', 'lazy');
+    }
+    if (!mainImgs[k].hasAttribute('decoding')) {
+      mainImgs[k].setAttribute('decoding', 'async');
+    }
+  }
+
   /* 2. Zero-backend mailto estimate / job-list helper */
   var forms = document.querySelectorAll('[data-mailto-form]');
   for (var j = 0; j < forms.length; j++) {
