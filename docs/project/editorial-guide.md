@@ -45,7 +45,8 @@ These are diagnostic, not a banned-word list. If a sentence resembles one of the
 - **Em dashes as connectors.** Use a full stop, comma or colon. Ranges may use an en dash.
 - **Triads for rhythm.** A list of three is fine when there are three things. Do not force the shape.
 - **Relationship and payment detail in portfolio copy.** Describe Fusion work by the problem, the software, the engineering and the outcome. Do not add "related party", "not an independent commercial reference", or how the work was funded unless the law requires it or the detail is material to a specific claim. Do not invent a commercial arrangement or endorsement. This is settled as D11; do not re-escalate it.
-- **Internal implementation detail in public copy.** Do not cite the repository, documentation, version control or an internal register as the source of a public claim. State the fact directly, with the limit where it matters.
+- **Internal implementation detail in public copy.** Do not cite the repository, documentation, version control, internal pipeline labels, or verification scripts as public sources. State the reproducible measurement and scope limit directly.
+- **Internal retrospectives as public content (D15).** Do not publish early internal QA failures as marketing narratives, do not conflate uncommissioned demonstrations or prospects with paying clients, do not imply unmeasured customer or enquiry losses, and do not construct an artificial divide between AI tooling and software engineering.
 - **Caveats that do not inform a decision.** Keep a limit where it qualifies a specific claim about a system. Cut hedges that only protect the writer.
 - **Founder-centric framing.** Axion is the speaker. Use "we", "us" and "our" on Axion's behalf, including replies and confirmations. Name Ethan only where his individual identity, professional experience or founder role is the subject, as on About. Do not promise that a named person will handle an enquiry unless that is guaranteed, and do not invent personnel or credentials. This is settled as D12.
 
@@ -100,5 +101,6 @@ Before publishing a paragraph, ask:
 3. Is the claim evidenced, qualified, or removed?
 4. Does it end on a fact rather than a flourish?
 5. Would we say it in a client meeting without sounding rehearsed?
+6. Does it keep internal QA logs separate from customer-facing writing while preserving exact evidence and limits (D15)?
 
 If a paragraph fails two or more, cut it. A shorter page with specific work is stronger than a longer page with a philosophy.

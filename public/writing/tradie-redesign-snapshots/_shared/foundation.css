@@ -417,11 +417,7 @@ html.has-js .js-only {
   font-size: 0.9375rem;
 }
 
-/* Axion owner note (v3.3): clearly separated prospect-facing preview information in the
-   footer only, directly above the preview notice and visually distinct from business copy.
-   Discoverability is Axion's pitch to the owner in outreach email, never copy in the
-   business's own page body (main). Quiet muted box; --muted-foreground on --muted is a
-   pair verify.py already contrast-checks at WCAG AA. */
+/* Optional preview notice styling rendered inside the footer band */
 .preview-footer .axion-owner-note {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
