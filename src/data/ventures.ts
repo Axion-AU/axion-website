@@ -113,6 +113,7 @@ export const currentWork: CurrentWork[] = [
   {
     name: 'Forge',
     note: 'In active development.',
+    href: '/ventures/forge',
   },
   {
     name: 'Zetto',
