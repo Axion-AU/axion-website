@@ -36,12 +36,12 @@ const faqEntries = [
   {
     question: 'When were the studies on this page published?',
     answer:
-      'The 200-repository agent-ready census and the MergeGate report are dated 12 Dec 2026. The AI crawler census (Cloudflare edge measurements for axionventures.com.au, updated weekly) is dated 13 Dec 2026.',
+      'The 200-repository agent-ready census and the MergeGate report are dated 12 Dec 2026. The AI crawler census (Cloudflare edge measurements for axionventures.com.au, updated weekly) was first published 13 Dec 2026, with edition #2 on 14 Dec 2026.',
   },
   {
     question: 'What does the AI crawler census measure?',
     answer:
-      'Crawler requests to axionventures.com.au from Cloudflare edge logs: a dashboard snapshot from 13 December 2026 (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and a weekly Analytics SQL series by category (AI Search: no rows returned, 4, 654; AI Crawler: no rows returned, 55, 138; Search Engine Crawler: no rows returned, 64, 138, across three Monday-Sunday weeks). The dataset, method and limits are published with it; citations and rankings are measured separately.',
+      'Crawler requests to axionventures.com.au from Cloudflare edge logs: a dashboard snapshot from 13 December 2026 (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and a weekly Analytics SQL series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler: no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138, 459, across four Monday-Sunday weeks). The dataset, method and limits are published with it; citations and rankings are measured separately.',
   },
 ];
 const faqJsonLd = {
@@ -78,8 +78,8 @@ const faqJsonLd = {
     <div class="divide-y divide-rule border-y border-obsidian">
       <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
         <div class="md:col-span-3">
-          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">13 Dec 2026</p>
-          <p class="mt-1 font-mono text-[11px] text-ink-soft">Edge-log census · weekly series</p>
+          <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">14 Dec 2026</p>
+          <p class="mt-1 font-mono text-[11px] text-ink-soft">Edge-log census · weekly series · Edition #2</p>
         </div>
         <div class="md:col-span-9">
           <h2 class="display-md text-obsidian">
@@ -93,9 +93,9 @@ const faqJsonLd = {
           <p class="body-copy mt-3 max-w-[60ch]">
             Cloudflare edge counts for our own site: a dashboard snapshot from 13 December 2026
             (1,107 crawler requests, 888 allowed; window length not documented by Cloudflare) and
-            a weekly series by category (AI Search: no rows returned, 4, 654; AI Crawler: no rows
-            returned, 55, 138; Search Engine Crawler: no rows returned, 64, 138, across three
-            Monday-Sunday weeks). Dataset and method included.
+            a weekly series by category (AI Search: no rows returned, 4, 654, 2,407; AI Crawler:
+            no rows returned, 55, 138, 438; Search Engine Crawler: no rows returned, 64, 138,
+            459, across four Monday-Sunday weeks). Dataset and method included.
           </p>
           <a href="/research/ai-crawler-census" class="link-arrow mt-5">
             <span>Read the census</span>
