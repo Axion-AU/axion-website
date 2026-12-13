@@ -417,6 +417,35 @@ html.has-js .js-only {
   font-size: 0.9375rem;
 }
 
+/* Why a website (v3.1 owner-facing block, last section in main) */
+.why-a-website {
+  padding-block: var(--space-10) var(--space-12);
+  border-top: 1px solid var(--border);
+}
+
+.why-a-website h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 var(--space-4);
+}
+
+.why-a-website ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  max-width: 56ch;
+}
+
+.why-a-website li {
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  margin: 0;
+}
+
 /* Footer & discreet preview notice */
 .preview-footer {
   border-top: 1px solid var(--border);
