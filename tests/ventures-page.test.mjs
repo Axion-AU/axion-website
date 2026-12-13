@@ -24,3 +24,9 @@ test('/ventures FAQ answers stay grounded in the published page facts', () => {
   assert.ok(page.includes('adaptive coach as a foundation'));
   assert.ok(page.includes('No price or general availability is published on this page'));
 });
+
+test('/ventures lists MunchRun in earlier studio work (internal-linking audit)', () => {
+  assert.ok(page.includes('href="/ventures/munchrun"'));
+  assert.ok(page.includes('Paused delivery concept'));
+  assert.ok(page.includes('Food delivery designed around living wages and commission-free restaurants.'));
+});

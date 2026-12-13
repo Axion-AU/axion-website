@@ -28,3 +28,8 @@ test('About FAQ answers stay grounded in the facts published on the page', () =>
   assert.ok(page.includes('hypothetical particle proposed to explain why physical structure holds'));
   assert.ok(!page.includes('A$'), 'no price invented for the about page');
 });
+
+test('About links the MagnetLab founder-history page from body copy (internal-linking audit)', () => {
+  assert.ok(page.includes('href="/ventures/magnetlab"'));
+  assert.ok(page.includes('<a href="/ventures/magnetlab">MagnetLab</a>'));
+});
