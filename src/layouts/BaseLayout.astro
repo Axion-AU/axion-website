@@ -375,6 +375,8 @@ const usesDefaultOg = image === '/og.png';
             var topic = new URLSearchParams(window.location.search).get('topic');
             if (marker.indexOf('newsletter') !== -1) {
               track('newsletter_signup', {});
+            } else if (marker.indexOf('/api/careers') !== -1) {
+              track('careers_eoi_submit', {});
             } else if (marker.indexOf('/api/contact') !== -1 || topic) {
               track('contact_submit', topic ? { topic: topic } : {});
               if (topic === 'mergegate') track('free_audit_enquiry', { channel: 'contact_form' });
