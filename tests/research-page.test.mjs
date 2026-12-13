@@ -21,6 +21,8 @@ test('Research FAQ answers stay grounded in the facts published on the page', ()
   assert.ok(page.includes('100 most-starred active projects on GitHub'));
   assert.ok(page.includes('most required checks cannot be seen from outside'));
   assert.ok(page.includes('Subscribe to get each new study by email'));
-  assert.ok(page.includes('Both studies currently listed here are dated 12 Dec 2026'));
+  assert.ok(page.includes('The AI crawler census'));
+  assert.ok(page.includes('13 Dec 2026'));
+  assert.ok(page.includes('/research/ai-crawler-census'));
   assert.ok(!page.includes('A$'), 'no price invented for the research index');
 });
