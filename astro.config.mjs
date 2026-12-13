@@ -60,5 +60,9 @@ export default defineConfig({
     '/fde': { destination: '/services', status: 301 },
     '/after-the-cut': { destination: '/ventures/munchrun', status: 301 },
     '/sitemap.xml': { destination: '/sitemap-index.xml', status: 301 },
+    '/writing/blind-ai-prompting-vs-software-engineering-ten-site-redesign': {
+      destination: '/writing/what-makes-an-effective-small-business-website',
+      status: 301,
+    },
   },
 });

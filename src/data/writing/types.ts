@@ -11,14 +11,12 @@ export type Block =
   | { type: 'ul'; items: string[] }
   | { type: 'quote'; text: string }
   | { type: 'code'; text: string }
-  | { type: 'callout'; label: string; text: string }
   | { type: 'table'; headers: string[]; rows: string[][] }
   | {
       type: 'compare';
       title: string;
-      tag: string;
-      beforeNote: string;
-      afterNote: string;
+      focus: string;
+      summary: string;
       beforeHref: string;
       afterHref: string;
       desktopBefore: ImageAsset;
