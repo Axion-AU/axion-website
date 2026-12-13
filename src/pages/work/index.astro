@@ -8,6 +8,52 @@ import { archive } from '@/data/ventures';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const featuredArchive = archive.slice(0, 5);
+
+const faqEntries = [
+  {
+    question: 'What work does Axion show on this page?',
+    answer:
+      'Selected production software systems built by Axion Ventures in Melbourne. The page features two production systems built for Fusion Party Australia — a participation and policy platform, and an editorial publishing system. Each case study covers the problem, the system designed and delivered, and the outcome.',
+  },
+  {
+    question: 'What is Fusion Engage?',
+    answer:
+      'A participation platform for Fusion Party Australia. Members discuss and amend proposals, vote in ballots, and publish policy, with the wording, the vote and the published policy kept as separate records. Delivered: full application architecture, a hash-bound ballot state machine, Better Auth membership gating, MongoDB versioning and production deployment, using Astro 7, TypeScript, MongoDB, Better Auth, Docker and Coolify.',
+  },
+  {
+    question: 'What is Fusion Signal?',
+    answer:
+      'An editorial intelligence system built for Fusion Party Australia that watches sources, drafts and verifies content, and publishes only through recorded approval. Delivered: a Cloudflare Workers pipeline backed by D1, KV and Queues, a three-signal verification gate with human approval required by default, and lane reconciliation, using Cloudflare Workers, Hono, D1, KV, Queues and Browser Rendering.',
+  },
+  {
+    question: 'What roles did Axion have on these systems?',
+    answer:
+      'As published on each case study: architecture, engineering and deployment for Fusion Engage (status: In production), and systems architecture, engineering and operations for Fusion Signal (status: Deployed / internal).',
+  },
+  {
+    question: 'What earlier projects are listed?',
+    answer:
+      'The earlier-projects list includes the Transport Inequality Engine (2026, Rust, TypeScript, Leaflet and GTFS open data), PoliCRM (2025, Python, FastAPI, Selenium and React), and Merry Berry Açaí (2023, remote collaboration and incentive design), with a link to the full work archive.',
+  },
+  {
+    question: 'How do I discuss similar engineering work, and is a price published here?',
+    answer:
+      'This page links to discussing On-call FDE and to exploring SlopCheck, under “Need engineering help or a software assessment?”. No price is published on this page itself.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
@@ -19,6 +65,7 @@ const featuredArchive = archive.slice(0, 5);
     { name: 'Engineering', href: '/services' },
     { name: 'Selected Work', href: '/work' },
   ]}
+  jsonLd={faqJsonLd}
 >
   <PageHeader tone="engineering">
     <span slot="meta" class="label-mono">Engineering · Production systems</span>
@@ -142,6 +189,38 @@ const featuredArchive = archive.slice(0, 5);
             <span>Explore SlopCheck</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="border-t border-obsidian" aria-labelledby="work-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="work-faq-heading" class="display-md text-obsidian">Questions about selected work</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            What is shown, who it was built for, and what this page does not publish.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>

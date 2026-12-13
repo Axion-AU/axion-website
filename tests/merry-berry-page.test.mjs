@@ -12,7 +12,7 @@ test('Merry Berry page carries FAQPage schema only for the merry-berry-acai slug
   assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
   assert.ok(page.includes('mainEntity: merryBerryFaqEntries.map((entry) => ({'));
   assert.ok(page.includes('/ventures/merry-berry-acai'));
-  assert.ok(page.includes('jsonLd={isMerryBerry ? merryBerryFaqJsonLd : undefined}'));
+  assert.ok(page.includes('isMerryBerry ? merryBerryFaqJsonLd'));
   assert.ok(page.includes('id="merry-berry-faq-heading"'));
   // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));

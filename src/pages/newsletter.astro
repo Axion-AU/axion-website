@@ -2,6 +2,52 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import NewsletterForm from '@/components/NewsletterForm.astro';
+
+const faqEntries = [
+  {
+    question: 'What is the Axion newsletter, and how often does it send?',
+    answer:
+      'Axion research and product notes: original findings from the software Axion audits and the tools it builds, such as how often GitHub merge protections are broken, what AI-built codebases actually get wrong, and benchmarks with the method shown so the work can be checked. It is sent roughly once a month, and only when there is something worth your time.',
+  },
+  {
+    question: 'What topics can I choose to hear about?',
+    answer:
+      'Three topics: research and benchmarks (original findings, datasets and methods you can check), software assurance (SlopCheck, Bundlebound, QuarantineCheck and MergeGate findings), and new tools and products (free utilities and new Axion products worth trying). The subscribe form lets you choose the topics you care about and Axion sticks to them; ticking nothing sends all three.',
+  },
+  {
+    question: 'What actually lands in the inbox?',
+    answer:
+      'Research first: quantified findings from SlopCheck, Bundlebound, QuarantineCheck and MergeGate, with data and methods you can reproduce. Free tools when they are ready: small utilities that answer a real question, free to use without an account. Occasional product news, such as new Axion products and pricing changes, clearly labelled as such.',
+  },
+  {
+    question: 'How do I subscribe, and when am I actually on the list?',
+    answer:
+      'Enter your email address on this page and choose your topics; Axion emails you a confirmation link. You are only on the list once you confirm. The page publishes no price for the newsletter and no account is described as part of subscribing.',
+  },
+  {
+    question: 'Does Axion sell or share subscriber email addresses?',
+    answer:
+      'No. The page states Axion never sells or shares your address. Every email identifies Axion, says why you are receiving it, and carries a one-click unsubscribe.',
+  },
+  {
+    question: 'Is the newsletter a sales sequence?',
+    answer:
+      'No. The subscribe form states Axion emails when it publishes research, a benchmark or a useful free tool — roughly once a month, with no sales sequences. Product news, when it appears, is occasional and clearly labelled as product news rather than research.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
@@ -11,6 +57,7 @@ import NewsletterForm from '@/components/NewsletterForm.astro';
     { name: 'Home', href: '/' },
     { name: 'Newsletter', href: '/newsletter' },
   ]}
+  jsonLd={faqJsonLd}
 >
   <PageHeader>
     <span slot="meta" class="label-mono">Mailing list</span>
@@ -56,6 +103,38 @@ import NewsletterForm from '@/components/NewsletterForm.astro';
           <div class="mt-6">
             <NewsletterForm source="newsletter-page" />
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="border-t border-obsidian" aria-labelledby="newsletter-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="newsletter-faq-heading" class="display-md text-obsidian">Questions about subscribing</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            What is sent, how often, and how confirmation and unsubscribe work.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>
