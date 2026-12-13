@@ -2,6 +2,10 @@
 
 Newest first. Each decision records what changed, why, and what it costs.
 
+## D15 — Separate internal operational documentation from public publications
+
+**Decision:** External Axion writing, guides and marketing assets must frame work around what matters to prospective readers and clients rather than exposing internal engineering retrospectives, early prototype failure modes, pipeline version tags, commit hashes, or verification script names. Public publications distinguish clearly between prospective businesses or uncommissioned demonstrations and paying clients, never imply unmeasured commercial or customer losses, avoid artificial splits between AI assistance and software engineering, and state precisely what automated and manual checks verified without attributing decisions to named individuals without evidence. **Why:** Evidence-backed transparency means reporting reproducible technical measurements and scope limits accurately, not publishing internal QA logs as marketing copy. **Cost:** Internal postmortems stay in repository records (`docs/project/`, `_internal/`) while public writing stays customer-centred and verifiable. Applies to all existing and future external publications.
+
 ## D14 — SLC page design baseline
 
 **Decision:** Restore the full-width display type, two-column editorial composition and explanatory copy as the `/slc` baseline. Motion is a one-time reveal on the existing demonstrations; it does not set section height or gate information on scroll position. **Why:** a viewport-locked, scroll-linked rebuild reduced legibility and made the page depend on interaction. The restored version holds up as a static full-page capture. **Cost:** the scroll-linked app demonstrations were removed; a small reserve interaction and visible before/after states were kept.

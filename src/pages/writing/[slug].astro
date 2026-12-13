@@ -220,12 +220,27 @@ const faqJsonLd = {
   })),
 };
 
+const postFaqJsonLd = post.faq
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.faq.items.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
+        },
+      })),
+    }
+  : null;
+
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: post.title,
   description: post.description,
-  image: new URL('/og.png', site.url).toString(),
+  image: new URL(post.ogImage ?? '/og.png', site.url).toString(),
   datePublished: post.date,
   dateModified: post.date,
   inLanguage: 'en-AU',
@@ -253,7 +268,7 @@ const articleJsonLd = {
     { name: 'Writing', href: '/writing' },
     { name: post.title, href: `/writing/${post.slug}` },
   ]}
-  jsonLd={isSlopcheckEvidence ? [articleJsonLd, slopcheckEvidenceFaqJsonLd] : isSlowAfterLaunch ? [articleJsonLd, slowAfterLaunchFaqJsonLd] : isWhatGoesWrong ? [articleJsonLd, whatGoesWrongFaqJsonLd] : isVibeChecklist ? [articleJsonLd, faqJsonLd] : articleJsonLd}
+  jsonLd={isSlopcheckEvidence ? [articleJsonLd, slopcheckEvidenceFaqJsonLd] : isSlowAfterLaunch ? [articleJsonLd, slowAfterLaunchFaqJsonLd] : isWhatGoesWrong ? [articleJsonLd, whatGoesWrongFaqJsonLd] : isVibeChecklist ? [articleJsonLd, faqJsonLd] : postFaqJsonLd ? [articleJsonLd, postFaqJsonLd] : articleJsonLd}
   publishedTime={post.date}
   modifiedTime={post.date}
 >
@@ -266,15 +281,15 @@ const articleJsonLd = {
   </PageHeader>
 
   <article class="container-page py-14 md:py-20">
-    <div class="article mx-auto max-w-[68ch]">
+    <div class="article mx-auto max-w-5xl">
       {
         post.blocks.map((block, index) => {
           if (block.type === 'h2') {
-            return <h2 class={index === 0 ? '!mt-0' : ''}>{block.text}</h2>;
+            return <h2 class={`mx-auto max-w-[68ch] ${index === 0 ? '!mt-0' : ''}`}>{block.text}</h2>;
           }
           if (block.type === 'ul') {
             return (
-              <ul>
+              <ul class="mx-auto max-w-[68ch]">
                 {block.items.map((item) => (
                   <li>{item}</li>
                 ))}
@@ -282,16 +297,111 @@ const articleJsonLd = {
             );
           }
           if (block.type === 'quote') {
-            return <blockquote>{block.text}</blockquote>;
+            return <blockquote class="mx-auto max-w-[68ch]">{block.text}</blockquote>;
           }
           if (block.type === 'code') {
             return (
-              <pre class="overflow-x-auto border border-obsidian bg-chalk-ash p-4 font-mono text-[13px] leading-relaxed text-obsidian">
+              <pre class="mx-auto max-w-[68ch] overflow-x-auto border border-obsidian bg-chalk-ash p-4 font-mono text-[13px] leading-relaxed text-obsidian">
                 <code>{block.text}</code>
               </pre>
             );
           }
-          return <p>{block.text}</p>;
+          if (block.type === 'table') {
+            return (
+              <div class="mx-auto max-w-4xl overflow-x-auto py-4">
+                <table>
+                  <thead>
+                    <tr class="border-b border-obsidian">
+                      {block.headers.map((h) => (
+                        <th scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === 0 ? 'font-semibold text-obsidian whitespace-nowrap pr-6' : 'text-sm leading-relaxed text-ink-mid'}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+          if (block.type === 'compare') {
+            return (
+              <section class="mx-auto max-w-5xl border border-rule bg-chalk-raised p-6 md:p-8" aria-label={block.title}>
+                <div class="border-b border-rule pb-4">
+                  <p class="label-mono !mt-0 text-ink-soft">{block.focus}</p>
+                  <h3 class="!mt-1 font-display text-xl font-bold text-obsidian">{block.title}</h3>
+                  <p class="!mt-2 max-w-[64ch] text-sm leading-relaxed text-ink-mid">{block.summary}</p>
+                </div>
+                <div class="mt-6 grid gap-5 md:grid-cols-2">
+                  <figure class="min-w-0 border border-rule bg-chalk">
+                    <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs text-ink-soft">
+                      <span>Generic baseline</span>
+                      <a href={block.beforeHref} target="_blank" rel="noopener noreferrer" class="text-obsidian">View demo</a>
+                    </figcaption>
+                    <img
+                      src={block.desktopBefore.src}
+                      alt={block.desktopBefore.alt}
+                      width={block.desktopBefore.width}
+                      height={block.desktopBefore.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full"
+                    />
+                  </figure>
+                  <figure class="min-w-0 border border-obsidian bg-chalk">
+                    <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs font-semibold text-cobalt">
+                      <span>Trade-specific design</span>
+                      <a href={block.afterHref} target="_blank" rel="noopener noreferrer">View demo</a>
+                    </figcaption>
+                    <img
+                      src={block.desktopAfter.src}
+                      alt={block.desktopAfter.alt}
+                      width={block.desktopAfter.width}
+                      height={block.desktopAfter.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full"
+                    />
+                  </figure>
+                </div>
+                {block.mobileBefore && block.mobileAfter && (
+                  <div class="mt-5 grid max-w-[560px] grid-cols-1 gap-5 sm:grid-cols-2">
+                    <figure class="min-w-0 border border-rule bg-chalk">
+                      <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs text-ink-soft">Mobile baseline</figcaption>
+                      <img
+                        src={block.mobileBefore.src}
+                        alt={block.mobileBefore.alt}
+                        width={block.mobileBefore.width}
+                        height={block.mobileBefore.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="block h-auto w-full"
+                      />
+                    </figure>
+                    <figure class="min-w-0 border border-obsidian bg-chalk">
+                      <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs font-semibold text-cobalt">Mobile refined</figcaption>
+                      <img
+                        src={block.mobileAfter.src}
+                        alt={block.mobileAfter.alt}
+                        width={block.mobileAfter.width}
+                        height={block.mobileAfter.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="block h-auto w-full"
+                      />
+                    </figure>
+                  </div>
+                )}
+              </section>
+            );
+          }
+          return <p class="mx-auto max-w-[68ch]">{block.text}</p>;
         })
       }
     </div>
@@ -403,6 +513,36 @@ const articleJsonLd = {
           </div>
           <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
             {faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    post.faq && (
+      <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby={post.faq.headingId}>
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <h2 id={post.faq.headingId} class="display-md text-obsidian">{post.faq.heading}</h2>
+            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+              {post.faq.intro}
+            </p>
+          </div>
+          <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+            {post.faq.items.map((entry) => (
               <details class="group border-b border-rule">
                 <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                   <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">

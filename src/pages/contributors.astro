@@ -1,229 +1,629 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import NewsletterForm from '@/components/NewsletterForm.astro';
 import OpenSourceActivity from '@/components/OpenSourceActivity.astro';
-import { site, slopcheck } from '@/data/site';
-import socialProof from '@/data/social-proof.json';
+import { site } from '@/data/site';
+import {
+  contributionOpportunities,
+  contributorProjects,
+  projectsInPreparation,
+  recognisedContributors,
+} from '@/data/contributors';
 
-const title = 'Contributors and open source';
-const description =
-  'External engineers contribute to Axion’s open-source tools under the same independent review standard as client work. Who they are, what landed, and how the figures are counted.';
-const pageUrl = `${site.url}/contributors`;
-const generatedDate = new Date(socialProof.generatedAt).toLocaleDateString('en-AU', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Australia/Melbourne',
-});
+const beginnerIssues = contributionOpportunities.filter((item) => item.pathway === 'beginner');
+const experiencedIssues = contributionOpportunities.filter(
+  (item) => item.pathway === 'experienced',
+);
 
-const pageSchema = {
+const contributorsPageJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description,
-  url: pageUrl,
+  '@type': 'CollectionPage',
+  name: 'Axion Contributors',
+  url: `${site.url}/contributors`,
+  description:
+    'Open-source software and engineering research community program at Axion Ventures, featuring MIT-licensed tools, GitHub issues, guidelines and code of conduct.',
   isPartOf: { '@id': `${site.url}/#website` },
-  about: {
-    '@type': 'Thing',
-    name: 'Open-source contributions to Axion tools',
-    description:
-      'Merged pull requests from engineers outside Axion, each reviewed independently before landing.',
-  },
+  publisher: { '@id': `${site.url}/#organization` },
 };
 
-// Testing practice per tool, verified against the repositories on the
-// generation date in src/data/social-proof.json. Update alongside the data.
-const testingNotes: Record<string, string> = {
-  quarantinecheck:
-    '35 unit tests using only the Python standard library, including synthetic JUnit fixtures for pytest, Vitest, Playwright and Go, plus a demo script covering five end-to-end scenarios.',
-  bundlebound:
-    '58 unit tests and a benchmark harness. Development cases are labelled; a held-out set is kept apart so results are not tuned against it. CI runs on every push.',
-  'slopcheck-action':
-    'A Node test suite plus a smoke test of 110 assertions over a deliberately risky fixture repository.',
-  slopcheck:
-    'A corpus of fixture applications and calibration against the OWASP BenchmarkPython suite: 1,230 labelled cases split into calibration and held-out validation sets, with the method published in the repository.',
-  'axion-website':
-    'Page-level and data tests for the public pages and the figures on this page, run locally and in CI on pull requests.',
+const faqEntries = [
+  {
+    question: 'Who can participate in Axion Contributors?',
+    answer:
+      'Engineers, researchers, technical writers and students anywhere in the world may pick up public GitHub issues on our MIT-licensed tools or verify our open engineering datasets.',
+  },
+  {
+    question: 'Why does a for-profit business run an open-source contributor program?',
+    answer:
+      'Public verification tools and reproducible benchmarks gain trust when outsiders can inspect, test and improve the underlying rules. Community participation strengthens shared public tooling rather than supplying commercial client labour.',
+  },
+  {
+    question: 'Are there minimum hours, deadlines or quotas?',
+    answer:
+      'No. Every participant sets their own pace, chooses what interests them, and can step away at any point without notice or obligation.',
+  },
+  {
+    question: 'How is intellectual property handled on pull requests?',
+    answer:
+      'Software repositories listed here use the MIT Licence on an inbound-equals-outbound basis, so accepted code stays MIT-licensed for everyone without a separate contributor licence agreement.',
+  },
+  {
+    question: 'Why are some Axion products not listed for pull requests yet?',
+    answer:
+      'Commercial service codebases and repositories that still lack an explicit open-source licence file or clean public issue tracker are held back until licensing and scope are unambiguously ready.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/contributors`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: entry.answer,
+    },
+  })),
 };
 ---
 
 <BaseLayout
-  title={`${title} | ${site.legalName}`}
-  description={description}
+  title="Axion Contributors | Open-Source & Research Community"
+  description="Contribute to Axion Ventures open-source verification tools and public engineering research. Voluntary, self-directed GitHub issues, guidelines and recognition."
+  headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
-    { name: 'Contributors', href: '/contributors' },
+    { name: 'Company', href: '/about' },
+    { name: 'Axion Contributors', href: '/contributors' },
   ]}
-  jsonLd={[pageSchema]}
+  jsonLd={[contributorsPageJsonLd, faqJsonLd]}
 >
-  <PageHeader>
-    <span slot="meta" class="label-mono">Open source · External contributions</span>
-    <span slot="title">Engineers outside Axion have improved our tools. You can read their work.</span>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Community program · MIT open source · Voluntary</span>
+    <span slot="title">Axion Contributors.</span>
     <p slot="intro">
-      Axion publishes working tools for checking AI-built software. Outside engineers contribute to
-      them through scoped public issues. Every contribution is reviewed independently before it
-      lands: we check out the change, run the tests ourselves and probe the edge cases the pull
-      request did not cover. AI assistance is welcome. The standard applied to the result is the
-      same either way.
+      Help build open verification tools for software quality, evidence checking and continuous
+      integration (CI), or independently replicate our published engineering studies. Participation
+      is voluntary, self-directed and strictly separate from paid commercial work.
     </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="#opportunities"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+      >
+        <span>Browse open GitHub issues</span>
+        <IconArrow />
+      </a>
+      <a
+        href="#onboarding"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-stage-rule-strong px-5 text-[14px] font-semibold text-stage-ink transition-colors hover:border-stage-cobalt hover:text-stage-cobalt"
+      >
+        <span>Read onboarding guide</span>
+      </a>
+      <a
+        href="/careers"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-stage-rule px-5 text-[14px] font-semibold text-stage-muted transition-colors hover:border-stage-ink hover:text-stage-ink"
+      >
+        <span>Paid roles and careers</span>
+      </a>
+    </div>
   </PageHeader>
 
-  <section class="container-page py-14 md:py-20" aria-labelledby="contributors-heading">
-    <div class="grid gap-8 md:grid-cols-12">
-      <div class="md:col-span-4">
-        <h2 id="contributors-heading" class="display-md text-obsidian">
-          Who has contributed, and what landed
+  <section class="container-page py-14 md:py-20" aria-labelledby="mission-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="label-mono text-ink-soft">Mission and transparency</p>
+        <h2 id="mission-heading" class="display-md mt-3 text-obsidian">
+          Open verification tooling built in public.
         </h2>
-        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Each line links to the merged change. Contributors are volunteers; a merged contribution
-          is not a commercial relationship and we do not present it as one.
-        </p>
-        <a href="/writing/first-external-contributions" class="link-arrow mt-6">
-          <span>How we reviewed the first five</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
       </div>
-      <div class="md:col-span-7 md:col-start-6">
-        <OpenSourceActivity variant="full" />
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-obsidian bg-chalk-ash" aria-labelledby="tools-heading">
-    <div class="container-page py-14 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12">
-        <div class="md:col-span-4">
-          <h2 id="tools-heading" class="display-md text-obsidian">The tools themselves</h2>
-          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            The same checking discipline we sell commercially is applied to these repositories.
-            QuarantineCheck, Bundlebound and the SlopCheck Action are free and MIT-licensed.
-            SlopCheck’s free scan runs in your browser; the full-tree report is paid. This
-            site’s own repository is public.
+      <div class="md:col-span-7">
+        <div class="body-copy max-w-[62ch]">
+          <p>
+            Axion Contributors exists to keep our open-source software verification tools and
+            empirical engineering datasets useful, testable and accountable. Contributors
+            participate to sharpen practical engineering skills, add test coverage for real-world
+            toolchains, test published claims and help keep free developer utilities reliable.
           </p>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <ul class="divide-y divide-rule border-y border-rule">
-            {
-              socialProof.repositories.map((repo) => (
-                <li class="py-6">
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">
-                      <a
-                        href={repo.url}
-                        class="underline decoration-cobalt underline-offset-4 hover:text-cobalt"
-                      >
-                        {repo.name}
-                      </a>
-                    </h3>
-                    <p class="font-mono text-[11px] text-ink-soft tabular">
-                      {repo.externalMergedPrs} external {repo.externalMergedPrs === 1 ? 'merge' : 'merges'}
-                      {repo.latestRelease && (
-                        <>
-                          {' · '}
-                          <a href={repo.latestRelease.url} class="underline underline-offset-4 hover:text-cobalt">
-                            {repo.latestRelease.tag}
-                          </a>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                  <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-mid">{repo.description}</p>
-                  <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-soft">
-                    {testingNotes[repo.name]}
-                  </p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-obsidian" aria-labelledby="contribute-heading">
-    <div class="container-page py-14 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12">
-        <div class="md:col-span-4">
-          <h2 id="contribute-heading" class="display-md text-obsidian">Contribute</h2>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <div class="body-copy max-w-[62ch]">
-            <p>
-              Open issues are scoped before they are published: the problem, the expected behaviour
-              and the tests that will prove it. If you take one on, run the repository’s test suite
-              locally and say what you ran in your pull request. Fixtures must be synthetic. Never
-              commit real test data, customer data or credentials.
-            </p>
-            <p>
-              <a
-                href="https://github.com/Axion-AU/.github/blob/main/CONTRIBUTING.md"
-                class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
-              >
-                Organisation contribution guidelines
-              </a>{' '}
-              state the standard in full, including our position on AI-assisted contributions.
-            </p>
-          </div>
-          <ul class="mt-6 divide-y divide-rule border-t border-rule">
-            <li class="flex items-baseline justify-between gap-6 py-4">
-              <a
-                href="https://github.com/Axion-AU/quarantinecheck/issues?q=is%3Aopen+label%3A%22help+wanted%22"
-                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
-              >
-                QuarantineCheck help-wanted issues
-              </a>
-              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
-            </li>
-            <li class="flex items-baseline justify-between gap-6 py-4">
-              <a
-                href="https://github.com/Axion-AU/bundlebound/issues?q=is%3Aopen+label%3A%22help+wanted%22"
-                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
-              >
-                Bundlebound help-wanted issues
-              </a>
-              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
-            </li>
-            <li class="flex items-baseline justify-between gap-6 py-4">
-              <a
-                href="https://github.com/Axion-AU/slopcheck-action/issues?q=is%3Aopen+label%3A%22help+wanted%22"
-                class="font-semibold text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt"
-              >
-                SlopCheck Action help-wanted issues
-              </a>
-              <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
-            </li>
-          </ul>
-          <p class="mt-8 text-sm leading-relaxed text-ink-mid">
-            Figures and testing descriptions on this page were generated and verified {generatedDate}
-            from the GitHub API and the repositories themselves. Star and fork counts are not
-            presented as evidence of use. If anything here disagrees with a linked repository, the
-            repository is right and we will fix the page.
+          <p>
+            Axion Ventures is a for-profit business in Melbourne (Australian Business Number 31 279
+            957 127). We keep commercial client services and proprietary products out of this
+            program. Community contributions never replace paid employees or contractors, and we do
+            not offer future employment or compensation in exchange for unpaid pull requests.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="surface-dark surface-assure border-t border-stage-rule-strong bg-stage">
-    <div class="container-page py-16 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12 md:items-end">
-        <div class="md:col-span-7">
-          <h2 class="display-md text-stage-ink">Check your own codebase the same way.</h2>
-          <p class="mt-4 max-w-[54ch] text-sm leading-relaxed text-assure-muted">
-            Start with a free in-browser scan of a public repository, or order the A$79
-            whole-repository report directly.
+  <section class="border-t border-obsidian" aria-labelledby="landed-heading">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label-mono text-ink-soft">External contributions</p>
+          <h2 id="landed-heading" class="display-md mt-3 text-obsidian">
+            Merged pull requests from engineers outside Axion.
+          </h2>
+          <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-mid">
+            Each change landed after independent review: we checked out the branch, ran the tests
+            ourselves and probed cases the pull request did not cover. Figures on this page are
+            regenerated from the GitHub API. Recognition in the directory below stays opt-in.
           </p>
-        </div>
-        <div class="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
-          <a href={slopcheck.url} class="link-arrow !text-stage-ink">
-            <span>Run the free SlopCheck scan</span>
-            <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/contact?topic=assure" class="link-arrow !text-stage-ink">
-            <span>Talk to Axion Assure</span>
+          <a href="/writing/first-external-contributions" class="link-arrow mt-6">
+            <span>How we checked the first five changes</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
+        </div>
+        <div class="md:col-span-7">
+          <OpenSourceActivity variant="full" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="projects"
+    class="scroll-mt-24 border-y border-obsidian bg-chalk-ash"
+    aria-labelledby="projects-heading"
+  >
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader title="Active public projects.">
+        <a
+          href="https://github.com/Axion-AU"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-arrow"
+        >
+          <span>Axion on GitHub</span>
+          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+      </SectionHeader>
+      <p id="projects-heading" class="mt-4 max-w-[64ch] text-base leading-relaxed text-ink-mid">
+        Every project listed below has been audited for public visibility, clear scope and explicit
+        open-source or research terms before launch.
+      </p>
+
+      <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-2">
+        {
+          contributorProjects.map((project) => (
+            <article class="flex flex-col justify-between bg-chalk-raised p-7 md:p-8">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="label-mono text-cobalt">{project.repoFullName}</span>
+                  <Status status={project.licence} tone="active" />
+                </div>
+                <h3 class="mt-4 text-2xl font-bold tracking-[-0.02em] text-obsidian">
+                  {project.name}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink-mid">{project.summary}</p>
+                <dl class="mt-5 space-y-2 border-t border-rule pt-4 text-xs leading-relaxed">
+                  <div>
+                    <dt class="font-mono text-[11px] font-semibold text-ink-soft">Stack</dt>
+                    <dd class="mt-0.5 text-obsidian">{project.stack}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-mono text-[11px] font-semibold text-ink-soft">Scope</dt>
+                    <dd class="mt-0.5 text-ink-mid">{project.scopeNote}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-5 border-t border-rule pt-4">
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow text-cobalt"
+                >
+                  <span>Repository</span>
+                  <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={project.contributingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow"
+                >
+                  <span>Contribution guide</span>
+                  <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+                </a>
+                <a href={project.siteHref} class="link-arrow">
+                  <span>Project page</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 border border-obsidian bg-chalk-raised p-7 md:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
+            Projects currently held in preparation
+          </h3>
+          <Status status="Not yet accepting external pull requests" tone="hold" />
+        </div>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          {
+            projectsInPreparation.map((item) => (
+              <article class="border-l-2 border-orange-ink pl-5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h4 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{item.name}</h4>
+                  <span class="font-mono text-[11px] text-orange-ink">{item.status}</span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-ink-mid">{item.reason}</p>
+                <p class="mt-2 text-xs leading-relaxed text-ink-soft">{item.openNow}</p>
+                <div class="mt-3 flex flex-wrap gap-4">
+                  <a href={item.siteHref} class="link-arrow">
+                    <span>Read project overview</span>
+                    <IconArrow class="arrow h-3.5 w-3.5" />
+                  </a>
+                  {item.openNowHref && item.openNowLabel && (
+                    <a href={item.openNowHref} class="link-arrow text-cobalt">
+                      <span>{item.openNowLabel}</span>
+                      <IconArrow class="arrow h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="opportunities"
+    class="container-page scroll-mt-24 py-16 md:py-24"
+    aria-labelledby="issues-heading"
+  >
+    <SectionHeader title="Open contribution opportunities." />
+    <p id="issues-heading" class="mt-4 max-w-[64ch] text-base leading-relaxed text-ink-mid">
+      Every card links directly to a documented GitHub issue with clear acceptance criteria and
+      local verification commands. Pick one that interests you, or discuss another improvement in
+      an issue thread first.
+    </p>
+
+    <div class="mt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-3">
+        <h3 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Beginner-friendly pathway
+        </h3>
+        <span class="label-mono text-cobalt">
+          Synthetic fixtures · Examples · Dataset replication
+        </span>
+      </div>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          beginnerIssues.map((issue) => (
+            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-6">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="label-mono text-cobalt">
+                    {issue.projectName} · #{issue.issueNumber}
+                  </span>
+                  <div class="flex flex-wrap gap-1.5">
+                    {issue.labels.map((lbl) => (
+                      <span class="rounded-[2px] border border-rule bg-chalk px-2 py-0.5 font-mono text-[11px] text-ink-soft">
+                        {lbl}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h4 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+                  {issue.title}
+                </h4>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-mid">{issue.summary}</p>
+              </div>
+              <div class="mt-5 border-t border-rule pt-4">
+                <a
+                  href={issue.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow text-cobalt"
+                >
+                  <span>View GitHub issue #{issue.issueNumber}</span>
+                  <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-14">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-3">
+        <h3 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Experienced contributor pathway
+        </h3>
+        <span class="label-mono text-orange-ink">
+          SARIF output · Edge-case fixes · Parser & analysis extensions
+        </span>
+      </div>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          experiencedIssues.map((issue) => (
+            <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-6">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="label-mono text-orange-ink">
+                    {issue.projectName} · #{issue.issueNumber}
+                  </span>
+                  <div class="flex flex-wrap gap-1.5">
+                    {issue.labels.map((lbl) => (
+                      <span class="rounded-[2px] border border-rule bg-chalk px-2 py-0.5 font-mono text-[11px] text-ink-soft">
+                        {lbl}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h4 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+                  {issue.title}
+                </h4>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-mid">{issue.summary}</p>
+              </div>
+              <div class="mt-5 border-t border-rule pt-4">
+                <a
+                  href={issue.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow text-cobalt"
+                >
+                  <span>View GitHub issue #{issue.issueNumber}</span>
+                  <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="onboarding"
+    class="scroll-mt-24 border-y border-obsidian bg-chalk-ash"
+    aria-labelledby="onboarding-heading"
+  >
+    <div class="container-page py-16 md:py-24">
+      <SectionHeader title="Straightforward onboarding and stewardship." />
+      <p id="onboarding-heading" class="mt-4 max-w-[64ch] text-base leading-relaxed text-ink-mid">
+        Four steps from picking an issue to shipping a clean pull request, backed by active
+        maintainer triage.
+      </p>
+
+      <div class="mt-10 grid gap-px border border-obsidian bg-obsidian sm:grid-cols-2 lg:grid-cols-4">
+        <article class="bg-chalk-raised p-6">
+          <span class="index-condensed text-2xl text-cobalt">01</span>
+          <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+            Pick an open issue
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+            Leave a quick comment on the GitHub issue if you plan to look at it, so two people do
+            not duplicate the same task unnecessarily.
+          </p>
+        </article>
+        <article class="bg-chalk-raised p-6">
+          <span class="index-condensed text-2xl text-cobalt">02</span>
+          <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+            Run tests locally
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+            Read the repository guide, install nothing extra beyond the standard Python or Node
+            toolchain, and verify existing tests pass before editing.
+          </p>
+        </article>
+        <article class="bg-chalk-raised p-6">
+          <span class="index-condensed text-2xl text-cobalt">03</span>
+          <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+            Submit synthetic tests
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+            Include focused automated tests and purely fictional fixtures. Never commit real
+            customer files, credentials or confidential test records.
+          </p>
+        </article>
+        <article class="bg-chalk-raised p-6">
+          <span class="index-condensed text-2xl text-cobalt">04</span>
+          <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-obsidian">
+            Review and recognition
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">
+            Maintainers review external pull requests directly, share actionable feedback and list
+            your name on this page only if you explicitly ask to be included.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-8 border border-obsidian bg-chalk-raised p-7">
+        <p class="label-mono text-orange-ink">Ongoing stewardship commitment</p>
+        <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-ink-mid">
+          We maintain accessible issues as scopes evolve, keep documentation up to date and review
+          external pull requests promptly. If an issue is superseded or paused, we close or relabel
+          it rather than leaving stale tasks open.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="guidelines"
+    class="container-page scroll-mt-24 py-16 md:py-24"
+    aria-labelledby="guidelines-heading"
+  >
+    <h2 id="guidelines-heading" class="display-md text-obsidian">
+      Guidelines, licensing, Fair Work boundary and Code of Conduct
+    </h2>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <article class="border border-obsidian bg-chalk-raised p-7">
+        <p class="label-mono text-cobalt">Licensing and guidelines</p>
+        <h3 class="mt-3 text-xl font-bold tracking-[-0.02em] text-obsidian">
+          MIT inbound equals outbound
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          All listed software repositories use the MIT Licence. Contributions are accepted under the
+          same MIT terms, keeping tools free for personal, academic and commercial use alike.
+          Research replications follow transparent attribution for public datasets.
+        </p>
+        <p class="mt-3 text-xs leading-relaxed text-ink-soft">
+          Disclose material AI assistance in your pull request description and verify generated code
+          against tests before submitting.
+        </p>
+      </article>
+
+      <article class="border border-obsidian bg-chalk-raised p-7">
+        <p class="label-mono text-orange-ink">Fair Work boundary</p>
+        <h3 class="mt-3 text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Voluntary and separate from employment
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Because Axion Ventures operates as a for-profit business, Australian Fair Work standards
+          require clear separation between community work and commercial labour. Community pull
+          requests carry zero rosters, deadlines, output quotas or commercial obligations.
+        </p>
+        <p class="mt-3 text-xs leading-relaxed text-ink-soft">
+          You are free to stop at any time. Looking for paid contracting or future roles? Visit{' '}
+          <a href="/careers" class="text-obsidian underline decoration-cobalt">
+            Careers at Axion
+          </a>
+          .
+        </p>
+      </article>
+
+      <article id="code-of-conduct" class="scroll-mt-24 border border-obsidian bg-chalk-raised p-7">
+        <p class="label-mono text-cobalt">Code of conduct</p>
+        <h3 class="mt-3 text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Direct, respectful collaboration
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+          Critique code, methods and assumptions rather than people. Harassment, discrimination,
+          personal attacks, unsolicited commercial spam or publishing someone else&rsquo;s private
+          information are not tolerated across our repositories or discussion threads.
+        </p>
+        <p class="mt-3 text-xs leading-relaxed text-ink-soft">
+          Report conduct concerns privately to{' '}
+          <a
+            href={`mailto:${site.email}`}
+            class="text-obsidian underline decoration-cobalt"
+          >
+            {site.email}
+          </a>
+          .
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section
+    id="recognition"
+    class="scroll-mt-24 border-y border-obsidian bg-chalk-ash"
+    aria-labelledby="recognition-heading"
+  >
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label-mono text-ink-soft">Public recognition</p>
+          <h2 id="recognition-heading" class="display-md mt-3 text-obsidian">
+            Credited only with your consent.
+          </h2>
+        </div>
+        <div class="md:col-span-7">
+          {
+            recognisedContributors.length === 0 ? (
+              <div class="border border-obsidian bg-chalk-raised p-7">
+                <p class="label-mono text-cobalt">Launch cohort</p>
+                <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+                  Axion Contributors has just launched. External pull requests have begun to merge,
+                  as listed above. When a pull request or research replication is merged, we ask
+                  whether you would like your name, GitHub handle and link published in this
+                  directory, and update or remove entries whenever you ask.
+                </p>
+              </div>
+            ) : (
+              <ul class="grid gap-4 sm:grid-cols-2">
+                {recognisedContributors.map((person) => (
+                  <li class="border border-obsidian bg-chalk-raised p-5">
+                    <a
+                      href={person.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-obsidian underline decoration-cobalt"
+                    >
+                      {person.name} (@{person.handle})
+                    </a>
+                    <p class="mt-1 font-mono text-[11px] text-ink-soft">{person.projectName}</p>
+                    <p class="mt-2 text-sm text-ink-mid">{person.contributionSummary}</p>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="mailing-list"
+    class="surface-dark stage-grid-bg border-b border-stage-rule-strong bg-stage text-stage-ink scroll-mt-24"
+    aria-labelledby="mailing-list-heading"
+  >
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label-mono text-stage-vermilion">Optional updates</p>
+          <h2 id="mailing-list-heading" class="display-md mt-3 text-stage-ink">
+            Community mailing list
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-stage-muted">
+            Subscribe if you would like occasional email updates when we publish new datasets,
+            assurance findings or open-source releases. Double opt-in confirmation applies, and
+            every message has a one-click unsubscribe link.
+          </p>
+        </div>
+        <div class="border border-stage-rule-strong bg-stage-surface p-7 md:col-span-7">
+          <NewsletterForm source="contributors" variant="full" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="bg-chalk-ash"
+    aria-labelledby="contributors-faq-heading"
+  >
+    <div class="container-page py-16 md:py-20">
+      <div class="border border-obsidian bg-chalk-raised p-7 md:p-9">
+        <h2 id="contributors-faq-heading" class="display-md text-obsidian">
+          Questions about Axion Contributors
+        </h2>
+        <div class="mt-6 divide-y divide-rule border-t border-rule">
+          {
+            faqEntries.map((entry) => (
+              <details class="group">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-base font-semibold text-obsidian transition-colors hover:text-cobalt [&::-webkit-details-marker]:hidden">
+                  <span>{entry.question}</span>
+                  <span
+                    class="font-mono text-xs text-ink-soft transition-transform group-open:text-orange-ink"
+                    aria-hidden="true"
+                  >
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>

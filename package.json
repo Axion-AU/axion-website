@@ -11,6 +11,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "qa:editorial": "node scripts/check-editorial-quality.mjs",
+    "qa:built": "node scripts/check-built-site.mjs",
+    "qa": "npm run qa:editorial && npm run check && npm run build && npm run qa:built && npm test",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
