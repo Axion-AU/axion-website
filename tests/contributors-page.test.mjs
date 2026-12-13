@@ -52,3 +52,24 @@ test('Contributors data directory verifies licensing and links only real GitHub 
   // Launch cohort must not fabricate contributors.
   assert.equal(recognisedContributors.length, 0);
 });
+
+test('Social proof data behind the merged-contributions section is internally consistent', () => {
+  const data = JSON.parse(
+    readFileSync(new URL('../src/data/social-proof.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(data.totals.externalMergedPrs, data.recentMerges.length);
+  const authors = new Set(data.recentMerges.map((m) => m.author));
+  assert.equal(data.totals.externalContributors, authors.size);
+  assert.ok(!authors.has('finneh4249'), 'owner account must not count as external');
+  const reposWithMerges = new Set(data.recentMerges.map((m) => m.repository));
+  assert.equal(data.totals.repositoriesWithExternalMerges, reposWithMerges.size);
+  for (const merge of data.recentMerges) {
+    assert.ok(
+      merge.url.startsWith('https://github.com/Axion-AU/'),
+      `unverifiable merge link: ${merge.url}`,
+    );
+    assert.ok(merge.mergedAt, 'merge must carry a timestamp');
+  }
+  assert.ok(page.includes('Merged pull requests from engineers outside Axion.'));
+  assert.ok(page.includes('OpenSourceActivity variant="full"'));
+});
