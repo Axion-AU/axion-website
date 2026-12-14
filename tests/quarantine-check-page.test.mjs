@@ -21,6 +21,9 @@ const requiredEvidence = [
 test('QuarantineCheck source retains unbranded flaky-test intent and verified evidence', async () => {
   const source = await readFile(sourcePath, 'utf8');
   assert.match(source, /const title = 'Quarantine flaky tests with proof, an owner and an expiry';/);
+  assert.match(source, /const supportEnquiryUrl = '\/contact\?topic=quarantinecheck';/);
+  assert.match(source, /href=\{supportEnquiryUrl\}[^>]*>Enquire about paid support/);
+  assert.match(source, /href=\{supportEmailUrl\}[^>]*>Email us instead/);
   assert.match(source, /Prove a test is flaky with same-commit pass and fail evidence/);
   for (const evidence of requiredEvidence) {
     assert.ok(source.includes(evidence), `missing verified evidence: ${evidence}`);
@@ -40,6 +43,8 @@ test('built QuarantineCheck page has expected title, evidence and JSON-LD types'
   }
 
   const html = await readFile(htmlPath, 'utf8');
+  assert.match(html, /href="\/contact\?topic=quarantinecheck"[^>]*>Enquire about paid support/);
+  assert.match(html, /href="mailto:[^"]+QuarantineCheck%20support%20enquiry"[^>]*>Email us instead/);
   assert.match(html, /<title>Quarantine flaky tests with proof, an owner and an expiry \| Axion<\/title>/);
   for (const evidence of requiredEvidence) {
     assert.ok(html.includes(evidence), `built page missing verified evidence: ${evidence}`);
