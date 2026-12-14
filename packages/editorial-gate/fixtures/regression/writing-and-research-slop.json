@@ -1,0 +1,68 @@
+[
+  {
+    "id": "footer-sales-pitch-cliche",
+    "file": "src/components/Footer.astro",
+    "profile": "axion-studio",
+    "expectedRule": "ai-formulaic-slogan",
+    "text": "Get the research, not the sales pitch. No sales sequences."
+  },
+  {
+    "id": "writing-stale-40-file-limit",
+    "file": "src/data/writing/posts/what-goes-wrong-in-ai-built-code.ts",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-claim:slopcheck-stale-40-files",
+    "text": "SlopCheck reflects automated checks across a 40-file sample per repository, and it reads only what you make public."
+  },
+  {
+    "id": "writing-personal-github-disclosure",
+    "file": "src/data/writing/posts/ai-app-slow-after-launch.ts",
+    "profile": "axion-studio",
+    "expectedRule": "awkward-personal-disclosure",
+    "text": "Most of the rest were prototypes and abandoned ideas, which is what a personal GitHub account looks like."
+  },
+  {
+    "id": "writing-slug-raw-backticks-and-routes",
+    "file": "writing/what-goes-wrong-in-ai-built-code/index.html",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>What goes wrong in AI-built code | Axion</title><meta name='description' content='Common structural faults in AI-generated codebases and how to fix them.'></head><body><main><h1>What goes wrong in AI-built code</h1><p>Search for `@ts-ignore` in your source directory, or see our services (/services).</p></main></body></html>",
+    "expectedRule": "unrendered-markdown-backticks"
+  },
+  {
+    "id": "research-false-both-studies",
+    "file": "src/pages/research/index.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-claim:research-stale-both-studies",
+    "text": "Both studies currently listed here are dated 12 Dec 2026: the 200-repository census and the MergeGate report."
+  },
+  {
+    "id": "research-language-ranking-contradiction",
+    "file": "src/pages/research/agent-ready-repositories-by-language.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-claim:language-breakdown-ranking-error",
+    "text": "By language, TypeScript and Rust are the most likely to carry both files."
+  },
+  {
+    "id": "research-mergegate-tier-b-leak",
+    "file": "src/pages/research/mergegate-patterns.astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-taxonomy-leak",
+    "text": "The dataset compares Tier B finding counts and Tier B flagged-check codes using the analysis script's label."
+  },
+  {
+    "id": "research-melton-relative-jsonld-url",
+    "file": "research/melton-transport-accessibility-scores/index.html",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Melton transport accessibility scores | Axion</title><meta name='description' content='Timetable frequency scores for Melton public transport stops.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"Dataset\",\"name\":\"Melton scores\",\"distribution\":[{\"@type\":\"DataDownload\",\"contentUrl\":\"/research/melton-transport-scores-rail-2026.csv\"}]}</script></head><body><main><h1>Melton transport accessibility scores</h1><p>Scores for Melton rail and bus corridors.</p></main></body></html>",
+    "expectedRule": "relative-jsonld-url"
+  },
+  {
+    "id": "index-duplicate-website-id",
+    "file": "index.html",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Axion Ventures | Software Engineering Australia</title><meta name='description' content='Melbourne software engineering studio and independent code verification.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://axionventures.com.au/#website\"}</script><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://axionventures.com.au/#website\"}</script></head><body><main><h1>Practical software engineering from Melbourne.</h1><p>Clear fixed-fee reviews and steady engineering delivery.</p></main></body></html>",
+    "expectedRule": "duplicate-jsonld-id"
+  }
+]

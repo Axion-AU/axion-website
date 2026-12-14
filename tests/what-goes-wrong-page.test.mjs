@@ -2,27 +2,24 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const page = readFileSync(new URL('../src/pages/writing/[slug].astro', import.meta.url), 'utf8');
+const template = readFileSync(new URL('../src/pages/writing/[slug].astro', import.meta.url), 'utf8');
+const postSrc = readFileSync(new URL('../src/data/writing/posts/what-goes-wrong-in-ai-built-code.ts', import.meta.url), 'utf8');
 
-test('What-goes-wrong article carries FAQPage schema scoped to its slug', () => {
-  assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage');
-  assert.ok(page.includes("post.slug === 'what-goes-wrong-in-ai-built-code'"), 'FAQ must be slug-scoped');
-  assert.ok(page.includes('[articleJsonLd, faqJsonLd]'), 'existing Article schema must be preserved alongside FAQPage');
-  assert.ok(page.includes('id="what-goes-wrong-faq-heading"'));
-  // BreadcrumbList is emitted by BaseLayout from the breadcrumbs prop — not duplicated here.
-  assert.ok(!page.includes('BreadcrumbList'), 'BreadcrumbList must not be duplicated in the page');
+test('What-goes-wrong article carries FAQPage and Article schema without duplicate BreadcrumbList', () => {
+  assert.ok(template.includes("'@type': 'FAQPage'"), 'missing FAQPage');
+  assert.ok(template.includes("'@type': 'Article'"), 'missing Article');
+  assert.ok(template.includes('postFaqJsonLd ? [articleJsonLd, postFaqJsonLd] : articleJsonLd'));
+  assert.ok(!template.includes('BreadcrumbList'));
+  assert.ok(postSrc.includes("slug: 'what-goes-wrong-in-ai-built-code'"));
+  assert.ok(postSrc.includes('faq:'));
 });
 
 test('What-goes-wrong FAQ answers stay grounded in the published article', () => {
-  assert.ok(page.includes('internal inventory of 145 repositories'));
-  assert.ok(page.includes('read the exit code, not the summary line'));
-  assert.ok(page.includes('strict mode is on'));
-  assert.ok(page.includes('live key spent time in git history'));
-  assert.ok(page.includes('rotating the key'));
-  assert.ok(page.includes('node_modules, dist, .next and build'));
-  assert.ok(page.includes('over 900 lines'));
-  assert.ok(page.includes('dangerouslySetInnerHTML'));
-  assert.ok(page.includes('signing up as a new user in an incognito window'));
-  assert.ok(page.includes('40-file sample per repository'));
-  assert.ok(page.includes('needs no account, and reads only what you make public'));
+  assert.ok(!postSrc.includes('second year of changes costs three times'));
+  assert.ok(postSrc.includes('Revoke or rotate the key'));
+  assert.ok(postSrc.includes('exit code'));
+  assert.ok(postSrc.includes('.env'));
+  assert.ok(postSrc.includes('dangerouslySetInnerHTML'));
+  assert.ok(postSrc.includes('SlopCheck'));
+  assert.ok(!postSrc.includes('A$'));
 });

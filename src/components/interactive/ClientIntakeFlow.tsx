@@ -816,7 +816,7 @@ export default function ClientIntakeFlow() {
                   </Button>
                 </div>
                 <p className="font-mono text-[11px] text-ink-soft">
-                  Replies arrive within two business days.{' '}
+                  We aim to reply within two business days.{' '}
                   <a
                     href="/policies/privacy"
                     className="underline underline-offset-2 hover:text-obsidian"

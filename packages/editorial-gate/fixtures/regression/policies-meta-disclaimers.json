@@ -1,0 +1,38 @@
+[
+  {
+    "id": "policies-meta-no-price-disclaimer",
+    "file": "src/pages/policies/[slug].astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "No. This policy states the commitments above and publishes no specific price, certification or outcome claim."
+  },
+  {
+    "id": "policies-index-topic-param-and-em-dash",
+    "file": "src/pages/policies/index.astro",
+    "profile": "axion-studio",
+    "expectedRule": "em-dash-connector",
+    "text": "Contact Axion directly about a policy via the contact page — so an individual engagement is governed by its own agreed terms, not this index page alone."
+  },
+  {
+    "id": "policies-tautological-faq",
+    "file": "src/pages/policies/[slug].astro",
+    "profile": "axion-studio",
+    "type": "faq-duplication",
+    "nonFaqText": "Axion considers accessibility and privacy when designing and testing a product.",
+    "faqItems": [
+      {
+        "question": "How are accessibility and privacy considered in product design?",
+        "answer": "Axion considers accessibility and privacy when designing and testing a product."
+      }
+    ],
+    "expectedRule": "faq-tautological-answer"
+  },
+  {
+    "id": "policies-awkward-title",
+    "file": "policies/privacy/index.html",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Privacy and your data Policy | Axion Ventures</title><meta name='description' content='Short summary description for policy page testing purposes here.'></head><body><main><h1>Privacy and your data</h1><p>We keep data handling clear and documented.</p></main></body></html>",
+    "expectedRule": "awkward-policy-title"
+  }
+]

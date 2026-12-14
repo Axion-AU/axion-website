@@ -1,7 +1,9 @@
 # Product Marketing Context
 
-**Document version:** v6
-**Last updated:** 2026-12-11
+**Document version:** v7
+**Last updated:** 2026-12-13
+
+> **Public vs internal editorial boundary (D15):** External Axion writing, guides and case studies are customer-facing publications, not internal engineering retrospectives. Do not expose internal QA failures, pipeline labels, commit hashes, or verification scripts; never conflate prospects or demonstrations with clients; never imply unmeasured customer losses; avoid artificial AI-versus-engineering splits; state reproducible evidence and scope limits precisely without attributing decisions to named individuals without evidence.
 
 > **Current ventures (D13):** Nexus, Forge and Zetto are the studio's current work. They share the adaptive coach as a foundation; public copy states that and nothing more about it. Do not invent details about Forge or the coach. Nexus has no authorisation to take deposits and offers no financial products — that notice is legally required and stays.
 

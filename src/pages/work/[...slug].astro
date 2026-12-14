@@ -24,12 +24,18 @@ const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.o
 const current = all.findIndex((item) => item.id === entry.id);
 const next = all[(current + 1) % all.length];
 
+const caseStudyImage =
+  entry.id === 'fusion-engage'
+    ? new URL(fusionEngageShot.src, site.url).toString()
+    : new URL('/og.png', site.url).toString();
+
 const caseStudyJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: entry.data.seoTitle ?? entry.data.title,
   description: entry.data.seoDescription ?? entry.data.summary,
-  image: new URL('/og.png', site.url).toString(),
+  image: caseStudyImage,
+  datePublished: `${entry.data.year}-01-01`,
   author: { '@id': `${site.url}/#organization` },
   publisher: { '@id': `${site.url}/#organization` },
   mainEntityOfPage: {
@@ -38,129 +44,20 @@ const caseStudyJsonLd = {
   },
 };
 
-// FAQPage optimisation scoped to Fusion Signal only — every answer is grounded
-// in facts published in src/content/work/fusion-signal.mdx. Other case
-// studies are unchanged.
-const signalFaqEntries =
-  entry.id === 'fusion-signal'
-    ? [
-        {
-          question: 'What is Fusion Signal?',
-          answer:
-            'An editorial intelligence system and the internal content operating system for Fusion Party Australia, built by Axion Ventures in systems architecture, engineering and operations roles and deployed internally in 2026. It watches a catalogue of sources, classifies what is relevant, drafts content, sends it through review and publishing, and records engagement outcomes. It runs as internal publishing infrastructure behind public accounts.',
-        },
-        {
-          question: 'How is a generated item kept from publishing unchecked?',
-          answer:
-            'Every generated item stays a draft until an approval is recorded. A low-risk item can be auto-approved only when three independent signals agree: the generator\'s own risk report, a deterministic keyword backstop, and an independent verifier that is never shown the generator\'s verdict. Disagreement, malformed output or a verifier outage sends the item to a human, and auto-approval is off by default. Before any approval, a deterministic integrity gate inspects the persisted copy for assistant preambles, prompt leakage, placeholders, truncation, unbalanced delimiters, duplicated thread parts and platform limits; it does not call a model or prove the copy is true.',
-        },
-        {
-          question: 'What technology does Fusion Signal run on, and how large is it?',
-          answer:
-            'A single Cloudflare Worker that owns the HTTP API, the cron dispatch and the queue consumer, with Hono providing the API surface, Cloudflare Access authenticating operators, D1 as the delivery ledger and KV holding cursors and counters. There are 43 migrations, 36 application tables, 102 route declarations and four cron schedules. At the last count the source tree was about 27,000 lines of JavaScript across 124 files, with a test suite of 147 files and roughly 23,000 lines.',
-        },
-        {
-          question: 'How does source ingestion stay fair and durable?',
-          answer:
-            'The watcher takes a bounded chunk, walks the catalogue with a stride coprime to its length and rotates by clock slot, so every feed is visited once per cycle and each tick samples across the catalogue rather than living at the top of it. Discovery is separate from generation: the poller fetches and enqueues, and each story is processed in its own invocation. Feed validators are saved only after every fetched item has been consumed, so a future 304 response cannot make an unseen tail invisible forever. Deduplication combines seen identifiers with title similarity inside a deliberately short window.',
-        },
-        {
-          question: 'How does publishing reconcile with external platforms?',
-          answer:
-            'A scheduler selects approved rows, claims one account-and-network lane with a conditional update, reloads the row and rechecks live constraints before calling a platform adapter. Mastodon receives a stable idempotency key and Bluesky a stable key derived from the delivery. For Facebook, a timeout leaves the remote outcome unknown, so the row is quarantined for an operator rather than retried blindly. D1 and external platforms cannot commit in one transaction, so this is retry protection, not exactly-once delivery, and reconciliation handles recovery.',
-        },
-        {
-          question: 'How are cost and learning handled, and what are the known limits?',
-          answer:
-            'Generation is bounded by inventory targets, per-feed daily shares and a cap on policy grinds per half-hour tick. Spend is recorded per call and per Take, with a ledger and indirect budgets rather than a dollar cap, which the case study records as an open gap. The learning loop tracks outcomes at one, six, twenty-four and seventy-two hours, rewards slots and content classes, and turns findings into proposals a human must approve. Auto-approval is off by default, automated mention polling has been retired, some dashboard metrics are aggregate and partial, and the integrity and grounding gates run mechanical checks and leave factual accuracy to human reviewers.',
-        },
-      ]
-    : [];
 
-const signalFaqJsonLd =
-  signalFaqEntries.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: signalFaqEntries.map((entry) => ({
-          '@type': 'Question',
-          name: entry.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: entry.answer,
-          },
-        })),
-      }
-    : null;
-
-// FAQPage optimisation scoped to Fusion Engage only — every answer is grounded
-// in facts published in src/content/work/fusion-engage.mdx. Other case studies
-// are unchanged.
-const engageFaqEntries =
-  entry.id === 'fusion-engage'
-    ? [
-        {
-          question: 'What is Fusion Engage?',
-          answer:
-            'A participation platform for Fusion Party Australia, in production in 2026, built by Axion Ventures in an architecture, engineering and deployment role. Members discuss and amend proposals, vote in ballots and publish policy, while the wording, the vote and the published policy are kept as separate records so the organisation can show afterwards exactly what was voted on.',
-        },
-        {
-          question: 'How does a proposal become published policy?',
-          answer:
-            'A verified member creates a proposal with versioned wording from the start. Members discuss it and can submit structured amendments; an accepted amendment produces a new version. An officer opens a ballot tied to one exact version, eligible members vote approve, abstain or reject, the result is certified, and ratification and publication are separate steps.',
-        },
-        {
-          question: 'How is it proven that a vote applied to the wording people saw?',
-          answer:
-            'Every version of a proposal is hashed, and each version records the version it came from. A ballot is bound to one hash: if the wording changes before anyone votes, the binding is cleared and remade; once a vote exists, the system refuses substantive edits. Retries are idempotent, so a repeated request cannot create a second binding, and votes recorded against other wording are not reassigned to a new version.',
-        },
-        {
-          question: 'Who can comment, amend and vote?',
-          answer:
-            'Verified members can comment, take a position on a proposal, submit an amendment and vote when a ballot opens; party officers use an administrative workspace to manage the process and record the result. One eligibility function drives proposal lists, digest emails, vote casting and notification audiences. National ballots are open to any verified member; branch ballots require a recognised branch and active membership.',
-        },
-        {
-          question: 'What technology does Fusion Engage run on?',
-          answer:
-            'A server-rendered Astro application with React islands, running as a Node server in Docker on Coolify, with MongoDB accessed through the Node driver and Better Auth providing email magic links, optional Google sign-in and passkeys. The repository contains about 425 source files and 126,000 lines of TypeScript and Astro, 54 documented collections, 74 API route files and 109 handlers, and a 108-file test suite; CI runs type checks, documentation link checks, a build, a MongoDB 8 replica set and five Playwright journeys.',
-        },
-        {
-          question: 'What is not finished on Fusion Engage?',
-          answer:
-            'On a fresh install the policy registry is empty — the 78 seeded records are proposals, not adopted policy. Role-based access control is partly enforced, the notification outbox is not yet driven by a production scheduler, and there is no eligibility snapshot at ballot open, so a historical roll cannot be reconstructed. Vote secrecy depends on configuration, and accessibility is a written requirement rather than an audited result.',
-        },
-      ]
-    : [];
-
-const engageFaqJsonLd =
-  engageFaqEntries.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: engageFaqEntries.map((entry) => ({
-          '@type': 'Question',
-          name: entry.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: entry.answer,
-          },
-        })),
-      }
-    : null;
 ---
 
 <BaseLayout
-  title={entry.data.seoTitle ?? `${entry.data.title} | ${entry.data.client}`}
+  title={entry.data.seoTitle ?? `${entry.data.title}: ${entry.data.client}`}
   description={entry.data.seoDescription ?? entry.data.summary}
   type="article"
   headerTheme="dark"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Engineering', href: '/services' },
+    { name: 'Services', href: '/services' },
     { name: 'Selected Work', href: '/work' },
     { name: entry.data.title, href: `/work/${entry.id}` },
   ]}
-  jsonLd={[caseStudyJsonLd, ...(signalFaqJsonLd ? [signalFaqJsonLd] : []), ...(engageFaqJsonLd ? [engageFaqJsonLd] : [])]}
+  jsonLd={caseStudyJsonLd}
 >
   <header class="surface-dark engineering-grid-bg border-b border-stage-rule-strong border-t-[3px] border-t-cobalt text-stage-ink">
     <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
@@ -172,6 +69,7 @@ const engageFaqJsonLd =
         </span>
       </div>
       <p class="lede mt-6 max-w-[60ch] !text-engineering-muted">{entry.data.summary}</p>
+      {entry.id === 'fusion-engage' && <a href="https://engage.fusionparty.org.au" class="link-arrow mt-5">Visit Fusion Engage <IconArrow direction="up-right" /></a>}
     </div>
   </header>
 
@@ -226,56 +124,7 @@ const engageFaqJsonLd =
         <div class="article mt-12 max-w-[68ch]">
           <Content />
         </div>
-        {
-          signalFaqEntries.length > 0 && (
-            <section class="mt-14 max-w-[68ch] border-t border-obsidian pt-10" aria-labelledby="fusion-signal-faq-heading">
-              <h2 id="fusion-signal-faq-heading" class="display-md text-obsidian">
-                Questions about Fusion Signal
-              </h2>
-              <div class="mt-6">
-                {signalFaqEntries.map((faq) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {faq.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )
-        }
-        {
-          engageFaqEntries.length > 0 && (
-            <section class="mt-14 max-w-[68ch] border-t border-obsidian pt-10" aria-labelledby="fusion-engage-faq-heading">
-              <h2 id="fusion-engage-faq-heading" class="display-md text-obsidian">
-                Questions about Fusion Engage
-              </h2>
-              <div class="mt-6">
-                {engageFaqEntries.map((faq) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {faq.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )
-        }
+
       </div>
     </div>
   </div>
@@ -303,7 +152,7 @@ const engageFaqJsonLd =
           </a>
 
           <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
-            <p class="text-sm text-ink-mid">Explore the rest of Axion Ventures:</p>
+            <p class="text-sm text-ink-mid">Interested in a similar system? <a href="/contact" class="underline">Contact Axion</a>.</p>
             <div class="flex flex-wrap gap-6">
               <a href="/ventures" class="link-arrow">
                 <span>Explore studio ventures</span>

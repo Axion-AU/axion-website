@@ -6,36 +6,36 @@ import { site } from '@/data/site';
 
 const title = 'Verify AI report claims against source documents';
 const description =
-  'Deterministic citation verification for AI reports: check claims, numbers, tables and evidence versions locally, with fail-closed CI gates and explicit abstentions.';
+  'Check generated claims, figures and table sums locally against supplied documents. Failures can stop a CI build when required checks do not pass.';
 const pageUrl = `${site.url}/bundlebound`;
 const repositoryUrl = 'https://github.com/Axion-AU/bundlebound';
 const publicActionCommit = '77a2da9c9f161764e8d86feb203803bbd7f53afc';
 
 const faqEntries = [
   {
-    question: 'What does Bundlebound verify in an AI-generated report?',
+    question: 'What should our team do when Bundlebound exits with code 2 or 3?',
     answer:
-      'Bundlebound checks generated assertions against source versions supplied by the operator. It can ground claims in bounded passages, resolve stable citation IDs, surface numeric, period and quote mismatches, and verify selected table cells and same-unit sums or differences with operand provenance. A literal match establishes what a source states; it does not establish that the source is true or that a paraphrase is entailed.',
+      'Exit 2 reports uncovered or mismatched claims in the output JSON; inspect the cited claim locations, update the draft or source bundle, and re-run the check. Exit 3 means a required check or parser could not run, so fix the environment or parser failure before trusting a build.',
   },
   {
-    question: 'How does fail-closed report verification work?',
+    question: 'What data leaves our environment if we enable optional external model checks?',
     answer:
-      'The CLI returns 0 when policy passes, 2 on a policy failure, 3 when required verification could not run, and 1 on a configuration or execution error. The standard coverage gate gives no credit to partial results or exemptions. Unknown or stale citations, changed wording and incomplete deterministic proof return insufficient evidence rather than support.',
+      'The core runs completely offline using Python’s standard library, and citation-only URLs are never fetched. If you supply explicit operator credentials for an optional external provider check, only the enabled claim and candidate excerpt pairs are sent to that provider; the deterministic verdict stays unchanged if that check fails.',
   },
   {
-    question: 'Can Bundlebound detect hallucinated numbers in AI reports?',
+    question: 'Why did version 0.3.0 accept none of the 124 supported SciFact prose claims?',
     answer:
-      'It can detect mechanical numeric mismatches and check exact Decimal arithmetic or structured table relationships against supplied evidence. It cannot prove that every number is globally correct. The application must select the permitted evidence scope and the semantic reason for combining cells; a source can itself be wrong, and general same-scope contradiction and causal inference remain open problems.',
+      'In the v0.3.0 evaluation, exact text matching was required on prose claims rather than accepting paraphrases. That prevented false accepts (0/176) but caused v0.3.0 to abstain on all 296 mapped claims and accept 0/124 supported claims.',
   },
   {
-    question: 'Does Bundlebound send report documents to an external AI service?',
+    question: 'What preparation does Bundlebound need for PDF and DOCX sources?',
     answer:
-      'The core is offline and standard-library only. Citation-only URLs are recorded but never fetched. Optional lexical, local NLI and external model interfaces are advisory: provider failure or an ungrounded result leaves the deterministic verdict unchanged. External transmission requires explicit consent and operator-supplied credentials, and remains subject to the application’s egress policy.',
+      'Optional PDF and DOCX parser extras extract plain text and table grids before the offline verifier runs. For untrusted uploads, run parsing in a separate, resource-bounded worker process and verify extracted table headers are unique so arithmetic checks do not reject duplicate column labels.',
   },
   {
-    question: 'What are Bundlebound’s current verification limits?',
+    question: 'When should a team use the MIT CLI directly versus booking Tender Check or CI setup?',
     answer:
-      'Version 0.3.0 abstained on all 296 mapped SciFact prose claims, accepting 0/124 supported claims when exact verbatim grounding was absent. Sentence splitting does not resolve coordinated claims or cross-sentence references; paraphrase entailment, quoted-speech attribution and general contradiction remain unproven. The local SQLite store supports one writer per database and does not provide signed provenance, a multiwriter service or a corpus-scale memory bound.',
+      'Use the free MIT-licensed CLI and GitHub Action directly when your team already owns document ingestion and pipeline rules. Choose Tender Check (A$490 ex GST) for a one-off review of a tender, grant or proposal, or book CI setup (A$990 ex GST) for help wiring source bundles and allowlists into your pipeline.',
   },
 ];
 
@@ -58,28 +58,29 @@ const softwareSchema = {
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Tender and proposal verification',
-  serviceType: 'Fixed-price tender, grant and proposal evidence verification',
+  name: 'Bundlebound CI implementation & support',
+  serviceType: 'Continuous integration document-verification setup and support',
   provider: { '@id': `${site.url}/#organization` },
   areaServed: 'Australia',
-  url: `${site.url}/tender-check`,
+  url: pageUrl,
   description:
-    'Fixed-price verification of tender, grant and proposal documents against supplied source material, with findings and coverage limits made explicit.',
-  offers: {
-    '@type': 'Offer',
-    price: '490',
-    priceCurrency: 'AUD',
-    description: 'A$490 ex GST',
-  },
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${site.url}/tools` },
-    { '@type': 'ListItem', position: 3, name: 'Bundlebound', item: pageUrl },
+    'Fixed-fee continuous integration setup for Bundlebound source bundles, coverage thresholds, and allowlists (A$990 ex GST), with optional priority support (A$49/month ex GST).',
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Bundlebound CI implementation',
+      price: '990',
+      priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Priority support',
+      price: '49',
+      priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
+      description: 'Monthly priority support after CI setup (A$49/month ex GST)',
+    },
   ],
 };
 
@@ -108,23 +109,32 @@ const actionQuickStart = `- uses: actions/checkout@v4
     fail-on: error`;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[softwareSchema, faqSchema, breadcrumbSchema, serviceSchema]}>
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Tools', href: '/tools' },
+    { name: 'Bundlebound', href: '/bundlebound' },
+  ]}
+  jsonLd={[softwareSchema, faqSchema, serviceSchema]}
+>
   <PageHeader>
-    <span slot="meta" class="label-mono text-ink-soft">Bundlebound · MIT-licensed · offline core</span>
+    <span slot="meta" class="label-mono text-ink-soft">Bundlebound · MIT licence · Offline core</span>
     <span slot="title">Verify AI report claims against source documents.</span>
     <p slot="intro">
-      Bundlebound is a deterministic citation and numeric verification CLI, GitHub Action and Python API.
-      It checks generated assertions against supplied evidence, returns claim-level findings and fails closed
-      when your verification policy is not met. It does not claim general-purpose factual truth.
+      Supply a draft report and your approved source files; Bundlebound checks citations, exact passages and table arithmetic locally, returning claim-level findings that can block a CI build when required checks fail or abstain. The CLI, GitHub Action and Python library are free under the MIT licence, with optional paid CI setup and report-review services available separately.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={repositoryUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
         <span>Get Bundlebound on GitHub</span><IconArrow />
       </a>
       <a href="/tender-check" class="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-obsidian px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk">
-        Fixed-price report verification
+        Fixed-price report verification (A$490 ex GST)
       </a>
     </div>
+    <p class="mt-4 max-w-[66ch] text-xs leading-relaxed text-ink-soft">
+      The quickstart below pins a verified commit on the public repository’s main branch; the stricter v0.3.0 evaluation rules shown in the benchmarks remain separate from that public commit.
+    </p>
   </PageHeader>
 
   <section class="border-b border-obsidian bg-chalk-raised" aria-labelledby="verification-contract">
@@ -132,7 +142,7 @@ const actionQuickStart = `- uses: actions/checkout@v4
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
           <p class="label-mono text-orange-ink">Verification contract</p>
-          <h2 id="verification-contract" class="display-md mt-3 text-obsidian">Evidence in. A defensible gate out.</h2>
+          <h2 id="verification-contract" class="display-md mt-3 text-obsidian">Deterministic checks and explicit unresolved verdicts.</h2>
           <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
             The operator controls source acquisition, source trust, tenant scope and publication. Bundlebound
             supplies mechanical checks and an explicit unresolved state instead of turning partial agreement into support.
@@ -145,14 +155,14 @@ const actionQuickStart = `- uses: actions/checkout@v4
             <p class="mt-2 text-sm leading-relaxed text-ink-mid">Exit 0 means policy pass; 2 means policy failure; 3 means required verification could not run; 1 means configuration or execution error. Coverage, contradictions, outcomes and finding severity can gate a build.</p>
           </article>
           <article class="bg-chalk p-6">
-            <p class="label-mono text-cobalt">02 · Whole-document custody</p>
+            <p class="label-mono text-cobalt">02 · Where your source documents stay</p>
             <h3 class="mt-3 text-lg font-bold text-obsidian">Your application keeps source authority</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-mid">Reports and local evidence remain inside the running environment. Citation-only URLs are never fetched. The application supplies credentials, acquisition, source-read authority and branch or tenant boundaries.</p>
           </article>
           <article class="bg-chalk p-6">
-            <p class="label-mono text-cobalt">03 · Deterministic first</p>
+            <p class="label-mono text-cobalt">03 · How exact text matching works</p>
             <h3 class="mt-3 text-lg font-bold text-obsidian">Advisory models cannot override the verdict</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-mid">Complete passage equality supports the deterministic prose path. Isolated numbers, dates, quotes and arithmetic remain partial checks. Optional lexical, local NLI and external providers are advisory; failure preserves the deterministic outcome.</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-mid">Deterministic prose checks require complete passage equality, while paraphrased claims abstain unless matched by another configured check. Isolated numbers, dates, quotes and arithmetic remain partial checks. Optional lexical, local natural language inference (NLI) and external providers are advisory; failure preserves the deterministic outcome.</p>
           </article>
           <article class="bg-chalk p-6">
             <p class="label-mono text-cobalt">04 · Versioned evidence</p>
@@ -180,15 +190,15 @@ const actionQuickStart = `- uses: actions/checkout@v4
       <p class="label-mono text-orange-ink">Measured results &amp; explicit limits</p>
       <h2 id="benchmark-heading" class="display-md mt-3 text-obsidian">Benchmark the check you actually need.</h2>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        These results come from the checked-in v0.4.0 reproduction record and independent assurance report.
-        Timings are single local runs. External inference spend was A$0 across the FinQA and SciFact runs.
+        Benchmark table results compare the separate v0.3.0 evaluation engine against the earlier v0.2.0
+        baseline. Timings reflect single local runs with A$0 spent on external model inference.
       </p>
     </div>
 
     <div class="mt-8 overflow-x-auto border border-obsidian">
       <table class="w-full min-w-[1040px] border-collapse bg-chalk text-left text-sm">
         <caption class="border-b border-obsidian bg-chalk-raised p-4 text-left font-semibold text-obsidian">
-          Verified Bundlebound benchmark results
+          Bundlebound benchmark runs (v0.3.0 evaluation vs v0.2.0 baseline)
         </caption>
         <thead class="bg-obsidian font-mono text-xs text-chalk">
           <tr>
@@ -236,19 +246,18 @@ const actionQuickStart = `- uses: actions/checkout@v4
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <div class="border-l-2 border-orange pl-5">
         <h3 class="font-bold text-obsidian">Do not read abstention as accuracy</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">The final SciFact engine produced no decisive outcomes. Its value in that run is the absence of false acceptance under a strict policy, paired with a complete loss of supported-claim acceptance.</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">In the v0.3.0 SciFact run, exact-match rules produced no false accepts (0/176) because the engine abstained on all 296 mapped claims and accepted 0/124 supported paraphrases.</p>
       </div>
       <div class="border-l-2 border-orange pl-5">
-        <h3 class="font-bold text-obsidian">Unmeasured remains unclaimed</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">RAGTruth and TRUE were not scored. Learned-model gain and inference latency remain unmeasured. Production-scale continuity, general factual accuracy and unattended editorial or commercial assurance are unproven.</p>
+        <h3 class="font-bold text-obsidian">Untested benchmarks remain out of scope</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">RAGTruth and TRUE were not scored, and learned-model latency remains unmeasured. Bundlebound checks supplied sources rather than proving general factual truth or automating legal or editorial assurance.</p>
       </div>
     </div>
 
     <p class="mt-6 text-sm leading-relaxed text-ink-mid">
-      Benchmark sources: <code>docs/ENGINEERING_REPORT.md</code> and
-      <code>benchmark/results/v040/reproduction.json</code> in the evaluated v0.3.0 snapshot.
-      The <a class="text-cobalt underline underline-offset-4" href={repositoryUrl}>public Bundlebound repository</a>
-      currently contains v0.2.0; the stricter v0.3.0 results above are not presented as a public release.
+      Benchmark figures reflect the v0.3.0 evaluation and subsequent reproduction test runs. The{' '}
+      <a class="text-cobalt underline underline-offset-4" href={repositoryUrl}>public Bundlebound repository</a>
+      publishes the MIT-licensed core shown in the quickstart, while the stricter v0.3.0 verification rules remain separate from that public repository.
     </p>
   </section>
 
@@ -270,10 +279,10 @@ const actionQuickStart = `- uses: actions/checkout@v4
         </div>
         <div>
           <div class="border border-b-0 border-obsidian bg-obsidian px-4 py-3 text-chalk">
-            <h3 class="font-mono text-xs font-semibold">GitHub Action · commit-pinned public v0.2.0</h3>
+            <h3 class="font-mono text-xs font-semibold">GitHub Action · commit-pinned main release</h3>
           </div>
           <pre class="overflow-x-auto border border-obsidian bg-chalk p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{actionQuickStart}</code></pre>
-          <p class="mt-2 text-xs leading-relaxed text-ink-soft">The Action’s JSON report can contain sensitive source excerpts. It is runner-local; review it before publishing artifacts.</p>
+          <p class="mt-2 text-xs leading-relaxed text-ink-soft">The Action’s JSON report can contain sensitive source excerpts. Keep it runner-local and review it before publishing CI artefacts.</p>
         </div>
       </div>
     </div>
@@ -321,9 +330,9 @@ const actionQuickStart = `- uses: actions/checkout@v4
           <a href="/tender-check" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">Review Tender Check <IconArrow /></a>
         </article>
         <article class="flex flex-col bg-obsidian p-6">
-          <p class="label-mono text-[#b9c8ff]">From A$990 ex GST</p>
-          <h3 class="mt-3 text-xl font-bold text-chalk">Code + document assurance</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Axion Assure combines implementation review and document assurance when the software and its claims need to be checked together.</p>
+          <p class="label-mono text-[#b9c8ff]">Launch-Readiness Pass: A$990 ex GST</p>
+          <h3 class="mt-3 text-xl font-bold text-chalk">Code and document assurance</h3>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Axion Assure combines codebase risk review and document verification checks when an AI product and its claims need verification together.</p>
           <a href="/assure" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-chalk px-4 py-2 text-sm font-semibold text-chalk hover:bg-chalk hover:text-obsidian">Review Axion Assure <IconArrow /></a>
         </article>
         <article class="flex flex-col bg-obsidian p-6">
@@ -340,7 +349,7 @@ const actionQuickStart = `- uses: actions/checkout@v4
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
         <p class="label-mono text-orange-ink">Technical FAQ</p>
-        <h2 id="faq-heading" class="display-md mt-3 text-obsidian">What the verdict does—and does not—mean.</h2>
+        <h2 id="faq-heading" class="display-md mt-3 text-obsidian">What the verdict does and does not mean.</h2>
       </div>
       <div class="space-y-6 md:col-span-8">
         {faqEntries.map((entry, index) => (

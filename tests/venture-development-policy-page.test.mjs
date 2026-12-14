@@ -1,30 +1,28 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { policies } from '../src/data/policies.ts';
 
-const page = readFileSync(
+const template = readFileSync(
   new URL('../src/pages/policies/[slug].astro', import.meta.url),
   'utf8',
 );
+const policy = policies.find((p) => p.slug === 'venture-development');
 
-test('Venture development policy page carries FAQPage schema only for the venture-development slug', () => {
-  assert.ok(page.includes("policy.slug === 'venture-development'"), 'missing venture-development-only condition');
-  assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
-  assert.ok(page.includes('mainEntity: ventureDevelopmentPolicyFaqEntries.map((entry) => ({'));
-  assert.ok(page.includes('/policies/venture-development'));
-  assert.ok(page.includes('isVentureDevelopmentPolicy ? ventureDevelopmentPolicyFaqJsonLd'));
-  assert.ok(page.includes('id="venture-development-policy-faq-heading"'));
-  // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
-  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
+test('Venture development policy template carries unified FAQPage schema without duplicate BreadcrumbList', () => {
+  assert.ok(template.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
+  assert.ok(template.includes('policy.faq.map((entry) => ({'));
+  assert.ok(template.includes('/policies/${policy.slug}'));
+  assert.ok(!template.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Venture development policy FAQ answers stay grounded in the published policy facts', () => {
-  assert.ok(page.includes('describes venture status accurately and qualifies proposed or untested outcomes'));
-  assert.ok(page.includes('people affected, the shortcomings of existing solutions and evidence that people want an alternative'));
-  assert.ok(page.includes('assesses costs, the capital and operations required, who benefits as the business grows and what harm could result'));
-  assert.ok(page.includes('uses that evidence to proceed, revise the model or pause'));
-  assert.ok(page.includes('revenue grows because customers, workers and communities get better outcomes'));
-  assert.ok(page.includes('stated aims, distinct from baseline contractual commitments'));
-  // No price invented — this policy page publishes none.
-  assert.ok(!page.includes('A$'), 'no price may be invented for the venture development policy');
+test('Venture development policy FAQ and commitments stay grounded in published facts', () => {
+  assert.ok(policy);
+  assert.ok(policy.faq.length >= 2);
+  const aimsText = Array.isArray(policy.aims) ? policy.aims.join(' ') : (policy.aims ?? '');
+  const combined = `${policy.commitments.join(' ')} ${aimsText} ${policy.faq.map((f) => `${f.question} ${f.answer}`).join(' ')}`;
+  assert.match(combined, /describe venture status accurately/i);
+  assert.match(combined, /shortcomings of existing solutions/i);
+  assert.match(combined, /MunchRun/);
+  assert.doesNotMatch(combined, /A\$/);
 });

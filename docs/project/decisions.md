@@ -2,6 +2,14 @@
 
 Newest first. Each decision records what changed, why, and what it costs.
 
+## D16 — Integrate Cloudflare Search for Agents via retrieval-only proxy and lazy command palette
+
+**Decision:** Keep Cloudflare Search for Agents (`search-for-axion-au` at `search.axionventures.com.au` and `/.well-known/search`) retrieval-only without generative chat synthesis, serve human palette queries through a rate-limited, edge-cached `GET /api/search` proxy that strips raw JSON-LD blocks from chunks, lazy-load the Swiss `Cmd/Ctrl+K` palette on first open, document agent/MCP access at `/agents` and `public/llms.txt`, and run a separate on-demand 24-query retrieval benchmark (`npm run qa:search:benchmark`). **Why:** Staying within the 1,000 free semantic queries/month tier requires edge caching, debouncing, and keeping the benchmark out of CI, while proxying prevents upstream schema blocks from leaking into human excerpts and keeps analytics scrubbed of PII. **Cost:** Added `/api/search`, `/agents`, lazy palette chunk, and `robots.txt`/sitemap exclusions for utility routes; baseline measurements and limitations are tracked in [`search-for-agents-baseline.md`](search-for-agents-baseline.md).
+
+## D15 — Separate internal operational documentation from public publications
+
+**Decision:** External Axion writing, guides and marketing assets must frame work around what matters to prospective readers and clients rather than exposing internal engineering retrospectives, early prototype failure modes, pipeline version tags, commit hashes, or verification script names. Public publications distinguish clearly between prospective businesses or uncommissioned demonstrations and paying clients, never imply unmeasured commercial or customer losses, avoid artificial splits between AI assistance and software engineering, and state precisely what automated and manual checks verified without attributing decisions to named individuals without evidence. **Why:** Evidence-backed transparency means reporting reproducible technical measurements and scope limits accurately, not publishing internal QA logs as marketing copy. **Cost:** Internal postmortems stay in repository records (`docs/project/`, `_internal/`) while public writing stays customer-centred and verifiable. Applies to all existing and future external publications.
+
 ## D14 — SLC page design baseline
 
 **Decision:** Restore the full-width display type, two-column editorial composition and explanatory copy as the `/slc` baseline. Motion is a one-time reveal on the existing demonstrations; it does not set section height or gate information on scroll position. **Why:** a viewport-locked, scroll-linked rebuild reduced legibility and made the page depend on interaction. The restored version holds up as a static full-page capture. **Cost:** the scroll-linked app demonstrations were removed; a small reserve interaction and visible before/after states were kept.

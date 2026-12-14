@@ -3,12 +3,12 @@ export const site = {
   legalName: 'Axion Ventures',
   url: 'https://axionventures.com.au',
   description:
-    'Axion Ventures is a Melbourne software engineering studio and assurance practice offering On-call Forward Deployed Engineering, AI prototype rescue, and Axion Assure.',
+    'Melbourne software engineering studio and independent code verification practice. We scope, build, rescue, and maintain production software across Australia.',
   email: 'hello@axionventures.com.au',
   location: 'Melbourne, Australia',
   abn: '31 279 957 127',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/axion-au' },
+    { label: 'GitHub', href: 'https://github.com/Axion-AU' },
     { label: 'LinkedIn', href: 'https://au.linkedin.com/company/axionventures-au' },
   ],
 } as const;
@@ -54,39 +54,39 @@ export const navSections: readonly NavSection[] = [
     tier: 'commercial',
     accent: 'cobalt',
     summary:
-      'Senior software engineering from Melbourne. Fractional technical leadership, AI prototype rescue, and independent codebase assessments across Australia.',
+      'Senior software engineering from Melbourne. Fractional technical leadership, AI prototype rescue, and fixed-fee technical assessments across Australia.',
     matchPrefixes: ['/services', '/prototype-rescue', '/slc', '/assess', '/work', '/tools'],
     groups: [
       {
         heading: 'Services',
         items: [
           {
-            label: 'On-call Forward Deployed Engineering',
+            label: 'On-call Engineering',
             footerLabel: 'On-call Engineering',
             href: '/services',
             description:
-              'Fractional engineering partner to scope, build, harden, and maintain production software.',
+              'Fractional senior engineers embedded with your team to scope, build, rescue, and maintain production software.',
           },
           {
             label: 'AI Prototype Rescue Sprint',
             footerLabel: 'AI Prototype Rescue',
             href: '/prototype-rescue',
             description:
-              'Fixed-scope A$2,490 five-day sprint to turn one broken AI-built workflow into working software.',
+              'Fixed-fee A$2,490 ex GST five-day sprint to turn one fragile AI-built workflow into reliable software.',
           },
           {
             label: 'Simple, Lovable, Complete (SLC)',
             footerLabel: 'Simple, Lovable, Complete',
             href: '/slc',
             description:
-              'Cut unnecessary scope from AI-generated software, tidy the user experience and finish the journeys that matter.',
+              'Cut unnecessary scope from AI-generated software, improve the user experience, and finish core customer journeys.',
           },
           {
             label: 'Fixed-Fee Technical Assessments',
             footerLabel: 'Fixed-Fee Assessments',
             href: '/assess',
             description:
-              'Independent A$490 engineering second opinion and A$9,900 platform discovery before you fund a build.',
+              'Independent A$490 ex GST engineering second opinion and A$9,900 ex GST platform discovery before you fund a build.',
           },
         ],
       },
@@ -119,7 +119,7 @@ export const navSections: readonly NavSection[] = [
     tier: 'commercial',
     accent: 'orange',
     summary:
-      'Independent verification for AI-built software, tender claims, and agent outputs. Evidence before you ship, sign, or submit.',
+      'Independent code audits, Australian tender claim verification, and automated release checks before you ship or submit.',
     matchPrefixes: ['/assure', '/slopcheck', '/tender-check', '/mergegate'],
     groups: [
       {
@@ -130,37 +130,35 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'SlopCheck Code Audit',
             href: '/slopcheck',
             description:
-              'AI-generated code audit and web app quality scanner. Free in-browser scan or A$79 whole-repository report.',
+              'Self-service code and web app quality audit. Free in-browser scan or A$79 incl. GST whole-repository report.',
           },
           {
             label: 'Tender Check',
             footerLabel: 'Tender & Grant Claim Check',
             href: '/tender-check',
             description:
-              'Australian tender and grant claim verification against your source documents. A$490 in three days.',
+              'Verify Australian tender and grant claims against your source documents. A$490 ex GST in three working days.',
           },
           {
             label: 'MergeGate Audit',
             footerLabel: 'MergeGate Audit',
             href: '/mergegate',
             description:
-              'Checks whether your GitHub required checks can actually run and block a merge. Five free audits until 26 December 2026.',
+              'Checks whether your GitHub required checks actually run and block merges. Five free audits until 26 December 2026.',
           },
           {
             label: 'Bundlebound',
             footerLabel: 'Bundlebound',
-            href: 'https://github.com/Axion-AU/bundlebound',
+            href: '/bundlebound',
             description:
-              'Open-source CI verification that quotes, figures, dates, and links in agent reports match declared sources.',
-            external: true,
+              'Open-source CI verification that quotes, figures, dates, and links in reports match declared sources.',
           },
           {
             label: 'QuarantineCheck',
             footerLabel: 'QuarantineCheck',
-            href: 'https://github.com/Axion-AU/quarantinecheck',
+            href: '/quarantine-check',
             description:
-              'Open-source flaky-test quarantine for CI, with an owner, reason and expiry date for each quarantined test.',
-            external: true,
+              'Open-source flaky-test quarantine for CI, with an owner, reason, and expiry date for each exception.',
           },
         ],
       },
@@ -172,7 +170,7 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'Launch-Readiness Pass',
             href: '/assure#launch-readiness',
             description:
-              'Fixed-fee A$990 combined codebase and document claim check with one prioritised action list.',
+              'Fixed-fee A$990 ex GST combined codebase and document claim check with one prioritised action list.',
           },
         ],
       },
@@ -196,7 +194,7 @@ export const navSections: readonly NavSection[] = [
             label: 'Transport Inequality Engine',
             href: '/ventures/tie',
             description:
-              'Live Melbourne public transport accessibility scoring engine built on the full PTV GTFS dataset.',
+              'Live Melbourne public transport accessibility scoring engine built on public timetable data.',
           },
           {
             label: 'Nexus',
@@ -214,8 +212,7 @@ export const navSections: readonly NavSection[] = [
             label: 'Forge',
             href: '/ventures/forge',
             description:
-              'In development.',
-            showInFooter: false,
+              'In-progress personal training and exercise program application.',
           },
         ],
       },
@@ -242,7 +239,7 @@ export const navSections: readonly NavSection[] = [
     accent: 'neutral',
     summary:
       'An independent software engineering studio and venture builder based in Melbourne, Australia.',
-    matchPrefixes: ['/about', '/writing', '/policies'],
+    matchPrefixes: ['/about', '/writing', '/policies', '/careers', '/contributors'],
     groups: [
       {
         heading: 'Studio & notes',
@@ -252,6 +249,18 @@ export const navSections: readonly NavSection[] = [
             href: '/about',
             description:
               'How we work, our operating principles, and the engineering background behind the studio.',
+          },
+          {
+            label: 'Careers',
+            href: '/careers',
+            description:
+              'Working culture, hiring status, contracting, student placements, and expressions of interest.',
+          },
+          {
+            label: 'Axion Contributors',
+            href: '/contributors',
+            description:
+              'Voluntary open-source verification tools, open research replication, and community guidelines.',
           },
           {
             label: 'Engineering Writing',
@@ -299,8 +308,8 @@ export const footerNavigation = navSections.flatMap((section) =>
 );
 
 export const availability = {
-  label: 'Available for Engineering and Axion Assure enquiries',
-  detail: 'Replies within two business days',
+  label: 'Available for engineering and software assurance enquiries',
+  detail: 'We aim to reply within two business days',
 } as const;
 
 export type Principle = {
@@ -314,25 +323,25 @@ export const principles: Principle[] = [
   {
     number: '01',
     slug: 'equity-of-humanity',
-    title: 'Equity of Humanity',
-    body: 'Everyone deserves dignity, fairness and meaningful opportunity. We look at who benefits, who bears the cost and whether a business improves material conditions for the people it depends on.',
+    title: 'Fairness in outcomes',
+    body: 'We look closely at who benefits, who bears the cost, and whether a software product genuinely improves conditions for the customers and teams relying on it.',
   },
   {
     number: '02',
     slug: 'personal-liberty',
-    title: 'Personal Liberty',
-    body: 'People should control their decisions, information and resources. We favour clear terms, usable exports and designs that let people leave or change their minds.',
+    title: 'User ownership and clear exits',
+    body: 'People should stay in control of their decisions, data, and accounts. We build clear commercial terms, usable data exports, and systems without artificial lock-in.',
   },
   {
     number: '03',
     slug: 'evidentiary-allegiance',
     title: 'Evidence first',
-    body: 'We test assumptions, separate evidence from intent and correct mistakes. When the evidence goes the other way, we change course or stop.',
+    body: 'We test assumptions against real code and user behaviour, separate verified facts from guesses, and change direction whenever the evidence shows a better path.',
   },
   {
     number: '04',
     slug: 'calibrated-effort',
-    title: 'Effort matched to the problem',
-    body: 'We match the effort to the problem. We reuse existing tools where they work, start with the simplest useful test and build only what is missing.',
+    title: 'Proportional effort',
+    body: 'We reuse proven tools where they already work, start with the simplest useful test, and build custom software only where existing options fall short.',
   },
 ];

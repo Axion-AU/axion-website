@@ -7,6 +7,7 @@ import {
   SAMPLE_PRIVACY_POLICY,
   checkPolicyDisclosures,
   evaluateAdmSystem,
+  wordingStatus,
 } from '@/lib/adm-disclosure-check';
 
 const initialEvaluated = SAMPLE_ADM_SYSTEMS.map(evaluateAdmSystem);
@@ -16,29 +17,19 @@ const toolUrl = `${site.url}/adm-check`;
 
 const faqEntries = [
   {
-    question: 'When did Australian Privacy Act APP 1.7–1.9 take effect?',
-    answer:
-      'Australian Privacy Principle (APP) 1.7, 1.8 and 1.9 commenced on 10 December 2026 under the Privacy and Other Legislation Amendment Act 2024 (Cth). They apply to APP entities updating or maintaining privacy policies for computer programs that make or substantially and directly assist decisions affecting individuals.',
-  },
-  {
-    question: 'What must an Australian privacy policy disclose under APP 1.8?',
-    answer:
-      'Where APP 1.7 applies, APP 1.8 requires your privacy policy to state: (a) the kinds of personal information used in operating those computer programs, (b) the kinds of decisions made solely by the operation of those programs, and (c) the kinds of decisions for which a computer program does a thing that is substantially and directly related to making the decision.',
-  },
-  {
     question: 'Does APP 1.7–1.9 apply if a human reviews an AI score before rejecting someone?',
     answer:
-      'Potentially yes. Even when a human approves the final decision, APP 1.8(c) covers computer programs that do a thing substantially and directly related to making a decision (such as shortlisting, eligibility scoring, or risk flagging), and APP 1.9 specifies that making a decision includes refusing or failing to make a decision.',
+      'Potentially. If a score determines which loan applications reach an underwriter, the filter can play a substantial and direct role even though the underwriter makes the final call. Check how staff use the score in practice, including whether it can prevent an application from being considered.',
   },
   {
-    question: 'Does this APP 1.7–1.9 checker upload our privacy policy or code?',
+    question: 'What should I gather if I am unsure how to answer an inventory question?',
     answer:
-      'No. Both the automated systems inventory and the privacy policy text scan run locally in your browser. Nothing you paste or edit is sent to Axion servers.',
+      'Ask the workflow owner for a sample decision with personal details removed. Check what information the software uses, which outcomes it can change, and whether a person can override it. If you still cannot tell, record the uncertainty for your privacy adviser instead of guessing.',
   },
   {
-    question: 'What is included in the A$149 Technical ADM Inventory Pack?',
+    question: 'What is the handover format for the A$149 ex GST inventory pack?',
     answer:
-      'An engineer traces up to five AI or automated decision workflows in one nominated repository or workflow stack and produces a structured APP 1.7–1.9 technical evidence pack (inputs, decision roles, refusal/hold paths, and policy gap summary) within two working days for your Australian privacy lawyer to review. It is a technical audit, not legal advice.',
+      'The pack separates what the engineer could confirm from questions that still need a decision. Use the evidence table to brief your privacy lawyer on which decisions the software influences, what information it uses and which systems need a closer look.',
   },
 ];
 
@@ -66,22 +57,14 @@ const admJsonLd = [
     areaServed: 'Australia',
     url: toolUrl,
     description:
-      'Fixed-fee A$149 ex GST technical codebase and workflow inventory of up to five automated or AI decision pipelines for Australian privacy counsel review under APP 1.7–1.9 (not legal advice).',
+      'Fixed-fee A$149 ex GST technical codebase and workflow inventory of up to five automated or AI decision pipelines for your Australian privacy lawyer to review under APP 1.7–1.9.',
     offers: {
       '@type': 'Offer',
       name: 'Technical ADM Inventory Pack',
       price: '149',
       priceCurrency: 'AUD',
+      valueAddedTaxIncluded: false,
     },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Decision Tools', item: `${site.url}/tools` },
-      { '@type': 'ListItem', position: 3, name: 'APP 1.7–1.9 ADM Checker', item: toolUrl },
-    ],
   },
   {
     '@context': 'https://schema.org',
@@ -97,34 +80,40 @@ const admJsonLd = [
   },
 ];
 
-const auditSubject = encodeURIComponent('APP 1.7–1.9 Technical ADM Inventory Pack — A$149 enquiry');
+const auditSubject = encodeURIComponent('APP 1.7-1.9 Technical ADM Inventory Pack (A$149 ex GST)');
 const auditBody = encodeURIComponent(
   [
     'Hi Axion,',
     '',
-    'I’m interested in the A$149 (ex GST) Technical ADM Pipeline Audit & Disclosure Evidence Pack.',
+    'We would like scope details for the A$149 ex GST Technical ADM Pipeline Audit & Disclosure Evidence Pack.',
     'Organisation type (e.g. SaaS, fintech, healthcare, HR, agency):',
     'Approximate number of AI / automated decision pipelines to inventory (up to 5 included):',
     'Primary tech stack or repository type:',
-    'Target date for legal counsel review:',
+    'Target date for legal review:',
     '',
-    'I understand this is a technical systems audit for our lawyer to review (not legal advice). Please confirm scope and delivery date before invoicing.',
+    'Please confirm scope and delivery timing before invoicing.',
   ].join('\n'),
 );
 ---
 
 <BaseLayout
   title="APP 1.7–1.9 Automated Decision-Making Disclosure Checker (Australia)"
-  description="Free browser-side checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making privacy policy rules, plus a A$149 technical pipeline audit pack."
+  description="Free browser checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making rules, plus a A$149 ex GST pipeline audit pack."
+  breadcrumbs={[
+    { name: 'Tools', href: '/tools' },
+    { name: 'APP 1.7–1.9 ADM Checker', href: '/adm-check' },
+  ]}
   jsonLd={admJsonLd}
 >
   <PageHeader>
-    <span slot="meta" class="label-mono">Axion Ventures · Australian Privacy Act APP 1.7–1.9 (in force 10 Dec 2026)</span>
+    <span slot="meta" class="label-mono">Axion Ventures · Privacy Act APP 1.7–1.9 (commenced 10 Dec 2026)</span>
     <span slot="title">Check which AI &amp; automated systems trigger APP 1.7–1.9 privacy disclosures.</span>
     <p slot="intro">
-      From 10 December 2026, Australian APP entities must disclose automated decision-making in their privacy
-      policies under APP 1.7–1.9 (enforceable via OAIC compliance and infringement notices under s 13K).
-      Inventory your automated pipelines and scan your current policy text locally in your browser — nothing is uploaded.
+      Since 10 December 2026, entities subject to the Australian Privacy Principles must disclose certain
+      automated decisions in their privacy policies. Under APP 1.7, the disclosure applies when a program uses
+      an individual’s personal information to make or directly help make a decision in a substantial way, and
+      the decision could reasonably be expected to significantly affect that person’s rights or interests.
+      Use the free checker to map how your systems make decisions and see where your policy wording may need a closer look.
     </p>
   </PageHeader>
 
@@ -146,13 +135,15 @@ const auditBody = encodeURIComponent(
               id="adm-reset-sample"
               class="min-h-10 rounded border border-obsidian/40 bg-chalk px-3 py-1.5 text-xs font-medium text-ink-mid hover:border-obsidian hover:text-obsidian"
             >
-              Reset fictional sample
+              Reset examples
             </button>
           </div>
         </div>
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">
-          Pre-loaded with a fictional Australian lender sample (4 systems). Toggle inputs or add your own
-          automated scoring, AI prompt, eligibility, fraud, or routing pipelines to see which ones trigger APP 1.7.
+          These examples show how the criteria work. A credit freeze can restrict access to funds, a risk score
+          can determine whether someone is considered for a loan, and a shortlist can determine who gets an
+          interview. The error-log summary uses redacted technical data and plays no role in decisions about people.
+          Edit the examples or add a system to check your own circumstances.
         </p>
 
         <div id="adm-systems-list" class="mt-5 space-y-4">
@@ -165,7 +156,7 @@ const auditBody = encodeURIComponent(
                     sys.inScope ? 'bg-orange text-obsidian' : 'bg-obsidian/10 text-ink-mid'
                   }`}
                 >
-                  {sys.inScope ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}` : 'OUT OF SCOPE'}
+                  {sys.inScope ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}` : 'OUT OF SCOPE ON THESE INPUTS'}
                 </span>
               </div>
               <p class="mt-1 text-xs text-ink-mid">
@@ -179,11 +170,13 @@ const auditBody = encodeURIComponent(
       <div class="border border-obsidian bg-chalk-raised p-6">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <h2 class="display-md">2. Privacy policy text check (APP 1.8)</h2>
-          <span class="label-mono text-ink-soft">100% client-side · zero upload</span>
+          <span class="label-mono text-ink-soft">Your pasted text stays in your browser</span>
         </div>
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">
-          Paste your current privacy policy text below (or test with the pre-loaded fictional sample). The checker
-          deterministically scans for the three mandatory APP 1.8 disclosure elements and APP 1.9 refusal language.
+          Paste your current policy or use the example. The checker looks for wording about the kinds of personal
+          information used, decisions made solely by the program and decisions the program substantially and directly
+          assists. Under APP 1.9, those decisions include refusals and failures to decide. Treat matches and possible
+          gaps as prompts for review.
         </p>
         <label for="adm-policy-text" class="sr-only">Privacy policy text</label>
         <textarea
@@ -206,7 +199,7 @@ const auditBody = encodeURIComponent(
             <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="assisted">{initialReport.substantiallyAssistedCount}</div>
           </div>
           <div class="border border-obsidian/25 bg-chalk p-3">
-            <div class="font-mono text-xs text-ink-soft">APP 1.8 gaps</div>
+            <div class="font-mono text-xs text-ink-soft">Possible wording gaps</div>
             <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="gaps">{initialReport.gapCount}</div>
           </div>
         </div>
@@ -216,7 +209,7 @@ const auditBody = encodeURIComponent(
             <div class="border border-obsidian/25 bg-chalk p-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-obsidian">
-                  <span class="font-mono">{item.clause}</span> — {item.title}
+                  <span class="font-mono">{item.clause}</span>: {item.title}
                 </span>
                 <span
                   class={`rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${
@@ -227,7 +220,7 @@ const auditBody = encodeURIComponent(
                         : 'bg-obsidian/10 text-ink-mid'
                   }`}
                 >
-                  {item.status.replace('_', ' ')}
+                  {wordingStatus[item.status]}
                 </span>
               </div>
               <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">{item.summary}</p>
@@ -244,38 +237,38 @@ const auditBody = encodeURIComponent(
             Download Markdown draft for legal review
           </button>
           <span class="text-xs text-ink-soft">
-            Heuristic engineering check only — confirm final policy wording with qualified Australian privacy counsel.
+            Automated phrase check only. Have an Australian privacy lawyer confirm final policy wording.
           </span>
         </div>
       </div>
 
       <div class="border border-obsidian bg-chalk-raised p-6">
-        <h2 class="display-md">Statutory boundary — what this checks and what it does not</h2>
+        <h2 class="display-md">Engineering review and legal handover</h2>
         <div class="mt-4 grid gap-6 md:grid-cols-2">
           <div>
             <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">What Axion covers</h3>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
-              <li>Codebase and workflow discovery: finding hidden LLM calls, scoring rules, third-party vendor APIs, and automated holds that touch personal information.</li>
-              <li>Mapping each pipeline against the APP 1.7 trigger criteria and APP 1.9 refusal/drop-off cases.</li>
-              <li>Structured technical evidence table and plain-English engineering summary for your lawyer to turn into APP 1.8 wording.</li>
+              <li>Codebase and workflow discovery: tracing large language model (LLM) calls, scoring rules, third-party vendor APIs, and automated holds that use personal information.</li>
+              <li>Mapping each pipeline against APP 1.7 trigger criteria and APP 1.9 refusal or silent hold paths.</li>
+              <li>Delivering a structured technical evidence table and plain-English engineering summary for your lawyer to turn into APP 1.8 policy wording.</li>
             </ul>
           </div>
           <div>
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">What we do not do</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-obsidian">Who approves changes</h3>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-mid">
-              <li>We do <strong>not</strong> provide legal advice, compliance certification, or statutory interpretation.</li>
-              <li>We do not store, upload, or log text pasted into the browser checker above.</li>
-              <li>No production deployment or policy edits without your team and legal counsel sign-off.</li>
+              <li>Your team approves any code changes. Your privacy lawyer can use the evidence to draft or review policy wording.</li>
+              <li>The checker and inventory pack provide technical information only. Seek legal advice on your obligations.</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="border border-obsidian bg-chalk-raised p-6">
-        <h2 class="display-md">APP 1.7–1.9 quick reference &amp; FAQ</h2>
+        <h2 class="display-md">Questions about automated decisions</h2>
         <p class="mt-2 text-xs text-ink-soft">
           Reference: <em>Privacy Act 1988</em> (Cth) Schedule 1, APP 1.7–1.9 (inserted by the{' '}
           <em>Privacy and Other Legislation Amendment Act 2024</em> (Cth), commenced 10 December 2026).
+          <a class="text-cobalt underline" href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information">Read the Office of the Australian Information Commissioner (OAIC) guidance on APP 1</a>.
         </p>
         <dl class="mt-5 space-y-5">
           {faqEntries.map((entry) => (
@@ -291,13 +284,11 @@ const auditBody = encodeURIComponent(
     <aside class="space-y-6 self-start">
       <div class="border border-obsidian bg-chalk-raised p-6">
         <span class="label-mono text-ink-soft">Fixed-scope technical audit</span>
-        <h2 class="display-md mt-2">Technical ADM Inventory Pack — A$149</h2>
-        <p class="mt-1 font-mono text-xs text-ink-soft">Fixed fee, ex GST · Delivered in 2 working days</p>
+        <h2 class="display-md mt-2">Technical ADM Inventory Pack: A$149 ex GST</h2>
+        <p class="mt-1 font-mono text-xs text-ink-soft">Two working days from agreed repository or workflow access</p>
         <p class="mt-3 text-sm leading-relaxed text-ink-mid">
-          Most privacy teams stall on APP 1.7–1.9 because engineering cannot list every prompt, scoring rule,
-          and third-party webhook touching personal data. We audit one nominated repository or workflow stack
-          (up to 5 automated pipelines) and hand you a clean technical inventory + APP 1.8 gap table ready
-          for your privacy lawyer to sign off.
+          We review up to five automated workflows in one repository or system to trace how they use personal
+          information and influence decisions. You receive a technical inventory for your privacy lawyer to review.
         </p>
         <ul class="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-mid">
           <li>Up to 5 automated / AI decision workflows traced end-to-end</li>
@@ -311,33 +302,27 @@ const auditBody = encodeURIComponent(
           href={`mailto:${site.email}?subject=${auditSubject}&body=${auditBody}`}
           class="mt-5 inline-flex min-h-11 items-center rounded bg-orange px-4 py-2 text-sm font-semibold text-obsidian hover:underline"
         >
-          Enquire about A$149 audit pack
+          Enquire about A$149 ex GST audit pack
         </a>
         <p class="mt-3 text-xs leading-relaxed text-ink-mid">
-          No payment now. We confirm scope, NDA/access boundaries and delivery date before invoicing.
-          Technical engineering audit only — not legal advice.
+          No payment now. We confirm scope, non-disclosure agreement (NDA) terms, repository access boundaries and
+          the delivery date before invoicing.
         </p>
       </div>
 
       <div class="border border-obsidian bg-chalk-raised p-6">
         <span class="label-mono text-ink-soft">Broader pre-launch engineering assurance</span>
-        <h2 class="display-md mt-2">Axion Assure — from A$990</h2>
+        <h2 class="display-md mt-2">Launch-Readiness Pass: A$990 ex GST</h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-mid">
-          Shipping an AI-assisted product or major release? Pair ADM pipeline verification with full codebase
-          risk review, auth/data-boundary checks, and launch-readiness sign-off.
+          If you are preparing a release, the pass reviews one codebase and checks one set of supporting
+          documents against your source records.
         </p>
         <div class="mt-4 flex flex-wrap gap-3">
           <a
-            href="/assure"
+            href="/assure#launch-readiness"
             class="inline-flex min-h-10 items-center rounded border border-obsidian bg-chalk px-3 py-1.5 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-chalk"
           >
-            See Axion Assure
-          </a>
-          <a
-            href="/tender-check"
-            class="inline-flex min-h-10 items-center text-sm font-medium text-ink-mid underline hover:text-obsidian"
-          >
-            Tender Check (A$490)
+            See the Launch-Readiness Pass
           </a>
         </div>
       </div>
@@ -352,6 +337,7 @@ const auditBody = encodeURIComponent(
     SAMPLE_PRIVACY_POLICY,
     checkPolicyDisclosures,
     evaluateAdmSystem,
+    wordingStatus,
     renderEvidenceMarkdown,
     type AdmSystemInput,
     type AutomationRole,
@@ -385,7 +371,7 @@ const auditBody = encodeURIComponent(
           : 'bg-obsidian/10 text-ink-mid';
         const badgeText = sys.inScope
           ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}`
-          : 'OUT OF SCOPE';
+          : 'OUT OF SCOPE ON THESE INPUTS';
 
         return `
           <div class="border border-obsidian/30 bg-chalk p-4 space-y-3" data-idx="${idx}">
@@ -477,10 +463,10 @@ const auditBody = encodeURIComponent(
           <div class="border border-obsidian/25 bg-chalk p-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-sm font-semibold text-obsidian">
-                <span class="font-mono">${escapeHtml(item.clause)}</span> — ${escapeHtml(item.title)}
+                <span class="font-mono">${escapeHtml(item.clause)}</span>: ${escapeHtml(item.title)}
               </span>
               <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${badgeClass}">
-                ${escapeHtml(item.status.replace('_', ' '))}
+                ${escapeHtml(wordingStatus[item.status])}
               </span>
             </div>
             <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">${escapeHtml(item.summary)}</p>
