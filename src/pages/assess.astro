@@ -7,71 +7,66 @@ import { assessmentTiers, assessmentNotes } from '@/data/services';
 
 const faqEntries = [
   {
-    question: 'What does the A$490 second opinion cover?',
+    question: 'What if we do not have GitHub or GitLab access yet?',
     answer:
-      'One technical question: build versus buy, architecture direction, or checking a vendor quote. You receive a one-page written engineering assessment by email, with trade-offs weighed against your constraints and a clear recommendation, with no follow-on obligation.',
+      'If a contractor still holds the repository, or your codebase is a ZIP export from an AI builder, we can review an exported archive under written confidentiality terms and help you confirm repository ownership before writing new code.',
   },
   {
-    question: 'What do I need to send, and what access do you need?',
+    question: 'Do you sign an NDA before seeing our code or vendor quote?',
     answer:
-      'For a second opinion, read-only repository access (GitHub or GitLab) plus a short note describing the decision and constraints. If you are reviewing a quote, include the proposed scope and the decision you need to make. Platform discovery also uses read-only access to repositories, hosting and deployment panels, plus brief conversations with people using the system.',
+      'Yes. Share a short summary of the decision first without sensitive files, and we will sign your NDA or provide standard written confidentiality terms before requesting access.',
   },
   {
-    question: 'How long does it take, and when is the fee confirmed?',
+    question: 'Can you implement the recommendations afterwards if we choose?',
     answer:
-      'We reply within two business days and agree the fixed scope and fee in writing before starting. The A$490 second opinion is delivered within 3 working days from access; A$9,900 platform discovery takes 2 weeks from access. Fees are in Australian dollars, excluding GST.',
+      'Yes. Your team or any contractor can use the one-page Second Opinion recommendation or the costed Platform Discovery brief. If you want Axion to help implement it, we can agree a separate scope and quote.',
   },
   {
-    question: 'When is platform discovery instead of a second opinion?',
+    question: 'How should I choose between the A$490 second opinion and A$9,900 platform discovery?',
     answer:
-      'When a slow, fragile or stalled system needs a full inventory before funding a rebuild, repair or partner handover. Platform discovery (A$9,900, 2 weeks from access) delivers a plain-English inventory of what exists and how access works, a prioritised issue list with effort estimates, and a portable costed brief for any build partner.',
+      'If you are replacing a payment provider and already know where payments are handled, a Second Opinion can help you judge the vendor’s quote. If you first need to trace how the change affects billing, customer records and reports, Platform Discovery can map those dependencies and estimate the work.',
   },
   {
-    question: 'Does an assessment certify my system as safe?',
+    question: 'What happens if the scope expands during a Second Opinion or Platform Discovery?',
     answer:
-      'No. Assessments identify engineering issues and risks requiring attention; they do not certify a system as safe for live use. For an immediate automated codebase check instead, SlopCheck runs free in your browser or delivers an automated A$79 full-tree report without an enquiry step.',
+      'If we discover work outside the brief, such as another repository the project depends on, you can keep the original scope or approve a separate written quote before the extra work begins.',
   },
 ];
 
 const assessJsonLd = [
   {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Independent Software Technical Assessment',
-  serviceType: 'Software Architecture Review and Technical Due Diligence',
-  provider: {
-    '@id': `${site.url}/#organization`,
-  },
-  areaServed: 'Australia',
-  url: `${site.url}/assess`,
-  description:
-    'Independent fixed-fee software technical assessments from Melbourne: A$490 engineering second opinion (3 working days) and A$9,900 platform discovery (2 weeks).',
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Engineering Second Opinion',
-      price: '490',
-      priceCurrency: 'AUD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Platform Discovery',
-      price: '9900',
-      priceCurrency: 'AUD',
-    },
-  ],
-  },
-  {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Software Second Opinion', item: `${site.url}/assess` },
+    '@type': 'Service',
+    name: 'Independent Software Technical Assessment',
+    serviceType: 'Software Architecture Review and Technical Due Diligence',
+    provider: {
+      '@id': `${site.url}/#organization`,
+    },
+    areaServed: 'Australia',
+    url: `${site.url}/assess`,
+    description:
+      'Independent fixed-fee software technical assessments from Melbourne: A$490 ex GST engineering second opinion (3 working days) and A$9,900 ex GST platform discovery (2 weeks).',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Engineering Second Opinion',
+        price: '490',
+        priceCurrency: 'AUD',
+        valueAddedTaxIncluded: false,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Platform Discovery',
+        price: '9900',
+        priceCurrency: 'AUD',
+        valueAddedTaxIncluded: false,
+      },
     ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    url: `${site.url}/assess`,
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
@@ -87,12 +82,12 @@ const startSteps = [
   {
     number: '01',
     title: 'Send your question or brief',
-    detail: 'Tell us what you are deciding and whether you need a second opinion or full discovery.',
+    detail: 'Tell us what you are deciding and which review fits your situation.',
   },
   {
     number: '02',
     title: 'Confirm scope in writing',
-    detail: 'We reply within two business days and agree the fixed scope and fee before starting.',
+    detail: 'We aim to reply within two business days and agree the fixed scope and fee before starting.',
   },
   {
     number: '03',
@@ -103,8 +98,8 @@ const startSteps = [
 ---
 
 <BaseLayout
-  title="Software Second Opinion & Technical Assessment (A$490)"
-  description="Independent engineering second opinion on a software quote or architecture decision in Australia. A$490 ex GST in 3 working days, or A$9,900 platform discovery."
+  title="Engineering Second Opinion & Platform Discovery"
+  description="Independent engineering second opinion on a software quote or architecture decision in Australia. A$490 ex GST in 3 working days, or A$9,900 ex GST platform discovery."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -117,44 +112,15 @@ const startSteps = [
     <span slot="meta" class="label-mono">Engineering · Fixed-fee codebase &amp; architecture review</span>
     <span slot="title">A second opinion on your software plans.</span>
     <p slot="intro">
-      Before you accept a developer’s quote or commit to a rebuild, get an independent engineering
-      second opinion. For A$490 ex GST, we review one technical decision and send you a one-page
-      recommendation within three working days of getting access.
+      Before you accept a developer&rsquo;s quote or commit to a rebuild, get an independent
+      engineering second opinion. For A$490 ex GST, we review one technical decision and send you
+      a one-page recommendation within three working days of receiving access.
     </p>
     <a slot="intro" href="#second-opinion" class="link-arrow mt-5 inline-flex">
       <span>See what the second opinion covers</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
   </PageHeader>
-
-  {/* SlopCheck cross-link (Axion Assure warm tint) */}
-  <section class="border-b border-obsidian bg-assure-tint" aria-label="SlopCheck self-service software assessment">
-    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-8">
-      <div>
-        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
-          Looking for an immediate automated codebase check?
-        </h2>
-        <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
-          SlopCheck runs free in your browser on public GitHub repositories and local ZIP archives,
-          or order an automated A$79 whole-repository report online.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-5">
-        <a href={slopcheck.url} class="link-arrow">
-          <span>Open SlopCheck</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/assure" class="link-arrow">
-          <span>Axion Assure</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/prototype-rescue" class="link-arrow">
-          <span>A$2,490 prototype rescue</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section class="container-page py-12 md:py-16" aria-label="Fixed-fee assessment options">
     <div class="grid gap-6 md:grid-cols-2">
@@ -169,7 +135,7 @@ const startSteps = [
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                   <h2 class="display-md text-stage-ink">{tier.title}</h2>
                   <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-stage-cobalt tabular">
-                    {tier.price}
+                    {tier.price} <span class="text-sm font-semibold">ex GST</span>
                   </span>
                 </div>
                 <p class="mt-2 font-mono text-[11px] font-medium text-engineering-muted tabular">
@@ -203,7 +169,7 @@ const startSteps = [
                   <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">{tier.access}</p>
                   {tier.topic === 'second-opinion' && (
                     <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-                      If you’re reviewing a quote, include the proposed scope and the decision you
+                      If you are reviewing a quote, include the proposed scope and the decision you
                       need to make.
                     </p>
                   )}
@@ -232,14 +198,42 @@ const startSteps = [
     </div>
   </section>
 
+  {/* SlopCheck cross-link (Axion Assure warm tint) */}
+  <section class="border-b border-obsidian bg-assure-tint" aria-label="SlopCheck self-service software assessment">
+    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-8">
+      <div>
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-obsidian">
+          Looking for an immediate automated codebase check?
+        </h2>
+        <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-mid">
+          SlopCheck runs free in your browser on public GitHub repositories, local ZIP archives, or
+          live web URLs, or you can order an automated A$79 incl. GST whole-repository report online.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href={slopcheck.url} class="link-arrow">
+          <span>Open SlopCheck</span>
+          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/assure" class="link-arrow">
+          <span>Explore code and document checks</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+        <a href="/prototype-rescue" class="link-arrow">
+          <span>Fix one workflow with the A$2,490 ex GST rescue sprint</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+
   {/* FAQ */}
   <section class="container-page py-14 md:py-20" aria-labelledby="assess-faq-heading">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
         <h2 id="assess-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What each fixed-fee assessment covers, what access it needs, and what an assessment does
-          not certify.
+          Confidentiality, repository access formats, follow-on work, and payment terms.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

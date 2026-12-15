@@ -47,6 +47,6 @@ test('demo frame has no network, form or parent-document access', () => {
 
 test('offer uses an enquiry rather than checkout and records only static click properties', () => {
   assert.match(landing, /mailto:\$\{site.email\}/);
-  assert.match(landing, /No payment now/);
+  assert.match(landing, /No payment upfront/);
   assert.match(landing, /trackSafeEvent\('forecourt_setup_enquiry_clicked', \{ price_aud: 99, rail: 'email' \}\)/);
 });

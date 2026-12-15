@@ -29,7 +29,12 @@ export default defineConfig({
         !page.includes('/contact/thanks') &&
         !page.includes('/404') &&
         !page.includes('/rss.xml') &&
-        !page.includes('/newsletter/confirm'),
+        !page.includes('/newsletter/confirm') &&
+        !page.includes('/newsletter/check-your-email') &&
+        !page.includes('/newsletter/link-expired') &&
+        !page.includes('/newsletter/problem') &&
+        !page.includes('/newsletter/unsubscribed') &&
+        !page.includes('/writing/tradie-redesign-snapshots/'),
       serialize: (item) => {
         const lastmod = writingLastmod.get(item.url.replace(/\/$/, ''));
         return lastmod ? { ...item, lastmod } : item;
@@ -60,5 +65,9 @@ export default defineConfig({
     '/fde': { destination: '/services', status: 301 },
     '/after-the-cut': { destination: '/ventures/munchrun', status: 301 },
     '/sitemap.xml': { destination: '/sitemap-index.xml', status: 301 },
+    '/writing/blind-ai-prompting-vs-software-engineering-ten-site-redesign': {
+      destination: '/writing/what-makes-an-effective-small-business-website',
+      status: 301,
+    },
   },
 });

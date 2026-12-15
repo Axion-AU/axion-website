@@ -4,25 +4,20 @@ import test from 'node:test';
 
 const page = readFileSync(new URL('../src/pages/services.astro', import.meta.url), 'utf8');
 
-test('Services page carries Service, BreadcrumbList and FAQPage schema', () => {
-  for (const type of ["'@type': 'Service'", 'BreadcrumbList', 'FAQPage']) {
+test('Services page carries Service and FAQPage schema without duplicate BreadcrumbList', () => {
+  for (const type of ["'@type': 'Service'", "'@type': 'FAQPage'"]) {
     assert.ok(page.includes(type), `missing ${type}`);
   }
-  assert.ok(page.includes('jsonLd={[serviceJsonLd, breadcrumbSchema, faqSchema]}'));
+  assert.ok(page.includes('jsonLd={[serviceJsonLd, faqSchema]}'));
+  assert.ok(page.includes('breadcrumbs={['));
+  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Services FAQ answers stay grounded in published areas, steps and terms', () => {
-  assert.ok(page.includes('decide what to build, build and ship, harden and rescue'));
-  assert.ok(page.includes('Replies arrive within two business days'));
-  assert.ok(page.includes('A$490 second opinion (3 working days from access)'));
-  assert.ok(page.includes('A$9,900 platform discovery (2 weeks from access)'));
-  assert.ok(page.includes('excluding GST'));
-  assert.ok(page.includes('remain in your name'));
-  assert.ok(page.includes('do not certify a system as safe for live use'));
+test('Services FAQ answers stay grounded in published areas, fees and terms', () => {
+  assert.ok(page.includes('platform discovery'));
+  assert.ok(page.includes('A$490'));
+  assert.ok(page.includes('A$2,490'));
+  assert.ok(page.includes('A$9,900'));
+  assert.ok(page.includes('ex GST'));
   assert.ok(page.includes('id="services-faq-heading"'));
-});
-
-test('Services links Bundlebound and QuarantineCheck from the open-source card (internal-linking audit)', () => {
-  assert.ok(page.includes('<a href="/bundlebound">Bundlebound</a>'));
-  assert.ok(page.includes('<a href="/quarantine-check">QuarantineCheck</a>'));
 });

@@ -31,7 +31,7 @@ export const transportSampleMeta = {
   representativeWeek: '14–20 December 2026 (Wed 16 Dec weekday, Sat 19 Dec weekend)',
   patronageSource: 'PTV Annual Metropolitan Train Station Entries FY 2024-25',
   methodology:
-    'Per-direction headway scored on a 0–100 headway curve (60% weekday peak 07:00–09:00 and 16:00–18:00, 25% weekday off-peak 09:00–16:00 and 18:00–22:00, 15% Saturday 07:00–22:00), weighted 60% with weekday service span and 7-day service consistency (40%).',
+    'Per-direction scheduled minutes between services (headway) scored on a 0–100 curve (60% weekday peak 07:00–09:00 and 16:00–18:00, 25% weekday off-peak 09:00–16:00 and 18:00–22:00, 15% Saturday 07:00–22:00), weighted 60% alongside weekday service span and seven-day service consistency (40%). Station entry counts are shown for context and do not affect the score.',
 } as const;
 
 export const railSampleRows: readonly RailSampleRow[] = [

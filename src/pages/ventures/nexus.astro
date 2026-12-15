@@ -2,41 +2,15 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import VentureModelToggle from '@/components/interactive/VentureModelToggle';
 import { ventures } from '@/data/ventures';
 
 const nexus = ventures.find((item) => item.slug === 'nexus')!;
 
 const faqEntries = [
   {
-    question: 'What is shared financial planning for individuals and couples?',
+    question: 'Can I use Nexus or open an account today?',
     answer:
-      'Nexus is a proposed Axion venture for shared financial planning and saving for individuals and couples: a proposed way to manage money together, build savings and work towards financial independence.',
-  },
-  {
-    question: 'What problem does Nexus address?',
-    answer:
-      'Managing money as a household often means piecing together individual bank accounts, spreadsheets and spending trackers. These tools can show where money went while giving people little help planning together or building reserves.',
-  },
-  {
-    question: 'What would Nexus build?',
-    answer:
-      'Nexus brings shared planning and saving into one experience while letting people decide which information and decisions they share. The design unit is a shared workspace where each person keeps agency over what they share, rather than single-user account tracking or one-admin household control.',
-  },
-  {
-    question: 'How would Nexus make money without advertising or selling data?',
-    answer:
-      'We want Nexus to benefit when its customers build savings and become more financially secure. The aim is a commercially sustainable model in which healthier customer balances support the business, without selling user data, running ads, or profiting from household debt. The published model is aligned incentives, no advertising.',
-  },
-  {
-    question: 'Can you join Nexus, deposit money with it, or buy a financial product from it today?',
-    answer:
-      'No. Nexus is listed as In progress, has no authorisation to take deposits and offers no financial products. This page publishes no price, enrolment step or availability date; the contact route is an enquiry about Nexus, not sign-up or a financial product offer.',
-  },
-  {
-    question: 'What design principles does the Nexus page publish?',
-    answer:
-      'The page lists shared planning, privacy-preserving design and aligned incentives. Its stated test is whether it creates enough real value that customers, workers and the business all come out ahead.',
+      'No. Nexus is in development and is not yet available for public use.',
   },
 ];
 
@@ -55,10 +29,9 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`${nexus.name} | Shared Financial Planning Venture`}
+  title={`${nexus.name}: Shared Financial Planning Venture`}
   description={nexus.description}
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Ventures', href: '/ventures' },
     { name: nexus.name, href: '/ventures/nexus' },
   ]}
@@ -90,17 +63,11 @@ const faqJsonLd = {
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Regulatory notice</dt>
-            <dd class="mt-2 text-sm text-obsidian">
-              No authorisation to take deposits; offers no financial products.
-            </dd>
-          </div>
-          <div class="border-b border-rule py-4">
             <dt class="label-mono text-ink-soft">Model</dt>
             <dd class="mt-2 text-sm text-obsidian">Aligned incentives, no advertising</dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Stack</dt>
+            <dt class="label-mono text-ink-soft">Focus areas</dt>
             <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
               {nexus.stack.map((item) => <span class="block">{item}</span>)}
             </dd>
@@ -120,13 +87,6 @@ const faqJsonLd = {
 
         <h2>What we would build</h2>
         <p>{nexus.proposal}</p>
-
-        <VentureModelToggle
-          client:visible
-          name={nexus.name}
-          rows={nexus.comparison}
-          statusNote={nexus.availability}
-        />
 
         <h2>How the business would work</h2>
         <p>{nexus.economics}</p>
@@ -158,8 +118,7 @@ const faqJsonLd = {
       <div class="md:col-span-4">
         <h2 id="nexus-faq-heading" class="display-md text-obsidian">Questions about shared financial planning</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What Nexus proposes, how its model is meant to align with customers building savings, and
-          its current authorisation status.
+          Availability and the product’s current development stage.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

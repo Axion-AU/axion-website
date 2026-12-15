@@ -14,193 +14,62 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 
-// Zetto only: FAQPage optimisation grounded in the facts published for this venture
-// in src/data/ventures.ts (status, summary and evidence). Other venture pages are unchanged.
-const isMerryBerry = item.slug === 'merry-berry-acai';
-const merryBerryFaqEntries = [
-  {
-    question: 'What is Merry Berry Açaí?',
-    answer:
-      'Merry Berry Açaí is presented as a case study and past project: a student project that became a practical study in motivation, incentives and remote collaboration.',
-  },
-  {
-    question: 'When was Merry Berry Açaí, and what is its status?',
-    answer:
-      'The page dates it to 2023 and gives its status as Archived. It is listed as a case study and past project, not as a current venture.',
-  },
-  {
-    question: 'Who built Merry Berry Açaí?',
-    answer:
-      'A fully remote university team built the application while juggling coursework and part-time jobs, with no formal manager. The listed evidence is a remote team, incentive design and a university project.',
-  },
-  {
-    question: 'Did the Merry Berry Açaí software ship?',
-    answer:
-      'Yes. The page states the software shipped, but momentum fractured midway through the project.',
-  },
-  {
-    question: 'What did Merry Berry Açaí teach Axion?',
-    answer:
-      'In volunteer or remote teams, clear structure, shared ownership and aligned incentives matter as much as technical skill. The page says that lesson directly informs how Axion structures accountability and compensation today.',
-  },
-  {
-    question: 'Is there a published price or enrolment step for Merry Berry Açaí?',
-    answer:
-      'No. This page publishes no price, enrolment step or availability process for Merry Berry Açaí; it is an archived case study. The contact route is an enquiry, not sign-up.',
-  },
-];
-const merryBerryFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/ventures/merry-berry-acai`,
-  mainEntity: merryBerryFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
-
-const isMagnetlab = item.slug === 'magnetlab';
-const magnetlabFaqEntries = [
-  {
-    question: 'What is MagnetLab?',
-    answer:
-      'MagnetLab is part of founder Ethan Cornwill\'s professional history before Axion. This page lists it as prior professional experience — several years of software engineering and technical leadership before Ethan Cornwill founded Axion.',
-  },
-  {
-    question: 'Is MagnetLab an Axion venture or client?',
-    answer:
-      'No. The page states MagnetLab is not an Axion venture and was not an Axion client. It is prior professional experience that informs how Axion is run.',
-  },
-  {
-    question: 'What roles did Ethan Cornwill hold at MagnetLab?',
-    answer:
-      'Before founding Axion, Ethan Cornwill worked at MagnetLab for several years in software engineering and technical leadership roles. The evidence listed for this experience is software engineering and technical leadership.',
-  },
-  {
-    question: 'When was the MagnetLab experience?',
-    answer:
-      'The page dates it only as "Before Axion" and gives the status "Prior professional experience". No specific years are published on this page.',
-  },
-  {
-    question: 'Why does Axion publish the MagnetLab experience?',
-    answer:
-      'Because it is prior professional experience that informs how Axion is run. The page presents it as the founder\'s experience before Axion, not as a current Axion venture or client engagement.',
-  },
-  {
-    question: 'Is there a published price or enrolment step for MagnetLab?',
-    answer:
-      'No. This page publishes no price, enrolment step or availability process for MagnetLab; it records prior professional experience only. The contact route is an enquiry, not sign-up.',
-  },
-];
-const magnetlabFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/ventures/magnetlab`,
-  mainEntity: magnetlabFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
-
 const isTie = item.slug === 'tie';
 const tieFaqEntries = [
   {
-    question: 'What is the Transport Inequality Engine?',
+    question: 'What does a score of 100 mean?',
     answer:
-      'A full-corpus scoring engine for Melbourne public transport, built on the complete PTV GTFS dataset and deployed publicly as a live accessibility tool. This page lists it as a 2026 venture with the status "Live in production", deployed publicly as Fusion Transport Score.',
+      'In the published scoring method, 100 represents frequent services throughout the day, seven days a week. Scores use timetable data and do not measure real-time delays.',
   },
   {
-    question: 'What does the Transport Inequality Engine score?',
+    question: 'Where can I check how a score is calculated?',
     answer:
-      'Every Melbourne public transport stop — train, tram and bus alike — is scored 0 to 100 from the full PTV GTFS corpus. A Rust pipeline ingests the complete PTV GTFS feed without sampling a subset of routes.',
-  },
-  {
-    question: 'How are suburb-level scores calculated?',
-    answer:
-      'Scores are aggregated at suburb level and weighted by residential land use through dasymetric population modelling, so well-served train corridors do not mask poorly served residential pockets. Route-level and orbital accessibility are also measured: individual route performance and suburb-to-suburb orbital connections alongside CBD-radial trips.',
-  },
-  {
-    question: 'How does the engine handle privacy and reproducibility?',
-    answer:
-      'Address lookups run via OpenStreetMap Nominatim without storing addresses, and every score uses a timestamped GTFS snapshot. The published methodology is linked from this page so the scoring can be checked.',
-  },
-  {
-    question: 'Is there a published price or enrolment step for the Transport Inequality Engine?',
-    answer:
-      'No. This page publishes no price, enrolment step or availability process for it; it links to the live Fusion Transport Score deployment and its published methodology. The contact route is an enquiry, not sign-up.',
-  },
-  {
-    question: 'What technology does the Transport Inequality Engine use?',
-    answer:
-      'The evidence listed for this venture is Rust, TypeScript, Leaflet and PTV GTFS open data: a Rust pipeline for full-corpus GTFS processing, with TypeScript and Leaflet in the deployed tool.',
+      'The Fusion Transport Score methodology explains the measures, timetable snapshot and limitations behind each score.',
   },
 ];
-const tieFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/ventures/tie`,
-  mainEntity: tieFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
 
 const isZetto = item.slug === 'zetto';
 const zettoFaqEntries = [
   {
-    question: 'What is Zetto?',
+    question: 'Can I use Zetto now?',
     answer:
-      'Zetto is a Japanese language learning product built by Axion Ventures around reading, writing and speech. This page lists it as a current studio venture for 2026 with the status "In progress" — it is one of the studio ventures currently in progress, not a finished or archived project.',
-  },
-  {
-    question: 'How is Zetto different from recognising words in a quiz?',
-    answer:
-      'Recognising a word in a quiz and recalling it in a conversation are different skills. Zetto is built around reading, writing and speech so learners practise producing Japanese rather than only recognising it.',
-  },
-  {
-    question: 'Which skills does Zetto practise?',
-    answer:
-      'Reading, writing and speech. The aim stated for Zetto is that learners practise producing Japanese — retrieving and using it — rather than only recognising words when they are presented.',
-  },
-  {
-    question: 'Is Zetto available now, and what does it cost?',
-    answer:
-      'This page does not state that Zetto is available to join or give a price: it lists Zetto as "In progress" for 2026, with real-time voice interfaces, TypeScript and speech interfaces as its evidence. Treat the absence of enrolment or pricing information here as the current published position, and use the contact page for any question about it.',
-  },
-  {
-    question: 'Who is building Zetto?',
-    answer:
-      'Axion Ventures in Melbourne. Zetto is described here as a current venture, alongside Nexus and Forge, and the three share the studio\'s adaptive coach foundation. Its listed evidence is real-time voice interfaces, TypeScript and speech interfaces.',
+      'Zetto is in development and is not yet available for public use. There is no release date or pricing announcement.',
   },
 ];
-const zettoFaqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  url: `${site.url}/ventures/zetto`,
-  mainEntity: zettoFaqEntries.map((entry) => ({
-    '@type': 'Question',
-    name: entry.question,
-    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-  })),
-};
+
+const faqEntries = isTie ? tieFaqEntries : isZetto ? zettoFaqEntries : [];
+const faqHeading = isTie
+  ? 'Questions about the Transport Inequality Engine'
+  : 'Questions about Zetto';
+const faqSectionId = isTie ? 'tie-faq-heading' : 'zetto-faq-heading';
+
+const faqJsonLd =
+  faqEntries.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        url: `${site.url}/ventures/${item.routeSlug}`,
+        mainEntity: faqEntries.map((entry) => ({
+          '@type': 'Question',
+          name: entry.question,
+          acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+        })),
+      }
+    : undefined;
 ---
 
 <BaseLayout
   title={item.name}
   description={item.seoDescription}
   breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Ventures', href: '/ventures' },
+    item.slug === 'magnetlab' ? { name: 'About', href: '/about' } : { name: 'Ventures', href: '/ventures' },
     { name: item.name, href: `/ventures/${item.routeSlug}` },
   ]}
-  jsonLd={isMerryBerry ? merryBerryFaqJsonLd : isMagnetlab ? magnetlabFaqJsonLd : isTie ? tieFaqJsonLd : isZetto ? zettoFaqJsonLd : undefined}
+  jsonLd={faqJsonLd}
 >
   <PageHeader eyebrow={item.label}>
-    <a slot="meta" href="/ventures" class="link-arrow">
-      <span>All ventures</span>
+    <a slot="meta" href={item.slug === 'magnetlab' ? '/about' : '/ventures'} class="link-arrow">
+      <span>{item.slug === 'magnetlab' ? 'About Axion' : 'All ventures'}</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
     <span slot="title">{item.name}</span>
@@ -212,15 +81,19 @@ const zettoFaqJsonLd = {
       <aside class="md:col-span-3">
         <dl class="border-t border-obsidian">
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Year</dt>
+            <dt class="label-mono text-ink-soft">{item.slug === 'magnetlab' ? 'Period' : 'Year'}</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian tabular">{item.year}</dd>
           </div>
+          {item.slug !== 'magnetlab' && (
+            <div class="border-b border-rule py-4">
+              <dt class="label-mono text-ink-soft">Status</dt>
+              <dd class="mt-2 text-sm font-medium text-obsidian">{item.status}</dd>
+            </div>
+          )}
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Status</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">{item.status}</dd>
-          </div>
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Evidence</dt>
+            <dt class="label-mono text-ink-soft">
+              {isTie ? 'Technology' : item.slug === 'magnetlab' ? 'Roles' : 'Project details'}
+            </dt>
             <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
               {item.evidence.map((tech) => <span class="block">{tech}</span>)}
             </dd>
@@ -256,80 +129,11 @@ const zettoFaqJsonLd = {
           ))
         }
         {
-          isMerryBerry && (
-            <div class="mt-12" aria-labelledby="merry-berry-faq-heading">
-              <h2 id="merry-berry-faq-heading" class="display-md text-obsidian">Questions about Merry Berry Açaí</h2>
+          faqEntries.length > 0 && (
+            <div class="mt-12" aria-labelledby={faqSectionId}>
+              <h2 id={faqSectionId} class="display-md text-obsidian">{faqHeading}</h2>
               <div class="mt-5 border-t border-obsidian">
-                {merryBerryFaqEntries.map((entry) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {entry.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          )
-        }
-        {
-          isMagnetlab && (
-            <div class="mt-12" aria-labelledby="magnetlab-faq-heading">
-              <h2 id="magnetlab-faq-heading" class="display-md text-obsidian">Questions about MagnetLab</h2>
-              <div class="mt-5 border-t border-obsidian">
-                {magnetlabFaqEntries.map((entry) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {entry.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          )
-        }
-        {
-          isTie && (
-            <div class="mt-12" aria-labelledby="tie-faq-heading">
-              <h2 id="tie-faq-heading" class="display-md text-obsidian">Questions about the Transport Inequality Engine</h2>
-              <div class="mt-5 border-t border-obsidian">
-                {tieFaqEntries.map((entry) => (
-                  <details class="group border-b border-rule">
-                    <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                      <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                        {entry.question}
-                      </h3>
-                      <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          )
-        }
-        {
-          isZetto && (
-            <div class="mt-12" aria-labelledby="zetto-faq-heading">
-              <h2 id="zetto-faq-heading" class="display-md text-obsidian">Questions about Zetto</h2>
-              <div class="mt-5 border-t border-obsidian">
-                {zettoFaqEntries.map((entry) => (
+                {faqEntries.map((entry) => (
                   <details class="group border-b border-rule">
                     <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                       <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
@@ -352,7 +156,7 @@ const zettoFaqJsonLd = {
             href="/contact"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
           >
-            <span>Get in touch</span>
+            <span>{isZetto ? 'Ask about Zetto' : 'Get in touch'}</span>
             <IconArrow />
           </a>
           <a href="/ventures" class="link-arrow !no-underline">

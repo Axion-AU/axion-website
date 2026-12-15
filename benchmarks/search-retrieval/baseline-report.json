@@ -1,0 +1,843 @@
+{
+  "generatedAt": "2026-12-13T11:39:26.506Z",
+  "instance": "search-for-axion-au",
+  "endpoint": "https://search.axionventures.com.au/search",
+  "endpoints": {
+    "homeMetaStatus": 200,
+    "hasAgentEndpointMeta": true,
+    "hasAgentInstructionsMeta": true,
+    "wellKnownDocStatus": 200,
+    "wellKnownDocContentType": "text/markdown; charset=utf-8",
+    "wellKnownDocLength": 814,
+    "wellKnownQueryStatus": 200,
+    "wellKnownQueryHasSection": true,
+    "mcpInitStatus": 200,
+    "mcpServerIdentified": true
+  },
+  "metrics": {
+    "totalQueries": 24,
+    "top1Accuracy": 0.625,
+    "top3Accuracy": 0.792,
+    "top5Accuracy": 0.833,
+    "mrr": 0.703,
+    "meanTopScore": 0.819,
+    "freshness": {
+      "oldestIndexedIso": "2026-12-04T11:26:00.000Z",
+      "newestIndexedIso": "2026-12-12T14:14:00.000Z",
+      "maxAgeHours": 216.2
+    },
+    "unintendedUrls": [],
+    "perQuery": [
+      {
+        "id": "svc-prototype-rescue-price",
+        "category": "Services",
+        "query": "AI prototype rescue pricing and turnaround",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/prototype-rescue",
+          "https://axionventures.com.au/services"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/prototype-rescue",
+            "score": 0.742
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.622
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.611
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.604
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.601
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.742
+      },
+      {
+        "id": "svc-tradie-websites",
+        "category": "Services",
+        "query": "custom small business and tradie websites pricing Australia",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/services",
+          "https://axionventures.com.au/writing/what-makes-an-effective-small-business-website"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/policies/commercial",
+            "score": 0.568
+          },
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.56
+          },
+          {
+            "url": "https://axionventures.com.au/contact",
+            "score": 0.552
+          },
+          {
+            "url": "https://axionventures.com.au/collaborate",
+            "score": 0.552
+          },
+          {
+            "url": "https://axionventures.com.au/services",
+            "score": 0.548
+          }
+        ],
+        "firstHitRank": 5,
+        "reciprocalRank": 0.2,
+        "topScore": 0.568
+      },
+      {
+        "id": "svc-platform-discovery",
+        "category": "Services",
+        "query": "fixed fee platform discovery architecture assessment cost",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/assess",
+          "https://axionventures.com.au/services"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.484
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.469
+          },
+          {
+            "url": "https://axionventures.com.au/writing/ai-app-slow-after-launch",
+            "score": 0.462
+          },
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.455
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "svc-on-call-engineering",
+        "category": "Services",
+        "query": "on-call software engineering partner Melbourne retainer",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/services",
+          "https://axionventures.com.au/"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/services",
+            "score": 0.643
+          },
+          {
+            "url": "https://axionventures.com.au/",
+            "score": 0.639
+          },
+          {
+            "url": "https://axionventures.com.au/contact",
+            "score": 0.622
+          },
+          {
+            "url": "https://axionventures.com.au/collaborate",
+            "score": 0.622
+          },
+          {
+            "url": "https://axionventures.com.au/prototype-rescue",
+            "score": 0.585
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.643
+      },
+      {
+        "id": "assure-launch-pass",
+        "category": "Assure",
+        "query": "Launch-Readiness Pass A$990 pre-launch code review",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/assure"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.773
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.697
+          },
+          {
+            "url": "https://axionventures.com.au/writing/ai-app-slow-after-launch",
+            "score": 0.665
+          },
+          {
+            "url": "https://axionventures.com.au/rss.xml",
+            "score": 0.654
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.637
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.773
+      },
+      {
+        "id": "assure-slopcheck-free-limits",
+        "category": "Assure",
+        "query": "SlopCheck Free GitHub and private ZIP scan file limits",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/slopcheck",
+          "https://axionventures.com.au/tools"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.484
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.477
+          },
+          {
+            "url": "https://axionventures.com.au/writing/ai-app-slow-after-launch",
+            "score": 0.469
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.462
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "assure-slopcheck-paid",
+        "category": "Assure",
+        "query": "SlopCheck A$79 GST whole repository report turnaround",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/slopcheck"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.646
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.616
+          },
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.595
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.59
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.578
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.646
+      },
+      {
+        "id": "assure-tender-check",
+        "category": "Assure",
+        "query": "fixed fee Australian RFT tender and grant verification",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/tender-check",
+          "https://axionventures.com.au/assure"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.492
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.477
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.469
+          },
+          {
+            "url": "https://axionventures.com.au/research/mergegate-merge-protections",
+            "score": 0.455
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "assure-mergegate",
+        "category": "Assure",
+        "query": "MergeGate GitHub required status checks audit free cap",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/mergegate",
+          "https://axionventures.com.au/assure"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.808
+          },
+          {
+            "url": "https://axionventures.com.au/research/mergegate-merge-protections",
+            "score": 0.734
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.733
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.716
+          },
+          {
+            "url": "https://axionventures.com.au/mergegate",
+            "score": 0.697
+          }
+        ],
+        "firstHitRank": 3,
+        "reciprocalRank": 0.333,
+        "topScore": 0.808
+      },
+      {
+        "id": "tools-adm-privacy",
+        "category": "Tools",
+        "query": "Privacy Act APP 1.7 1.8 1.9 automated decision-making checker Australia",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/adm-check"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.61
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.568
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.554
+          },
+          {
+            "url": "https://axionventures.com.au/policies/privacy",
+            "score": 0.55
+          },
+          {
+            "url": "https://axionventures.com.au/privacy",
+            "score": 0.536
+          }
+        ],
+        "firstHitRank": null,
+        "reciprocalRank": 0,
+        "topScore": 0.61
+      },
+      {
+        "id": "tools-quarantine-check",
+        "category": "Tools",
+        "query": "QuarantineCheck flaky test JUnit XML GitHub Action",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/quarantine-check",
+          "https://axionventures.com.au/tools"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.677
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.643
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.62
+          },
+          {
+            "url": "https://axionventures.com.au/research/mergegate-merge-protections/findings.json",
+            "score": 0.601
+          },
+          {
+            "url": "https://axionventures.com.au/research",
+            "score": 0.59
+          }
+        ],
+        "firstHitRank": 3,
+        "reciprocalRank": 0.333,
+        "topScore": 0.677
+      },
+      {
+        "id": "tools-bundlebound-finqa",
+        "category": "Tools",
+        "query": "Bundlebound FinQA SciFact claim verification CLI",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/bundlebound"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.635
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.617
+          },
+          {
+            "url": "https://axionventures.com.au/writing",
+            "score": 0.593
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.59
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.569
+          }
+        ],
+        "firstHitRank": null,
+        "reciprocalRank": 0,
+        "topScore": 0.635
+      },
+      {
+        "id": "tools-repair-or-rebuild",
+        "category": "Tools",
+        "query": "should I repair refactor or rebuild my software application tool",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/tools/repair-or-rebuild",
+          "https://axionventures.com.au/tools"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/tools/repair-or-rebuild",
+            "score": 0.774
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.712
+          },
+          {
+            "url": "https://axionventures.com.au/services",
+            "score": 0.584
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.534
+          },
+          {
+            "url": "https://axionventures.com.au/prototype-rescue",
+            "score": 0.526
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.774
+      },
+      {
+        "id": "tools-forecourt-receipt",
+        "category": "Tools",
+        "query": "Victorian fuel forecourt receipt check spreadsheet setup A$99",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/forecourt-receipt-check"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.604
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.577
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.544
+          },
+          {
+            "url": "https://axionventures.com.au/research/mergegate-merge-protections",
+            "score": 0.533
+          },
+          {
+            "url": "https://axionventures.com.au/writing",
+            "score": 0.528
+          }
+        ],
+        "firstHitRank": null,
+        "reciprocalRank": 0,
+        "topScore": 0.604
+      },
+      {
+        "id": "tools-transport-report",
+        "category": "Tools",
+        "query": "Victorian public transport accessibility brief suburb LGA GTFS",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/transport-accessibility-report",
+          "https://axionventures.com.au/research/melton-transport-accessibility-scores"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/ventures/tie",
+            "score": 0.657
+          },
+          {
+            "url": "https://axionventures.com.au/ventures",
+            "score": 0.563
+          },
+          {
+            "url": "https://axionventures.com.au/work/archive",
+            "score": 0.526
+          },
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.449
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.444
+          }
+        ],
+        "firstHitRank": null,
+        "reciprocalRank": 0,
+        "topScore": 0.657
+      },
+      {
+        "id": "work-fusion-engage",
+        "category": "Work",
+        "query": "Fusion Engage hash bound ballot proposal governance architecture",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/work/fusion-engage",
+          "https://axionventures.com.au/work"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/work",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/work/fusion-engage",
+            "score": 0.508
+          },
+          {
+            "url": "https://axionventures.com.au/services",
+            "score": 0.484
+          },
+          {
+            "url": "https://axionventures.com.au/work/fusion-signal",
+            "score": 0.477
+          },
+          {
+            "url": "https://axionventures.com.au/",
+            "score": 0.456
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "work-fusion-signal",
+        "category": "Work",
+        "query": "Fusion Signal Cloudflare Workers D1 editorial verification pipeline",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/work/fusion-signal",
+          "https://axionventures.com.au/work"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/work",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/work/fusion-signal",
+            "score": 0.508
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.5
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.484
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.477
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "ventures-nexus-status",
+        "category": "Ventures",
+        "query": "Nexus shared financial planning deposits authorisation status",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/ventures/nexus",
+          "https://axionventures.com.au/ventures"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/ventures/nexus",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.492
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.484
+          },
+          {
+            "url": "https://axionventures.com.au/assess",
+            "score": 0.477
+          },
+          {
+            "url": "https://axionventures.com.au/tender-check",
+            "score": 0.469
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "research-agent-census",
+        "category": "Research",
+        "query": "200 repository agent instructions AGENTS.md CLAUDE.md CI tests census",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/research/agent-ready-repositories",
+          "https://axionventures.com.au/research/agents-md-vs-claude-md"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/research",
+            "score": 0.999
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.508
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-analysis.py",
+            "score": 0.499
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.477
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "research-mergegate-study",
+        "category": "Research",
+        "query": "100 most starred GitHub projects merge gate patterns study",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/research/mergegate-merge-protections",
+          "https://axionventures.com.au/research/mergegate-patterns"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/research/mergegate-merge-protections",
+            "score": 0.819
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.71
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories",
+            "score": 0.679
+          },
+          {
+            "url": "https://axionventures.com.au/research",
+            "score": 0.676
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.65
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 0.819
+      },
+      {
+        "id": "writing-slopcheck-benchmarks",
+        "category": "Writing",
+        "query": "OWASP BenchmarkPython 1230 cases SlopCheck calibration precision recall",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/writing/slopcheck-worked-codebase-evidence"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.702
+          },
+          {
+            "url": "https://axionventures.com.au/writing/slopcheck-worked-codebase-evidence",
+            "score": 0.689
+          },
+          {
+            "url": "https://axionventures.com.au/rss.xml",
+            "score": 0.68
+          },
+          {
+            "url": "https://axionventures.com.au/assure",
+            "score": 0.64
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.631
+          }
+        ],
+        "firstHitRank": 2,
+        "reciprocalRank": 0.5,
+        "topScore": 0.702
+      },
+      {
+        "id": "writing-vibe-checklist",
+        "category": "Writing",
+        "query": "production readiness checklist Lovable Bolt Replit Cursor Supabase RLS",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/writing/vibe-coded-app-production-readiness-checklist",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.545
+          },
+          {
+            "url": "https://axionventures.com.au/tools",
+            "score": 0.536
+          },
+          {
+            "url": "https://axionventures.com.au/rss.xml",
+            "score": 0.527
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.519
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "policy-ai-privacy",
+        "category": "Policies",
+        "query": "Axion privacy policy analytics opt out Umami Google Tag Manager",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/policies/privacy",
+          "https://axionventures.com.au/policies"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/policies/privacy",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/privacy",
+            "score": 0.504
+          },
+          {
+            "url": "https://axionventures.com.au/policies/outreach",
+            "score": 0.488
+          },
+          {
+            "url": "https://axionventures.com.au/slopcheck",
+            "score": 0.48
+          },
+          {
+            "url": "https://axionventures.com.au/research/agent-ready-repositories-2026.json",
+            "score": 0.473
+          }
+        ],
+        "firstHitRank": 1,
+        "reciprocalRank": 1,
+        "topScore": 1
+      },
+      {
+        "id": "company-abn-contact",
+        "category": "Company",
+        "query": "Axion Ventures ABN Ethan Cornwill Melbourne contact email",
+        "expectedCanonicalUrls": [
+          "https://axionventures.com.au/about",
+          "https://axionventures.com.au/contact"
+        ],
+        "topUrls": [
+          {
+            "url": "https://axionventures.com.au/collaborate",
+            "score": 1
+          },
+          {
+            "url": "https://axionventures.com.au/contact",
+            "score": 0.999
+          },
+          {
+            "url": "https://axionventures.com.au/ventures/magnetlab",
+            "score": 0.512
+          },
+          {
+            "url": "https://axionventures.com.au/",
+            "score": 0.504
+          },
+          {
+            "url": "https://axionventures.com.au/policies",
+            "score": 0.48
+          }
+        ],
+        "firstHitRank": 2,
+        "reciprocalRank": 0.5,
+        "topScore": 1
+      }
+    ],
+    "meanLatencyMs": 2220
+  }
+}

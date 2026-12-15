@@ -1,25 +1,62 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import {
+  contributionOpportunities,
+  contributorProjects,
+  recognisedContributors,
+} from '../src/data/contributors.ts';
 
-const sourcePath = new URL('../src/pages/contributors.astro', import.meta.url);
-const dataPath = new URL('../src/data/social-proof.json', import.meta.url);
-const htmlPath = new URL('../dist/client/contributors.html', import.meta.url);
+const page = readFileSync(new URL('../src/pages/contributors.astro', import.meta.url), 'utf8');
 
-test('Contributors source carries WebPage schema, evidence links and honest limits', async () => {
-  const source = await readFile(sourcePath, 'utf8');
-  assert.ok(source.includes('Engineers outside Axion have improved our tools. You can read their work.'));
-  assert.ok(source.includes("['@type': 'WebPage']") || source.includes("'@type': 'WebPage'"));
-  assert.ok(source.includes("/contributors'"), 'breadcrumb self-link missing');
-  assert.ok(source.includes('OpenSourceActivity variant="full"'));
-  const flat = source.replace(/\s+/g, ' ');
-  assert.ok(flat.includes('Star and fork counts are not presented as evidence of use'));
-  assert.ok(flat.includes('a merged contribution is not a commercial relationship'));
-  assert.ok(source.includes('Run the free SlopCheck scan'));
+test('Contributors page covers mission, projects, pathways, guidelines, Fair Work boundary, CoC, recognition and mailing list', () => {
+  assert.ok(page.includes('Axion Contributors.'));
+  assert.ok(page.includes('Active public projects.'));
+  assert.ok(page.includes('Open contribution opportunities.'));
+  assert.ok(page.includes('Beginner-friendly pathway'));
+  assert.ok(page.includes('Experienced contributor pathway'));
+  assert.ok(page.includes('Straightforward onboarding and stewardship.'));
+  assert.ok(page.includes('Code of conduct'));
+  assert.ok(page.includes('Fair Work boundary'));
+  assert.ok(page.includes('for-profit business'));
+  assert.ok(page.includes('Credited only with your consent.'));
+  assert.ok(page.includes('<NewsletterForm source="contributors" variant="full" />'));
+  assert.ok(page.includes('href="/careers"'));
+  assert.ok(!page.includes('\u2014'), 'Contributors page must not use em dashes');
 });
 
-test('Social proof data is internally consistent', async () => {
-  const data = JSON.parse(await readFile(dataPath, 'utf8'));
+test('Contributors page carries CollectionPage + FAQPage schema without JobPosting or duplicate BreadcrumbList', () => {
+  assert.ok(page.includes("'@type': 'CollectionPage'"));
+  assert.ok(page.includes("'@type': 'FAQPage'"));
+  assert.ok(page.includes('breadcrumbs={['));
+  assert.ok(!page.includes("'@type': 'JobPosting'"));
+  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
+});
+
+test('Contributors data directory verifies licensing and links only real GitHub issues', () => {
+  assert.ok(contributorProjects.length >= 4);
+  for (const project of contributorProjects) {
+    assert.ok(project.repoUrl.startsWith('https://github.com/Axion-AU/'));
+    assert.ok(project.licence.length > 0);
+  }
+
+  const beginner = contributionOpportunities.filter((item) => item.pathway === 'beginner');
+  const experienced = contributionOpportunities.filter((item) => item.pathway === 'experienced');
+  assert.ok(beginner.length >= 3);
+  assert.ok(experienced.length >= 4);
+
+  for (const issue of contributionOpportunities) {
+    assert.match(issue.url, /^https:\/\/github\.com\/Axion-AU\/[A-Za-z0-9_.-]+\/issues\/\d+$/);
+  }
+
+  // Launch cohort must not fabricate contributors.
+  assert.equal(recognisedContributors.length, 0);
+});
+
+test('Social proof data behind the merged-contributions section is internally consistent', () => {
+  const data = JSON.parse(
+    readFileSync(new URL('../src/data/social-proof.json', import.meta.url), 'utf8'),
+  );
   assert.equal(data.totals.externalMergedPrs, data.recentMerges.length);
   const authors = new Set(data.recentMerges.map((m) => m.author));
   assert.equal(data.totals.externalContributors, authors.size);
@@ -27,24 +64,12 @@ test('Social proof data is internally consistent', async () => {
   const reposWithMerges = new Set(data.recentMerges.map((m) => m.repository));
   assert.equal(data.totals.repositoriesWithExternalMerges, reposWithMerges.size);
   for (const merge of data.recentMerges) {
-    assert.ok(merge.url.startsWith('https://github.com/Axion-AU/'), `unverifiable merge link: ${merge.url}`);
+    assert.ok(
+      merge.url.startsWith('https://github.com/Axion-AU/'),
+      `unverifiable merge link: ${merge.url}`,
+    );
     assert.ok(merge.mergedAt, 'merge must carry a timestamp');
   }
-});
-
-test('Built contributors page renders the generated merges with links', async (t) => {
-  let html;
-  try {
-    html = await readFile(htmlPath, 'utf8');
-  } catch {
-    t.skip('dist not built');
-    return;
-  }
-  const data = JSON.parse(await readFile(dataPath, 'utf8'));
-  assert.match(html, /<title>[^<]*Contributors and open source/);
-  for (const merge of data.recentMerges) {
-    assert.ok(html.includes(`@${merge.author}`), `missing contributor ${merge.author}`);
-    assert.ok(html.includes(merge.url), `missing merge link ${merge.url}`);
-  }
-  assert.ok(html.includes('merged external contributions'));
+  assert.ok(page.includes('Merged pull requests from engineers outside Axion.'));
+  assert.ok(page.includes('OpenSourceActivity variant="full"'));
 });

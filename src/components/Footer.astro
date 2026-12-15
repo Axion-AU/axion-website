@@ -60,14 +60,10 @@ function hoverColor(accent: NavSection['accent']) {
           >
             {site.email}
           </a>
-          <p>{site.location} · ABN {site.abn}</p>
         </div>
         <div class="mt-10 max-w-sm">
-          <h2 class="text-[15px] font-bold">Get the research, not the sales pitch.</h2>
-          <p class="mt-2 text-sm leading-relaxed text-stage-muted">
-            Original findings, benchmarks and free tools, roughly once a month.
-          </p>
-          <div class="mt-4">
+          <h2 class="text-[15px] font-bold">Research and engineering notes by email</h2>
+          <div class="mt-3">
             <NewsletterForm source="footer" variant="compact" />
           </div>
         </div>
@@ -126,6 +122,9 @@ function hoverColor(accent: NavSection['accent']) {
         </a>
         <a href="/policies/ai" class="transition-colors hover:text-stage-ink">
           AI disclosure
+        </a>
+        <a href="/agents" class="transition-colors hover:text-stage-ink">
+          Agents
         </a>
         {
           site.socials.map((social) => (

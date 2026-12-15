@@ -8,34 +8,29 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'What is Simple, Lovable, Complete (SLC)?',
+    question: 'Why start with Simple, Lovable, Complete instead of building a full MVP?',
     answer:
-      'Simple, Lovable, Complete is a product framework by Jason Cohen. Axion applies it to software built with AI, and to products that need to reach customers: remove unnecessary scope, design for people, and finish the whole product before calling it done.',
+      'Minimum viable products often ship half-finished flows that frustrate early users and create heavy technical debt. Focusing on Simple, Lovable, Complete keeps the initial release small enough to finish cleanly while making the core customer workflow genuinely enjoyable to use.',
   },
   {
-    question: 'What does “Simple” mean for AI-built software?',
+    question: 'How do you decide whether an AI-generated feature should be removed or deferred?',
     answer:
-      'AI makes adding features cheap, so a coding agent will build another dashboard, setting or integration without asking whether it earns its place. Axion inventories what the product does and gives every significant feature one of four decisions — Keep what delivers value, Improve what is necessary but poorly built, Remove what adds complexity without value, or Defer what may matter later. We are willing to recommend deleting software; feature count is not evidence of product maturity.',
+      'We map each feature to the customer task it supports and check its dependencies. For example, a dashboard that repeats an existing report can be deferred, while a payment confirmation needed to complete checkout stays in scope. Features with no clear user or operational need are candidates for removal.',
   },
   {
-    question: 'What does “Lovable” cover — is it just visual polish?',
+    question: 'Does applying SLC mean rewriting the entire AI-generated codebase?',
     answer:
-      'No. A product can pass every technical check and still feel unfinished: generic layout, weak hierarchy, robotic copy and unclear journeys make people hesitate. Axion assesses the interface, the language and the path from first visit to first success. Visual polish is not good UX; the important tasks still have to be easy to complete.',
+      'That depends on the existing code and the workflow you need to finish. We inspect the relevant routes, data paths, tests and deployment setup, then compare targeted repair with a rebuild before recommending either.',
   },
   {
-    question: 'What does “Complete” check?',
+    question: 'What happens if security or privacy gaps are found during scoping?',
     answer:
-      'A demo is not a product. Axion traces the journey end to end, looking for placeholders, broken workflows and dead ends, then checks authentication, payments, data integrity, recovery and deployment. Completeness is relative to the product’s promise, not the number of features it contains. Critical security, privacy and data-integrity failures remain release blockers whatever the rest of the product does.',
+      'We document the affected workflow, the evidence and the risk, then agree the next scope with you before work proceeds. A finding may change the release plan if the agreed acceptance criteria cannot be met safely.',
   },
   {
-    question: 'Which AI-built products does Axion apply SLC to?',
+    question: 'Which booking option fits best after an SLC review?',
     answer:
-      'Axion applies SLC to products built with Claude Code, Codex, Cursor, Lovable, Bolt, Replit and GitHub Copilot. The assessment covers scope, design, copy, customer journeys and engineering, with an explicit launch-readiness verdict.',
-  },
-  {
-    question: 'How do I act on an SLC assessment?',
-    answer:
-      'Start from this page’s routes: book the A$2,490 prototype rescue for one critical workflow, see fixed-fee assessments, or try SlopCheck free for a first signal on an AI-built codebase. The prototype rescue and fixed-fee assessment pages set out their own scope and terms.',
+      'For a single workflow that needs fixing fast, choose our A$2,490 ex GST five-day AI prototype rescue sprint. For broader architectural or vendor decisions across an entire platform, start with a fixed-fee technical assessment.',
   },
 ];
 
@@ -43,16 +38,12 @@ const slcJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Simple. Lovable. Complete.',
+    headline: 'Simple, Lovable, Complete (SLC) for AI-Built Software',
     image: new URL('/og.png', site.url).toString(),
     description:
-      'How Axion applies Jason Cohen’s SLC framework to software built with AI: remove unnecessary scope, design for people, and finish the whole product.',
+      'How Axion applies Jason Cohen’s Simple, Lovable, Complete framework to AI-generated software: remove unnecessary scope, improve user experience, and finish products end to end.',
     author: { '@type': 'Person', name: 'Ethan Cornwill' },
-    publisher: {
-      '@type': 'Organization',
-      name: site.legalName,
-      url: site.url,
-    },
+    publisher: { '@id': `${site.url}/#organization` },
     datePublished: '2026-12-09',
     mainEntityOfPage: `${site.url}/slc`,
   },
@@ -73,6 +64,7 @@ const slcJsonLd = [
   title="Simple, Lovable, Complete (SLC) for AI-Built Software"
   description="How Axion applies Simple, Lovable, Complete to AI-generated software in Australia: cut scope bloat, refine user experience, and finish products end to end."
   type="article"
+  publishedTime="2026-12-09"
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'Engineering', href: '/services' },
@@ -89,8 +81,8 @@ const slcJsonLd = [
         <span class="block text-stage-cobalt">Complete.</span>
       </h1>
       <p class="mt-10 max-w-[54ch] text-base leading-relaxed text-stage-muted md:text-lg">
-        Simple, Lovable, Complete is a product framework by Jason Cohen. Axion applies it to
-        software built with AI, and to products that need to reach customers.
+        Simple, Lovable, Complete (SLC) is a product framework by Jason Cohen. Axion applies it to
+        software built with AI tools and to digital products getting ready for paying customers.{' '}
         <a
           href="https://longform.asmartbear.com/slc/"
           target="_blank"
@@ -108,15 +100,15 @@ const slcJsonLd = [
       <h2 class="slc-word slc-word-simple text-obsidian">Simple.</h2>
       <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
         <div class="md:col-span-5">
-          <p class="lede text-obsidian">Do less. Do it better.</p>
+          <p class="lede text-obsidian">Trim excess scope early.</p>
           <p class="body-copy mt-5 max-w-[52ch]">
-            AI makes adding features cheap. A coding agent will build another dashboard, setting or
-            integration without asking whether it earns its place. We inventory what the product
-            does and give every significant feature one of four decisions.
+            AI coding tools make adding extra screens, settings, and dashboards effortless. Left
+            unchecked, prototypes accumulate features nobody asked for. We audit every capability
+            and classify it into four clear choices: keep, improve, remove, or defer.
           </p>
           <p class="body-copy mt-4 max-w-[52ch]">
-            We are willing to recommend deleting software. Feature count is not evidence of product
-            maturity.
+            Cutting unused code lowers ongoing support cost and makes the product far easier for
+            new customers to understand.
           </p>
         </div>
         <div class="md:col-span-7 md:col-start-6">
@@ -133,12 +125,13 @@ const slcJsonLd = [
         <div class="md:col-span-5">
           <p class="lede text-obsidian">Make it a pleasure to use.</p>
           <p class="body-copy mt-5 max-w-[52ch]">
-            A product can pass every technical check and still feel unfinished. Generic layout,
-            weak hierarchy, robotic copy and unclear journeys make people hesitate.
+            Software can pass basic technical checks and still feel unfinished. Generic templates,
+            unclear hierarchy, robotic copy, and confusing navigation make prospective buyers
+            hesitate.
           </p>
           <p class="body-copy mt-4 max-w-[52ch]">
-            We assess the interface, the language and the path from first visit to first success.
-            Visual polish is not good UX; the important tasks still have to be easy to complete.
+            We review the user experience (UX), interface design, public copy, and core user path
+            together so important tasks feel straightforward from the first visit.
           </p>
         </div>
         <div class="md:col-span-7 md:col-start-6">
@@ -155,13 +148,13 @@ const slcJsonLd = [
         <div class="md:col-span-5">
           <p class="lede text-obsidian">Finish what you start.</p>
           <p class="body-copy mt-5 max-w-[52ch]">
-            A demo is not a product. We trace the journey end to end, looking for placeholders,
-            broken workflows and dead ends, then check authentication, payments, data integrity,
-            recovery and deployment.
+            An interactive demo still needs real plumbing before launch. We trace core journeys
+            end to end, replacing placeholders and dead ends while verifying authentication,
+            payments, data integrity, error recovery, and deployment safety.
           </p>
           <p class="body-copy mt-4 max-w-[52ch]">
-            Critical security, privacy and data-integrity failures remain release blockers whatever
-            the rest of the product does.
+            Serious security, privacy, and data-integrity gaps are treated as strict release
+            blockers before going live.
           </p>
         </div>
         <div class="md:col-span-7 md:col-start-6">
@@ -202,21 +195,21 @@ const slcJsonLd = [
       <div class="grid gap-10 md:grid-cols-12 md:gap-10">
         <div class="md:col-span-8">
           <h2 class="display-xl text-stage-ink">
-            AI made building software easy. Building good software still takes judgement.
+            Turn an AI-generated prototype into a focused, reliable product.
           </h2>
         </div>
         <div class="md:col-span-4 md:pt-3">
           <p class="text-sm leading-relaxed text-stage-muted">
-            Axion applies SLC to products built with Claude Code, Codex, Cursor, Lovable, Bolt,
-            Replit and GitHub Copilot. The assessment covers scope, design, copy, customer journeys
-            and engineering, with an explicit launch-readiness verdict.
+            We apply Simple, Lovable, Complete across products built with Claude Code, Codex,
+            Cursor, Lovable, Bolt, Replit, and GitHub Copilot, covering product scope, design,
+            copy, user journeys, and production engineering.
           </p>
           <div class="mt-8 flex flex-wrap gap-5">
             <a
               href="/prototype-rescue"
               class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage-ink hover:text-stage"
             >
-              <span>Book A$2,490 prototype rescue</span>
+              <span>Book A$2,490 ex GST rescue</span>
               <IconArrow />
             </a>
             <a

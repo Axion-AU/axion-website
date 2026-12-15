@@ -1,0 +1,23 @@
+[
+  {
+    "id": "gold-axion-studio-about",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "file": "about/index.html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>About Axion Ventures | Melbourne Software Engineering</title><meta name='description' content='Independent Melbourne software engineering studio founded by Ethan Cornwill, helping organisations stabilise and ship reliable software.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"AboutPage\",\"name\":\"About Axion Ventures\",\"url\":\"https://axionventures.com.au/about\"}</script><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do you work with clients outside Melbourne?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We are based in Melbourne and partner remotely with organisations across Australia, overlapping during standard AEST and AEDT business hours.\"}}]}</script></head><body><main><h1>Practical software engineering from Melbourne</h1><p>Axion Ventures is an independent software engineering studio and venture builder founded by Ethan Cornwill in Melbourne. We help organisations assess technical options, rescue fragile prototypes, and maintain software customers rely on.</p><p>Before founding Axion, Ethan spent several years in software engineering and technical leadership at MagnetLab alongside 13 years contributing to open-source software. Projects draw on senior collaborators with up to 32 years in enterprise software environments and trusted specialists as required.</p><section aria-labelledby='about-faq-heading'><h2 id='about-faq-heading'>Common questions</h2><details><summary><h3>Do you work with clients outside Melbourne?</h3></summary><p>Yes. We are based in Melbourne and partner remotely with organisations across Australia, overlapping during standard AEST and AEDT business hours.</p></details></section></main></body></html>"
+  },
+  {
+    "id": "gold-venture-nexus",
+    "profile": "venture",
+    "type": "built-html",
+    "file": "nexus/index.html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Nexus | Shared Financial Planning for Households</title><meta name='description' content='Shared household financial planning and saving workspace in active development from Axion Ventures in Melbourne.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Nexus\",\"url\":\"https://axionventures.com.au/ventures/nexus\"}</script></head><body><main><h1>Shared financial planning for individuals and couples</h1><p>Nexus helps households plan spending, track shared goals, and build long-term savings in one workspace while letting each person choose what they share.</p><p>Nexus is currently in active development. It does not hold a banking licence, accept deposits, or offer financial products.</p></main></body></html>"
+  },
+  {
+    "id": "gold-small-business-tradie",
+    "profile": "small-business",
+    "type": "built-html",
+    "file": "index.html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Yarra Valley Roofing | Roof Repairs &amp; Restoration Melbourne</title><meta name='description' content='Licensed roof repairs, gutter replacement, and metal re-roofing across Melbourne eastern suburbs. Free on-site quotes.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"RoofingContractor\",\"name\":\"Yarra Valley Roofing\",\"url\":\"https://example.com.au\"}</script></head><body><main><h1>Roof repairs and re-roofing across Melbourne's east</h1><p>We repair leaking tiled roofs, replace rusted guttering, and install Colorbond metal roofing for homes across Ringwood, Croydon, and Lilydale. Call <a href='tel:+61412345678'>0412 345 678</a> during business hours for an inspection and written quote.</p></main></body></html>"
+  }
+]

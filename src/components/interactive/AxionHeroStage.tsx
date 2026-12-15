@@ -712,8 +712,8 @@ export default function AxionHeroStage() {
               <span className={mode === 'slopcheck' ? 'text-stage-vermilion' : ''}>.</span>
             </span>
           </h1>
-          <p className="mt-7 max-w-[44ch] text-[17px] leading-relaxed text-stage-muted md:text-[19px]">
-            Software engineering partnership and independent AI assurance from Melbourne.
+          <p className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-stage-muted md:text-[19px]">
+            Melbourne software engineering studio and independent code verification for founders and teams across Australia.
           </p>
         </div>
       </div>
@@ -731,11 +731,11 @@ export default function AxionHeroStage() {
           <div>
             <p className="flex items-center gap-2 font-mono text-[12px] text-stage-cobalt">
               <span className="inline-block h-2 w-2 shrink-0 bg-cobalt" aria-hidden="true" />
-              <span>Engineering · Fractional leadership, rescue &amp; delivery</span>
+              <span>Engineering · Scoping, prototype rescue &amp; ongoing support</span>
             </p>
             <div className="mt-3 flex items-baseline justify-between gap-4">
               <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-cobalt sm:text-2xl">
-                On-call Forward Deployed Engineering
+                On-call Software Engineering
               </h2>
               <svg
                 viewBox="0 0 16 16"
@@ -752,8 +752,8 @@ export default function AxionHeroStage() {
               </svg>
             </div>
             <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-engineering-muted">
-              Senior engineering partner to decide what to build, rescue fragile AI-built
-              prototypes, and keep production software dependable.
+              Senior engineers embedded alongside your team to decide what to build, rescue fragile
+              AI-built prototypes, and keep live software dependable.
             </p>
           </div>
         </a>
@@ -769,7 +769,7 @@ export default function AxionHeroStage() {
           <div>
             <p className="flex items-center gap-2 font-mono text-[12px] text-stage-vermilion">
               <span className="inline-block h-2 w-2 shrink-0 bg-stage-vermilion" aria-hidden="true" />
-              <span>Axion Assure · Code audits, claim checks &amp; verification</span>
+              <span>Verification · Code audits &amp; tender claim checks</span>
             </p>
             <div className="mt-3 flex items-baseline justify-between gap-4">
               <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-vermilion sm:text-2xl">
@@ -790,8 +790,8 @@ export default function AxionHeroStage() {
               </svg>
             </div>
             <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-assure-muted">
-              SlopCheck AI-generated code audits, Australian tender claim checks, and
-              deterministic verification before you ship or submit.
+              Self-service SlopCheck code audits, Australian tender claim checks, and automated
+              release checks before you ship or submit.
             </p>
           </div>
         </a>

@@ -12,12 +12,12 @@ const faults = [
   {
     name: 'The type checker is switched off',
     cost: 'Leaving strict mode off after launch removes the one tool that catches a change before your users do.',
-    check: 'Count @ts-ignore, @ts-expect-error and as any lines, then look at whether strict mode is on. Published command: grep -rn "@ts-ignore\\|@ts-expect-error\\|: any" src | wc -l.',
+    check: 'Count @ts-ignore, @ts-expect-error and as any lines, then look at whether strict mode is on. Command: grep -rn "@ts-ignore\\|@ts-expect-error\\|: any\\|as any" src | wc -l.',
   },
   {
     name: 'A committed .env file',
-    cost: 'A file named .env in the repository usually means a live key spent time in git history. Deleting the file is not the fix, because the history keeps it.',
-    check: 'Look for .env in the tree tonight. If a live key was committed, rotating the key is the fix.',
+    cost: 'A committed .env file may have exposed credentials in git history. Deleting the file only removes it from the latest commit, leaving earlier commits readable.',
+    check: 'Check whether the committed file or git history contains credentials and rotate any exposed keys immediately.',
   },
   {
     name: 'Build output in the tree',
@@ -25,9 +25,9 @@ const faults = [
     check: 'Look for committed build output, and check whether the lockfile went missing at the same time.',
   },
   {
-    name: 'No lockfile, or two of them',
-    cost: 'No lockfile means the next install can bring a different tree than the one that works. Two lockfiles means two package managers disagree about the current deploy.',
-    check: 'Confirm exactly one lockfile is committed. Both faults are cheap to fix now and expensive during an incident.',
+    name: 'No lockfile, or mismatched lockfiles',
+    cost: 'Without a lockfile, the next install can resolve different package versions than those tested. Competing lockfiles in the same package can cause local and deployment installs to diverge.',
+    check: 'Confirm each independently managed project commits the single lockfile used by its package manager and deployment pipeline.',
   },
   {
     name: 'One file that holds the app',
@@ -58,34 +58,19 @@ const faults = [
 
 const faultFaqEntries = [
   {
-    question: 'What is this fault index?',
+    question: 'Which checks from this index should a team run first before release?',
     answer:
-      'A structured index of the ten faults Axion keeps finding when reading AI-assisted codebases, each with what it costs later and how to check for it yourself. It is the reference companion to the article What actually goes wrong in AI-built code.',
+      'Start with runnable tests, committed credentials in git history, and lockfile consistency because those failures block safe deployment or expose data immediately. Architectural refactors such as splitting oversized components can be sequenced afterwards.',
   },
   {
-    question: 'Where does the list come from?',
+    question: 'How should we test for demo-only screens and unhandled API failures?',
     answer:
-      'Axion read an internal inventory of 145 repositories across its own ventures, a partner organisation and personal projects, alongside newer AI-assisted builds. The reading was read-only and the method is documented in the article, so the claim is checkable.',
+      'Sign up with a fresh account that has no seeded rows and verify every dashboard view renders an explicit empty state. Then simulate a network error or 429 rate-limit response in browser devtools to confirm loaders clear and show a recovery message.',
   },
   {
-    question: 'Is the order a frequency ranking?',
+    question: 'Which faults on this list can SlopCheck inspect automatically?',
     answer:
-      'No. The faults are listed roughly in the order they cost money, as published in the article. No per-fault occurrence counts are published, so this index does not claim any fault is the most common.',
-  },
-  {
-    question: 'Which of these can SlopCheck check on my repository?',
-    answer:
-      'The first seven. SlopCheck runs a free structural scan and shows the exact lines it found, with no account, reading only what you make public.',
-  },
-  {
-    question: 'What does a clean scan not prove?',
-    answer:
-      'The checklist reflects automated checks across a 40-file sample per repository, so it misses issues in unread files. Passing the sample tells you those 40 files were clean; a formal security assurance audit tests the full application at runtime.',
-  },
-  {
-    question: 'Which fault should I check first?',
-    answer:
-      'A committed .env file. A .env in the repository usually means a live key spent time in git history, and deleting the file is not the fix because the history keeps it. Rotating the key is the fix.',
+      'SlopCheck statically inspects structural faults across the repository, including disabled type checks, committed .env patterns, committed build output, lockfile issues, oversized files, raw HTML injection, and eval or new Function usage. Runtime UX gaps such as blank empty states and unhandled API rejections require live testing.',
   },
 ];
 
@@ -102,9 +87,8 @@ const faqJsonLd = {
 
 <BaseLayout
   title="AI-built code fault index"
-  description="Ten faults Axion keeps finding in AI-assisted codebases from a 145-repository read-only inventory: what each costs later, how to check for it yourself, and the limits of a 40-file sample scan."
+  description="Ten recurring structural and runtime faults Axion finds in AI-assisted codebases, ordered by maintenance cost with self-check steps."
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Research', href: '/research' },
     { name: 'AI-built code fault index', href: '/research/ai-built-code-fault-index' },
   ]}
@@ -117,8 +101,8 @@ const faqJsonLd = {
     </a>
     <span slot="title">What goes wrong in AI-built code: fault index</span>
     <p slot="intro">
-      Ten ordinary faults that recur in AI-assisted codebases, in roughly the order they cost
-      money — what each one costs later, and how to check for it yourself.
+      Ten ordinary faults that recur in AI-assisted codebases, ordered roughly by maintenance cost,
+      including what each costs later and how to check for it yourself.
     </p>
   </PageHeader>
 
@@ -133,9 +117,9 @@ const faqJsonLd = {
             </dd>
           </div>
           <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Sample limit</dt>
+            <dt class="label-mono text-ink-soft">Free scan budget</dt>
             <dd class="mt-2 text-sm font-medium text-obsidian">
-              Automated checks across a 40-file sample per repository
+              Up to 250 public GitHub files or 500 files inside a private local ZIP archive
             </dd>
           </div>
           <div class="border-b border-rule py-4">
@@ -153,15 +137,15 @@ const faqJsonLd = {
         <h2 class="!mt-0">The apps work. That is the first thing to understand</h2>
         <p>
           People ship AI-assisted software, it takes payments, it gets users, and nothing catches
-          fire. The problem shows up later, when the second year of changes costs three times what
-          the first year did. None of the faults below is exotic; they are ordinary neglect that
-          one person could fix, and that nobody fixes because the app still loads.
+          fire. The problem shows up later, when brittle structure and missing tests make routine
+          changes slower and riskier to verify. None of the faults below is exotic; they are ordinary
+          neglect that one person could fix, and that nobody fixes because the app still loads.
         </p>
         <p>
-          The list comes from an internal inventory of 145 repositories across Axion&rsquo;s own
-          ventures, a partner organisation and personal projects, alongside newer AI-assisted
-          builds. The reading was read-only. The faults are in roughly the order they cost money;
-          no per-fault occurrence counts are published, so this is not a frequency ranking.
+          The list comes from a read-only inventory of 145 repositories spanning Axion&rsquo;s software
+          ventures, a partner organisation, and AI-assisted builds. The faults are ordered by typical
+          maintenance impact; no per-fault occurrence counts are published, so this is not a frequency
+          ranking.
         </p>
 
         <h2>The ten faults</h2>
@@ -186,19 +170,19 @@ const faqJsonLd = {
           </tbody>
         </table>
 
-        <h2>What this list is not</h2>
+        <h2>What a static scan can check</h2>
         <p>
-          The checklist reflects automated checks across a 40-file sample per repository, so it
-          misses issues in unread files. Passing the sample tells you those 40 files were clean,
-          whereas a formal security assurance audit tests the full application at runtime. The
-          expensive part is rarely a crash; it is the feature you keep postponing because touching
-          the code that would hold it feels risky.
+          Static repository checks inspect files within explicit file budgets and cannot execute live
+          user flows or test runtime permissions. The costly slowdown is rarely an immediate crash;
+          it is every planned change teams defer because touching brittle code feels too risky.
         </p>
 
-        <h2>Check the first seven on your own repository</h2>
+        <h2>Check static codebase faults in your browser</h2>
         <p>
-          SlopCheck runs a free structural scan of the first seven faults on this list and shows
-          you the exact lines it found. No account, and it reads only what you make public.
+          SlopCheck Free inspects up to 250 public GitHub files or 500 files inside a private local
+          ZIP archive in your browser with no account required, surfacing the files and lines matching
+          its static codebase checks (including disabled type checks, committed secrets, build output,
+          lockfiles, oversized components, raw HTML injection, and eval or new Function usage).
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">

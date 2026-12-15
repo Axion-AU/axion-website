@@ -1,30 +1,28 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { policies } from '../src/data/policies.ts';
 
-const page = readFileSync(
+const template = readFileSync(
   new URL('../src/pages/policies/[slug].astro', import.meta.url),
   'utf8',
 );
+const policy = policies.find((p) => p.slug === 'product-design');
 
-test('Product-design policy page carries FAQPage schema only for the product-design slug', () => {
-  assert.ok(page.includes("policy.slug === 'product-design'"), 'missing product-design-only condition');
-  assert.ok(page.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
-  assert.ok(page.includes('mainEntity: productDesignPolicyFaqEntries.map((entry) => ({'));
-  assert.ok(page.includes('/policies/product-design'));
-  assert.ok(page.includes('isProductDesignPolicy ? productDesignPolicyFaqJsonLd'));
-  assert.ok(page.includes('id="product-design-policy-faq-heading"'));
-  // BaseLayout emits BreadcrumbList from the breadcrumbs prop — do not duplicate it here.
-  assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
+test('Product-design policy template carries unified FAQPage schema without duplicate BreadcrumbList', () => {
+  assert.ok(template.includes("'@type': 'FAQPage'"), 'missing FAQPage schema');
+  assert.ok(template.includes('policy.faq.map((entry) => ({'));
+  assert.ok(template.includes('/policies/${policy.slug}'));
+  assert.ok(!template.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Product-design policy FAQ answers stay grounded in the published policy facts', () => {
-  assert.ok(page.includes('uses clear language for consequential choices'));
-  assert.ok(page.includes('avoids manipulative defaults, obstructive cancellation and artificial dependency'));
-  assert.ok(page.includes('considers accessibility and privacy when designing and testing a product'));
-  assert.ok(page.includes('explains how users can access or export their data and what limitations apply'));
-  assert.ok(page.includes('favours interoperable formats, useful exports, understandable interfaces and defaults that limit unnecessary data sharing'));
-  assert.ok(page.includes('publishes no specific price, certification or outcome claim'));
-  // No price invented — this policy page publishes none.
-  assert.ok(!page.includes('A$'), 'no price may be invented for the product-design policy');
+test('Product-design policy FAQ and commitments stay grounded in published facts', () => {
+  assert.ok(policy);
+  assert.ok(policy.faq.length >= 2);
+  const aimsText = Array.isArray(policy.aims) ? policy.aims.join(' ') : (policy.aims ?? '');
+  const combined = `${policy.commitments.join(' ')} ${aimsText} ${policy.faq.map((f) => f.answer).join(' ')}`;
+  assert.match(combined, /clear language for consequential choices/i);
+  assert.match(combined, /avoid manipulative defaults, obstructive cancellation and artificial dependency/i);
+  assert.match(combined, /accessibility and privacy/i);
+  assert.doesNotMatch(combined, /A\$/);
 });

@@ -12,67 +12,49 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'On-call Forward Deployed Engineering',
-  serviceType: 'Fractional Technical Leadership and Software Engineering',
+  name: 'On-call Software Engineering',
+  serviceType: 'Ongoing Senior Software Engineering and Technical Advisory',
   provider: {
     '@id': `${site.url}/#organization`,
   },
   areaServed: 'Australia',
   url: `${site.url}/services`,
   description:
-    'Melbourne-based fractional engineering partner helping organisations decide what to build, deliver new software, rescue AI-built prototypes, and maintain production systems.',
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-    { '@type': 'ListItem', position: 2, name: 'Engineering', item: `${site.url}/services` },
-  ],
+    'Melbourne-based senior engineering partner helping organisations scope software, build new systems, rescue AI-built prototypes, and maintain live applications.',
 };
 
 const faqEntries = [
   {
-    question: 'What is on-call Forward Deployed Engineering?',
+    question: 'Is there a minimum lock-in or retainer length for ongoing engineering?',
     answer:
-      'A fractional technical partner based in Melbourne, working across Australia, who learns your organisation and steps in with senior engineering. Support covers four areas: decide what to build, build and ship, harden and rescue fragile systems, and maintain and evolve software after launch. Involvement scales up during critical builds or handovers, then back to steady maintenance.',
+      'No long lock-in contracts. Ongoing support is scoped in clear monthly or milestone blocks agreed in writing beforehand, and you can pause or hand over cleanly at the end of any agreed block.',
   },
   {
-    question: 'Can you rescue an AI-built prototype without rewriting it?',
+    question: 'What does it cost to start, and how is GST handled?',
     answer:
-      'Yes — that is the harden and rescue area. We map what is actually running across code, data, dependencies and failure paths, then secure boundaries, fix unreliable state and add automated checks in an order that keeps the organisation moving, without a needless rewrite. The free SlopCheck scan and the repair-or-rebuild decision tool are a sensible first look.',
+      'All advisory and engineering fees are quoted in Australian dollars excluding GST. Fixed-fee entry options include a A$490 ex GST second opinion (3 working days), a A$2,490 ex GST five-day AI prototype rescue sprint, and a A$9,900 ex GST two-week platform discovery. Ongoing engineering is scoped and priced in writing before work starts.',
   },
   {
-    question: 'How does an engagement start, and how fast will you reply?',
+    question: 'Can you rescue an AI-built prototype without rewriting everything from scratch?',
     answer:
-      'Share what you are building, maintaining or deciding. Replies arrive within two business days. The next step is a written scope confirming whether to begin with SlopCheck, a fixed-fee advisory scope, or direct On-call FDE delivery, followed by iterative delivery in agreed increments with working software.',
+      'Yes. We inspect the live data paths, authentication boundaries, and test coverage first so working screens stay intact while fragile state, security gaps, and deployment pipelines are fixed in priority order.',
   },
   {
-    question: 'What does it cost to start?',
+    question: 'Do you sign an NDA before reviewing our code or product plans?',
     answer:
-      'Scope, expectations and commercial terms are agreed and confirmed in writing before work begins; fees are in Australian dollars excluding GST. Published fixed-fee entry points are a A$490 second opinion (3 working days from access) and A$9,900 platform discovery (2 weeks from access). There is no published hourly rate for ongoing On-call FDE — the written scope confirms the fee first.',
+      'Yes. We work under mutual non-disclosure terms or standard written confidentiality commitments and begin with read-only repository access.',
   },
   {
-    question: 'Who owns the code, infrastructure and accounts?',
+    question: 'Does a technical assessment certify our application as compliant or safe for live use?',
     answer:
-      'You do. Code, infrastructure, documentation and accounts remain in your name so your team is never locked in, and systems are documented so your team can operate or transition them cleanly at any point.',
-  },
-  {
-    question: 'Does an assessment certify a system as safe for live use?',
-    answer:
-      'No. Assessments identify engineering issues and risks requiring attention; they do not certify a system as safe for live use. That limit is stated in writing alongside the published assessment terms.',
-  },
-  {
-    question: 'Will my website appear in ChatGPT or Google AI answers?',
-    answer:
-      'No one can guarantee a particular AI mention or ranking, and we will not pretend otherwise. What we build is the material those systems read: structured, accurate information about your services, service areas and contact details on a fast page under your own domain. Businesses with clear, current pages are far easier for search engines and AI assistants to find, understand and recommend, and it costs $0 in advertising spend.',
+      'No. Technical assessments identify engineering issues, security gaps, and operational risks requiring attention; they do not certify a platform as compliant or safe for live operation.',
   },
 ];
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  url: `${site.url}/services`,
   mainEntity: faqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
@@ -82,23 +64,33 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="On-call Forward Deployed Engineering"
-  description="Fractional technical leadership and senior software engineering from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep systems reliable."
+  title="On-call Software Engineering in Melbourne"
+  description="Senior software engineering and technical advisory from Melbourne. Decide what to build, ship new products, rescue AI-built apps, or keep live systems reliable."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'Engineering', href: '/services' },
   ]}
-  jsonLd={[serviceJsonLd, breadcrumbSchema, faqSchema]}
+  jsonLd={[serviceJsonLd, faqSchema]}
 >
   <PageHeader tone="engineering">
-    <span slot="meta" class="label-mono">Engineering · Fractional &amp; On-call</span>
-    <span slot="title">On-call Forward Deployed Engineering.</span>
+    <span slot="meta" class="label-mono">Engineering · Ongoing &amp; On-call</span>
+    <span slot="title">On-call Software Engineering.</span>
     <p slot="intro">
-      A fractional technical partner that learns your organisation, helps decide what should be
-      built and steps in with senior engineering across Australia, including AI-built application
-      rescue and production hardening.
+      Work directly with a senior engineer who learns your system, joins agreed engineering blocks or weekly cadences, and stays available during Melbourne business hours (with out-of-hours incident cover agreed in writing where needed). We help scope new builds, rescue AI-built prototypes, and maintain live applications across Australia.
     </p>
+    <div class="mt-7 flex flex-wrap gap-4">
+      <a
+        href="/contact?topic=fde"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+      >
+        <span>Discuss engineering support</span>
+        <IconArrow />
+      </a>
+      <a href="/assess" class="inline-flex h-11 items-center rounded-[4px] border border-stage-rule-strong px-5 text-[14px] font-semibold text-stage-ink transition-colors hover:border-stage-cobalt hover:text-stage-cobalt">
+        Compare fixed-fee assessments
+      </a>
+    </div>
   </PageHeader>
 
   {/* Continuity, Flexibility, Practical expertise */}
@@ -229,9 +221,9 @@ const faqSchema = {
   </section>
 
   {/* Local business websites: search and AI discoverability */}
-  <section class="border-b border-obsidian bg-chalk-raised" aria-label="Websites people and AI assistants can find">
+  <section class="border-b border-obsidian bg-chalk-raised" aria-label="Custom one-page websites for Australian small businesses">
     <div class="container-page py-16 md:py-20">
-      <SectionHeader title="Websites people, Google and AI assistants can find.">
+      <SectionHeader title="Custom one-page websites for local businesses.">
         <a href="https://axion-au.github.io/tradie-previews/" class="link-arrow">
           <span>See live starter previews</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
@@ -240,22 +232,13 @@ const faqSchema = {
 
       <div class="mt-6 max-w-[68ch]">
         <p class="text-base leading-relaxed text-ink-mid">
-          Axion builds lightweight, custom one-page websites for Australian tradies and local
-          service businesses, optimised for search and AI answers (SEO, AEO and GEO): structured
-          data, clear service and suburb information, and a tap-to-call number, loading fast on
-          mobile.
+          Alongside client engineering, Axion builds custom one-page websites for Australian tradies and local service businesses, structured for search engines and AI assistants (Answer Engine Optimisation, AEO, and Generative Engine Optimisation, GEO) so visitors and automated tools can read your services, service areas, and tap-to-call number clearly on mobile.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink-mid">
-          More people now ask ChatGPT or Google AI for a local recommendation than scroll a
-          directory. Those tools can only recommend what they can read clearly, so a purpose-built
-          page gives them accurate, current information about your business, with $0 spent on
-          advertising. We do not guarantee any particular ranking or AI mention. We build pages
-          that search engines and AI assistants can find, read and cite.
+          Every build uses verified business details and accurate structured data under your own domain. No studio can guarantee specific search rankings or AI assistant mentions, and paid advertising remains optional and separate from the site build.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink-mid">
-          Plans are simple: from $39/month all-in or $199/year, with the domain registered in your
-          name, cancel anytime, and small changes handled by email. Every engagement starts with a
-          preview built from your verified public details.
+          Both billing options include the custom page build, hosting, domain registration in your name, and small text updates by email: A$39/month ex GST (A$42.90 incl. GST, billed monthly and cancellable before the next month) or A$199/year ex GST (A$218.90 incl. GST, billed annually; cancellation stops renewal).
         </p>
       </div>
 
@@ -266,11 +249,10 @@ const faqSchema = {
     </div>
   </section>
 
-
   {/* Proof: public artefacts and demonstrated capability */}
   <section class="border-b border-obsidian bg-chalk" aria-label="Proof of work">
     <div class="container-page py-16 md:py-20">
-      <SectionHeader title="Proof, not promises.">
+      <SectionHeader title="Public tools, code, and benchmarks.">
         <a href="https://github.com/Axion-AU" class="link-arrow">
           <span>Axion on GitHub</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
@@ -278,9 +260,8 @@ const faqSchema = {
       </SectionHeader>
 
       <p class="mt-5 max-w-[68ch] text-base leading-relaxed text-ink-mid">
-        Axion's engineering experience spans websites, applications and digital infrastructure
-        for Australian businesses and organisations. The proof below is public: audit the code,
-        read the research, run the tools. Where a claim is ours alone, we say so.
+        Our engineering standards are published openly: inspect our open-source tools, review the
+        research datasets, or test our checkers directly in your browser.
       </p>
 
       <div class="mt-8 grid gap-6 md:grid-cols-2">
@@ -288,9 +269,9 @@ const faqSchema = {
           <div>
             <h3 class="display-md text-obsidian">SlopCheck: auditing AI-built software</h3>
             <p class="body-copy mt-3 max-w-[52ch]">
-              We audited a corpus of AI-built repositories and published what actually breaks:
-              untested code, unenforced permission boundaries, fragile deployment. SlopCheck runs
-              the same checks on your repository and returns one prioritised fix report.
+              We audited a large sample of AI-built repositories and documented recurring defects:
+              missing tests, weak permission checks, and fragile deployment settings. SlopCheck runs
+              those automated checks on your codebase and generates a prioritised fix list.
             </p>
           </div>
           <a href="/slopcheck" class="link-arrow mt-6"><span>See SlopCheck</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
@@ -300,9 +281,10 @@ const faqSchema = {
           <div>
             <h3 class="display-md text-obsidian">Published engineering research</h3>
             <p class="body-copy mt-3 max-w-[52ch]">
-              We measured CI merge-gate patterns across 100 open-source projects and published
-              the dataset, the method and the failures, including gates that are skipped on
-              failure and required checks that do not run on pull requests.
+              We measured continuous-integration merge rules across 100 open-source projects and
+              published the full dataset, methodology, and failure modes, including required checks
+              that pass silently or never trigger on pull requests.
+              See also our <a href="/research/ai-crawler-census">AI crawler census</a> for weekly request counts from our own site.
             </p>
           </div>
           <a href="/research/mergegate-patterns" class="link-arrow mt-6"><span>Read the research</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
@@ -310,12 +292,12 @@ const faqSchema = {
 
         <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
           <div>
-            <h3 class="display-md text-obsidian">Open source you can run today</h3>
+            <h3 class="display-md text-obsidian">Open-source verification tools</h3>
             <p class="body-copy mt-3 max-w-[52ch]">
-              <a href="/bundlebound">Bundlebound</a>, <a href="/quarantine-check">QuarantineCheck</a> and
-              the SlopCheck GitHub Action are public and run in
-              real CI pipelines, including via the GitHub Marketplace listing. Read the code,
-              check the releases, file an issue.
+              <a href="/bundlebound">Bundlebound</a> (report citation verification),{' '}
+              <a href="/quarantine-check">QuarantineCheck</a> (tracked flaky-test quarantine), and
+              the SlopCheck GitHub Action are published as MIT-licensed tools you can inspect and run
+              in your own repositories.
             </p>
           </div>
           <a href="https://github.com/Axion-AU" class="link-arrow mt-6"><span>Browse the repositories</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
@@ -323,11 +305,11 @@ const faqSchema = {
 
         <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised p-7">
           <div>
-            <h3 class="display-md text-obsidian">A QA standard we publish against</h3>
+            <h3 class="display-md text-obsidian">Automated pre-release quality checks</h3>
             <p class="body-copy mt-3 max-w-[52ch]">
-              Every Axion build is audited before it ships: WCAG AA contrast, semantic structure,
-              structured data, mobile rendering at small widths. Our latest local-business
-              preview set passes internal accessibility and SEO audits across mobile and desktop.
+              Before release, automated checks verify colour-contrast tokens, semantic landmarks,
+              JSON-LD structured data, Australian English spelling rules, and responsive layout down
+              to 320px width. Manual accessibility testing is scoped separately where needed.
             </p>
           </div>
           <a href="/research" class="link-arrow mt-6"><span>See the research index</span><IconArrow class="arrow h-3.5 w-3.5" /></a>
@@ -335,7 +317,6 @@ const faqSchema = {
       </div>
     </div>
   </section>
-
 
   {/* Engagement rhythm */}
   <section class="bg-chalk">
@@ -366,10 +347,9 @@ const faqSchema = {
   <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="services-faq-heading">
     <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
       <div class="md:col-span-4">
-        <h2 id="services-faq-heading" class="display-md text-obsidian">Questions before you enquire</h2>
+        <h2 id="services-faq-heading" class="display-md text-obsidian">Practical details before you start</h2>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          What on-call Forward Deployed Engineering covers, how an engagement starts, who owns the
-          work, and what an assessment does not certify.
+          Commitments, NDAs, working alongside existing teams, GST treatment, and scope limits.
         </p>
       </div>
       <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
@@ -422,7 +402,7 @@ const faqSchema = {
             Need a technical partner you can keep on call?
           </h2>
           <p class="mt-1 text-sm text-ink-mid">
-            Replies arrive within two business days.
+            We aim to reply within two business days.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-5">
@@ -430,19 +410,19 @@ const faqSchema = {
             href="/contact?topic=fde"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
           >
-            <span>Discuss On-call FDE</span>
+            <span>Discuss engineering support</span>
             <IconArrow />
           </a>
           <a href="/prototype-rescue" class="link-arrow">
-            <span>A$2,490 AI prototype rescue sprint</span>
+            <span>Five-day AI prototype rescue sprint (A$2,490 ex GST)</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slc" class="link-arrow">
-            <span>How we scope with SLC</span>
+            <span>How we trim scope to ship (Simple, Lovable, Complete)</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
           <a href="/slopcheck" class="link-arrow">
-            <span>Explore SlopCheck</span>
+            <span>SlopCheck: free browser scan for code, UI and copy issues</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>

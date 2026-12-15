@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightline Plumbing Melbourne | 24/7 Emergency Plumber</title>
+<meta name="description" content="Nightline Plumbing Melbourne handles emergency plumbing repairs and routine maintenance around the clock across Melbourne. Call 0400 000 102.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1320'/%3E%3Cpath d='M16 6l6 8.5a7 7 0 1 1-12 0L16 6z' fill='%23F59E0B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_shared/foundation.css">
+<script defer src="_shared/site.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --background: #0B1320;
+  --foreground: #F8FAFC;
+  --surface: #142033;
+  --surface-foreground: #F8FAFC;
+  --surface-alt: #1A2A42;
+  --surface-alt-foreground: #F8FAFC;
+  --primary: #F59E0B;
+  --primary-foreground: #0B1320;
+  --primary-hover: #D97706;
+  --secondary: #1E2E47;
+  --secondary-foreground: #F8FAFC;
+  --secondary-hover: #283C5C;
+  --muted: #142033;
+  --muted-foreground: #B8C5D6;
+  --accent: #F59E0B;
+  --accent-foreground: #0B1320;
+  --border: rgba(248, 250, 252, 0.14);
+  --border-strong: rgba(248, 250, 252, 0.28);
+  --ring: #F59E0B;
+  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+}
+
+.dispatch-bar {
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(20, 32, 51, 0.85);
+}
+
+.dispatch-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: 4rem;
+  padding-block: var(--space-2);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FBBF24;
+}
+
+.status-tag svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.command-hero {
+  padding-block: var(--space-10) var(--space-12);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .command-hero {
+    padding-block: var(--space-16) var(--space-16);
+  }
+}
+
+.command-hero h1 {
+  font-size: clamp(2.125rem, 6vw, 4.125rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-weight: 800;
+  max-width: 18ch;
+  margin-bottom: var(--space-4);
+}
+
+.command-lede {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 48ch;
+  margin-bottom: var(--space-6);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.hero-meta-row strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.tracks-section {
+  padding-block: var(--space-12);
+}
+
+.tracks-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .tracks-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.track-emergency {
+  background-color: var(--surface);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.track-emergency h2 {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-3);
+}
+
+.track-emergency p {
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  margin-bottom: var(--space-4);
+}
+
+.emergency-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--foreground);
+}
+
+.emergency-points li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.emergency-points li::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+  flex-shrink: 0;
+  transform: translateY(-0.1em);
+}
+
+.track-routine {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.track-routine h2 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.track-routine p {
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.safety-strip {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--space-10);
+}
+
+.safety-strip h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  text-transform: uppercase;
+  margin-bottom: var(--space-6);
+}
+
+.safety-list {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 720px) {
+  .safety-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.safety-list h3 {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  color: #FBBF24;
+}
+
+.safety-list p {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.night-contact {
+  padding-block: var(--space-12);
+}
+
+.night-contact-grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .night-contact-grid {
+    grid-template-columns: minmax(0, 1.2fr) auto;
+  }
+}
+
+.night-contact h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.night-contact p {
+  color: var(--muted-foreground);
+  max-width: 48ch;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="dispatch-bar">
+  <div class="container dispatch-bar-inner">
+    <a class="brand-mark" href="#main-content">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3l5 7.2a6 6 0 1 1-10 0L12 3z" fill="#F59E0B"/>
+      </svg>
+      <span>Nightline Plumbing Melbourne</span>
+    </a>
+    <span class="status-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Open 24 Hours
+    </span>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="command-hero">
+    <div class="container">
+      <h1>Emergency plumbing across Melbourne, around the clock.</h1>
+      <p class="command-lede">Urgent burst pipes, heavy leaks, and after-hours breakdowns across Melbourne, plus routine plumbing maintenance during the day.</p>
+      <div class="cta-group">
+        <a class="btn btn-primary btn-lg tel-num" href="tel:+61400000102">Call 0400 000 102</a>
+        <button type="button" class="copy-btn js-only" data-copy-phone="0400 000 102" data-label="Copy number" data-status-id="copy-status-ep">
+          <span data-copy-label>Copy number</span>
+        </button>
+      </div>
+      <span id="copy-status-ep" class="sr-only" aria-live="polite"></span>
+
+      <div class="hero-meta-row">
+        <div><strong>Service area:</strong> Melbourne-wide</div>
+        <div><strong>Hours:</strong> Open 24 hours, 7 days</div>
+        <div><strong>Location:</strong> 100 Example St, Melbourne VIC 3000</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tracks-section" aria-labelledby="services-heading">
+    <div class="container">
+      <h2 id="services-heading" class="sr-only">Plumbing services</h2>
+      <div class="tracks-grid">
+        <article class="track-emergency">
+          <div>
+            <h2>Emergency repairs</h2>
+            <p>Immediate plumbing help at night, on weekends, and on public holidays when water cannot wait until morning.</p>
+            <ul class="emergency-points">
+              <li>Burst pipes and active indoor water leaks</li>
+              <li>Urgent plumbing breakdowns after hours</li>
+              <li>Overnight and weekend callouts across Melbourne</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn-primary tel-num" href="tel:+61400000102">Call 0400 000 102 now</a>
+          </div>
+        </article>
+
+        <article class="track-routine">
+          <div>
+            <h2>Routine maintenance</h2>
+            <p>General plumbing servicing and repairs to keep pipes, taps, and fixtures in reliable condition so emergencies do not catch you off guard.</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary tel-num" href="tel:+61400000102">Book maintenance by phone</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety-strip" aria-labelledby="while-calling-heading">
+    <div class="container">
+      <h2 id="while-calling-heading">Quick steps if water is actively leaking</h2>
+      <ol class="safety-list">
+        <li>
+          <h3>1. Shut off the main tap</h3>
+          <p>Turn off your property's water meter valve or under-sink isolation tap clockwise to stop incoming flow.</p>
+        </li>
+        <li>
+          <h3>2. Protect electrical areas</h3>
+          <p>Avoid standing water near power points or appliances and turn off the relevant circuit if safe to do so.</p>
+        </li>
+        <li>
+          <h3>3. Call with your suburb</h3>
+          <p>Ring 0400 000 102 with your street address and what is leaking so we can advise you straight away.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="night-contact" aria-labelledby="contact-heading">
+    <div class="container night-contact-grid">
+      <div>
+        <h2 id="contact-heading">Melbourne-wide, day or night</h2>
+        <p>Based at 100 Example St, Melbourne VIC 3000 and servicing homes and buildings across Melbourne around the clock.</p>
+      </div>
+      <div class="cta-group">
+        <a class="btn btn-primary btn-lg tel-num" href="tel:+61400000102">Call 0400 000 102</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="preview-footer">
+  <div class="container">
+    <p>Anonymised trade-specific demonstration by Axion.</p>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="btn btn-primary tel-num" href="tel:+61400000102">Call 0400 000 102 (24/7)</a>
+</div>
+</body>
+</html>

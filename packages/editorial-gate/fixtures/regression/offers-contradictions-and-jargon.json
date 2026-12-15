@@ -1,0 +1,73 @@
+[
+  {
+    "id": "quarantine-unproven-heading-and-sha",
+    "file": "src/pages/quarantine-check.astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "Unproven remains unclaimed. Results below were reproduced locally on 12 December 2026 against public main (fec0bbb) using demo.sh and python3 -m unittest."
+  },
+  {
+    "id": "bundlebound-internal-paths-and-unmeasured",
+    "file": "src/pages/bundlebound.astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-repo-ref",
+    "text": "Unmeasured remains unclaimed. Benchmark sources: docs/ENGINEERING_REPORT.md and benchmark/results/v040/reproduction.json in the evaluated v0.3.0 snapshot."
+  },
+  {
+    "id": "bundlebound-us-artifacts",
+    "file": "src/pages/bundlebound.astro",
+    "profile": "axion-studio",
+    "expectedRule": "us-artifacts",
+    "text": "Review it before publishing artifacts in continuous integration."
+  },
+  {
+    "id": "adm-assure-overclaim-signoff",
+    "file": "src/pages/adm-check.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-claim:assure-overclaim-signoff",
+    "text": "Axion Assure from A$990 provides launch-readiness sign-off before you publish."
+  },
+  {
+    "id": "quarantine-assure-overclaim-remediation",
+    "file": "src/pages/quarantine-check.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-claim:assure-overclaim-remediation",
+    "text": "From A$990 ex GST — Axion Assure: Implementation review plus bounded remediation."
+  },
+  {
+    "id": "prototype-rescue-priority-leak",
+    "file": "src/pages/prototype-rescue.astro",
+    "profile": "axion-studio",
+    "expectedRule": "internal-meta-disclaimer",
+    "text": "Existing customer obligations take priority. No production changes are made without your approval."
+  },
+  {
+    "id": "services-double-currency-and-bare-dollar",
+    "file": "src/pages/services.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-double-currency",
+    "text": "SlopCheck Full-Tree Report is A$79 AUD incl. GST, and local websites start from $39/month."
+  },
+  {
+    "id": "services-unprefixed-aud",
+    "file": "src/pages/services.astro",
+    "profile": "axion-studio",
+    "expectedRule": "commercial-missing-aud-prefix",
+    "text": "Plans are simple: from $39/month all-in or $199/year with $0 spent on advertising."
+  },
+  {
+    "id": "services-unexplained-fde-jargon",
+    "file": "src/pages/services.astro",
+    "profile": "axion-studio",
+    "expectedRule": "jargon:jargon-on-call-fde",
+    "text": "There is no published hourly rate for ongoing On-call FDE."
+  },
+  {
+    "id": "assess-duplicate-breadcrumb-jsonld",
+    "file": "assess/index.html",
+    "profile": "axion-studio",
+    "type": "built-html",
+    "html": "<!doctype html><html lang='en-AU'><head><title>Fixed-Fee Technical Assessments | Axion Ventures</title><meta name='description' content='Independent software assessments and platform discovery in Australia.'><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[]}</script><script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[]}</script></head><body><main><h1>Technical assessments</h1><p>Clear fixed-fee software reviews.</p></main></body></html>",
+    "expectedRule": "duplicate-breadcrumb-schema"
+  }
+]

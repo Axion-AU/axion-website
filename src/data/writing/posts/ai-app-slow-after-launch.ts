@@ -4,11 +4,33 @@ const post: Post = {
   slug: 'ai-app-slow-after-launch',
   title: 'Why your app gets slower to change after launch',
   description:
-    'Nothing about the software got slower. The work between deciding on a change and knowing it is safe did. Three numbers to measure it, and what a 145-repository read found.',
+    'Learn how change friction builds up after launch, what to time this week, and what Axion observed in a structural review of 145 repositories.',
   date: '2026-12-06',
   category: 'Engineering',
   readingMinutes: 6,
   targetQuery: 'why is my app getting slower to change',
+  faq: {
+    heading: 'Questions about change slowdowns',
+    headingId: 'slow-after-launch-faq-heading',
+    intro: 'Measuring change friction, broken test signals, and when to refactor before scaling features.',
+    items: [
+      {
+        question: 'How can I compare changes of different sizes?',
+        answer:
+          'Keep a log of comparable change types (for example, adding a form field or updating an API route), record scope before starting, and compare median elapsed hours across four to six changes rather than single diffs.',
+      },
+      {
+        question: 'How can I tell if the test suite actually loaded?',
+        answer:
+          'Read the test runner output for load errors, check the exit code, and make a known assertion fail temporarily to confirm the runner catches it.',
+      },
+      {
+        question: 'Can a static scan diagnose why changes take longer?',
+        answer:
+          'A static scan such as SlopCheck cannot measure delivery time, but it flags structural risks such as missing test suites, disabled type checks, and oversized files so you know where to inspect.',
+      },
+    ],
+  },
   blocks: [
     {
       type: 'p',
@@ -16,7 +38,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Nothing about the software got slower. What grew is the work between deciding on a change and knowing the change is safe. That gap is the whole problem, and it can be measured.',
+      text: 'The extra time may go into finding the right code, making the change and checking that related behaviour still works. Measure those steps to see where your team is spending time.',
     },
     { type: 'h2', text: 'The typing is the cheap part' },
     {
@@ -36,39 +58,39 @@ const post: Post = {
       type: 'ul',
       items: [
         'Time to a trustworthy answer. Start the clock when you begin a change. Stop it when you know nothing else broke and can say why you know. If that moment never arrives, the test suite is decoration.',
-        'Files touched by one change. Count them in the pull request. A one-line change that touches eleven files means one fact is copied eleven times, and the twelfth copy is the one somebody will forget.',
+        'Files touched by one change. Count them in the pull request, then inspect the diff for duplicated rules or unclear ownership. Some changes legitimately span implementation, tests and configuration.',
         'Places one fact lives. A price stored in the database, in a config file and in a hardcoded fallback gives three answers to one question. You will not know which one a customer saw.',
       ],
     },
     {
       type: 'p',
-      text: 'One change a week is enough. The trend is the finding, not the number. Something that climbs for a month is a decision you want to make before it has climbed for six.',
+      text: 'Record comparable changes over several weeks and look for a trend. A single change can be misleading when its scope or complexity differs from the others.',
     },
-    { type: 'h2', text: 'What the reading turned up' },
+    { type: 'h2', text: 'What a structural review turned up' },
     {
       type: 'p',
-      text: 'On 3 December we read 145 repositories across our own ventures, a partner organisation and personal projects. Six met a bar that ought to be low: the code builds, the tests pass, and the codebase models a real domain behind the interface.',
-    },
-    {
-      type: 'p',
-      text: 'Most of the rest were prototypes and abandoned ideas, which is what a personal GitHub account looks like. The useful part is the near misses and what they had in common.',
+      text: 'On 3 December we inspected 145 repositories across internal software builds, a partner organisation, and early studio experiments. This was a convenience sample inspecting build health, test execution, and codebase structure rather than elapsed delivery times. Six met a baseline bar: the code builds cleanly, automated tests execute and pass, and the codebase models a real domain behind the user interface.',
     },
     {
       type: 'p',
-      text: 'Nexus, one of ours, had a Jest suite where all nine test files failed to load. The run still printed a count of 149 passing tests. A number like that is worse than no number. It answers a question for you, and the answer is wrong.',
+      text: 'Most of the remaining repositories were early prototypes or retired experiments. The clearest warning signs showed up in the near misses:',
     },
     {
       type: 'p',
-      text: 'zetto was 1,636 lines across 13 files with no tests. That is small enough to be cheap today. Nothing in it prevents 20,000 lines with no tests in two years, and the first test gets more expensive every week it is postponed.',
+      text: 'One JavaScript suite reported 149 passing tests in its summary even though all nine underlying test files had failed to load. A misleading green counter answers the wrong question for an engineer about to merge.',
     },
     {
       type: 'p',
-      text: 'PoliCRM had the opposite fault. A working Rust backend with 71 passing tests, and a legacy Python backend still in the compose file. Two backends are two answers to what the software does, so every change starts with a question that has nothing to do with the change.',
+      text: 'Another early prototype sat at 1,636 lines across 13 files with zero automated tests. Adding tests early can make later changes easier to verify, although the effort depends on the code and its dependencies.',
+    },
+    {
+      type: 'p',
+      text: 'In a retired CRM project, a working Rust backend with 71 passing tests sat alongside a legacy Python backend still wired into the container configuration, making service ownership harder to identify when verifying a change.',
     },
     { type: 'h2', text: 'Why fast-built code arrives here early' },
     {
       type: 'p',
-      text: 'AI-assisted work gets written one feature at a time. Each feature is decided in isolation with no memory of the previous commit, so you end up with four currency formatters. Nothing in the generation step compares new code to old.',
+      text: 'Features added without checking existing helpers can duplicate rules, such as currency formatting. When teams generate or paste code quickly without reviewing shared modules, those overlaps can accumulate unnoticed.',
     },
     {
       type: 'p',
@@ -85,7 +107,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'This command gives you a map of where change time goes in a repository:',
+      text: 'This command lists the files most frequently changed in the past 90 days:',
     },
     {
       type: 'code',
@@ -93,16 +115,16 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The files at the top of that list are where your weeks go. If the first file appears in most of your commits and it is 900 lines long, the output has just given you the change tax for the quarter.',
+      text: 'The list counts appearances in commit history, not time spent. Compare it with your notes on finding, editing and verifying changes before deciding which files deserve attention.',
     },
     { type: 'h2', text: 'What this does not tell you' },
     {
       type: 'p',
-      text: 'None of it says whether the product is good, or whether anyone wants it. It says what the next change will cost. That is a narrower question, and it is the one that decides whether a project survives once the novelty of launching has worn off.',
+      text: 'None of it says whether the product is good, or whether anyone wants it. It can help you understand the work involved in the next change. That is a narrower question, and it is the one that decides whether a project survives once the novelty of launching has worn off.',
     },
     {
       type: 'p',
-      text: 'If you want a second opinion before hiring anyone, SlopCheck reads a public repository and reports the structural things that make change expensive. It samples at most 40 files and cannot see what it did not read. Every finding states that limit. The scan is free and needs no account.',
+      text: 'If you want an immediate second opinion on structure before hiring an engineer, SlopCheck Free checks up to 250 public GitHub files or 500 files in a private local ZIP archive directly in your browser without an account and lists which paths were inspected.',
     },
   ],
 };

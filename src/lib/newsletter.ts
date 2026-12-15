@@ -14,17 +14,17 @@ export const INTERESTS = [
   {
     id: 'research',
     label: 'Research and benchmarks',
-    description: 'Original findings, datasets and methods you can check.',
+    description: 'Original studies, open datasets, and reproducible engineering benchmarks.',
   },
   {
     id: 'assurance',
     label: 'Software assurance',
-    description: 'SlopCheck, Bundlebound, QuarantineCheck and MergeGate findings.',
+    description: 'Findings from our code quality, citation, test-quarantine, and CI merge-rule tools.',
   },
   {
     id: 'products',
     label: 'New tools and products',
-    description: 'Free utilities and new Axion products worth trying.',
+    description: 'Free browser utilities and new software releases from Axion.',
   },
 ] as const;
 
@@ -174,9 +174,7 @@ export async function sendConfirmationEmail(
     'Confirm your subscription here:',
     confirmUrl,
     '',
-    'The link works for seven days. If you did not ask for this, ignore',
-    'this email and nothing further will happen. We will not add you to',
-    'the list unless you confirm.',
+    'The link works for seven days. If you did not ask for this, ignore this email and nothing further will happen. We will not add you to the list unless you confirm.',
     '',
     'Axion Ventures, Melbourne, Australia',
     'hello@axionventures.com.au',

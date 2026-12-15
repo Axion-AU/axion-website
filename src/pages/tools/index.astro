@@ -5,7 +5,7 @@ import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
 
 const title = 'Free software & verification tools';
-const description = 'Practical software decision and evidence-verification tools from Axion Ventures for clearer engineering decisions and auditable AI-generated reports — plus free CI tools that prove which tests are flaky. Run a free SlopCheck code quality audit in your browser.';
+const description = 'Free software and verification tools from Axion Ventures, including browser checks, CI tools, a privacy policy checker, and a fuel receipt demo.';
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -24,34 +24,24 @@ const collectionSchema = {
 
 const faqEntries = [
   {
-    question: 'What free tools does Axion Ventures offer on this page?',
+    question: 'What data leaves our device when we use these tools?',
     answer:
-      'Six tools are listed above: the Repair, refactor or rebuild decision tool, SlopCheck Free, QuarantineCheck, Bundlebound, the APP 1.7–1.9 ADM Disclosure Checker, and the Forecourt receipt check pilot (free browser demo; optional one-off A$99 setup). They are designed to make a decision in your browser or run local evidence checks without sending report documents to an external AI service.',
+      'Repair, refactor or rebuild, local ZIP scans in SlopCheck Free, the APP checker and the forecourt demo process your inputs in the browser. A public GitHub or live website scan makes requests to that public service. QuarantineCheck and Bundlebound run in your own CI environment. Review the terms for any optional paid service before sending files.',
   },
   {
-    question: 'Which tool helps decide whether to repair, refactor or rebuild?',
+    question: 'What evidence does QuarantineCheck need to flag a flaky test?',
     answer:
-      'Use Repair, refactor or rebuild? Answer six questions about user impact, the scope of the problem, release safety and technical constraints. You get a recommendation, the reasons behind it and an action plan you can copy for your coding agent.',
+      'It needs JUnit XML reports for the same commit that show both a pass and a failure for the same test. CI can provide those reports from retries, reruns or scheduled jobs.',
   },
   {
-    question: 'What can SlopCheck Free scan, and what is paid?',
+    question: 'Which tools are completely free vs paired with a fixed-fee engagement?',
     answer:
-      'SlopCheck Free scans a public GitHub repository, a private local ZIP archive or a live web URL directly in your browser, across engineering quality, interface design, copy and product simplicity. The optional A$79 full-tree report covers the whole repository.',
+      'The decision guide, APP checker and forecourt demo are free browser tools. QuarantineCheck and Bundlebound are free MIT-licensed tools for CI or local use. Optional services include the A$79 incl. GST SlopCheck Whole-Repository Report, QuarantineCheck support at A$29/month or A$790 one-off ex GST, Bundlebound CI setup at A$990 ex GST, an APP pipeline inventory at A$149 ex GST and a forecourt spreadsheet setup at A$99 ex GST.',
   },
   {
-    question: 'How does QuarantineCheck decide that a test is flaky?',
+    question: 'Do we need an Axion Ventures account or sales call to run a check?',
     answer:
-      'QuarantineCheck calls a test flaky only on same-commit pass+fail evidence from your JUnit XML. It suppresses that test behind an owned, expiring manifest entry and blocks merges only on real failures. It is a free MIT GitHub Action and CLI, and no test data leaves CI.',
-  },
-  {
-    question: 'What does Bundlebound verify in AI-generated reports?',
-    answer:
-      'Bundlebound verifies AI report claims against source documents: deterministic citation, numeric and table verification with versioned evidence, explicit abstentions and fail-closed CI policy. It is an open-source CLI, GitHub Action and Python API, and this page links the measured FinQA and SciFact results, including the current supported-claim coverage limit.',
-  },
-  {
-    question: 'What does the APP 1.7–1.9 ADM Disclosure Checker do?',
-    answer:
-      'It inventories AI and automated decision workflows and scans your current privacy policy text locally in your browser for APP 1.8(a)–(c) and APP 1.9 gaps under APP 1.7–1.9, then exports a Markdown brief for legal counsel.',
+      'No sign-up or sales call is required for the browser tools. QuarantineCheck provides a Python CLI and GitHub Action. Bundlebound provides a Python CLI, GitHub Action and Python library.',
   },
 ];
 
@@ -74,16 +64,15 @@ const toolsJsonLd = [collectionSchema, faqSchema];
   description={description}
   headerTheme="dark"
   breadcrumbs={[
-    { name: 'Home', href: '/' },
     { name: 'Company', href: '/about' },
-    { name: 'Decision Tools', href: '/tools' },
+    { name: 'Tools', href: '/tools' },
   ]}
   jsonLd={toolsJsonLd}
 >
   <PageHeader tone="dark">
-    <span slot="meta" class="label-mono">Company · Free browser tools</span>
-    <span slot="title">Make the next engineering decision with better evidence.</span>
-    <p slot="intro">Free, focused tools for software founders and teams. Make a decision in your browser or run local evidence checks without sending report documents to an external AI service.</p>
+    <span slot="meta" class="label-mono">Axion Ventures · Free browser &amp; CI tools</span>
+    <span slot="title">Free software and verification tools</span>
+    <p slot="intro">Browser tools, developer checks and small business demos for engineering teams, privacy reviewers and fuel operators. Each tool page explains what it reads and how its optional paid service works.</p>
   </PageHeader>
 
   <section class="container-page space-y-6 py-12 md:py-16" aria-labelledby="available-tools">
@@ -101,8 +90,8 @@ const toolsJsonLd = [collectionSchema, faqSchema];
     <article class="grid gap-8 border border-obsidian bg-assure-tint p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
         <p class="label-mono text-orange-ink">Axion Assure · Free browser code audit</p>
-        <h2 class="display-md mt-3 text-obsidian">SlopCheck Free</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Scan a public GitHub repository, private local ZIP archive or live web URL directly in your browser across engineering quality, interface design, copy and product simplicity. Optional A$79 full-tree report for the whole repository.</p>
+        <h2 class="display-md mt-3 text-obsidian">SlopCheck Free code and website scan</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Check a public GitHub repository, private local ZIP archive or live web page for code, accessibility, copy and product-scope issues. The A$79 incl. GST Whole-Repository Report covers larger repository reviews.</p>
       </div>
       <a href="/slopcheck" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Explore SlopCheck</span>
@@ -126,7 +115,7 @@ const toolsJsonLd = [collectionSchema, faqSchema];
       <div class="md:col-span-8">
         <p class="label-mono text-orange-ink">Open-source CLI, GitHub Action &amp; Python API</p>
         <h2 class="display-md mt-3 text-obsidian">Verify AI report claims against source documents</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Use Bundlebound for deterministic citation, numeric and table verification with versioned evidence, explicit abstentions and fail-closed CI policy. Review the measured FinQA and SciFact results—including the current supported-claim coverage limit.</p>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Use Bundlebound for deterministic citation, numeric, and table checks backed by versioned evidence and explicit abstentions. Inspect the measured financial and scientific benchmark results, including current recall limits.</p>
       </div>
       <a href="/bundlebound" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Inspect Bundlebound</span><IconArrow />
@@ -135,9 +124,9 @@ const toolsJsonLd = [collectionSchema, faqSchema];
 
     <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
-        <p class="label-mono text-orange-ink">Australian Privacy Act · APP 1.7–1.9 (10 Dec 2026)</p>
-        <h2 class="display-md mt-3 text-obsidian">APP 1.7–1.9 ADM Disclosure Checker</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Inventory AI and automated decision workflows, scan your current privacy policy text locally in your browser for APP 1.8(a)–(c) and APP 1.9 gaps, and export a Markdown brief for legal counsel.</p>
+        <p class="label-mono text-orange-ink">Australian Privacy Act · APP 1.7–1.9 (commenced 10 Dec 2026)</p>
+        <h2 class="display-md mt-3 text-obsidian">APP 1.7–1.9 Automated Decision-Making (ADM) Checker</h2>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Map automated decision workflows, scan your current privacy policy locally in the browser for Australian Privacy Principle (APP) 1.8(a)–(c) and 1.9 gaps, and export a Markdown brief for legal review.</p>
       </div>
       <a href="/adm-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>Run the ADM checker</span><IconArrow />
@@ -145,9 +134,9 @@ const toolsJsonLd = [collectionSchema, faqSchema];
     </article>
     <article class="mt-6 grid gap-8 border border-obsidian bg-chalk-raised p-6 md:grid-cols-12 md:items-center md:p-9">
       <div class="md:col-span-8">
-        <p class="label-mono text-orange-ink">Pilot · Multi-site fuel teams</p>
+        <p class="label-mono text-orange-ink">Pilot · Multi-site fuel operators</p>
         <h2 class="display-md mt-3 text-obsidian">Forecourt receipt check setup</h2>
-        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Compare the site and fuel rows you expect against recorded receipts for one reporting period, and see missing and pending rows in one place — in your browser, with sample data. One-off A$99 setup, no subscription.</p>
+        <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-ink-mid">Compare expected site and fuel rows against recorded receipt statuses for one reporting period in your browser. Optional one-off A$99 ex GST spreadsheet setup with no subscription.</p>
       </div>
       <a href="/forecourt-receipt-check" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-orange px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised md:col-span-4">
         <span>See the pilot</span><IconArrow />
