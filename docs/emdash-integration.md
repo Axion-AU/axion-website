@@ -1,6 +1,6 @@
 # EmDash integration — architecture, workflow, evidence
 
-Status: **staging live with migrated content (wizard completed 2026-12-15), production untouched by this change**
+Status: **production live 2026-12-15** (staging + production both running EmDash; see Promotion record)
 Branch: `feature/emdash-integration` (from `origin/main` 78fb1b0)
 Staging: https://axion-ventures-staging.finneh.workers.dev (Worker `axion-ventures-staging`, D1 `axion-emdash-staging`, R2 `axion-emdash-staging-media`, KV `axion-emdash-staging-session`)
 Production (not promoted): Worker `axion-ventures`, version `cbdc66fa…` (see Incident)
@@ -266,3 +266,43 @@ custom domain and delete `src/data/writing/*` + generator script together
   root config production by construction; environment blocks created a
   false sense of isolation. Structural separation (separate generated
   config + explicit script) beat configuration.
+
+
+## Promotion record (2026-12-15)
+
+Ethan authorised promotion at 14:51 AEDT ("If it works, promote it to
+Production and start publishing content"), after staging verification.
+
+- Merge chain: PR #191 `feature/emdash-integration` → develop
+  (merge `5533ba9`, all checks green incl. Workers Builds preview);
+  release branch cut at the check-green head commit `761011b` (the repo
+  ruleset rejects release branches at commits without passing checks;
+  tree identical to develop tip) → PR #192 → main (merge `62c3fcb`).
+- Workers Builds production deployment: Worker version `3260af69…`.
+- `EMDASH_ENCRYPTION_KEY` production secret set immediately after that
+  deploy (secret edits are refused while the latest version is not the
+  deployed one — the post-rollback state). Backed up 0600 at
+  `~/.config/emdash/production-encryption-key`.
+- Founder production wizard completed same day (passkey + seed content):
+  all 6 migrated posts live on production; least-privilege Author PAT
+  issued (`~/.config/emdash/production.pat`, 0600), OpenClaw server
+  `emdash-production` registered the same way as staging.
+- First article published through the new workflow the same day:
+  "Migrating six Astro articles to EmDash"
+  (/writing/migrating-six-astro-articles-to-emdash). It went through two
+  independent review rounds (round 1: internal-name and claim-evidence
+  fixes; round 2: publishable with five wording fixes, applied), the
+  deterministic MCP editorial gate on staging and production, rehearsal
+  publish on staging, then production publish. Post-publish:
+  `emdash:check` passes on 7 entries; `emdash:verify` passes 62/62 URLs;
+  RSS and sitemap include the new article with no redeploy.
+- Still unverified at promotion: Tiptap browser-editor save path for
+  custom blocks (MCP/API round trip verified deep-equal), and Workers
+  Free CPU-ms under load (tail logs inaccessible to the axion-cf token).
+  Both are recorded here and in the article itself.
+- Open follow-up in the promotion change set: `src/data/writing/*` and
+  the seed generator were left in git at promotion (rollback parity, and
+  tests still reference them). Deleting them is a separate, deliberate
+  cleanup once EmDash publishing has operated for a while — until then
+  the TS files are a frozen snapshot, not a second source of truth, and
+  must not be edited (edits there no longer reach the site).
