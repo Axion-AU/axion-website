@@ -9,7 +9,7 @@ const lib = readFileSync(new URL('../src/lib/emdash-writing.ts', import.meta.url
 
 test('Homepage is SSR and shows the three latest posts by date', () => {
   assert.ok(home.includes('export const prerender = false'), 'homepage must render per-request for live writing');
-  assert.ok(home.includes('listWritingPosts()'), 'homepage must fetch live writing posts');
+  assert.ok(home.includes('listWritingPosts({ limit: 12 })'), 'homepage must fetch a bounded pool (12) and slice to the latest 3, not the full corpus');
   assert.ok(home.includes('Astro.cache.set(cacheHint)'), 'homepage must apply the EmDash cache hint');
   assert.ok(home.includes('slice(0, 3)'), 'homepage shows the latest 3 posts overall');
   assert.ok(home.includes('id="latest-writing-heading"'), 'missing Latest writing heading');
@@ -27,7 +27,7 @@ test('Writing index groups by public category with counts, and no chip nav', () 
 });
 
 test('Article template cross-links related posts and an objective-driven CTA', () => {
-  assert.ok(article.includes('listWritingPosts()'), 'article must fetch the collection for related posts');
+  assert.ok(article.includes('listWritingPosts({ limit: 12 })'), 'article must fetch a bounded recent set for related posts, not the full corpus');
   assert.ok(article.includes('id="related-reading-heading"'), 'missing Related reading section');
   assert.ok(article.includes('post.commercialObjective'), 'CTA must be driven by the internal objective field');
   assert.ok(article.includes("objectiveKey !== 'none'"), 'none/unset objective must render no commercial block');
@@ -38,6 +38,11 @@ test('Article template cross-links related posts and an objective-driven CTA', (
   assert.ok(!article.includes('On-call Engineering'), 'generic always-on commercial row must be gone');
   assert.ok(!article.includes('commercialByCategory'), 'CTA must not be mapped by public category');
   assert.ok(!/>\s*(Hero|Hub|Help)\s*</.test(article), 'article page must not render internal tier labels');
+});
+
+test('Writing lib accepts a caller limit and defaults to the full recent set', () => {
+  assert.ok(lib.includes('listWritingPosts(options?: { limit?: number })'), 'lib must accept an optional limit');
+  assert.ok(lib.includes('limit: options?.limit ?? 100'), 'lib must default to 100 when no limit is passed');
 });
 
 test('Writing lib surfaces the optional internal commercial objective defensively', () => {
