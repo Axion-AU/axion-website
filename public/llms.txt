@@ -4,7 +4,7 @@
 
 ## Engineering & Advisory Services
 - [On-call Software Engineering](https://axionventures.com.au/services): Senior engineering from Melbourne to decide what to build, deliver new software, rescue AI-built prototypes, and maintain live applications across Australia. The studio also builds one-page websites for Australian tradies and local service businesses, starting at A$39/month ex GST or A$199/year ex GST.
-- [Fixed-Fee Technical Assessments](https://axionventures.com.au/assess): Independent A$490 ex GST Engineering Second Opinion (3 working days from access) and A$9,900 ex GST Platform Discovery (2 weeks from access). Assessments identify risks and do not certify systems as safe for live operation.
+- [Fixed-Fee Technical Assessments](https://axionventures.com.au/assess): Independent A$690 ex GST Engineering Second Opinion (3 working days from access) and A$4,900 ex GST Platform Discovery (2 weeks from access). Assessments identify risks and do not certify systems as safe for live operation.
 - [AI Prototype Rescue Sprint](https://axionventures.com.au/prototype-rescue): Fixed-fee A$2,490 ex GST five-day sprint to turn one critical workflow in an AI-built prototype (Claude Code, Cursor, Lovable, Bolt, Replit) into dependable software.
 - [Simple, Lovable, Complete (SLC)](https://axionventures.com.au/slc): Product scoping approach applying Jason Cohen's framework to AI-generated software to trim bloat, tidy user experience, and finish core workflows.
 - [Selected Engineering Work](https://axionventures.com.au/work): Case studies for Fusion Engage (live participation and policy platform) and Fusion Signal (source verification and human-approved publishing system), plus earlier archive work.

@@ -31,7 +31,7 @@ test('Article template cross-links related posts and an objective-driven CTA', (
   assert.ok(article.includes('id="related-reading-heading"'), 'missing Related reading section');
   assert.ok(article.includes('post.commercialObjective'), 'CTA must be driven by the internal objective field');
   assert.ok(article.includes("objectiveKey !== 'none'"), 'none/unset objective must render no commercial block');
-  assert.ok(article.includes("label: 'Book a second opinion (A$490 ex GST)'"), 'second-opinion objective uses the published price');
+  assert.ok(article.includes("label: 'Book a second opinion (A$690 ex GST)'"), 'second-opinion objective uses the published price');
   assert.ok(article.includes("label: 'Prototype Rescue Sprint (A$2,490 ex GST)'"), 'prototype-rescue objective uses the published price');
   assert.ok(article.includes('href: \'/assess#second-opinion\''), 'second opinion link must use the assess anchor');
   assert.ok(article.includes('href="/writing"'), 'All articles link must remain');

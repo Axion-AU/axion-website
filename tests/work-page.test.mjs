@@ -15,6 +15,6 @@ test('/work carries FAQPage schema with visible FAQ alongside breadcrumbs', () =
 test('/work FAQ answers stay grounded in the published page facts', () => {
   assert.ok(page.includes('Fusion Party Australia'));
   assert.ok(page.includes('/work/archive'));
-  assert.ok(page.includes('Platform Discovery, a two-week engagement for A$9,900 ex GST'));
+  assert.ok(page.includes('Platform Discovery, a two-week engagement for A$4,900 ex GST'));
   assert.ok(page.includes('human review is required by default'));
 });
