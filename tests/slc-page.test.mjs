@@ -21,3 +21,27 @@ test('SLC FAQ answers stay grounded in the published framework page', () => {
   assert.ok(page.includes('ex GST'));
   assert.ok(page.includes('id="slc-faq-heading"'));
 });
+
+test('SLC retains full-width oversized typographic chapters and linked principle navigation', () => {
+  for (const principle of ['simple', 'lovable', 'complete']) {
+    assert.ok(page.includes('id="' + principle + '"'));
+    assert.ok(page.includes('href="#' + principle + '"'));
+    assert.ok(page.includes('slc-chapter-title--' + principle));
+  }
+  assert.ok(page.includes('15vw, 14rem'));
+  assert.ok(page.includes('10vw, 10rem'));
+  assert.ok(page.includes('prefers-reduced-motion: no-preference'));
+});
+
+test('shared motion is progressive, lifecycle-aware, and respects reduced motion', () => {
+  const layout = readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+  const motion = readFileSync(new URL('../src/components/SiteMotion.astro', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/styles/motion.css', import.meta.url), 'utf8');
+  assert.ok(layout.includes('<SiteMotion />'));
+  assert.ok(motion.includes('IntersectionObserver'));
+  assert.ok(motion.includes('astro:before-swap'));
+  assert.ok(motion.includes('astro:page-load'));
+  assert.ok(motion.includes('prefers-reduced-motion: reduce'));
+  assert.ok(css.includes('details::details-content'));
+  assert.ok(!css.includes('opacity: 0; translate:'), 'content must not depend on a reveal to become visible');
+});
