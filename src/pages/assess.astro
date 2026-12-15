@@ -23,9 +23,10 @@ const faqEntries = [
       'Yes. Your team or any contractor can use the one-page Second Opinion recommendation or the costed Platform Discovery brief. If you want Axion to help implement it, we can agree a separate scope and quote.',
   },
   {
-    question: 'How should I choose between the A$490 second opinion and A$9,900 platform discovery?',
+    question:
+      'How should I choose between the A$390 quote review, A$490 second opinion and A$9,900 platform discovery?',
     answer:
-      'If you are replacing a payment provider and already know where payments are handled, a Second Opinion can help you judge the vendor’s quote. If you first need to trace how the change affects billing, customer records and reports, Platform Discovery can map those dependencies and estimate the work.',
+      'Choose Quote Review when you have short quotes for one project and need a written verdict before signing. Choose Second Opinion when the decision needs code or architecture examined. Choose Platform Discovery when you first need to trace how a change affects billing, customer records and reports across a fragile or stalled system.',
   },
   {
     question: 'What happens if the scope expands during a Second Opinion or Platform Discovery?',
@@ -46,8 +47,15 @@ const assessJsonLd = [
     areaServed: 'Australia',
     url: `${site.url}/assess`,
     description:
-      'Independent fixed-fee software technical assessments from Melbourne: A$490 ex GST engineering second opinion (3 working days) and A$9,900 ex GST platform discovery (2 weeks).',
+      'Independent fixed-fee software assessments from Melbourne: A$390 ex GST quote review of up to two short quotes (2 working days), A$490 ex GST engineering second opinion (3 working days), and A$9,900 ex GST platform discovery (2 weeks).',
     offers: [
+      {
+        '@type': 'Offer',
+        name: 'Quote Review',
+        price: '390',
+        priceCurrency: 'AUD',
+        valueAddedTaxIncluded: false,
+      },
       {
         '@type': 'Offer',
         name: 'Engineering Second Opinion',
@@ -93,14 +101,15 @@ const startSteps = [
   {
     number: '03',
     title: 'Get written findings',
-    detail: 'Share read-only access and receive your written assessment in 3 working days or 2 weeks.',
+    detail:
+      'Share the documents or access agreed in writing and receive your written assessment in 2 working days for a quote review, 3 working days for a second opinion, or 2 weeks for platform discovery.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Engineering Second Opinion & Platform Discovery"
-  description="Independent engineering second opinion on a software quote or architecture decision in Australia. A$490 ex GST in 3 working days, or A$9,900 ex GST platform discovery."
+  title="Quote Review, Engineering Second Opinion & Platform Discovery"
+  description="Independent quote review in Australia: A$390 ex GST in 2 working days, plus A$490 second opinion and A$9,900 platform discovery."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -110,21 +119,22 @@ const startSteps = [
   jsonLd={assessJsonLd}
 >
   <PageHeader tone="engineering">
-    <span slot="meta" class="label-mono">Engineering · Fixed-fee codebase &amp; architecture review</span>
     <span slot="title">A second opinion on your software plans.</span>
     <p slot="intro">
       Before you accept a developer&rsquo;s quote or commit to a rebuild, get an independent
-      engineering second opinion. For A$490 ex GST, we review one technical decision and send you
-      a one-page recommendation within three working days of receiving access.
+      engineering view. Quote Review costs A$390 ex GST for up to two short quotes for the same
+      project, with a written verdict in two working days. Second Opinion costs A$490 ex GST when
+      one technical decision needs code or architecture examined, with a one-page recommendation
+      within three working days of receiving access.
     </p>
-    <a slot="intro" href="#second-opinion" class="link-arrow mt-5 inline-flex">
-      <span>See what the second opinion covers</span>
+    <a slot="intro" href="#quote-review" class="link-arrow mt-5 inline-flex">
+      <span>Compare quote review and second opinion</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
   </PageHeader>
 
   <section class="container-page py-12 md:py-16" aria-label="Fixed-fee assessment options">
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
         assessmentTiers.map((tier) => (
           <article

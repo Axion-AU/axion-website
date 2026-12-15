@@ -258,6 +258,7 @@ export function topicToNeed(topic: string | null | undefined): ClientNeed {
       return 'ai-remediation';
     case 'rescue':
       return 'rescue';
+    case 'quote-review':
     case 'second-opinion':
     case 'discovery':
     case 'assessment':
