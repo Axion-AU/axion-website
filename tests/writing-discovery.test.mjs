@@ -9,7 +9,7 @@ const lib = readFileSync(new URL('../src/lib/emdash-writing.ts', import.meta.url
 
 test('Homepage is SSR and shows the three latest posts by date', () => {
   assert.ok(home.includes('export const prerender = false'), 'homepage must render per-request for live writing');
-  assert.ok(home.includes('listWritingPosts({ limit: 3 })'), 'homepage must fetch only the 3 posts it renders, not the full corpus');
+  assert.ok(home.includes('listWritingPosts({ limit: 12 })'), 'homepage must fetch a bounded pool (12) and slice to the latest 3, not the full corpus');
   assert.ok(home.includes('Astro.cache.set(cacheHint)'), 'homepage must apply the EmDash cache hint');
   assert.ok(home.includes('slice(0, 3)'), 'homepage shows the latest 3 posts overall');
   assert.ok(home.includes('id="latest-writing-heading"'), 'missing Latest writing heading');
