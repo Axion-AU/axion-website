@@ -11,14 +11,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-entered {
-    animation: axion-enter var(--motion-enter) var(--motion-ease) backwards;
-  }
-
-  [data-motion="1"].motion-entered { animation-delay: 55ms; }
-  [data-motion="2"].motion-entered { animation-delay: 110ms; }
-  [data-motion="3"].motion-entered { animation-delay: 165ms; }
-
   .link-arrow .arrow,
   .work-link svg,
   .venture-cta svg {
@@ -33,11 +25,10 @@
 
   @media (hover: hover) and (pointer: fine) {
     [data-motion-card] {
-      transition: translate 240ms var(--motion-ease), box-shadow 240ms var(--motion-ease);
+      transition: box-shadow 240ms var(--motion-ease);
     }
 
     [data-motion-card]:hover {
-      translate: 0 -3px;
       box-shadow: 0 7px 20px rgba(17, 19, 21, .10);
     }
   }
@@ -72,7 +63,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-entered, .slc-hero-line, .slc-hero-step, .slc-demo-reveal {
+  .slc-hero-line, .slc-hero-step, .slc-demo-reveal {
     animation: none !important;
     translate: none !important;
     transform: none !important;
