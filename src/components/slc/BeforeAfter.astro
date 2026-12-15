@@ -42,7 +42,7 @@
         <span aria-hidden="true">→</span>
       </button>
       <p data-reserved class="mt-3 hidden text-xs leading-relaxed text-cobalt" aria-live="polite">
-        Time held. Reference NK-1042.
+        Demo booking confirmed. Reference NK-1042.
       </p>
     </div>
   </div>
@@ -53,16 +53,14 @@
 </figure>
 
 <script>
-  const initReserveButton = () => {
-    const figure = document.querySelector('[aria-labelledby="before-after-caption"]');
-    const button = figure?.querySelector<HTMLButtonElement>('[data-reserve]');
-    const reserved = figure?.querySelector<HTMLElement>('[data-reserved]');
-    button?.addEventListener('click', () => {
-      reserved?.classList.remove('hidden');
-      button.setAttribute('aria-disabled', 'true');
-    });
-  };
-
-  initReserveButton();
-  document.addEventListener('astro:page-load', initReserveButton);
+  // A single delegated listener also works after Astro client navigation.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-reserve]');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    const figure = button.closest('[aria-labelledby="before-after-caption"]');
+    if (!figure) return;
+    figure.querySelector<HTMLElement>('[data-reserved]')?.classList.remove('hidden');
+    button.setAttribute('aria-disabled', 'true');
+  });
 </script>
