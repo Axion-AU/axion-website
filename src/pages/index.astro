@@ -11,7 +11,7 @@ import OpenSourceActivity from '@/components/OpenSourceActivity.astro';
 import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
-import { currentWork } from '@/data/ventures';
+import { currentWork, pastVentures } from '@/data/ventures';
 import { listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
 
 // The three most recently published articles, newest first. Cards show
@@ -390,45 +390,67 @@ const faqJsonLd = {
     )
   }
 
-  {/* 6. Purpose-led Venture Studio */}
-  <section class="bg-chalk-ash" aria-labelledby="studio-heading">
-    <div class="container-page py-16 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12 md:items-end">
-        <div class="md:col-span-7">
-          <h2 id="studio-heading" class="display-md text-obsidian">
-            An independent venture studio in Melbourne.
-          </h2>
-          <p class="body-copy mt-4 max-w-[54ch]">
-            Alongside client engineering and assessments, Axion is developing Nexus, Forge, and
-            Zetto. All three share our adaptive coaching engine as a foundation.
+  {/* 6. Venture portfolio, adapted from Round 5 B08 G2 */}
+  <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="studio-heading">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-6 md:grid-cols-12 md:gap-12 md:items-start">
+        <h2 id="studio-heading" class="display-xl max-w-[15ch] text-obsidian md:col-span-7">
+          Products we choose to <span class="text-cobalt-deep">build.</span>
+        </h2>
+        <div class="md:col-span-5">
+          <p class="body-copy max-w-[48ch]">
+            Client engineering funds our independent ventures. We apply the same engineering
+            standards to our own products as we do to client work.
           </p>
-        </div>
-        <div class="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
-          <a href="/ventures" class="link-arrow">
-            <span>See what we&rsquo;re working on</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/about" class="link-arrow">
-            <span>About Axion</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/policies" class="link-arrow">
-            <span>Public policies</span>
+          <a href="/ventures" class="link-arrow mt-5">
+            <span>Explore all ventures</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
       </div>
 
-      <ul class="mt-12 grid divide-y divide-obsidian border border-obsidian bg-chalk-raised md:grid-cols-3 md:divide-x md:divide-y-0">
-        {
-          currentWork.map((item) => (
-            <li class="p-6 md:p-7">
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{item.name}</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-mid">{item.note}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="venture-portfolio mt-10 md:mt-14">
+        {currentWork.map((item) => (
+          <article class:list={['venture-tile', `venture-tile--${item.name.toLowerCase()}`]}>
+            <a href={item.href ?? '/ventures'} class="venture-link group">
+              <div class="venture-content">
+                <h3 class="venture-title">{item.name}</h3>
+                <p class="venture-status">{item.name === 'Forge' ? 'In active development' : 'In development'}</p>
+                <p class="venture-description">{item.note.replace(/ In active development\.$/, '')}</p>
+              </div>
+              <span class="venture-mark" aria-hidden="true">{item.name.slice(0, 1).toLowerCase()}</span>
+              <span class="venture-cta">
+                Explore {item.name}
+                <IconArrow direction="up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </a>
+          </article>
+        ))}
+        {pastVentures.filter((item) => item.slug === 'tie').map((item) => (
+          <article class="venture-tile venture-tile--tie">
+            <a href={`/ventures/${item.routeSlug}`} class="venture-link group">
+              <div class="venture-content">
+                <h3 class="venture-title venture-title--long">{item.name}</h3>
+                <p class="venture-status">Live tool</p>
+                <p class="venture-description">{item.summary}</p>
+              </div>
+              <svg class="venture-route-mark" viewBox="0 0 360 100" fill="none" aria-hidden="true" focusable="false">
+                <path d="M4 72C47 72 58 20 105 20S164 73 211 73 273 20 315 20 344 48 356 48" stroke="currentColor" stroke-opacity=".7" stroke-width="2" />
+                <path d="M4 29C51 29 67 80 110 80S173 13 216 13 277 81 322 81 344 65 356 65" stroke="currentColor" stroke-opacity=".35" stroke-width="2" />
+                {[{x:34,y:62},{x:105,y:20},{x:211,y:73},{x:315,y:20}].map(({x,y}) => <circle cx={x} cy={y} r="5" fill="var(--venture-bg)" stroke="currentColor" stroke-width="2" />)}
+              </svg>
+              <span class="venture-cta">
+                View the project
+                <IconArrow class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+        <a href="/about" class="link-arrow">About Axion <IconArrow class="arrow h-3.5 w-3.5" /></a>
+        <a href="/policies" class="link-arrow">Public policies <IconArrow class="arrow h-3.5 w-3.5" /></a>
+      </div>
     </div>
   </section>
 
@@ -464,3 +486,149 @@ const faqJsonLd = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .venture-portfolio {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .venture-tile {
+    min-width: 0;
+    color: var(--venture-ink);
+  }
+
+  .venture-tile--nexus {
+    --venture-bg: #00ff88;
+    --venture-ink: #0a0a0b;
+  }
+
+  .venture-tile--forge {
+    --venture-bg: #8b452c;
+    --venture-ink: #ffffff;
+  }
+
+  .venture-tile--zetto {
+    --venture-bg: #d94032;
+    --venture-ink: #0d0d0d;
+  }
+
+  .venture-tile--tie {
+    --venture-bg: #125e68;
+    --venture-ink: #ffffff;
+  }
+
+  .venture-link {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 17rem;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    color: inherit;
+  }
+
+  .venture-link::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    background: var(--venture-bg);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), calc(100% - 1.5rem) 100%, 0 100%);
+  }
+
+  .venture-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .venture-title {
+    font-size: clamp(2rem, 3.5vw, 3.4rem);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .venture-title--long {
+    font-size: clamp(1.65rem, 2.65vw, 2.5rem);
+  }
+
+  .venture-status {
+    margin-top: .6rem;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+
+  .venture-description {
+    margin-top: 1.2rem;
+    max-width: 36ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .venture-mark {
+    position: absolute;
+    right: .75rem;
+    bottom: -.5rem;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(7rem, 14vw, 14rem);
+    line-height: .9;
+    opacity: .17;
+    pointer-events: none;
+    transition: transform 180ms ease;
+  }
+
+  .venture-route-mark {
+    position: absolute;
+    width: min(52%, 23rem);
+    right: 2rem;
+    bottom: 3.7rem;
+    opacity: .7;
+    pointer-events: none;
+  }
+
+  .venture-cta {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: .6rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid currentColor;
+    font-size: .875rem;
+    font-weight: 650;
+  }
+
+  .venture-link:hover .venture-mark {
+    transform: translate(-.25rem, -.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .venture-portfolio {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .venture-tile--nexus { grid-column: span 7; }
+    .venture-tile--forge { grid-column: span 5; }
+    .venture-tile--zetto { grid-column: span 5; }
+    .venture-tile--tie { grid-column: span 7; }
+
+    .venture-tile--nexus .venture-link { min-height: 25rem; }
+    .venture-tile--forge .venture-link { min-height: 21rem; }
+    .venture-tile--zetto .venture-link,
+    .venture-tile--tie .venture-link { min-height: 19rem; }
+  }
+
+  @media (max-width: 47.99rem) {
+    .venture-route-mark { bottom: 2.8rem; opacity: .4; }
+  }
+</style>
