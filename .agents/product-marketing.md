@@ -1,11 +1,11 @@
 # Product Marketing Context
 
-**Document version:** v7
-**Last updated:** 2026-12-13
+**Document version:** v8
+**Last updated:** 2026-12-15
 
 > **Public vs internal editorial boundary (D15):** External Axion writing, guides and case studies are customer-facing publications, not internal engineering retrospectives. Do not expose internal QA failures, pipeline labels, commit hashes, or verification scripts; never conflate prospects or demonstrations with clients; never imply unmeasured customer losses; avoid artificial AI-versus-engineering splits; state reproducible evidence and scope limits precisely without attributing decisions to named individuals without evidence.
 
-> **Current ventures (D13):** Nexus, Forge and Zetto are the studio's current work. They share the adaptive coach as a foundation; public copy states that and nothing more about it. Do not invent details about Forge or the coach. Nexus has no authorisation to take deposits and offers no financial products — that notice is legally required and stays.
+> **Current ventures (D13):** Nexus, Forge and Zetto are the studio's current work. They share the adaptive coach as a foundation; public copy states that and nothing more about it. Do not invent details about Forge or the coach. Nexus has no authorisation to take deposits and offers no financial products, that notice is legally required and stays.
 
 > **Standing editorial decision (D11, settled):** Present Fusion work on its merits, the problem solved, the software designed and delivered, the engineering capability demonstrated and the outcome achieved. Do not volunteer relationship, association or compensation details in portfolio or marketing copy, and do not invent commercial arrangements, endorsements or testimonials. Disclose only where legally required or material to a specific claim. Do not leak internal implementation detail into public copy, and do not add caveats that do not qualify a claim. This is settled; do not re-escalate it to the founder.
 
@@ -15,7 +15,7 @@
 
 **One-liner (current, live):** Axion is an independent software engineering studio and venture builder in Melbourne. Live hero: "Build it right. Know if it is." Support line: "Engineering partnership and software assessment from Melbourne."
 
-**Positioning direction under evaluation (not approved copy):** "You built it with AI. We'll make it ready for customers." Axion becomes the destination for founders who built with Claude Code, Codex, Cursor, Lovable, Bolt, Replit or GitHub Copilot and need a commercially viable, professionally designed, production-ready product. Status: **UNVALIDATED** — do not treat as settled positioning until researched and approved. Partial support already exists in live copy: `/services` describes "AI-built application rescue and production hardening", and four evidence-backed posts target AI-built app failure and readiness queries.
+**Positioning direction under evaluation (not approved copy):** "You built it with AI. We'll make it ready for customers." Axion becomes the destination for founders who built with Claude Code, Codex, Cursor, Lovable, Bolt, Replit or GitHub Copilot and need a commercially viable, professionally designed, production-ready product. Status: **UNVALIDATED**, do not treat as settled positioning until researched and approved. Partial support already exists in live copy: `/services` describes "AI-built application rescue and production hardening", and four evidence-backed posts target AI-built app failure and readiness queries.
 
 **What it does:** Client engineering (On-call Forward Deployed Engineering: decide what to build, build and ship, harden and rescue, maintain and evolve), self-service and fixed-fee assessments (SlopCheck; A$490 second opinion; A$9,900 platform discovery), and a small number of Axion-owned ventures. Client work funds venture development.
 
@@ -71,17 +71,17 @@ These are **inferred from positioning and site copy, not interview-derived**. Va
 
 Researched 2026-12-09 from primary company sites, GitHub and archived pages. Search ranking and AI citation share were **not measured**; "visibility" below means observable on-site signals only.
 
-**Direct — whole-app, fixed-price, fast turnaround:**
-- **Rocket Lab** (`rocketlab.com.au`, Australian app agency, not the space company) — App Rescue Report, A$2,950+GST up to 50k lines / A$4,900 for 50–150k, 5 business days from access. Tests three journeys live on staging; score /100 includes UX; backlog with hour estimates; "rescue-or-rebuild" verdict. Also AI code review A$8,900 and retainer A$3,900/month.
-- **Jiffi** (`jiffi.co`) — Vibe Code Audit for Claude Code/Cursor/Lovable/Bolt apps; A$6,000+GST internal / A$10,000+GST customer-facing, 4–5 days; "tests it like a stranger", logs out and tries every user role; ISO/IEC 27001 certified; always-on review from A$2,500/month.
-- **Rangefront Labs** (`rangefrontlabs.com.au`) — audit → stabilise → repair → plan, follows a flow "from the screen through to the stored record"; no published audit fee, scope/fee agreed first.
-- **Software Co** (`softwareco.com`) — Vibe Code Cleanup, AI App to Production, Product Planning, UX/UI design, venture studio; pages are JS-rendered, so delivery detail is not verified.
+**Direct, whole-app, fixed-price, fast turnaround:**
+- **Rocket Lab** (`rocketlab.com.au`, Australian app agency, not the space company), App Rescue Report, A$2,950+GST up to 50k lines / A$4,900 for 50 to 150k, 5 business days from access. Tests three journeys live on staging; score /100 includes UX; backlog with hour estimates; "rescue-or-rebuild" verdict. Also AI code review A$8,900 and retainer A$3,900/month.
+- **Jiffi** (`jiffi.co`), Vibe Code Audit for Claude Code/Cursor/Lovable/Bolt apps; A$6,000+GST internal / A$10,000+GST customer-facing, 4 to 5 days; "tests it like a stranger", logs out and tries every user role; ISO/IEC 27001 certified; always-on review from A$2,500/month.
+- **Rangefront Labs** (`rangefrontlabs.com.au`), audit → stabilise → repair → plan, follows a flow "from the screen through to the stored record"; no published audit fee, scope/fee agreed first.
+- **Software Co** (`softwareco.com`), Vibe Code Cleanup, AI App to Production, Product Planning, UX/UI design, venture studio; pages are JS-rendered, so delivery detail is not verified.
 
-**Secondary — code/PR and runtime security tooling:** CodeRabbit (Verify generates and runs user journeys with screenshots), Qodo (governance for AI-generated code), Greptile (TREX tests in sandbox), Aikido Security (AI pentesting/DAST on running apps, autofix), Snyk (tests running apps against real attacks), Sonar (remediation agent). None publish UI/UX, copy or product-strategy assessment.
+**Secondary, code/PR and runtime security tooling:** CodeRabbit (Verify generates and runs user journeys with screenshots), Qodo (governance for AI-generated code), Greptile (TREX tests in sandbox), Aikido Security (AI pentesting/DAST on running apps, autofix), Snyk (tests running apps against real attacks), Sonar (remediation agent). None publish UI/UX, copy or product-strategy assessment.
 
 **Adjacent specialisms:** Cythera (OWASP source-code review, pentesting, ISO 27001), Black Shard (secure code review with re-review, published repo telemetry), Digitech (identity unresolved; cyber/critical-infrastructure candidate only), TPR Media (no current primary source found), VibeZero (parked domain; identity unverified).
 
-**Implication:** fixed-fee audit prices in this set run roughly A$2,950–10,000 with 4–5 day turnarounds. Axion's A$490 second opinion is a narrower, lower-cost entry point, not a like-for-like substitute; say so plainly rather than implying equivalence.
+**Implication:** fixed-fee audit prices in this set run roughly A$2,950 to 10,000 with 4 to 5 day turnarounds. Axion's A$490 second opinion is a narrower, lower-cost entry point, not a like-for-like substitute; say so plainly rather than implying equivalence.
 
 **Rule for all downstream copy:** absence from a search result is not evidence a competitor lacks a capability. Mark unknowns as "not verified". No fabricated comparisons or superiority claims.
 
@@ -101,7 +101,7 @@ Researched 2026-12-09 from primary company sites, GitHub and archived pages. Sea
 
 **Why that's better:** A product that is simple, usable, trusted and actually finished is more likely to be bought and cheaper to support; a system the client can maintain does not create permanent dependency.
 
-**Why customers choose us:** Evidence on hand is published and checkable (case studies with real metrics and named limitations). *No customer-stated reasons recorded yet — MISSING.*
+**Why customers choose us:** Evidence on hand is published and checkable (case studies with real metrics and named limitations). *No customer-stated reasons recorded yet, MISSING.*
 
 ## Objections
 
@@ -126,7 +126,7 @@ Anticipated, not observed in sales. Validate with real enquiries.
 
 ## Customer Language
 
-**How they describe the problem (verbatim):** **MISSING** — no customer interviews, transcripts or testimonials in the repo. Do not invent quotes.
+**How they describe the problem (verbatim):** **MISSING**, no customer interviews, transcripts or testimonials in the repo. Do not invent quotes.
 
 **How they describe us (verbatim):** **MISSING.**
 
@@ -144,7 +144,7 @@ Anticipated, not observed in sales. Validate with real enquiries.
 **Glossary:**
 | Term | Meaning |
 |------|---------|
-| SLC | Simple, Lovable, Complete — Jason Cohen's product philosophy; Axion applies it to AI-generated software |
+| SLC | Simple, Lovable, Complete, Jason Cohen's product philosophy; Axion applies it to AI-generated software |
 | Product slop | Scope creep, feature bloat, speculative functionality, unclear purpose |
 | Experience slop | Generic UI, poor UX, robotic copy, weak branding, conversion friction |
 | Engineering slop | Fragile architecture, vulnerabilities, technical debt, unfinished functionality |
@@ -176,11 +176,13 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 **Terms we own:** Simple Lovable Complete / SLC; product, experience and engineering slop; keep/improve/remove/defer; second opinion; platform discovery; SlopCheck; On-call FDE.
 **Never use (and why):** "transform" (editorial guide prefers modernise/repair); "AI-native" as mood (abstract category language); "ethical" as a badge (describe the mechanism); invented testimonials or logos (explicitly forbidden in `PRODUCT.md`); claims that a system is certified safe, exactly-once, or has users/revenue when it does not.
 
+**Dash punctuation (standing rule, 2026-12-15):** Dash punctuation is prohibited in all Axion authored content, at the same severity as decorative eyebrows. Never use an em dash, en dash, spaced hyphen, double hyphen or visually equivalent character as punctuation, and never substitute one dash form for another to circumvent this rule. Rewrite naturally with full stops, commas, colons or sentence restructuring. Any violation is an automatic QA failure and critical release blocker regardless of overall quality score. Existing content is subject to proactive remediation. Permitted: legitimate compound word hyphenation, mathematical notation, technical syntax and verbatim source quotations. Run the deterministic gate on authored text before QA sign off.
+
 ## Proof Points
 
-**Metrics:** Fusion Engage — ~425 source files, ~126,000 lines of TypeScript/Astro, 54 documented collections, 74 API route files, 109 handlers, 108 test files; content hashes bind ballots to exact wording. Fusion Signal — 43 migrations, 36 application tables, 102 route declarations, four cron schedules, ~27,000 lines of JS across 124 files, ~147 test files, 46 monitored sources; measured failure: ~7,000 draft rows against ~430 posts in one month, top source 29.5% of intake. SlopCheck v4.3.0 — calibration and held-out validation on pinned OWASP BenchmarkPython (1,230 cases, 14 CWEs); four-area fixtures with 4 TP / 0 FP / 0 FN / 4 TN on both splits. **Use only with the stated limits and caveats.**
+**Metrics:** Fusion Engage, ~425 source files, ~126,000 lines of TypeScript/Astro, 54 documented collections, 74 API route files, 109 handlers, 108 test files; content hashes bind ballots to exact wording. Fusion Signal, 43 migrations, 36 application tables, 102 route declarations, four cron schedules, ~27,000 lines of JS across 124 files, ~147 test files, 46 monitored sources; measured failure: ~7,000 draft rows against ~430 posts in one month, top source 29.5% of intake. SlopCheck v4.3.0, calibration and held-out validation on pinned OWASP BenchmarkPython (1,230 cases, 14 CWEs); four-area fixtures with 4 TP / 0 FP / 0 FN / 4 TN on both splits. **Use only with the stated limits and caveats.**
 
-**Customers:** Fusion Party Australia, the organisation Axion designed and built Engage, Signal and the Transport Inequality Engine for. Public tool: Transport Inequality Engine. **No independent customer logos, endorsements or testimonials — do not invent.** Describe the work, not the relationship (D11).
+**Customers:** Fusion Party Australia, the organisation Axion designed and built Engage, Signal and the Transport Inequality Engine for. Public tool: Transport Inequality Engine. **No independent customer logos, endorsements or testimonials, do not invent.** Describe the work, not the relationship (D11).
 
 **Testimonials:** None on hand. **MISSING. Do not fabricate.**
 
@@ -201,11 +203,11 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 
 **Conversion actions:** Run SlopCheck free → order A$79 full-tree report → book A$490 second opinion → book A$9,900 platform discovery → guided project enquiry (`/contact`, deterministic intake → Attio) → scoped engineering engagement → ongoing maintenance.
 
-**Current metrics:** **MISSING** — no analytics, advertising scripts or conversion baselines in the repo (by design). Do not infer performance.
+**Current metrics:** **MISSING**, no analytics, advertising scripts or conversion baselines in the repo (by design). Do not infer performance.
 
 ## Paid Ads
 
-**SlopCheck runs advertising.** The site also uses self-hosted Umami analytics and Google Analytics via Google Tag Manager (GTM-5N4VZ5L7), with `?analytics=off`, Do Not Track and Global Privacy Control opt-outs. The ad platform, spend, pacing, target CPA/ROAS and hard floor are **MISSING** — get them from the founder before recommending budget or bid changes. Campaign naming and conversion values are **MISSING**. Until then the agent may read and report, but must not change budgets, bids, tracking, campaigns or launch ads.
+**SlopCheck runs advertising.** The site also uses self-hosted Umami analytics and Google Analytics via Google Tag Manager (GTM-5N4VZ5L7), with `?analytics=off`, Do Not Track and Global Privacy Control opt-outs. The ad platform, spend, pacing, target CPA/ROAS and hard floor are **MISSING**, get them from the founder before recommending budget or bid changes. Campaign naming and conversion values are **MISSING**. Until then the agent may read and report, but must not change budgets, bids, tracking, campaigns or launch ads.
 
 ## Learnings
 
@@ -218,9 +220,10 @@ No marketing tests are recorded in the repo. Add rows only when a test reaches i
 ## Changelog
 
 *Newest first. One line per revision: what changed and why.*
-- v6 (2026-12-11) — Recorded analytics and advertising reality: Umami plus Google Analytics via GTM, opt-outs, and ads in SlopCheck. Updated the Paid Ads section to MISSING for unreported account details and set a read-only agent boundary. No positioning change.
-- v5 (2026-12-09) — Recorded D13: Nexus, Forge and Zetto are current work on a shared adaptive coach; public copy names the foundation only. No invented detail.
-- v4 (2026-12-09) — Recorded settled editorial decisions D11 (Fusion work described on its merits, no relationship or compensation detail) and D12 (organisation-first copy, first-person plural, Ethan named only where individually relevant); removed related-party caveats from public copy. No positioning change.
-- v3 (2026-12-09) — Replaced the pending competitive landscape with primary-source findings on direct and tool vendors; rewrote "why alternatives fall short" as verified facts plus a labelled inference. No positioning change.
-- v2 (2026-12-09) — Corrected SlopCheck inputs to include published web URLs after founder confirmation, and noted existing live copy supporting the AI-app rescue direction. No positioning change.
-- v1 (2026-12-09) — Initial context auto-drafted from the codebase ahead of the SLC positioning initiative. Records current live positioning, published fixed fees, evidence and voice rules; flags the proposed AI-app positioning as unvalidated and customer language, competitive verification and conversion metrics as MISSING.
+- v8 (2026-12-15), Standing organisation wide rule: dash punctuation prohibited in all Axion authored content at eyebrow severity, with substitution treated as the same violation, automatic QA failure enforcement, proactive remediation of existing content, and stated permissions for compound hyphenation, mathematical notation, technical syntax and verbatim quotations. This file was remediated to pass the deterministic dash gate.
+- v6 (2026-12-11), Recorded analytics and advertising reality: Umami plus Google Analytics via GTM, opt-outs, and ads in SlopCheck. Updated the Paid Ads section to MISSING for unreported account details and set a read-only agent boundary. No positioning change.
+- v5 (2026-12-09), Recorded D13: Nexus, Forge and Zetto are current work on a shared adaptive coach; public copy names the foundation only. No invented detail.
+- v4 (2026-12-09), Recorded settled editorial decisions D11 (Fusion work described on its merits, no relationship or compensation detail) and D12 (organisation-first copy, first-person plural, Ethan named only where individually relevant); removed related-party caveats from public copy. No positioning change.
+- v3 (2026-12-09), Replaced the pending competitive landscape with primary-source findings on direct and tool vendors; rewrote "why alternatives fall short" as verified facts plus a labelled inference. No positioning change.
+- v2 (2026-12-09), Corrected SlopCheck inputs to include published web URLs after founder confirmation, and noted existing live copy supporting the AI-app rescue direction. No positioning change.
+- v1 (2026-12-09), Initial context auto-drafted from the codebase ahead of the SLC positioning initiative. Records current live positioning, published fixed fees, evidence and voice rules; flags the proposed AI-app positioning as unvalidated and customer language, competitive verification and conversion metrics as MISSING.
