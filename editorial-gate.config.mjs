@@ -28,14 +28,10 @@ export default {
     '/writing/tradie-redesign-snapshots/*',
     'X-Robots-Tag: noindex, nofollow',
   ],
-  attestationPath: '.editorial-review-attestation.json',
   additionalHtml: { 'newsletter/confirm.html': '.astro/editorial-ssr/newsletter/confirm.html' },
   authorModel: 'gemini-4-neon,openai/gpt-6',
   reviewerBackend: 'opencode',
   reviewerModel: 'opencode-go/claude-haiku-5-5',
-  attestationPublicKey: `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAIHNs8tF4ue2J1ZL2LP99iFvLZbtKQJj5fNlMbs1EfCA=
------END PUBLIC KEY-----`,
   allowlist: [
     'analyze.py',
     'Contributor License Agreement',

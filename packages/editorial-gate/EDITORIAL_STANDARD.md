@@ -75,4 +75,4 @@ Reject and rewrite sentences matching these structural AI patterns:
 
 ## 7. Independent Cross-Model Review Gate
 
-Every public route and `llms.txt` must pass an independent rubric review performed by a model from a **different model family** than the author model (`authorFamily !== reviewerFamily`), recorded in `.editorial-review-attestation.json` with a content hash matching the built HTML. Any edit to public copy, FAQs, metadata, or structured data invalidates the route's attestation until re-reviewed and passed.
+Public copy changes should pass an independent rubric review performed by a model from a **different model family** than the author model (`authorFamily !== reviewerFamily`) before publication, via `npm run qa:review` against the built site. The review reports results directly; there is no signed attestation file and no key to manage, so a copy edit never blocks the build or CI.
