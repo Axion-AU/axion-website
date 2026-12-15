@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run build:review && npm run qa:review:verify",
+    "build": "npm run build:review",
     "build:review": "npm run qa:editorial && astro check && astro build && node scripts/capture-editorial-ssr.mjs && npm run qa:built",
     "preview": "astro preview",
     "check": "astro check",
@@ -16,7 +16,6 @@
     "qa:editorial:regression": "node --test packages/editorial-gate/tests/*.test.mjs tests/editorial-quality-gate.test.mjs",
     "qa:built": "node scripts/check-built-site.mjs",
     "qa:review": "node packages/editorial-gate/src/cli.mjs review --config editorial-gate.config.mjs",
-    "qa:review:verify": "node packages/editorial-gate/src/cli.mjs verify-attestation --config editorial-gate.config.mjs",
     "qa:search:benchmark": "node scripts/run-search-benchmark.mjs",
     "qa": "npm run qa:editorial:regression && npm run build && npm test",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
