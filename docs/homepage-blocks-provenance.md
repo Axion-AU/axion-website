@@ -53,3 +53,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Venture portfolio
+
+Adapted from Axion's internal Round 5 B08 G2 design, as selected by the founder. The composition uses the staggered 7/5 and 5/7 desktop grid, clipped lower corners and decorative letterforms. It stacks on mobile. The homepage continues to use the existing venture data and project links.
+
+Brand sources:
+
+- Nexus: `#00FF88` (Volt / Nexus Green), verified in https://github.com/Axion-AU/Nexus/blob/main/src/styles.css (blob `69fca412b22d8398578c5527d2d7943391140158`) and the Nexus redesign document.
+- Zetto: `#D94032` (Vermillion), verified in https://github.com/Axion-AU/zetto/blob/main/product/styles.css (blob `36be064f4789fd152d483cd60f51472bfc1890c7`) and the branding strategy.
+- Forge: `#8B452C` (deep copper), selected for the homepage following the founder's colour direction. The current prototype uses amber; this is not an upstream brand token.
+- Transport Inequality Engine: `#125E68` (deep teal), a new homepage palette choice. Not an established product brand colour.
+
+Decorative letterforms are not official product logos. The transport line motif is illustrative, not a data visualisation.
