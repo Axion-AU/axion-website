@@ -701,14 +701,14 @@ export default function AxionHeroStage() {
                 line1Dimmed ? 'opacity-45' : 'opacity-100'
               }`}
             >
-              Build reliable software<span className={mode === 'fde' ? 'text-stage-cobalt' : ''}>.</span>
+              Build it right<span className={mode === 'fde' ? 'text-stage-cobalt' : ''}>.</span>
             </span>
             <span
               className={`block transition-opacity duration-200 ${
                 line2Dimmed ? 'opacity-45' : 'opacity-100'
               }`}
             >
-              Verify before launch
+              Know if it is
               <span className={mode === 'slopcheck' ? 'text-stage-vermilion' : ''}>.</span>
             </span>
           </h1>
