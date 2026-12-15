@@ -1,5 +1,7 @@
 ---
-export const prerender = true;
+// Server-rendered so the Latest writing section below can show the newest
+// published articles without a rebuild (see docs/emdash-integration.md).
+export const prerender = false;
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import IconArrow from '@/components/IconArrow.astro';
@@ -10,6 +12,31 @@ import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
 import { currentWork } from '@/data/ventures';
+import { listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
+
+// The three most recently published articles, newest first. Cards show
+// only the public category name; internal planning labels are never
+// rendered on the site. listWritingPosts() already returns date-desc
+// order; sortWritingPosts is applied defensively so 'latest' never
+// depends on the CMS query order. A CMS outage must not take the homepage
+// down with it, so a fetch failure degrades to no writing section.
+let latestWriting: { category: string; slug: string; title: string; description: string; date: string; readingMinutes: number }[] = [];
+try {
+  const { posts, cacheHint } = await listWritingPosts();
+  if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+  latestWriting = sortWritingPosts([...posts]).slice(0, 3);
+} catch {
+  latestWriting = [];
+}
+
+function formatWritingDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 const faqEntries = [
   {
@@ -286,7 +313,60 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* 5. Purpose-led Venture Studio */}
+  {/* 5. Latest writing (live from EmDash; newest article per category) */}
+  {
+    latestWriting.length > 0 && (
+      <section class="border-b border-obsidian bg-chalk" aria-labelledby="latest-writing-heading">
+        <div class="container-page py-16 md:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="label-mono text-cobalt">Writing</p>
+              <h2 id="latest-writing-heading" class="display-lg mt-3 text-obsidian">
+                Latest writing
+              </h2>
+              <p class="body-copy mt-4 max-w-[52ch]">
+                Our most recent articles on AI-built software, assessments and engineering
+                practice. This section updates itself as new pieces go live.
+              </p>
+            </div>
+            <a href="/writing" class="link-arrow">
+              <span>All articles</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            {latestWriting.map((post) => (
+              <article class="group flex flex-col border border-obsidian bg-chalk-raised p-6 transition-colors hover:border-cobalt">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="inline-flex items-center border border-cobalt px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-cobalt-deep uppercase">
+                    {post.category}
+                  </span>
+                  <span class="font-mono text-[11px] text-ink-soft tabular">
+                    {formatWritingDate(post.date)} · {post.readingMinutes} min read
+                  </span>
+                </div>
+                <h3 class="mt-5 text-lg font-bold tracking-[-0.02em] text-obsidian">
+                  <a href={`/writing/${post.slug}`} class="transition-colors group-hover:text-cobalt">
+                    {post.title}
+                  </a>
+                </h3>
+                <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-mid">{post.description}</p>
+                <p class="mt-auto pt-5">
+                  <a href={`/writing/${post.slug}`} class="link-arrow">
+                    <span>Read</span>
+                    <IconArrow class="arrow h-3.5 w-3.5" />
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* 6. Purpose-led Venture Studio */}
   <section class="bg-chalk-ash" aria-labelledby="studio-heading">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-8 md:grid-cols-12 md:items-end">

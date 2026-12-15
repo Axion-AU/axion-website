@@ -1,6 +1,6 @@
 # EmDash integration — architecture, workflow, evidence
 
-Status: **staging live with migrated content (wizard completed 2026-12-15), production untouched by this change**
+Status: **production live 2026-12-15** (staging + production both running EmDash; see Promotion record)
 Branch: `feature/emdash-integration` (from `origin/main` 78fb1b0)
 Staging: https://axion-ventures-staging.finneh.workers.dev (Worker `axion-ventures-staging`, D1 `axion-emdash-staging`, R2 `axion-emdash-staging-media`, KV `axion-emdash-staging-session`)
 Production (not promoted): Worker `axion-ventures`, version `cbdc66fa…` (see Incident)
@@ -266,3 +266,114 @@ custom domain and delete `src/data/writing/*` + generator script together
   root config production by construction; environment blocks created a
   false sense of isolation. Structural separation (separate generated
   config + explicit script) beat configuration.
+
+
+## Promotion record (2026-12-15)
+
+Ethan authorised promotion at 14:51 AEDT ("If it works, promote it to
+Production and start publishing content"), after staging verification.
+
+- Merge chain: PR #191 `feature/emdash-integration` → develop
+  (merge `5533ba9`, all checks green incl. Workers Builds preview);
+  release branch cut at the check-green head commit `761011b` (the repo
+  ruleset rejects release branches at commits without passing checks;
+  tree identical to develop tip) → PR #192 → main (merge `62c3fcb`).
+- Workers Builds production deployment: Worker version `3260af69…`.
+- `EMDASH_ENCRYPTION_KEY` production secret set immediately after that
+  deploy (secret edits are refused while the latest version is not the
+  deployed one — the post-rollback state). Backed up 0600 at
+  `~/.config/emdash/production-encryption-key`.
+- Founder production wizard completed same day (passkey + seed content):
+  all 6 migrated posts live on production; least-privilege Author PAT
+  issued (`~/.config/emdash/production.pat`, 0600), OpenClaw server
+  `emdash-production` registered the same way as staging.
+- First article published through the new workflow the same day:
+  "Migrating six Astro articles to EmDash"
+  (/writing/migrating-six-astro-articles-to-emdash). It went through two
+  independent review rounds (round 1: internal-name and claim-evidence
+  fixes; round 2: publishable with five wording fixes, applied), the
+  deterministic MCP editorial gate on staging and production, rehearsal
+  publish on staging, then production publish. Post-publish:
+  `emdash:check` passes on 7 entries; `emdash:verify` passes 62/62 URLs;
+  RSS and sitemap include the new article with no redeploy.
+- Still unverified at promotion: Tiptap browser-editor save path for
+  custom blocks (MCP/API round trip verified deep-equal), and Workers
+  Free CPU-ms under load (tail logs inaccessible to the axion-cf token).
+  Both are recorded here and in the article itself.
+- Open follow-up in the promotion change set: `src/data/writing/*` and
+  the seed generator were left in git at promotion (rollback parity, and
+  tests still reference them). Deleting them is a separate, deliberate
+  cleanup once EmDash publishing has operated for a while — until then
+  the TS files are a frozen snapshot, not a second source of truth, and
+  must not be edited (edits there no longer reach the site).
+
+## 3H publishing + discovery (2026-12-15)
+
+### Internal metadata model
+
+Three separate things live on each article; only the first is public.
+
+| Field | Public? | Meaning |
+|---|---|---|
+| `category` (Research / Guides / Engineering) | **Yes** — the only taxonomy rendered on the site | Public editorial category |
+| `internal_3h` (Hero / Hub / Help) | No | Internal production tier: Hero = evidence-led research, Hub = practical guides, Help = fixes and build notes. Informs planning, distribution and measurement only; **never appears in rendered output, URLs or labels** (founder correction, 2026-12-15) |
+| `commercial_objective` | No | Internal CTA selector: `slopcheck-scan`, `second-opinion`, `assure`, `prototype-rescue`, `on-call`, or `none`. Decides which single commercial block (if any) an article carries |
+| related posts | Yes | Template-selected (below); no manual wiring per article |
+
+Daily publishing quota is 3 posts, one per internal tier. Evening
+counting uses `internal_3h`, not the public category, so a Research
+category post can still count as whichever tier it was produced for.
+
+Publishing checklist (at draft creation, before review):
+
+1. Set `category` (public), `internal_3h` and `commercial_objective`
+   (internal). `commercial_objective: none` is a deliberate choice for
+   credibility-only pieces; unset also renders no CTA.
+2. Pass an explicit `slug`: short (≤ ~55 characters), keyword-led, no
+   leading symbol/number titles (`%`, `7 ways`) that slugify badly.
+   Never let the CMS derive it from the title; the slug is the public
+   URL and is stable once published.
+3. Editorial gate + independent review as usual, then publish.
+
+Both internal fields were created in the production EmDash
+collection on 2026-12-15 (`internal_3h` select Hero/Hub/Help;
+`commercial_objective` select none/slopcheck-scan/second-opinion/
+assure/prototype-rescue/on-call) and set on the first 3H posts that
+day. Staging parity is pending: the staging Worker returned
+Cloudflare 1102 (CPU limit) on schema creation, so staging does not
+have the fields yet — do not retry blindly; resolve staging CPU or
+accept prod-only until then. `src/lib/emdash-writing.ts` maps
+`commercial_objective` to `post.commercialObjective` when present,
+and the article template renders the matching block only for a known
+non-`none` key. Until the field is set per article, article pages
+render no commercial block. Prices in the blocks are the published
+offers (second opinion A$490 ex GST, Prototype Rescue Sprint
+A$2,490 ex GST), never invented in the template.
+
+Discovery is template-driven, no per-article wiring:
+
+- Homepage (`/`, SSR since this change) shows the three most recently
+  published posts by date in a "Latest writing" section after Proof,
+  cards labelled with the public category only. It renders only when
+  at least one post exists and degrades to nothing if the CMS query
+  fails.
+- `/writing` groups posts by public category (Research, Guides,
+  Engineering, then any others) with simple headings and counts,
+  date-desc within each group; the ItemList JSON-LD still lists every
+  post.
+- Article pages show Related reading (latest same-category first, then
+  most recent others, self excluded, capped at four) and, only when the
+  internal objective calls for one, the matching commercial block.
+  The old always-on generic commercial row is gone: it forced a pitch
+  onto credibility-only pieces.
+
+Side effects of the homepage SSR flip, handled in the same change: `/`
+is added explicitly to the merged sitemap (`src/pages/sitemap.xml.ts`)
+because it no longer appears in the prerendered URL set, and the
+built-site editorial gate verifies the homepage from captured SSR HTML
+(`scripts/capture-editorial-ssr.mjs` + `additionalHtml` in
+`editorial-gate.config.mjs`), the same pattern as newsletter/confirm.
+The Astro-generated `sitemap-index.xml` no longer lists `/` (it only
+covers prerendered pages); `/sitemap.xml` remains the complete sitemap.
+`OpenSourceActivity` and `ExperienceStrip` need no changes: both render
+from bundled data/markup with no per-request fetch.

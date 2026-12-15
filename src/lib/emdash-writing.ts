@@ -20,8 +20,18 @@ export interface WritingPost {
   /** YYYY-MM-DD (UTC date of the published datetime), as rendered before. */
   date: string;
   category: string;
+  /** Entry-level publication timestamp (ISO) when EmDash provides it; used only as a same-date sort tie-break, never rendered. */
+  publishedAt?: string;
   readingMinutes: number;
   targetQuery: string;
+  /**
+   * Internal-only commercial objective key (e.g. 'slopcheck-scan',
+   * 'second-opinion', 'assure', 'prototype-rescue', 'on-call', 'none').
+   * The EmDash schema field does not exist yet (see
+   * docs/emdash-integration.md); mapped defensively so it flows through
+   * when set. Never rendered as text; it only selects a template CTA.
+   */
+  commercialObjective?: string;
   ogImage?: string;
   faq?: {
     heading: string;
@@ -35,6 +45,8 @@ export interface WritingPost {
 type EntryLike = {
   id?: unknown;
   slug?: unknown;
+  publishedAt?: unknown;
+  createdAt?: unknown;
   data?: Record<string, unknown>;
 };
 
@@ -74,7 +86,17 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
     targetQuery: String(data.target_query ?? ''),
     body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
   };
+  const publishedAt =
+    typeof entry?.publishedAt === 'string' && entry.publishedAt
+      ? entry.publishedAt
+      : typeof entry?.createdAt === 'string' && entry.createdAt
+        ? entry.createdAt
+        : undefined;
+  if (publishedAt) post.publishedAt = publishedAt;
   if (typeof data.og_image === 'string' && data.og_image) post.ogImage = data.og_image;
+  if (typeof data.commercial_objective === 'string' && data.commercial_objective) {
+    post.commercialObjective = data.commercial_objective;
+  }
 
   const faqItems = Array.isArray(data.faq_items)
     ? data.faq_items
@@ -99,17 +121,26 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
   return post;
 }
 
-/** Newest first; slug-desc tie-break keeps same-date order deterministic
- *  and identical to the pre-migration index order. */
+/** Newest first by publication date. Same-date ties (routine at 3
+ *  posts/day) keep the order listWritingPosts requested from EmDash
+ *  (published_at desc) via stable sort; a publishedAt on the view
+ *  model, when present, breaks ties first. The astro query layer's
+ *  ContentEntry carries no timestamps, so DB order is authoritative. */
 export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
   return posts.sort((a, b) => {
-    if (a.date === b.date) return a.slug < b.slug ? 1 : -1;
-    return a.date < b.date ? 1 : -1;
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.publishedAt && b.publishedAt && a.publishedAt !== b.publishedAt) {
+      return a.publishedAt < b.publishedAt ? 1 : -1;
+    }
+    return 0;
   });
 }
 
 export async function listWritingPosts() {
-  const { entries, error, cacheHint } = await getEmDashCollection('writing', { limit: 100 });
+  const { entries, error, cacheHint } = await getEmDashCollection('writing', {
+    limit: 100,
+    orderBy: { published_at: 'desc' },
+  });
   if (error) throw error;
   const posts = sortWritingPosts((entries ?? []).map((e) => entryToWritingPost(e as unknown as EntryLike)));
   return { posts, cacheHint };
