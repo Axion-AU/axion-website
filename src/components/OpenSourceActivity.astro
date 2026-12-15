@@ -31,9 +31,9 @@ const stats = [
 
   <div>
     {/* Tailark Dusk Stats 02 (MIT), adapted to three source-backed metrics. */}
-    <ul class="mt-10 grid gap-6 sm:grid-cols-3 md:mt-14 md:gap-12">
+    <ul data-motion class="mt-10 grid gap-6 sm:grid-cols-3 md:mt-14 md:gap-12">
       {stats.map((stat) => (
-        <li class="min-w-0 space-y-3 border-t border-obsidian pt-5">
+        <li data-motion-row class="min-w-0 space-y-3 border-t border-obsidian pt-5">
           <p class="text-5xl font-semibold leading-none tracking-tight text-obsidian tabular md:text-6xl">{stat.value}</p>
           <p class="text-sm leading-relaxed text-ink-mid md:text-base">{stat.label}</p>
         </li>
@@ -56,9 +56,9 @@ const stats = [
       </div>
       <div class="min-w-0 lg:col-span-8">
         {recentMerges.length > 0 ? (
-          <ul class="divide-y divide-rule border-y border-rule-strong">
+          <ul data-motion class="divide-y divide-rule border-y border-rule-strong">
             {recentMerges.map((merge) => (
-              <li class="flex min-w-0 items-start gap-3 py-4 sm:gap-4">
+              <li data-motion-row class="flex min-w-0 items-start gap-3 py-4 sm:gap-4">
                 <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-cobalt-wash text-cobalt-deep" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
                     <circle cx="6" cy="5" r="2.5" />
