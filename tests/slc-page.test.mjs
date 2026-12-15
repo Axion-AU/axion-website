@@ -38,10 +38,24 @@ test('shared motion is progressive, lifecycle-aware, and respects reduced motion
   const motion = readFileSync(new URL('../src/components/SiteMotion.astro', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/styles/motion.css', import.meta.url), 'utf8');
   assert.ok(layout.includes('<SiteMotion />'));
-  assert.ok(motion.includes('IntersectionObserver'));
+  assert.match(motion, /import\s*\{\s*animate, hover, inView, scroll, stagger\s*\}\s*from 'motion'/);
+  assert.ok(motion.includes('inView(target'));
+  assert.ok(motion.includes('clipPath:'));
+  assert.ok(motion.includes('stagger('));
+  assert.ok(motion.includes('scroll(animation)'));
+  assert.ok(motion.includes('animation.cancel()'));
+  assert.ok(motion.includes('originals.clear()'));
   assert.ok(motion.includes('astro:before-swap'));
   assert.ok(motion.includes('astro:page-load'));
   assert.ok(motion.includes('prefers-reduced-motion: reduce'));
   assert.ok(css.includes('details::details-content'));
   assert.ok(!css.includes('opacity: 0; translate:'), 'content must not depend on a reveal to become visible');
+});
+
+test('Motion is a direct dependency using the existing locked package version', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.dependencies.motion, lock.packages[''].dependencies.motion);
+  assert.equal(manifest.dependencies.motion, lock.packages['node_modules/motion'].version);
+  assert.ok(page.includes('data-slc-progress'));
 });
