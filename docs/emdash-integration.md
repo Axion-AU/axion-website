@@ -377,3 +377,30 @@ The Astro-generated `sitemap-index.xml` no longer lists `/` (it only
 covers prerendered pages); `/sitemap.xml` remains the complete sitemap.
 `OpenSourceActivity` and `ExperienceStrip` need no changes: both render
 from bundled data/markup with no per-request fetch.
+
+## Policies collection (branch feature/policy-adm-review, pending cutover)
+
+The organisation-wide policy review of 2026-12-15 extended this integration
+to public policies. The branch adds a native `policy` collection mapping (singular slug)
+(`src/lib/emdash-policies.ts`), server-rendered `/policies` index and detail
+routes preserving slugs, breadcrumbs, and FAQPage data, merged sitemap
+entries with lastmod from entry update or review dates, an editorial gate
+branch for policy fields, and a seed generator
+(`scripts/emdash-generate-policies-seed.mjs`) that emits explicit-slug draft
+entries with null governance values. Drafts stay out of public reads, the
+index, and the sitemap because public queries return published entries only.
+The internal `change_notes` field is never mapped into the public view
+model. Governance fields (owner, version, effective date, last reviewed
+date, next review date) are stored but not rendered publicly until the
+founder approves their presentation. The decorative policy label on detail
+pages was removed under the organisation eyebrow rule.
+
+Sequencing is load-bearing. The production `policy` collection was created by the founder on
+2026-12-15 and its fields were added during cutover on 2026-12-16 with no
+version field, per founder decision. Migrated drafts must be created and
+published before this branch promotes to production, or policy URLs would
+return the 404 rewrite. The static source
+in `src/data/policies.ts` stays frozen in git until production cutover
+verifies, then it is removed in a deliberate cleanup change. The full
+sequence, stop conditions, and rollback path live in the operations
+repository governance pack dated 2026-12-15.

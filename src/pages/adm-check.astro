@@ -8,17 +8,19 @@ import {
   SAMPLE_PRIVACY_POLICY,
   checkPolicyDisclosures,
   evaluateAdmSystem,
+  generateDraftDisclosure,
   wordingStatus,
 } from '@/lib/adm-disclosure-check';
 
 const initialEvaluated = SAMPLE_ADM_SYSTEMS.map(evaluateAdmSystem);
 const initialReport = checkPolicyDisclosures(SAMPLE_PRIVACY_POLICY, SAMPLE_ADM_SYSTEMS);
+const initialDraft = generateDraftDisclosure(SAMPLE_ADM_SYSTEMS);
 
 const toolUrl = `${site.url}/adm-check`;
 
 const faqEntries = [
   {
-    question: 'Does APP 1.7–1.9 apply if a human reviews an AI score before rejecting someone?',
+    question: 'Does APP 1.7 to 1.9 apply if a human reviews an AI score before rejecting someone?',
     answer:
       'Potentially. If a score determines which loan applications reach an underwriter, the filter can play a substantial and direct role even though the underwriter makes the final call. Check how staff use the score in practice, including whether it can prevent an application from being considered.',
   },
@@ -38,7 +40,7 @@ const admJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Australian Privacy Act APP 1.7–1.9 ADM Disclosure Checker',
+    name: 'Australian Privacy Act APP 1.7 to 1.9 ADM Disclosure Checker',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Any modern browser',
     browserRequirements: 'JavaScript enabled',
@@ -46,19 +48,19 @@ const admJsonLd = [
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
     url: toolUrl,
     description:
-      'Free browser-side checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making privacy policy rules.',
+      'Free browser side checker for Australia\u2019s 10 December 2026 Privacy Act APP 1.7 to 1.9 automated decision-making privacy policy rules.',
     provider: { '@id': `${site.url}/#organization` },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Technical ADM Systems Inventory & Disclosure Evidence Pack',
+    name: 'Technical ADM Systems Inventory and Disclosure Evidence Pack',
     serviceType: 'Automated Decision-Making Technical Pipeline Audit',
     provider: { '@id': `${site.url}/#organization` },
     areaServed: 'Australia',
     url: toolUrl,
     description:
-      'Fixed-fee A$149 ex GST technical codebase and workflow inventory of up to five automated or AI decision pipelines for your Australian privacy lawyer to review under APP 1.7–1.9.',
+      'Fixed-fee A$149 ex GST technical codebase and workflow inventory of up to five automated or AI decision pipelines for your Australian privacy lawyer to review under APP 1.7 to 1.9.',
     offers: {
       '@type': 'Offer',
       name: 'Technical ADM Inventory Pack',
@@ -86,7 +88,7 @@ const auditBody = encodeURIComponent(
   [
     'Hi Axion,',
     '',
-    'We would like scope details for the A$149 ex GST Technical ADM Pipeline Audit & Disclosure Evidence Pack.',
+    'We would like scope details for the A$149 ex GST Technical ADM Pipeline Audit and Disclosure Evidence Pack.',
     'Organisation type (e.g. SaaS, fintech, healthcare, HR, agency):',
     'Approximate number of AI / automated decision pipelines to inventory (up to 5 included):',
     'Primary tech stack or repository type:',
@@ -98,38 +100,41 @@ const auditBody = encodeURIComponent(
 ---
 
 <BaseLayout
-  title="APP 1.7–1.9 Automated Decision-Making Disclosure Checker (Australia)"
-  description="Free browser checker for Australia’s 10 December 2026 Privacy Act APP 1.7–1.9 automated decision-making rules, plus a A$149 ex GST pipeline audit pack."
+  title="APP 1.7 to 1.9 Automated Decision-Making Disclosure Checker (Australia)"
+  description="Free browser checker for Australia\u2019s APP 1.7 to 1.9 automated decision rules, assessed per decision pathway, plus a A$149 ex GST inventory pack."
   breadcrumbs={[
     { name: 'Tools', href: '/tools' },
-    { name: 'APP 1.7–1.9 ADM Checker', href: '/adm-check' },
+    { name: 'APP 1.7 to 1.9 ADM Checker', href: '/adm-check' },
   ]}
   jsonLd={admJsonLd}
 >
   <PageHeader>
-    <span slot="meta" class="label-mono">Axion Ventures · Privacy Act APP 1.7–1.9 (commenced 10 Dec 2026)</span>
-    <span slot="title">Check which AI &amp; automated systems trigger APP 1.7–1.9 privacy disclosures.</span>
+    <span slot="meta" class="label-mono">Axion Ventures · Privacy Act APP 1.7 to 1.9 (commenced 10 Dec 2026)</span>
+    <span slot="title">Check which AI and automated systems trigger APP 1.7 to 1.9 privacy disclosures.</span>
     <p slot="intro">
-      Since 10 December 2026, entities subject to the Australian Privacy Principles must disclose certain
-      automated decisions in their privacy policies. Under APP 1.7, the disclosure applies when a program uses
-      an individual’s personal information to make or directly help make a decision in a substantial way, and
-      the decision could reasonably be expected to significantly affect that person’s rights or interests.
-      Use the free checker to map how your systems make decisions and see where your policy wording may need a closer look.
+      Since 10 December 2026, APP entities must include automated decision information in their privacy policies
+      where APP 1.7 is triggered. That test looks at whether an entity has arranged for a computer program to make
+      a decision, or do a thing substantially and directly related to making a decision, where personal information
+      about the individual is used in operating the program and the decision could reasonably be expected to
+      significantly affect the individual’s rights or interests, beneficially or adversely. This checker assesses
+      each inventoried decision pathway against your policy wording, records how the program was arranged for, and
+      asks for your organisation’s APP status. Where the scan cannot establish coverage, it records a potential
+      gap or an unresolved question for manual verification. Keyword matches alone are never treated as proof of disclosure.
     </p>
   </PageHeader>
 
-  <section class="container-page grid gap-8 py-12 lg:grid-cols-3" aria-label="APP 1.7-1.9 ADM disclosure checker and technical audit offer">
+  <section class="container-page grid gap-8 py-12 lg:grid-cols-3" aria-label="APP 1.7 to 1.9 ADM disclosure checker and technical audit offer">
     <div class="space-y-8 lg:col-span-2">
       <div class="border border-obsidian bg-chalk-raised p-6">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 class="display-md">1. Automated systems inventory (APP 1.7 &amp; 1.9)</h2>
+          <h2 class="display-md">1. Automated decision pathways (APP 1.7 and 1.9)</h2>
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
               id="adm-add-system"
               class="min-h-10 rounded border border-obsidian bg-chalk px-3 py-1.5 text-xs font-semibold text-obsidian hover:bg-obsidian hover:text-chalk"
             >
-              + Add system
+              + Add pathway
             </button>
             <button
               type="button"
@@ -138,13 +143,33 @@ const auditBody = encodeURIComponent(
             >
               Reset examples
             </button>
+            <button
+              type="button"
+              id="adm-blank-assessment"
+              class="min-h-10 rounded border border-obsidian/40 bg-chalk px-3 py-1.5 text-xs font-medium text-ink-mid hover:border-obsidian hover:text-obsidian"
+            >
+              Start a blank assessment
+            </button>
           </div>
         </div>
+        <p id="adm-mode-banner" class="mt-3 border border-obsidian/30 bg-chalk px-3 py-2 text-xs leading-relaxed text-ink-mid" role="status">
+          Demonstration data. The pathways and policy text below are worked examples. Edit any field, or start a blank assessment, to switch to your own assessment. Exports label which mode they came from.
+        </p>
+        <label class="mt-3 block text-xs text-ink-mid">
+          <span class="font-semibold text-obsidian">Organisation APP status:</span>
+          <select id="adm-entity-status" class="ml-2 border border-obsidian/30 bg-chalk px-2 py-1 text-xs text-obsidian">
+            <option value="Demonstration assumption: subject to the Australian Privacy Principles">Subject to the Australian Privacy Principles (demonstration assumption)</option>
+            <option value="Recorded as subject to the Australian Privacy Principles">Subject to the Australian Privacy Principles</option>
+            <option value="Small business operator position to verify under section 6D">Small business operator. Exemption position to verify under section 6D</option>
+            <option value="Not sure. APP entity status to confirm">Not sure yet</option>
+          </select>
+          <span class="block pt-1">Turnover alone does not settle exemption. Section 6D exclusions, carveouts, related body status, section 6E treatment and any section 6EA choice also matter. Confirm with legal advice.</span>
+        </label>
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">
-          These examples show how the criteria work. A credit freeze can restrict access to funds, a risk score
-          can determine whether someone is considered for a loan, and a shortlist can determine who gets an
-          interview. The error-log summary uses redacted technical data and plays no role in decisions about people.
-          Edit the examples or add a system to check your own circumstances.
+          Record one pathway per kind of decision. The same program can appear twice where one decision kind is made solely by the program and another is substantially assisted by it. Choose \u201cnot sure yet\u201d where you cannot answer from
+          evidence. Uncertain pathways stay unresolved instead of being scored as out of scope. Record whether the
+          significant effect is beneficial, adverse, or mixed, and whether the pathway can refuse, hold, filter out,
+          or fail to decide. Under APP 1.9, making a decision includes refusing or failing to make a decision.
         </p>
 
         <div id="adm-systems-list" class="mt-5 space-y-4">
@@ -154,10 +179,14 @@ const auditBody = encodeURIComponent(
                 <strong class="text-sm font-semibold text-obsidian">{sys.name}</strong>
                 <span
                   class={`rounded px-2 py-0.5 font-mono text-xs font-semibold ${
-                    sys.inScope ? 'bg-orange text-obsidian' : 'bg-obsidian/10 text-ink-mid'
+                    sys.scopeStatus === 'in_scope' ? 'bg-orange text-obsidian' : 'bg-obsidian/10 text-ink-mid'
                   }`}
                 >
-                  {sys.inScope ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}` : 'OUT OF SCOPE ON THESE INPUTS'}
+                  {sys.scopeStatus === 'in_scope'
+                    ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}`
+                    : sys.scopeStatus === 'unresolved'
+                      ? 'SCOPE UNRESOLVED'
+                      : 'OUT OF SCOPE ON THESE INPUTS'}
                 </span>
               </div>
               <p class="mt-1 text-xs text-ink-mid">
@@ -170,14 +199,14 @@ const auditBody = encodeURIComponent(
 
       <div class="border border-obsidian bg-chalk-raised p-6">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 class="display-md">2. Privacy policy text check (APP 1.8)</h2>
-          <span class="label-mono text-ink-soft">Your pasted text stays in your browser</span>
+          <h2 class="display-md">2. Privacy policy wording by pathway (APP 1.8)</h2>
+          <span class="label-mono text-ink-soft">Analytics and Google Tag Manager do not load on this page</span>
         </div>
         <p class="mt-2 text-sm leading-relaxed text-ink-mid">
-          Paste your current policy or use the example. The checker looks for wording about the kinds of personal
-          information used, decisions made solely by the program and decisions the program substantially and directly
-          assists. Under APP 1.9, those decisions include refusals and failures to decide. Treat matches and possible
-          gaps as prompts for review.
+          Paste your current policy or start from the example. The scan looks, sentence by sentence, for wording
+          that connects the inventoried kinds of personal information and decision kinds to a computer program.
+          Negated claims are reported as contradictions. General wording without pathway specifics stays a potential
+          gap. Record your manual verification on each finding before relying on it.
         </p>
         <label for="adm-policy-text" class="sr-only">Privacy policy text</label>
         <textarea
@@ -188,20 +217,20 @@ const auditBody = encodeURIComponent(
 
         <div id="adm-report-summary" class="mt-5 grid gap-3 sm:grid-cols-4">
           <div class="border border-obsidian/25 bg-chalk p-3">
-            <div class="font-mono text-xs text-ink-soft">In-scope systems</div>
-            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="inScope">{initialReport.inScopeCount}</div>
+            <div class="font-mono text-xs text-ink-soft">Confirmed gaps</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="confirmedGaps">{initialReport.confirmedGapCount}</div>
           </div>
           <div class="border border-obsidian/25 bg-chalk p-3">
-            <div class="font-mono text-xs text-ink-soft">Solely automated</div>
-            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="solely">{initialReport.solelyAutomatedCount}</div>
+            <div class="font-mono text-xs text-ink-soft">Potential gaps</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="potentialGaps">{initialReport.potentialGapCount}</div>
           </div>
           <div class="border border-obsidian/25 bg-chalk p-3">
-            <div class="font-mono text-xs text-ink-soft">Subst. assisted</div>
-            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="assisted">{initialReport.substantiallyAssistedCount}</div>
+            <div class="font-mono text-xs text-ink-soft">Unresolved</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="unresolved">{initialReport.unresolvedCount}</div>
           </div>
           <div class="border border-obsidian/25 bg-chalk p-3">
-            <div class="font-mono text-xs text-ink-soft">Possible wording gaps</div>
-            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="gaps">{initialReport.gapCount}</div>
+            <div class="font-mono text-xs text-ink-soft">Covered (verified)</div>
+            <div class="mt-1 font-mono text-xl font-semibold text-obsidian" data-stat="covered">{initialReport.coveredCount}</div>
           </div>
         </div>
 
@@ -214,9 +243,9 @@ const auditBody = encodeURIComponent(
                 </span>
                 <span
                   class={`rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${
-                    item.status === 'gap'
+                    item.status === 'confirmed_gap'
                       ? 'bg-orange text-obsidian'
-                      : item.status === 'present'
+                      : item.status === 'covered' || item.status === 'specific_detected'
                         ? 'bg-obsidian text-chalk'
                         : 'bg-obsidian/10 text-ink-mid'
                   }`}
@@ -225,9 +254,21 @@ const auditBody = encodeURIComponent(
                 </span>
               </div>
               <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">{item.summary}</p>
+              <p class="mt-2 text-xs leading-relaxed text-ink-mid"><strong>Verify:</strong> {item.verifyPrompt}</p>
             </div>
           ))}
         </div>
+
+        <details class="mt-5 border border-obsidian/25 bg-chalk p-4">
+          <summary class="cursor-pointer text-sm font-semibold text-obsidian">Draft disclosure wording from your inventory</summary>
+          <p class="mt-2 text-xs leading-relaxed text-ink-mid">
+            Generated only from the pathways and kinds you entered. Treat it as a draft for legal review, not as a
+            compliance conclusion.
+          </p>
+          <ul id="adm-draft-list" class="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-ink-mid">
+            {initialDraft.map((line) => <li>{line}</li>)}
+          </ul>
+        </details>
 
         <div class="mt-5 flex flex-wrap items-center gap-3">
           <button
@@ -235,10 +276,10 @@ const auditBody = encodeURIComponent(
             id="adm-download-md"
             class="min-h-11 rounded border border-obsidian bg-obsidian px-4 py-2 text-sm font-semibold text-chalk hover:underline"
           >
-            Download Markdown draft for legal review
+            Download Markdown evidence for legal review
           </button>
           <span class="text-xs text-ink-soft">
-            Automated phrase check only. Have an Australian privacy lawyer confirm final policy wording.
+            Deterministic local scan plus your recorded manual verification. Have an Australian privacy lawyer confirm final wording.
           </span>
         </div>
       </div>
@@ -267,7 +308,7 @@ const auditBody = encodeURIComponent(
       <div class="border border-obsidian bg-chalk-raised p-6">
         <h2 class="display-md">Questions about automated decisions</h2>
         <p class="mt-2 text-xs text-ink-soft">
-          Reference: <em>Privacy Act 1988</em> (Cth) Schedule 1, APP 1.7–1.9 (inserted by the{' '}
+          Reference: <em>Privacy Act 1988</em> (Cth) Schedule 1, APP 1.7 to 1.9 (inserted by the{' '}
           <em>Privacy and Other Legislation Amendment Act 2024</em> (Cth), commenced 10 December 2026).
           <a class="text-cobalt underline" href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information">Read the Office of the Australian Information Commissioner (OAIC) guidance on APP 1</a>.
         </p>
@@ -292,10 +333,10 @@ const auditBody = encodeURIComponent(
           information and influence decisions. You receive a technical inventory for your privacy lawyer to review.
         </p>
         <ul class="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-mid">
-          <li>Up to 5 automated / AI decision workflows traced end-to-end</li>
+          <li>Up to 5 automated / AI decision pathways traced end to end</li>
           <li>Personal-information input map per pipeline (APP 1.8(a))</li>
           <li>Solely automated vs substantially-assisted split (APP 1.8(b)/(c))</li>
-          <li>Refusal, hold &amp; silent drop-off flags (APP 1.9)</li>
+          <li>Refusal, hold and silent drop-off flags (APP 1.9)</li>
         </ul>
         <a
           data-adm-enquiry="technical_inventory_pack"
@@ -338,19 +379,41 @@ const auditBody = encodeURIComponent(
     SAMPLE_PRIVACY_POLICY,
     checkPolicyDisclosures,
     evaluateAdmSystem,
+    generateDraftDisclosure,
     wordingStatus,
     renderEvidenceMarkdown,
     type AdmSystemInput,
-    type AutomationRole,
+    type EffectDirection,
+    type ManualVerification,
+    type ManualVerificationMap,
+    type TriState,
   } from '@/lib/adm-disclosure-check';
 
   let systems: AdmSystemInput[] = SAMPLE_ADM_SYSTEMS.map((s) => ({ ...s }));
+  let manualVerification: ManualVerificationMap = {};
+  let mode: 'demonstration' | 'assessment' = 'demonstration';
   const systemsContainer = document.getElementById('adm-systems-list');
   const policyTextarea = document.getElementById('adm-policy-text') as HTMLTextAreaElement | null;
   const itemsContainer = document.getElementById('adm-report-items');
+  const draftList = document.getElementById('adm-draft-list');
+  const modeBanner = document.getElementById('adm-mode-banner');
   const addButton = document.getElementById('adm-add-system');
   const resetButton = document.getElementById('adm-reset-sample');
+  const blankButton = document.getElementById('adm-blank-assessment');
   const downloadButton = document.getElementById('adm-download-md');
+  const entitySelect = document.getElementById('adm-entity-status') as HTMLSelectElement | null;
+
+  const DEMO_BANNER =
+    'Demonstration data. The pathways and policy text below are worked examples. Edit any field, or start a blank assessment, to switch to your own assessment. Exports label which mode they came from.';
+  const ASSESSMENT_BANNER =
+    'Your assessment. Entries stay in this browser on this page, which does not load analytics or Google Tag Manager. The export records your manual verification choices alongside the deterministic scan.';
+
+  function markAssessment(): void {
+    if (mode !== 'assessment') {
+      mode = 'assessment';
+      if (modeBanner) modeBanner.textContent = ASSESSMENT_BANNER;
+    }
+  }
 
   function escapeHtml(value: string): string {
     return value
@@ -361,19 +424,95 @@ const auditBody = encodeURIComponent(
       .replaceAll("'", '&#39;');
   }
 
-  function renderAll(): void {
-    if (!systemsContainer || !policyTextarea || !itemsContainer) return;
+  function triOptions(current: TriState): string {
+    const selected = (value: TriState) => (current === value ? ' selected' : '');
+    return `<option value="yes"${selected('yes')}>Yes</option><option value="no"${selected('no')}>No</option><option value="unsure"${selected('unsure')}>Not sure yet</option>`;
+  }
 
+  function currentReport() {
+    return checkPolicyDisclosures(policyTextarea?.value ?? '', systems, manualVerification);
+  }
+
+  function renderReport(): void {
+    if (!policyTextarea || !itemsContainer) return;
+    const report = currentReport();
+    const setStat = (key: string, val: number) => {
+      const el = document.querySelector(`[data-stat="${key}"]`);
+      if (el) el.textContent = String(val);
+    };
+    setStat('confirmedGaps', report.confirmedGapCount);
+    setStat('potentialGaps', report.potentialGapCount);
+    setStat('unresolved', report.unresolvedCount);
+    setStat('covered', report.coveredCount);
+
+    itemsContainer.innerHTML =
+      report.items.length === 0
+        ? '<p class="text-xs leading-relaxed text-ink-mid">No findings. Add a pathway, or answer the scope questions for an unresolved pathway, to generate findings.</p>'
+        : report.items
+            .map((item) => {
+              const badgeClass =
+                item.status === 'confirmed_gap'
+                  ? 'bg-orange text-obsidian'
+                  : item.status === 'covered' || item.status === 'specific_detected'
+                    ? 'bg-obsidian text-chalk'
+                    : 'bg-obsidian/10 text-ink-mid';
+              const pressed = (value: ManualVerification) =>
+                item.manualVerification === value ? ' aria-pressed="true" class="underline"' : ' aria-pressed="false"';
+              const evidence =
+                item.evidence.length > 0
+                  ? `<p class="mt-1.5 text-xs leading-relaxed text-ink-mid"><strong>Evidence:</strong> ${item.evidence.map(escapeHtml).join(' ')}</p>`
+                  : '';
+              return `
+          <div class="border border-obsidian/25 bg-chalk p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-obsidian">
+                <span class="font-mono">${escapeHtml(item.clause)}</span>: ${escapeHtml(item.title)}
+              </span>
+              <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${badgeClass}">
+                ${escapeHtml(wordingStatus[item.status])}
+              </span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">${escapeHtml(item.summary)}</p>
+            ${evidence}
+            <p class="mt-2 text-xs leading-relaxed text-ink-mid"><strong>Verify:</strong> ${escapeHtml(item.verifyPrompt)}</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs text-ink-mid" role="group" aria-label="Manual verification for ${escapeHtml(item.clause)} ${escapeHtml(item.systemName)}">
+              <button type="button" data-manual="verified" data-item="${escapeHtml(item.id)}"${pressed('verified')}>I verified this is covered</button>
+              <button type="button" data-manual="confirmed_missing" data-item="${escapeHtml(item.id)}"${pressed('confirmed_missing')}>I confirmed this is missing</button>
+              <button type="button" data-manual="unsure" data-item="${escapeHtml(item.id)}"${pressed('unsure')}>Not sure</button>
+            </div>
+          </div>`;
+            })
+            .join('');
+
+    if (draftList) {
+      const draft = generateDraftDisclosure(systems);
+      draftList.innerHTML =
+        draft.length > 0
+          ? draft.map((line) => `<li>${escapeHtml(line)}</li>`).join('')
+          : '<li>No draft wording generated because no pathway is currently confirmed in scope.</li>';
+    }
+  }
+
+  function renderSystems(): void {
+    if (!systemsContainer) return;
     const evaluated = systems.map(evaluateAdmSystem);
     systemsContainer.innerHTML = evaluated
       .map((sys, idx) => {
-        const badgeClass = sys.inScope
-          ? 'bg-orange text-obsidian'
-          : 'bg-obsidian/10 text-ink-mid';
-        const badgeText = sys.inScope
-          ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}`
-          : 'OUT OF SCOPE ON THESE INPUTS';
-
+        const badgeClass =
+          sys.scopeStatus === 'in_scope' ? 'bg-orange text-obsidian' : 'bg-obsidian/10 text-ink-mid';
+        const badgeText =
+          sys.scopeStatus === 'in_scope'
+            ? `IN SCOPE · ${sys.disclosureBucket === 'solely_automated' ? 'APP 1.8(b)' : 'APP 1.8(c)'}`
+            : sys.scopeStatus === 'unresolved'
+              ? 'SCOPE UNRESOLVED'
+              : 'OUT OF SCOPE ON THESE INPUTS';
+        const roleSelected = (value: string) => (sys.role === value ? ' selected' : '');
+        const effectSelected = (value: EffectDirection) =>
+          (sys.effectDirection ?? 'unsure') === value ? ' selected' : '';
+        const openQuestions =
+          sys.unresolvedQuestions.length > 0
+            ? `<p class="text-xs leading-relaxed text-ink-mid"><strong>Open questions:</strong> ${sys.unresolvedQuestions.map(escapeHtml).join(' ')}</p>`
+            : '';
         return `
           <div class="border border-obsidian/30 bg-chalk p-4 space-y-3" data-idx="${idx}">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -381,7 +520,7 @@ const auditBody = encodeURIComponent(
                 type="text"
                 data-field="name"
                 value="${escapeHtml(sys.name)}"
-                aria-label="System name"
+                aria-label="Pathway name"
                 class="min-w-[14rem] flex-1 border border-obsidian/30 bg-chalk-raised px-2 py-1 text-sm font-semibold text-obsidian"
               />
               <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold ${badgeClass}">${badgeText}</span>
@@ -395,7 +534,7 @@ const auditBody = encodeURIComponent(
             </div>
             <div class="grid gap-2 md:grid-cols-2">
               <label class="block text-xs text-ink-mid">
-                <span class="font-semibold text-obsidian">Personal info kinds</span>
+                <span class="font-semibold text-obsidian">Kinds of personal information</span>
                 <input
                   type="text"
                   data-field="personalInfoKinds"
@@ -404,7 +543,7 @@ const auditBody = encodeURIComponent(
                 />
               </label>
               <label class="block text-xs text-ink-mid">
-                <span class="font-semibold text-obsidian">Decision kind</span>
+                <span class="font-semibold text-obsidian">Kind of decision</span>
                 <input
                   type="text"
                   data-field="decisionKind"
@@ -415,66 +554,60 @@ const auditBody = encodeURIComponent(
             </div>
             <div class="flex flex-wrap items-center gap-4 text-xs text-ink-mid">
               <label class="inline-flex items-center gap-1.5">
-                <span class="font-semibold text-obsidian">Role:</span>
+                <span class="font-semibold text-obsidian">Decision role:</span>
                 <select data-field="role" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">
-                  <option value="solely_automated" ${sys.role === 'solely_automated' ? 'selected' : ''}>Solely automated (APP 1.8(b))</option>
-                  <option value="substantially_assisted" ${sys.role === 'substantially_assisted' ? 'selected' : ''}>Substantially &amp; directly assists (APP 1.8(c))</option>
-                  <option value="support_only" ${sys.role === 'support_only' ? 'selected' : ''}>Support only / no decision</option>
+                  <option value="solely_automated"${roleSelected('solely_automated')}>Solely automated (APP 1.8(b))</option>
+                  <option value="substantially_assisted"${roleSelected('substantially_assisted')}>Substantially and directly assists (APP 1.8(c))</option>
+                  <option value="support_only"${roleSelected('support_only')}>Support only / no decision</option>
+                  <option value="unsure"${roleSelected('unsure')}>Not sure yet</option>
                 </select>
               </label>
               <label class="inline-flex items-center gap-1.5">
-                <input type="checkbox" data-field="usesPersonalInfo" ${sys.usesPersonalInfo ? 'checked' : ''} />
-                <span>Uses personal info</span>
+                <span class="font-semibold text-obsidian">Arranged how:</span>
+                <select data-field="arrangedHow" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">
+                  <option value="In-house software"${sys.arrangedHow === 'In-house software' ? ' selected' : ''}>In-house software</option>
+                  <option value="Procured and configured software"${sys.arrangedHow === 'Procured and configured software' ? ' selected' : ''}>Procured or configured software</option>
+                  <option value="Procured software used by staff"${sys.arrangedHow === 'Procured software used by staff' ? ' selected' : ''}>Software staff are directed to use</option>
+                  <option value="Third party operates the program on our behalf"${sys.arrangedHow === 'Third party operates the program on our behalf' ? ' selected' : ''}>Third party operates it for us</option>
+                  <option value=""${!sys.arrangedHow ? ' selected' : ''}>Not sure yet</option>
+                </select>
               </label>
               <label class="inline-flex items-center gap-1.5">
-                <input type="checkbox" data-field="significantEffect" ${sys.significantEffect ? 'checked' : ''} />
-                <span>Significant effect on rights/interests</span>
+                <span class="font-semibold text-obsidian">Personal info used in operating the program for this decision:</span>
+                <select data-field="usesPersonalInfo" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">${triOptions(sys.usesPersonalInfo)}</select>
               </label>
               <label class="inline-flex items-center gap-1.5">
-                <input type="checkbox" data-field="includesRefusal" ${sys.includesRefusal ? 'checked' : ''} />
-                <span>Can refuse / hold / drop off (APP 1.9)</span>
+                <span class="font-semibold text-obsidian">Significant effect:</span>
+                <select data-field="significantEffect" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">${triOptions(sys.significantEffect)}</select>
+              </label>
+              <label class="inline-flex items-center gap-1.5">
+                <span class="font-semibold text-obsidian">Effect kind:</span>
+                <select data-field="effectDirection" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">
+                  <option value="adverse"${effectSelected('adverse')}>Adverse</option>
+                  <option value="beneficial"${effectSelected('beneficial')}>Beneficial</option>
+                  <option value="mixed"${effectSelected('mixed')}>Mixed</option>
+                  <option value="unsure"${effectSelected('unsure')}>Not sure yet</option>
+                </select>
+              </label>
+              <label class="inline-flex items-center gap-1.5">
+                <span class="font-semibold text-obsidian">Can refuse / hold / fail to decide:</span>
+                <select data-field="includesRefusal" class="border border-obsidian/30 bg-chalk-raised px-2 py-1 text-xs text-obsidian">${triOptions(sys.includesRefusal)}</select>
               </label>
             </div>
             <p class="text-xs text-ink-soft">${escapeHtml(sys.reasons.join(' '))}</p>
+            ${openQuestions}
           </div>
         `;
       })
       .join('');
+  }
 
-    const report = checkPolicyDisclosures(policyTextarea.value, systems);
-
-    const setStat = (key: string, val: number) => {
-      const el = document.querySelector(`[data-stat="${key}"]`);
-      if (el) el.textContent = String(val);
-    };
-    setStat('inScope', report.inScopeCount);
-    setStat('solely', report.solelyAutomatedCount);
-    setStat('assisted', report.substantiallyAssistedCount);
-    setStat('gaps', report.gapCount);
-
-    itemsContainer.innerHTML = report.items
-      .map((item) => {
-        const badgeClass =
-          item.status === 'gap'
-            ? 'bg-orange text-obsidian'
-            : item.status === 'present'
-              ? 'bg-obsidian text-chalk'
-              : 'bg-obsidian/10 text-ink-mid';
-        return `
-          <div class="border border-obsidian/25 bg-chalk p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-obsidian">
-                <span class="font-mono">${escapeHtml(item.clause)}</span>: ${escapeHtml(item.title)}
-              </span>
-              <span class="rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase ${badgeClass}">
-                ${escapeHtml(wordingStatus[item.status])}
-              </span>
-            </div>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-mid">${escapeHtml(item.summary)}</p>
-          </div>
-        `;
-      })
-      .join('');
+  function renderAll(): void {
+    renderSystems();
+    if (modeBanner) {
+      modeBanner.textContent = mode === 'demonstration' ? DEMO_BANNER : ASSESSMENT_BANNER;
+    }
+    renderReport();
   }
 
   systemsContainer?.addEventListener('input', (event) => {
@@ -485,25 +618,21 @@ const auditBody = encodeURIComponent(
     const idx = Number(card.getAttribute('data-idx'));
     const field = target.getAttribute('data-field');
     if (!Number.isInteger(idx) || !systems[idx] || !field) return;
+    markAssessment();
 
-    if (target instanceof HTMLInputElement && target.type === 'checkbox') {
-      if (field === 'usesPersonalInfo') systems[idx].usesPersonalInfo = target.checked;
-      if (field === 'significantEffect') systems[idx].significantEffect = target.checked;
-      if (field === 'includesRefusal') systems[idx].includesRefusal = target.checked;
+    if (target instanceof HTMLSelectElement) {
+      if (field === 'role') systems[idx].role = target.value as AdmSystemInput['role'];
+      if (field === 'usesPersonalInfo') systems[idx].usesPersonalInfo = target.value as TriState;
+      if (field === 'significantEffect') systems[idx].significantEffect = target.value as TriState;
+      if (field === 'includesRefusal') systems[idx].includesRefusal = target.value as TriState;
+      if (field === 'effectDirection') systems[idx].effectDirection = target.value as EffectDirection;
+      if (field === 'arrangedHow') systems[idx].arrangedHow = target.value;
       renderAll();
-    } else if (target instanceof HTMLSelectElement && field === 'role') {
-      systems[idx].role = target.value as AutomationRole;
-      renderAll();
-    } else if (target instanceof HTMLInputElement) {
+    } else if (target.value !== undefined) {
       if (field === 'name') systems[idx].name = target.value;
       if (field === 'personalInfoKinds') systems[idx].personalInfoKinds = target.value;
       if (field === 'decisionKind') systems[idx].decisionKind = target.value;
-      // Re-run policy summary without stealing focus on text inputs
-      if (policyTextarea && itemsContainer) {
-        const report = checkPolicyDisclosures(policyTextarea.value, systems);
-        const el = document.querySelector('[data-stat="gaps"]');
-        if (el) el.textContent = String(report.gapCount);
-      }
+      renderReport();
     }
   });
 
@@ -515,46 +644,96 @@ const auditBody = encodeURIComponent(
     const idx = Number(removeBtn.getAttribute('data-remove'));
     if (Number.isInteger(idx) && systems[idx]) {
       systems.splice(idx, 1);
+      markAssessment();
       renderAll();
     }
   });
 
-  policyTextarea?.addEventListener('input', () => renderAll());
+  itemsContainer?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest('[data-manual]');
+    if (!button) return;
+    const itemId = button.getAttribute('data-item');
+    const value = button.getAttribute('data-manual') as ManualVerification | null;
+    if (!itemId || !value) return;
+    manualVerification[itemId] = value;
+    markAssessment();
+    renderReport();
+  });
+
+  entitySelect?.addEventListener('change', () => {
+    markAssessment();
+  });
+
+  policyTextarea?.addEventListener('input', () => {
+    markAssessment();
+    renderReport();
+  });
 
   addButton?.addEventListener('click', () => {
+    markAssessment();
     systems.push({
       id: `custom-${Date.now()}`,
-      name: `Automated Workflow #${systems.length + 1}`,
-      personalInfoKinds: 'Account details, usage history',
-      decisionKind: 'Eligibility or pricing tier assignment',
-      usesPersonalInfo: true,
-      role: 'substantially_assisted',
-      significantEffect: true,
-      includesRefusal: false,
+      name: `Decision pathway ${systems.length + 1}`,
+      personalInfoKinds: '',
+      decisionKind: '',
+      usesPersonalInfo: 'unsure',
+      role: 'unsure',
+      significantEffect: 'unsure',
+      effectDirection: 'unsure',
+      includesRefusal: 'unsure',
     });
     renderAll();
   });
 
   resetButton?.addEventListener('click', () => {
     systems = SAMPLE_ADM_SYSTEMS.map((s) => ({ ...s }));
+    manualVerification = {};
+    mode = 'demonstration';
     if (policyTextarea) policyTextarea.value = SAMPLE_PRIVACY_POLICY;
+    if (entitySelect) entitySelect.selectedIndex = 0;
+    renderAll();
+  });
+
+  blankButton?.addEventListener('click', () => {
+    systems = [
+      {
+        id: `blank-${Date.now()}`,
+        name: 'Decision pathway 1',
+        personalInfoKinds: '',
+        decisionKind: '',
+        usesPersonalInfo: 'unsure',
+        role: 'unsure',
+        significantEffect: 'unsure',
+        effectDirection: 'unsure',
+        includesRefusal: 'unsure',
+      },
+    ];
+    manualVerification = {};
+    mode = 'assessment';
+    if (policyTextarea) policyTextarea.value = '';
+    if (entitySelect) entitySelect.selectedIndex = 3;
     renderAll();
   });
 
   downloadButton?.addEventListener('click', () => {
-    if (!policyTextarea) return;
-    const report = checkPolicyDisclosures(policyTextarea.value, systems);
-    const md = renderEvidenceMarkdown(systems, report);
+    const report = currentReport();
+    const md = renderEvidenceMarkdown(systems, report, { mode, entityStatus: entitySelect?.value });
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'adm-technical-inventory-draft.md';
+    a.download = mode === 'demonstration' ? 'adm-demonstration-export.md' : 'adm-assessment-export.md';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    trackSafeEvent('adm_draft_downloaded', { in_scope_count: report.inScopeCount, gap_count: report.gapCount });
+    trackSafeEvent('adm_draft_downloaded', {
+      in_scope_count: report.inScopeCount,
+      confirmed_gap_count: report.confirmedGapCount,
+      mode,
+    });
   });
 
   document.addEventListener('click', (event) => {
