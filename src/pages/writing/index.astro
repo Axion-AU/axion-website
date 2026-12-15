@@ -11,6 +11,24 @@ export const prerender = false;
 const { posts, cacheHint } = await listWritingPosts();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
+// Posts arrive date-desc from listWritingPosts(). Group them under the
+// public editorial categories: Research, Guides and Engineering first (in
+// that order), then any other category in first-appearance order.
+const knownCategories = ['Research', 'Guides', 'Engineering'];
+const groupOrder: string[] = [];
+for (const post of posts) {
+  if (!groupOrder.includes(post.category)) groupOrder.push(post.category);
+}
+const sortedCategories = [
+  ...knownCategories.filter((category) => groupOrder.includes(category)),
+  ...groupOrder.filter((category) => !knownCategories.includes(category)),
+];
+const groups = sortedCategories.map((category) => ({
+  category,
+  headingId: `${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'articles'}-heading`,
+  posts: posts.filter((post) => post.category === category),
+}));
+
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
     day: 'numeric',
@@ -67,37 +85,49 @@ const itemListJsonLd = {
   </section>
 
   <section class="container-page py-14 md:py-20" aria-label="Published articles">
-    <div class="divide-y divide-rule border-y border-obsidian">
-      {
-        posts.map((post) => (
-          <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
-            <div class="md:col-span-3">
-              <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
-                {formatDate(post.date)}
-              </p>
-              <p class="mt-1 font-mono text-[11px] text-ink-soft">
-                {post.category} · {post.readingMinutes} min read
-              </p>
-            </div>
-            <div class="md:col-span-9">
-              <h2 class="display-md text-obsidian">
-                <a
-                  href={`/writing/${post.slug}`}
-                  class="transition-colors group-hover:text-cobalt"
-                >
-                  {post.title}
-                </a>
-              </h2>
-              <p class="body-copy mt-3 max-w-[60ch]">{post.description}</p>
-              <a href={`/writing/${post.slug}`} class="link-arrow mt-5">
-                <span>Read article</span>
-                <IconArrow class="arrow h-3.5 w-3.5" />
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    {
+      groups.map((group) => (
+        <section class="pb-14 last:pb-0" aria-labelledby={group.headingId}>
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id={group.headingId} class="display-md text-obsidian">
+              {group.category}
+            </h2>
+            <p class="font-mono text-[11px] font-semibold text-ink-soft tabular">
+              {group.posts.length} {group.posts.length === 1 ? 'article' : 'articles'}
+            </p>
+          </div>
+          <div class="mt-8 divide-y divide-rule border-y border-obsidian">
+            {group.posts.map((post) => (
+              <article class="group grid gap-6 py-10 md:grid-cols-12 md:items-baseline">
+                <div class="md:col-span-3">
+                  <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
+                    {formatDate(post.date)}
+                  </p>
+                  <p class="mt-1 font-mono text-[11px] text-ink-soft">
+                    {post.category} · {post.readingMinutes} min read
+                  </p>
+                </div>
+                <div class="md:col-span-9">
+                  <h3 class="display-md text-obsidian">
+                    <a
+                      href={`/writing/${post.slug}`}
+                      class="transition-colors group-hover:text-cobalt"
+                    >
+                      {post.title}
+                    </a>
+                  </h3>
+                  <p class="body-copy mt-3 max-w-[60ch]">{post.description}</p>
+                  <a href={`/writing/${post.slug}`} class="link-arrow mt-5">
+                    <span>Read article</span>
+                    <IconArrow class="arrow h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </section>
 
   <section class="container-page pb-14 md:pb-20" aria-label="Subscribe">

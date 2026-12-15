@@ -195,7 +195,10 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
       if (!img.hasAlt) {
         findings.push({ file, rule: 'img-missing-alt', match: img.src || 'unknown src' });
       }
-      if (img.src && img.src.startsWith('/')) {
+      // '/_image?' URLs are served at runtime by the Astro image endpoint
+      // (Cloudflare binding in production), not as dist files; SSR pages
+      // such as the homepage legitimately emit them.
+      if (img.src && img.src.startsWith('/') && !img.src.startsWith('/_image?')) {
         const relAsset = img.src.split('?')[0].replace(/^\/+/, '');
         if (!existsSync(join(opts.distDir, relAsset))) {
           findings.push({ file, rule: 'broken-image-path', match: img.src });
@@ -215,7 +218,8 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
       } else if (href.startsWith('/')) {
         const clean = href.split('#')[0].split('?')[0];
         if (!clean || clean === '/') {
-          if (!existsSync(join(opts.distDir, 'index.html'))) {
+          // An SSR homepage captured via additionalHtml counts as existing.
+          if (!existsSync(join(opts.distDir, 'index.html')) && !opts.additionalRoutes?.has('index.html')) {
             findings.push({ file, rule: 'broken-internal-link', match: href });
           }
           continue;
