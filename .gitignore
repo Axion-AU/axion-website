@@ -40,3 +40,7 @@ yarn-error.log*
 .impeccable/questions/
 .impeccable/decision-*.json
 .impeccable/config.local.json
+
+# EmDash local artifacts (staging integration)
+data.db
+.emdash/

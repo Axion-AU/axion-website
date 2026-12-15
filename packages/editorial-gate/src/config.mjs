@@ -78,6 +78,7 @@ export async function loadGateConfig(configPath, cwd = process.cwd()) {
     astroConfigPath: userConfig.astroConfigPath ?? 'astro.config.mjs',
     headersFile: userConfig.headersFile ?? '_headers',
     requiredRedirects: userConfig.requiredRedirects ?? [],
+    dynamicRoutePrefixes: userConfig.dynamicRoutePrefixes ?? [],
     requiredHeadersSnippets: userConfig.requiredHeadersSnippets ?? [],
     authorModel: userConfig.authorModel ?? process.env.EDITORIAL_AUTHOR_MODEL ?? 'gemini-4-neon',
     reviewerBackend: userConfig.reviewerBackend ?? process.env.EDITORIAL_REVIEWER_BACKEND ?? 'codex',

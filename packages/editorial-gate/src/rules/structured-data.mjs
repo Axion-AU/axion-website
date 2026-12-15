@@ -221,6 +221,13 @@ export function checkStructuredDataAndHtml(page, opts = {}) {
           continue;
         }
         if (clean.startsWith('/api/') || opts.redirects?.has(clean)) continue;
+        // SSR routes (e.g. EmDash-rendered /writing/*) have no dist file;
+        // they are verified live by scripts/emdash-verify.mjs instead.
+        const dynamicPrefixes = opts.dynamicRoutePrefixes ?? [];
+        const isDynamic = dynamicPrefixes.some(
+          (p) => clean === p || clean.startsWith(p.endsWith('/') ? p : `${p}/`),
+        );
+        if (isDynamic) continue;
         const rel = clean.replace(/^\/+/, '');
         const ok = [
           join(opts.distDir, rel),

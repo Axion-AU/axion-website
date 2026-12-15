@@ -1,22 +1,31 @@
 ---
+import { decodeSlug } from 'emdash';
+import { PortableText } from 'emdash/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { posts, type Post } from '@/data/writing';
+import PtNormal from '@/components/writing/PtNormal.astro';
+import PtH2 from '@/components/writing/PtH2.astro';
+import PtBlockquote from '@/components/writing/PtBlockquote.astro';
+import PtBulletList from '@/components/writing/PtBulletList.astro';
+import AxionCode from '@/components/writing/AxionCode.astro';
+import AxionTable from '@/components/writing/AxionTable.astro';
+import AxionCompare from '@/components/writing/AxionCompare.astro';
+import { getWritingPost } from '@/lib/emdash-writing';
 import { site, slopcheck } from '@/data/site';
 
-export function getStaticPaths() {
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+export const prerender = false;
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+  return Astro.rewrite('/404');
 }
 
-interface Props {
-  post: Post;
+const { post, cacheHint } = await getWritingPost(slug);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!post) {
+  return Astro.rewrite('/404');
 }
-
-const { post } = Astro.props;
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
@@ -29,6 +38,7 @@ function formatDate(iso: string) {
 
 const pageUrl = `${site.url}/writing/${post.slug}`;
 
+// Identical to the pre-migration Article schema: same fields, same values.
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -68,6 +78,14 @@ const postFaqJsonLd = post.faq
       })),
     }
   : null;
+
+// Custom Portable Text components reproduce the pre-migration block
+// rendering exactly (same elements and classes per block type).
+const portableTextComponents = {
+  block: { normal: PtNormal, h2: PtH2, blockquote: PtBlockquote },
+  list: { bullet: PtBulletList },
+  type: { axionCode: AxionCode, axionTable: AxionTable, axionCompare: AxionCompare },
+};
 ---
 
 <BaseLayout
@@ -93,128 +111,7 @@ const postFaqJsonLd = post.faq
 
   <article class="container-page py-14 md:py-20">
     <div class="article mx-auto max-w-5xl">
-      {
-        post.blocks.map((block, index) => {
-          if (block.type === 'h2') {
-            return <h2 class={`mx-auto max-w-[68ch] ${index === 0 ? '!mt-0' : ''}`}>{block.text}</h2>;
-          }
-          if (block.type === 'ul') {
-            return (
-              <ul class="mx-auto max-w-[68ch]">
-                {block.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            );
-          }
-          if (block.type === 'quote') {
-            return <blockquote class="mx-auto max-w-[68ch]">{block.text}</blockquote>;
-          }
-          if (block.type === 'code') {
-            return (
-              <pre class="mx-auto max-w-[68ch] overflow-x-auto border border-obsidian bg-chalk-ash p-4 font-mono text-[13px] leading-relaxed text-obsidian">
-                <code>{block.text}</code>
-              </pre>
-            );
-          }
-          if (block.type === 'table') {
-            return (
-              <div class="mx-auto max-w-4xl overflow-x-auto py-4">
-                <table>
-                  <thead>
-                    <tr class="border-b border-obsidian">
-                      {block.headers.map((h) => (
-                        <th scope="col">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.rows.map((row) => (
-                      <tr>
-                        {row.map((cell, ci) => (
-                          <td class={ci === 0 ? 'font-semibold text-obsidian whitespace-nowrap pr-6' : 'text-sm leading-relaxed text-ink-mid'}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          }
-          if (block.type === 'compare') {
-            return (
-              <section class="mx-auto max-w-5xl border border-rule bg-chalk-raised p-6 md:p-8" aria-label={block.title}>
-                <div class="border-b border-rule pb-4">
-                  <p class="label-mono !mt-0 text-ink-soft">{block.focus}</p>
-                  <h3 class="!mt-1 font-display text-xl font-bold text-obsidian">{block.title}</h3>
-                  <p class="!mt-2 max-w-[64ch] text-sm leading-relaxed text-ink-mid">{block.summary}</p>
-                </div>
-                <div class="mt-6 grid gap-5 md:grid-cols-2">
-                  <figure class="min-w-0 border border-rule bg-chalk">
-                    <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs text-ink-soft">
-                      <span>Generic baseline</span>
-                      <a href={block.beforeHref} target="_blank" rel="noopener noreferrer" class="text-obsidian">View demo</a>
-                    </figcaption>
-                    <img
-                      src={block.desktopBefore.src}
-                      alt={block.desktopBefore.alt}
-                      width={block.desktopBefore.width}
-                      height={block.desktopBefore.height}
-                      loading="lazy"
-                      decoding="async"
-                      class="block h-auto w-full"
-                    />
-                  </figure>
-                  <figure class="min-w-0 border border-obsidian bg-chalk">
-                    <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs font-semibold text-cobalt">
-                      <span>Trade-specific design</span>
-                      <a href={block.afterHref} target="_blank" rel="noopener noreferrer">View demo</a>
-                    </figcaption>
-                    <img
-                      src={block.desktopAfter.src}
-                      alt={block.desktopAfter.alt}
-                      width={block.desktopAfter.width}
-                      height={block.desktopAfter.height}
-                      loading="lazy"
-                      decoding="async"
-                      class="block h-auto w-full"
-                    />
-                  </figure>
-                </div>
-                {block.mobileBefore && block.mobileAfter && (
-                  <div class="mt-5 grid max-w-[560px] grid-cols-1 gap-5 sm:grid-cols-2">
-                    <figure class="min-w-0 border border-rule bg-chalk">
-                      <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs text-ink-soft">Mobile baseline</figcaption>
-                      <img
-                        src={block.mobileBefore.src}
-                        alt={block.mobileBefore.alt}
-                        width={block.mobileBefore.width}
-                        height={block.mobileBefore.height}
-                        loading="lazy"
-                        decoding="async"
-                        class="block h-auto w-full"
-                      />
-                    </figure>
-                    <figure class="min-w-0 border border-obsidian bg-chalk">
-                      <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs font-semibold text-cobalt">Mobile refined</figcaption>
-                      <img
-                        src={block.mobileAfter.src}
-                        alt={block.mobileAfter.alt}
-                        width={block.mobileAfter.width}
-                        height={block.mobileAfter.height}
-                        loading="lazy"
-                        decoding="async"
-                        class="block h-auto w-full"
-                      />
-                    </figure>
-                  </div>
-                )}
-              </section>
-            );
-          }
-          return <p class="mx-auto max-w-[68ch]">{block.text}</p>;
-        })
-      }
+      <PortableText value={post.body} components={portableTextComponents} />
     </div>
   </article>
 

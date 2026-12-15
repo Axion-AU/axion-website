@@ -1,0 +1,5 @@
+---
+const { node } = Astro.props;
+const text = typeof node?.text === 'string' ? node.text : '';
+---
+<pre class="mx-auto max-w-[68ch] overflow-x-auto border border-obsidian bg-chalk-ash p-4 font-mono text-[13px] leading-relaxed text-obsidian"><code>{text}</code></pre>

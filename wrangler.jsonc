@@ -1,9 +1,79 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "axion-ventures",
+  // NOTE: production deploy is plain `wrangler deploy`, which uses the
+  // @astrojs/cloudflare-v14 generated dist/server/wrangler.json +
+  // entry.mjs derived from this file at build time. "main" below exists
+  // so `emdash doctor` can verify scheduler wiring in src/worker.ts;
+  // deploying this file directly with -c fails to bundle (virtual
+  // modules) — that failure is loud, never silent. Staging deploy:
+  // scripts/deploy-staging.mjs. See docs/emdash-integration.md.
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
+  },
+  // EmDash production resources. D1 axion-emdash + R2 axion-emdash-media
+  // exist (empty, provisioned 2026-12-15); add database_id at promotion.
+  // Staging uses the separate wrangler.staging.jsonc — do NOT rely on
+  // wrangler --env here: the one tested deploy with an env block applied
+  // the top-level (production) config instead. See docs/emdash-integration.md.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "axion-emdash",
+      "database_id": "f1ec6aaf-5fcd-42fe-92df-bccc5ea41200"
+    }
+  ],
+  // Explicit SESSION id: adapter auto-provisioning omits namespace_id,
+  // which `wrangler preview` (Workers Builds PR previews) rejects with
+  // error 10021. Namespace provisioned 2026-12-15.
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "d1c399b827cc4334b13c86518fbb23a0"
+    }
+  ],
+  // Preview deployments (Workers Builds `wrangler preview` on PR branches)
+  // resolve bindings from this section; without it the Astro adapter
+  // injects a SESSION binding with no namespace_id and preview creation
+  // fails with error 10021 (proven locally + in build b7e03e23 logs).
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "d1c399b827cc4334b13c86518fbb23a0"
+      }
+    ],
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "axion-emdash",
+        "database_id": "f1ec6aaf-5fcd-42fe-92df-bccc5ea41200"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "MEDIA",
+        "bucket_name": "axion-emdash-media"
+      }
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "axion-emdash-media"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
   }
 }
