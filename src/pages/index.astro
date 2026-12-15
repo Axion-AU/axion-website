@@ -18,11 +18,14 @@ import { listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
 // only the public category name; internal planning labels are never
 // rendered on the site. listWritingPosts() already returns date-desc
 // order; sortWritingPosts is applied defensively so 'latest' never
-// depends on the CMS query order. A CMS outage must not take the homepage
+// depends on the CMS query order. The fetch pools the newest 12 by
+// publication time (not 3) because sorting above is by editorial date:
+// a limit of exactly 3 at the CMS could drop a newer-dated post whose
+// publication timestamp is older. A CMS outage must not take the homepage
 // down with it, so a fetch failure degrades to no writing section.
 let latestWriting: { category: string; slug: string; title: string; description: string; date: string; readingMinutes: number }[] = [];
 try {
-  const { posts, cacheHint } = await listWritingPosts({ limit: 3 });
+  const { posts, cacheHint } = await listWritingPosts({ limit: 12 });
   if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
   latestWriting = sortWritingPosts([...posts]).slice(0, 3);
 } catch {
