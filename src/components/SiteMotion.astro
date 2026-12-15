@@ -1,0 +1,57 @@
+<!-- Progressive enhancement. Content remains visible without JavaScript. -->
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let observer: IntersectionObserver | undefined;
+  let seen = new WeakSet<Element>();
+
+  function stop() {
+    observer?.disconnect();
+    observer = undefined;
+  }
+
+  function initialise() {
+    stop();
+    if (preference.matches || !('IntersectionObserver' in window)) return;
+    const main = document.querySelector('main#main');
+    if (!main) return;
+    const targets = new Set<HTMLElement>(main.querySelectorAll<HTMLElement>('[data-motion]'));
+
+    // Cover shared page headers and top-level editorial sections, without
+    // animating entire containers, interactive controls or article paragraphs.
+    main.querySelectorAll<HTMLElement>(':scope > header h1, :scope > section').forEach((element) => {
+      if (element.matches('h1')) {
+        targets.add(element);
+        return;
+      }
+      if (element.matches('[data-experience], [data-slc-section], [data-motion-skip]')) return;
+      const label = element.getAttribute('aria-labelledby');
+      const heading = label ? document.getElementById(label) : element.querySelector('h2');
+      if (heading instanceof HTMLElement && element.contains(heading) && !heading.closest('[data-motion]')) {
+        targets.add(heading);
+      }
+    });
+
+    observer = new IntersectionObserver((entries, activeObserver) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = entry.target;
+        activeObserver.unobserve(target);
+        if (preference.matches || seen.has(target)) continue;
+        seen.add(target);
+        target.classList.add('motion-entered');
+      }
+    }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
+
+    for (const target of targets) {
+      if (!seen.has(target)) observer.observe(target);
+    }
+  }
+
+  initialise();
+  document.addEventListener('astro:page-load', initialise);
+  document.addEventListener('astro:before-swap', () => {
+    stop();
+    seen = new WeakSet<Element>();
+  });
+  preference.addEventListener('change', initialise);
+</script>
