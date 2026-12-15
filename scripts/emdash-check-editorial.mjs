@@ -18,7 +18,7 @@
  * The PAT must belong to a user with content:read (and, for drafts,
  * content:read_drafts permission via role). Stallard's integration user is
  * least-privilege Author with content:read, content:write, media:read,
- * media:write only — see docs/emdash-integration.md.
+ * media:write only. See docs/emdash-integration.md.
  */
 import { auditEditorialText } from './check-editorial-quality.mjs';
 
@@ -86,16 +86,30 @@ for (const item of items) {
   const entry = full.item ?? full;
   const data = entry.data ?? {};
   const label = `${collection}/${entry.slug ?? id} (${entry.status ?? 'unknown'})`;
-  const texts = [
-    data.title,
-    data.description,
-    data.faq_heading,
-    data.faq_intro,
-    ...(Array.isArray(data.faq_items) ? data.faq_items.flatMap((i) => [i.question, i.answer]) : []),
-    bodyText(data.body),
-  ].filter((t) => typeof t === 'string' && t.length > 0);
+  const commitmentParagraphs = (Array.isArray(data.commitments) ? data.commitments : [])
+    .map((c) => (typeof c === 'string' ? c : c?.paragraph ?? c?.text ?? ''))
+    .filter((t) => typeof t === 'string' && t.length > 0);
+  const texts = collection === 'policies'
+    ? [
+        data.title,
+        data.summary,
+        data.seo_description,
+        data.owner,
+        data.version,
+        ...commitmentParagraphs,
+        data.aims,
+        ...(Array.isArray(data.faq_items) ? data.faq_items.flatMap((i) => [i.question, i.answer]) : []),
+      ].filter((t) => typeof t === 'string' && t.length > 0)
+    : [
+        data.title,
+        data.description,
+        data.faq_heading,
+        data.faq_intro,
+        ...(Array.isArray(data.faq_items) ? data.faq_items.flatMap((i) => [i.question, i.answer]) : []),
+        bodyText(data.body),
+      ].filter((t) => typeof t === 'string' && t.length > 0);
   for (const text of texts) {
-    const findings = auditEditorialText(text, { scope: 'writing-post' });
+    const findings = auditEditorialText(text, { scope: collection === 'policies' ? 'public-copy' : 'writing-post' });
     for (const f of findings) {
       failures++;
       const extra = f.message ? ` — ${f.message}` : f.suggestion ? ` (use "${f.suggestion}")` : '';

@@ -178,6 +178,8 @@ const usesDefaultOg = image === '/og.png';
       (function () {
         if (window.__axionAnalyticsInit) return;
         window.__axionAnalyticsInit = true;
+        // The ADM checker accepts pasted policy text and inventory entries. No analytics script loads there.
+        if (window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/adm-check') return;
         var WEBSITE_ID = 'e1d3f000-8b8d-4e08-905c-d090b2d3729b';
         var HOST_URL = 'https://analytics.axionventures.com.au';
         var ALLOWED_HOSTS = ['axionventures.com.au', 'www.axionventures.com.au'];
@@ -212,6 +214,8 @@ const usesDefaultOg = image === '/og.png';
     <script is:inline>
       (function () {
         if (window.dataLayer) return;
+        // No Google Tag Manager on the ADM checker page. Assessment content must not be reachable by tag scripts.
+        if (window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/adm-check') return;
         try {
           var params = new URLSearchParams(window.location.search);
           if (params.get('analytics') === 'off') {
@@ -249,6 +253,7 @@ const usesDefaultOg = image === '/og.png';
       (function () {
         if (window.__axionConversionInit) return;
         window.__axionConversionInit = true;
+        if (window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/adm-check') return;
         var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
         var STORE_KEY = 'axion.attribution';
 

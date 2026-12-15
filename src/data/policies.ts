@@ -1,3 +1,8 @@
+// Frozen migration source (2026-12-15). Public policy pages now render
+// from the EmDash `policies` collection after cutover. Do not edit this
+// file to change live policy wording after cutover. It remains in git
+// until production migration is verified, then it is removed with its
+// imports in a deliberate cleanup change. See scripts/emdash-generate-policies-seed.mjs.
 export type PolicyFaq = {
   question: string;
   answer: string;
