@@ -34,7 +34,7 @@ const organisations = [
 >
   <div class="container-page py-16 md:py-24">
     <div class="grid items-start gap-12 md:grid-cols-12 md:gap-10">
-      <div class="experience-delay-1 md:col-span-5" data-experience-item>
+      <div class="md:col-span-5" data-experience-item>
         <h2 id="experience-heading" class="display-lg text-obsidian">
           Production systems and engineering background.
         </h2>
@@ -51,10 +51,9 @@ const organisations = [
           organisations.map((item, index) => (
             <li
               class:list={[
-                'experience-delay-' + (index + 2),
                 'p-8',
               ]}
-              data-experience-item
+              data-motion={String(index + 1)}
             >
               <a href={item.href} class="group flex h-full flex-col justify-between gap-8 no-underline">
                 <span class="flex min-h-[9rem] flex-wrap items-center md:min-h-[12rem]">
@@ -93,23 +92,3 @@ const organisations = [
   </div>
 </section>
 
-<script>
-  const root = document.querySelector<HTMLElement>('[data-experience]');
-  if (
-    root &&
-    'IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    root.classList.add('experience-ready');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          root.classList.add('experience-visible');
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(root);
-  }
-</script>

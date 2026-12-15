@@ -1,0 +1,154 @@
+<!-- Motion enhances the server-rendered page; nothing starts hidden in CSS. -->
+<script>
+  import { animate, hover, inView, scroll, stagger } from 'motion';
+
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+  let activeMain: HTMLElement | null = null;
+  let cleanup: Array<() => void> = [];
+  let controls = new Set<ReturnType<typeof animate>>();
+  let scopeId = 0;
+  const originals = new Map<Element, [string | null, string | null, string | null]>();
+
+  function remember(elements: Element | Iterable<Element>) {
+    const list = elements instanceof Element ? [elements] : elements;
+    for (const el of list) {
+      if (!originals.has(el)) originals.set(el, [el.getAttribute('style'), el.getAttribute('stroke-dasharray'), el.getAttribute('stroke-dashoffset')]);
+    }
+  }
+
+  function run(animation: ReturnType<typeof animate>) {
+    controls.add(animation);
+    return animation;
+  }
+
+  function stop() {
+    scopeId++;
+    for (const dispose of cleanup) dispose();
+    cleanup = [];
+    for (const animation of controls) animation.cancel();
+    controls.clear();
+    for (const [element, values] of originals) {
+      for (const [i, name] of ['style', 'stroke-dasharray', 'stroke-dashoffset'].entries()) {
+        const value = values[i];
+        if (value == null) element.removeAttribute(name);
+        else element.setAttribute(name, value);
+      }
+    }
+    originals.clear();
+    activeMain?.querySelector('[data-slc-progress]')?.classList.remove('motion-progress-active');
+    activeMain = null;
+  }
+
+  function initialise() {
+    const main = document.querySelector<HTMLElement>('main#main');
+    if (main === activeMain) return;
+    stop();
+    if (!main || preference.matches || !('IntersectionObserver' in window)) return;
+    activeMain = main;
+
+    // A real entrance sequence for the three oversized words, not a generic fade.
+    const hero = main.querySelector('.slc-hero');
+    if (hero) {
+      const lines = hero.querySelectorAll<HTMLElement>('.slc-hero-line');
+      remember(lines);
+      run(animate(lines, {
+        opacity: [0, 1],
+        y: [64, 0],
+        clipPath: ['inset(100% -6% -12% -6%)', 'inset(-12% -6% -12% -6%)'],
+      }, { duration: .92, delay: stagger(.14), ease }));
+      const steps = hero.querySelectorAll<HTMLElement>('.slc-hero-step');
+      remember(steps);
+      run(animate(steps, { opacity: [0, 1], x: [28, 0] }, {
+        duration: .72, delay: stagger(.11, { startDelay: .42 }), ease,
+      }));
+      const intro = hero.querySelectorAll<HTMLElement>('[data-slc-intro]');
+      remember(intro);
+      if (intro.length) run(animate(intro, { opacity: [0, 1], y: [24, 0] }, {
+        duration: .65, delay: stagger(.09, { startDelay: .6 }), ease,
+      }));
+
+      const progress = main.querySelector<HTMLElement>('[data-slc-progress]');
+      if (progress) {
+        remember(progress);
+        const animation = run(animate(progress, { scaleX: [0, 1] }, { ease: 'linear' }));
+        cleanup.push(scroll(animation));
+        progress.classList.add('motion-progress-active');
+      }
+    }
+
+    const targets = new Set<HTMLElement>(main.querySelectorAll<HTMLElement>('[data-motion]'));
+    main.querySelectorAll<HTMLElement>(':scope > header h1, :scope > section').forEach((element) => {
+      if (element.matches('h1')) {
+        targets.add(element);
+        return;
+      }
+      if (element.matches('[data-experience], [data-slc-section], [data-motion-skip]')) return;
+      const label = element.getAttribute('aria-labelledby');
+      const heading = label ? document.getElementById(label) : element.querySelector('h2');
+      if (heading instanceof HTMLElement && element.contains(heading) && !heading.closest('[data-motion]')) {
+        targets.add(heading);
+      }
+    });
+
+    for (const target of targets) {
+      const scope = scopeId;
+      cleanup.push(inView(target, () => {
+        if (scope !== scopeId) return;
+        const index = Math.min(3, Number(target.dataset.motion || 0) || 0);
+        const title = target.matches('.slc-chapter-title');
+        const card = target.hasAttribute('data-motion-card');
+        const exhibit = target.querySelectorAll<HTMLElement>('.slc-demo-reveal, [data-motion-row]');
+        remember(target);
+        remember(exhibit);
+        if (title) {
+          run(animate(target, {
+            opacity: [.08, 1], y: [48, 0],
+            clipPath: ['inset(95% -6% -14% -6%)', 'inset(-14% -6% -14% -6%)'],
+          }, { duration: .9, ease }));
+        } else if (exhibit.length) {
+          run(animate(exhibit, { opacity: [.12, 1], y: [26, 0] }, {
+            duration: .65, delay: stagger(.10, { startDelay: .08 }), ease,
+          }));
+        } else {
+          run(animate(target, { opacity: [.15, 1], y: [card ? 42 : 28, 0] }, {
+            duration: card ? .78 : .65, delay: index * .10, ease,
+          }));
+        }
+        const routes = target.querySelectorAll<SVGPathElement>('.venture-route-mark path');
+        remember(routes);
+        if (routes.length) run(animate(routes, { pathLength: [0, 1] }, {
+          duration: 1.15, delay: stagger(.15, { startDelay: .3 }), ease,
+        }));
+      }, { amount: .08, margin: '0px 0px -20px 0px' }));
+    }
+
+    // Motion's hover gesture ignores emulated touch hover. Animate the
+    // visual within the card independently of its viewport entrance.
+    for (const card of main.querySelectorAll<HTMLElement>('[data-motion-card]')) {
+      const visual = card.querySelector<HTMLElement>('.venture-mark, .venture-route-mark, img');
+      const link = card.querySelector<HTMLElement>(':scope > a');
+      const subject = visual ?? link;
+      if (!subject) continue;
+      remember(subject);
+      cleanup.push(hover(card, () => {
+        run(animate(subject, { y: -5, scale: visual ? 1.07 : 1.015 }, {
+          type: 'spring', stiffness: 270, damping: 24,
+        }));
+        return () => {
+          run(animate(subject, { y: 0, scale: 1 }, {
+            type: 'spring', stiffness: 270, damping: 24,
+          }));
+        };
+      }));
+    }
+  }
+
+  initialise();
+  document.addEventListener('astro:page-load', initialise);
+  document.addEventListener('astro:before-swap', stop);
+  preference.addEventListener('change', () => {
+    stop();
+    initialise();
+  });
+</script>
