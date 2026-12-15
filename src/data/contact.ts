@@ -8,6 +8,7 @@ export const topics = [
   ['mergegate', 'MergeGate GitHub check audit'],
   ['ai-remediation', 'Fixing or hardening an AI-built app'],
   ['rescue', 'Software rescue or stabilisation'],
+  ['quote-review', 'Quote review (A$390 ex GST)'],
   ['second-opinion', 'Engineering second opinion (A$490 ex GST)'],
   ['discovery', 'Platform discovery (A$9,900 ex GST)'],
   ['client', 'Scoped engineering project or local website'],
@@ -36,7 +37,15 @@ export function getTopicLabel(key: string): string {
 }
 
 // Named fixed-fee offers need an enquiry, not a new-project questionnaire.
-const directEnquiryTopics = new Set(['assure', 'second-opinion', 'tender-check', 'policy', 'slopcheck', 'quarantinecheck']);
+const directEnquiryTopics = new Set([
+  'assure',
+  'quote-review',
+  'second-opinion',
+  'tender-check',
+  'policy',
+  'slopcheck',
+  'quarantinecheck',
+]);
 
 export function opensDirectEnquiry(topic: string | null, mode: string | null): boolean {
   return mode === 'direct' || (topic !== null && directEnquiryTopics.has(topic));

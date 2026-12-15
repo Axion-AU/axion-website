@@ -160,7 +160,7 @@ export const slopCheckTiers: SlopCheckTier[] = [
 ];
 
 export type AssessmentTier = {
-  topic: 'second-opinion' | 'discovery';
+  topic: 'quote-review' | 'second-opinion' | 'discovery';
   title: string;
   price: string;
   duration: string;
@@ -171,6 +171,22 @@ export type AssessmentTier = {
 };
 
 export const assessmentTiers: AssessmentTier[] = [
+  {
+    topic: 'quote-review',
+    title: 'Quote review',
+    price: 'A$390',
+    duration: 'Fixed fee · 2 working days from receiving both quotes',
+    suits:
+      'Buyers about to sign one software project and deciding whether the short quotes in hand price the same job.',
+    access:
+      'Up to two short quote documents for the same project, plus a short note on what you need to decide. No repository access is needed for this review.',
+    ctaLabel: 'Book A$390 quote review',
+    highlights: [
+      'Written verdict on whether the quotes price the same project',
+      'Exact questions to send back before you sign',
+      'Scope and fee confirmed in writing before work begins',
+    ],
+  },
   {
     topic: 'second-opinion',
     title: 'Second opinion',
