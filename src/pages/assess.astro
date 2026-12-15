@@ -24,7 +24,7 @@ const faqEntries = [
   },
   {
     question:
-      'How should I choose between the A$390 quote review, A$490 second opinion and A$9,900 platform discovery?',
+      'How should I choose between the A$390 quote review, A$690 second opinion and A$4,900 platform discovery?',
     answer:
       'Choose Quote Review when you have short quotes for one project and need a written verdict before signing. Choose Second Opinion when the decision needs code or architecture examined. Choose Platform Discovery when you first need to trace how a change affects billing, customer records and reports across a fragile or stalled system.',
   },
@@ -47,7 +47,7 @@ const assessJsonLd = [
     areaServed: 'Australia',
     url: `${site.url}/assess`,
     description:
-      'Independent fixed-fee software assessments from Melbourne: A$390 ex GST quote review of up to two short quotes (2 working days), A$490 ex GST engineering second opinion (3 working days), and A$9,900 ex GST platform discovery (2 weeks).',
+      'Independent fixed-fee software assessments from Melbourne: A$390 ex GST quote review of up to two short quotes (2 working days), A$690 ex GST engineering second opinion (3 working days), and A$4,900 ex GST platform discovery (2 weeks).',
     offers: [
       {
         '@type': 'Offer',
@@ -59,14 +59,14 @@ const assessJsonLd = [
       {
         '@type': 'Offer',
         name: 'Engineering Second Opinion',
-        price: '490',
+        price: '690',
         priceCurrency: 'AUD',
         valueAddedTaxIncluded: false,
       },
       {
         '@type': 'Offer',
         name: 'Platform Discovery',
-        price: '9900',
+        price: '4900',
         priceCurrency: 'AUD',
         valueAddedTaxIncluded: false,
       },
@@ -109,7 +109,7 @@ const startSteps = [
 
 <BaseLayout
   title="Quote Review, Engineering Second Opinion & Platform Discovery"
-  description="Independent quote review in Australia: A$390 ex GST in 2 working days, plus A$490 second opinion and A$9,900 platform discovery."
+  description="Independent quote review in Australia: A$390 ex GST in 2 working days, plus A$690 second opinion and A$4,900 platform discovery."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -123,7 +123,7 @@ const startSteps = [
     <p slot="intro">
       Before you accept a developer&rsquo;s quote or commit to a rebuild, get an independent
       engineering view. Quote Review costs A$390 ex GST for up to two short quotes for the same
-      project, with a written verdict in two working days. Second Opinion costs A$490 ex GST when
+      project, with a written verdict in two working days. Second Opinion costs A$690 ex GST when
       one technical decision needs code or architecture examined, with a one-page recommendation
       within three working days of receiving access.
     </p>
@@ -139,17 +139,42 @@ const startSteps = [
         assessmentTiers.map((tier) => (
           <article
             id={tier.topic}
-            class="flex scroll-mt-24 flex-col justify-between border border-obsidian bg-chalk-raised"
+            class:list={[
+              'flex scroll-mt-24 flex-col justify-between border bg-chalk-raised',
+              tier.featured
+                ? 'relative z-10 border-2 border-cobalt shadow-[0_18px_50px_rgba(16,53,194,0.30)] lg:-translate-y-3 lg:scale-[1.02]'
+                : 'border-obsidian',
+            ]}
           >
             <div>
-              <div class="border-b border-obsidian bg-engineering-surface px-7 py-6 text-stage-ink md:px-9">
+              <div
+                class:list={[
+                  'border-b px-7 py-6 md:px-9',
+                  tier.featured
+                    ? 'border-cobalt bg-cobalt text-chalk-raised'
+                    : 'border-obsidian bg-engineering-surface text-stage-ink',
+                ]}
+              >
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
-                  <h2 class="display-md text-stage-ink">{tier.title}</h2>
-                  <span class="font-sans text-3xl font-extrabold tracking-[-0.03em] text-stage-cobalt tabular">
+                  <h2
+                    class:list={[
+                      'display-md',
+                      tier.featured ? 'text-chalk-raised' : 'text-stage-ink',
+                    ]}>{tier.title}</h2
+                  >
+                  <span
+                    class:list={[
+                      'font-sans text-3xl font-extrabold tracking-[-0.03em] tabular',
+                      tier.featured ? 'text-chalk-raised' : 'text-stage-cobalt',
+                    ]}>
                     {tier.price} <span class="text-sm font-semibold">ex GST</span>
                   </span>
                 </div>
-                <p class="mt-2 font-mono text-[11px] font-medium text-engineering-muted tabular">
+                <p
+                  class:list={[
+                    'mt-2 font-mono text-[11px] font-medium tabular',
+                    tier.featured ? 'text-chalk-raised/90' : 'text-engineering-muted',
+                  ]}>
                   {tier.duration}
                 </p>
               </div>
@@ -190,7 +215,12 @@ const startSteps = [
             <div class="border-t border-rule px-7 py-6 md:px-9">
               <a
                 href={`/contact?topic=${tier.topic}`}
-                class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+                class:list={[
+                  'inline-flex h-11 items-center gap-2 rounded-[4px] px-5 text-[14px] font-semibold transition-colors',
+                  tier.featured
+                    ? 'bg-cobalt text-chalk-raised shadow-[0_8px_24px_rgba(16,53,194,0.35)] hover:bg-cobalt-deep'
+                    : 'border border-obsidian bg-transparent text-obsidian hover:bg-obsidian hover:text-chalk-raised',
+                ]}
               >
                 <span>{tier.ctaLabel}</span>
                 <IconArrow />

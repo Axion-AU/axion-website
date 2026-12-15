@@ -21,6 +21,6 @@ test('Prototype Rescue FAQ answers stay grounded in the published sprint facts',
   assert.ok(page.includes('ex GST') || page.includes('excluding GST'));
   assert.ok(page.includes('five working days'));
   assert.ok(page.includes('50%'));
-  assert.ok(page.includes('490'));
+  assert.ok(page.includes('690'));
   assert.ok(page.includes('id="prototype-rescue-faq-heading"'));
 });

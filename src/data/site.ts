@@ -86,7 +86,7 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'Fixed-Fee Assessments',
             href: '/assess',
             description:
-              'Independent A$490 ex GST engineering second opinion and A$9,900 ex GST platform discovery before you fund a build.',
+              'Independent A$690 ex GST engineering second opinion and A$4,900 ex GST platform discovery before you fund a build.',
           },
         ],
       },
