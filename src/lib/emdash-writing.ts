@@ -136,9 +136,15 @@ export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
   });
 }
 
-export async function listWritingPosts() {
+export async function listWritingPosts(options?: { limit?: number }) {
   const { entries, error, cacheHint } = await getEmDashCollection('writing', {
-    limit: 100,
+    // Callers that render only a few posts pass a small limit so the
+    // Worker does not serialise every article body per request (the
+    // homepage 1102 failures). Default keeps the full set for the
+    // writing index, sitemap and RSS, which need every post. Note the
+    // default 100 cap will silently truncate once the corpus passes
+    // 100 posts; raise it deliberately at that point.
+    limit: options?.limit ?? 100,
     orderBy: { published_at: 'desc' },
   });
   if (error) throw error;
