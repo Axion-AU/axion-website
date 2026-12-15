@@ -10,7 +10,7 @@ test('Careers page includes required sections, Fair Work separation, and Contrib
   assert.ok(page.includes('Careers at Axion.'));
   assert.ok(page.includes('Our philosophy and working culture.'));
   assert.ok(page.includes('Current opportunities'));
-  assert.ok(page.includes('Independent contractors and specialists'));
+  assert.ok(page.includes('Specialist capability on clear commercial terms'));
   assert.ok(page.includes('Venture collaboration'));
   assert.ok(page.includes('Open-source and community contributions'));
   assert.ok(page.includes('Expressions of interest'));
