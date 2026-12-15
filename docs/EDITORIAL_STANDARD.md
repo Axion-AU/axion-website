@@ -5,5 +5,5 @@ The version-controlled editorial standard lives in [packages/editorial-gate/EDIT
 - `npm run qa:editorial` (deterministic source linting)
 - `npm run qa:editorial:regression` (regression suite against real past bad copy and clean gold samples)
 - `npm run qa:built` (deterministic built-site structured data, FAQ duplication, jargon, commercial consistency, link, and metadata checks)
-- `npm run qa:review` / `npm run qa:review:verify` (cross-model rubric review attestation)
+- `npm run qa:review` (cross-model rubric review, run manually for copy changes; no signing key or attestation file involved)
 - `npm run build` and `.github/workflows/ci.yml`
