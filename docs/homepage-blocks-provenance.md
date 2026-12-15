@@ -56,7 +56,7 @@ SOFTWARE.
 
 ## Venture portfolio
 
-Adapted from Axion's internal Round 5 B08 G2 design, as selected by the founder. The composition uses the staggered 7/5 and 5/7 desktop grid, clipped lower corners and decorative letterforms. It stacks on mobile. The homepage continues to use the existing venture data and project links.
+Adapted from Axion's internal Round 5 B08 G2 design, as selected by the founder. The composition uses the staggered 7/5 and 5/7 desktop grid, clipped lower corners and product marks. It stacks on mobile. The homepage continues to use the existing venture data and project links.
 
 Brand sources:
 
@@ -65,4 +65,15 @@ Brand sources:
 - Forge: `#8B452C` (deep copper), selected for the homepage following the founder's colour direction. The current prototype uses amber; this is not an upstream brand token.
 - Transport Inequality Engine: `#125E68` (deep teal), a new homepage palette choice. Not an established product brand colour.
 
-Decorative letterforms are not official product logos. The transport line motif is illustrative, not a data visualisation.
+The transport line motif is illustrative, not a data visualisation.
+
+## Venture logo assets
+
+- Zetto: existing katakana favicon extracted without visual modification from https://github.com/Axion-AU/zetto/blob/main/product/index.html (blob `63f80c734e8e7afbcded22adff9265c17da5578d`).
+- Nexus, Forge and TIE: new original SVG mark concepts for the homepage, using the palette documented above. These are proposed identities for founder review, not claims of previously established logos. Product repositories remain unchanged.
+
+## Assessment and work sections
+
+The assessment section borrows the subtle left-side navy wash from the founder-provided Round 5 B06 G1 reference. Existing service descriptions, pricing and destinations are retained. The orange panel is replaced by a transparent text column so the background remains visible; no new dependencies are required.
+
+Selected engineering work now groups the verified Fusion systems alongside separately labelled MagnetLab prior professional experience, with a link to the earlier engineering archive. MagnetLab is not presented as an Axion client. Transport Inequality Engine is retained in the venture portfolio instead of duplicated here. Sources: src/content/work/fusion-engage.mdx, src/content/work/fusion-signal.mdx, src/data/ventures.ts, src/pages/about.astro. No new client relationships or outcomes are asserted.
