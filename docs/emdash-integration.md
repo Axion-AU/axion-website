@@ -381,7 +381,7 @@ from bundled data/markup with no per-request fetch.
 ## Policies collection (branch feature/policy-adm-review, pending cutover)
 
 The organisation-wide policy review of 2026-12-15 extended this integration
-to public policies. The branch adds a native `policies` collection mapping
+to public policies. The branch adds a native `policy` collection mapping (singular slug)
 (`src/lib/emdash-policies.ts`), server-rendered `/policies` index and detail
 routes preserving slugs, breadcrumbs, and FAQPage data, merged sitemap
 entries with lastmod from entry update or review dates, an editorial gate
@@ -395,10 +395,11 @@ date, next review date) are stored but not rendered publicly until the
 founder approves their presentation. The decorative policy label on detail
 pages was removed under the organisation eyebrow rule.
 
-Sequencing is load-bearing. The policies schema must be created by an
-EmDash administrator because the agent PAT holds no schema scope. Migrated
-drafts must be created and published before this branch promotes to
-production, or policy URLs would return the 404 rewrite. The static source
+Sequencing is load-bearing. The production `policy` collection was created by the founder on
+2026-12-15 and its fields were added during cutover on 2026-12-16 with no
+version field, per founder decision. Migrated drafts must be created and
+published before this branch promotes to production, or policy URLs would
+return the 404 rewrite. The static source
 in `src/data/policies.ts` stays frozen in git until production cutover
 verifies, then it is removed in a deliberate cleanup change. The full
 sequence, stop conditions, and rollback path live in the operations

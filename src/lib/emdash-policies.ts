@@ -1,7 +1,7 @@
 import { getEmDashCollection, getEmDashEntry } from 'emdash';
 
 /**
- * View model for the EmDash `policies` collection.
+ * View model for the EmDash `policy` collection (singular slug, as created in production).
  *
  * The first seven fields deliberately match the pre-migration Policy type
  * in src/data/policies.ts so the index and detail templates, FAQPage
@@ -151,7 +151,7 @@ export function sortPolicies(policies: PolicyEntry[]): PolicyEntry[] {
  * detail routes, or the merged sitemap built from this list.
  */
 export async function listPolicies(options?: { limit?: number }) {
-  const { entries, error, cacheHint } = await getEmDashCollection('policies', {
+  const { entries, error, cacheHint } = await getEmDashCollection('policy', {
     limit: options?.limit ?? 50,
     orderBy: { display_order: 'asc' },
   });
@@ -161,7 +161,7 @@ export async function listPolicies(options?: { limit?: number }) {
 }
 
 export async function getPolicy(slug: string) {
-  const { entry, error, cacheHint } = await getEmDashEntry('policies', slug);
+  const { entry, error, cacheHint } = await getEmDashEntry('policy', slug);
   if (error) throw error;
   return { policy: entry ? entryToPolicy(entry as unknown as EntryLike) : null, cacheHint };
 }

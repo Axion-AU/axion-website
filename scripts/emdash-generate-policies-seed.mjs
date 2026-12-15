@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate seed/policies.json for the EmDash `policies` collection from
+ * Generate seed/policies.json for the EmDash `policy` collection (singular slug, as created in production) from
  * the frozen migration source in src/data/policies.ts.
  *
  * Run with:
@@ -8,10 +8,10 @@
  *
  * Output is a deterministic content list for draft creation through the
  * EmDash MCP or admin. Slugs are explicit and must be reused verbatim so
- * public URLs (/policies/<slug>) never change. Governance fields (owner,
- * version, effective_date, last_reviewed_date, next_review_date) are
- * emitted as null with a TODO list: they must be supplied by the
- * accountable owner before any entry is published. Do not invent them.
+ * public URLs (/policies/<slug>) never change. Governance values were set
+ * by the founder on 2026-12-16: owner Ethan Cornwill, effective and last
+ * reviewed dates 2026-12-16. No version field exists. The founder decided
+ * a version label is not necessary. Last updated date renders publicly.
  *
  * The policies collection schema itself must be created by an EmDash
  * administrator. The least-privilege agent PAT cannot create schemas.
@@ -35,10 +35,9 @@ const entries = policies.map((policy, index) => ({
     title: policy.title,
     summary: policy.summary,
     seo_description: policy.seoDescription,
-    owner: null,
-    version: null,
-    effective_date: null,
-    last_reviewed_date: null,
+    owner: 'Ethan Cornwill',
+    effective_date: '2026-12-16',
+    last_reviewed_date: '2026-12-16',
     next_review_date: null,
     commitments: policy.commitments.map((paragraph) => ({ paragraph })),
     aims: policy.aims ?? null,
@@ -49,12 +48,10 @@ const entries = policies.map((policy, index) => ({
 
 const outPath = resolve(root, 'seed/policies.json');
 writeFileSync(outPath, `${JSON.stringify({
-  collection: 'policies',
+  collection: 'policy',
   source: 'src/data/policies.ts (frozen migration source)',
   generatedBy: 'scripts/emdash-generate-policies-seed.mjs',
   todo: [
-    'Supply owner, version, effective_date, and last_reviewed_date for every entry before publishing.',
-    'Create the policies collection schema as an EmDash administrator.',
     'Create every entry as a draft with the explicit slug above. Never derive a slug from a changed title.',
     'Run the editorial gate and independent review before publishing any entry.',
   ],

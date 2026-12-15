@@ -1,10 +1,8 @@
 {
-  "collection": "policies",
+  "collection": "policy",
   "source": "src/data/policies.ts (frozen migration source)",
   "generatedBy": "scripts/emdash-generate-policies-seed.mjs",
   "todo": [
-    "Supply owner, version, effective_date, and last_reviewed_date for every entry before publishing.",
-    "Create the policies collection schema as an EmDash administrator.",
     "Create every entry as a draft with the explicit slug above. Never derive a slug from a changed title.",
     "Run the editorial gate and independent review before publishing any entry."
   ],
@@ -17,10 +15,9 @@
         "title": "Business ethics and social responsibility",
         "summary": "The work we decline, how we agree pay and what we aim to invest in.",
         "seo_description": "Axion Ventures ethical standards covering honest client engagements, clear worker compensation, and community impact.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -52,10 +49,9 @@
         "title": "AI and automation",
         "summary": "How we disclose AI use, review work and handle confidential information.",
         "seo_description": "Axion Ventures rules on disclosing material AI involvement, proportioning human review, and handling client data.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -90,10 +86,9 @@
         "title": "Privacy and your data",
         "summary": "What the website collects and how to make a privacy request.",
         "seo_description": "How Axion Ventures handles contact enquiries, newsletter subscriptions, website analytics and cookies, and data deletion requests.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -141,10 +136,9 @@
         "title": "Commercial conduct",
         "summary": "Clear pricing, scope and exit terms.",
         "seo_description": "Axion Ventures commercial standards covering upfront Australian pricing, written scope agreements, ownership, and clean exit terms.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -179,10 +173,9 @@
         "title": "Open-source software",
         "summary": "Reuse, licensing and contributions.",
         "seo_description": "Axion Ventures open-source policy covering dependency selection, licence and attribution requirements, client disclosures, and upstream fixes.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -214,10 +207,9 @@
         "title": "Product design and user rights",
         "summary": "How we approach accessibility, cancellation and access to your data.",
         "seo_description": "How Axion Ventures considers accessibility and privacy, avoids obstructive cancellation, and explains data access and export limits.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -249,10 +241,9 @@
         "title": "Security, reliability and responsibility",
         "summary": "Security controls, testing, incident responsibilities and their limits.",
         "seo_description": "Axion Ventures engineering approach to proportionate security controls, risk assessment, incident handling, and honest limitations.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -287,10 +278,9 @@
         "title": "Responsible communications",
         "summary": "Relevant outreach, honest identification and opt-outs.",
         "seo_description": "See how Axion Ventures handles outreach, how to opt out of emails and where to raise a concern.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
@@ -325,10 +315,9 @@
         "title": "Venture development",
         "summary": "How we decide what to build, test or pause.",
         "seo_description": "How Axion Ventures evaluates demand, capital needs, aligned incentives, and when to pause or retire studio software products.",
-        "owner": null,
-        "version": null,
-        "effective_date": null,
-        "last_reviewed_date": null,
+        "owner": "Ethan Cornwill",
+        "effective_date": "2026-12-16",
+        "last_reviewed_date": "2026-12-16",
         "next_review_date": null,
         "commitments": [
           {
