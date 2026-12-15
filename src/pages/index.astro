@@ -155,33 +155,32 @@ const faqJsonLd = {
   </section>
 
   {/* 3. Axion Assure & SlopCheck (Dark Stage + Orange + Assure Surface) */}
-  <section class="surface-dark surface-assure border-b border-stage-rule-strong bg-stage" aria-labelledby="slopcheck-heading">
+  <section class="assure-gradient surface-dark border-b border-stage-rule-strong bg-obsidian text-stage-ink" aria-labelledby="slopcheck-heading">
     <div class="container-page py-16 md:py-24">
-      <div class="grid border border-stage-rule-strong md:grid-cols-12">
-        <div class="flex flex-col justify-between bg-orange p-8 text-obsidian md:col-span-5 md:p-10">
+      <div class="grid items-start gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
+        <div class="flex flex-col justify-between md:col-span-5">
           <div>
-            <p class="label-mono text-obsidian">Axion Assure</p>
-            <h2 id="slopcheck-heading" class="display-lg mt-3 text-obsidian">
+            <h2 id="slopcheck-heading" class="display-lg text-stage-ink">
               Verify codebases and tender claims before launch.
             </h2>
-            <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-obsidian">
+            <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-stage-muted">
               SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
               public GitHub repository, private local ZIP archive, or live web URL, or order an
               A$79 incl. GST whole-repository report.
             </p>
-            <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-orange-ink-dark">
+            <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-stage-muted">
               Part of{' '}
-              <a href="/assure" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+              <a href="/assure" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
                 Axion Assure
               </a>
               , alongside{' '}
-              <a href="/tender-check" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+              <a href="/tender-check" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
                 Australian tender and grant claim checks
               </a>{' '}
               and free open-source continuous integration tools that verify report citations and
               flaky tests. Outside engineers also contribute to those tools under the same independent
               review standard described below, listed on our{' '}
-              <a href="/contributors" class="font-semibold text-obsidian underline decoration-obsidian underline-offset-4 hover:text-orange-ink-dark">
+              <a href="/contributors" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
                 contributors page
               </a>
               .
@@ -190,23 +189,23 @@ const faqJsonLd = {
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <a
               href={slopcheck.url}
-              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-stage"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-chalk-ash"
             >
               <span>Run free assessment</span>
               <IconArrow direction="up-right" />
             </a>
-            <a href="/slopcheck" class="link-arrow !text-obsidian hover:!text-orange-ink-dark">
+            <a href="/slopcheck" class="link-arrow">
               <span>How SlopCheck works</span>
               <IconArrow class="arrow h-3.5 w-3.5" />
             </a>
-            <a href="/assure" class="link-arrow !text-obsidian hover:!text-orange-ink-dark">
+            <a href="/assure" class="link-arrow">
               <span>See Axion Assure</span>
               <IconArrow class="arrow h-3.5 w-3.5" />
             </a>
           </div>
         </div>
 
-        <div class="divide-y divide-stage-vermilion/20 bg-assure-surface text-stage-ink md:col-span-7">
+        <div class="divide-y divide-stage-rule border border-stage-rule-strong bg-stage/70 text-stage-ink md:col-span-7">
           {
             slopCheckAreas.map((area, idx) => (
               <div class="grid gap-2 p-6 sm:grid-cols-12 sm:items-start sm:gap-4 md:px-9 md:py-7">
@@ -215,7 +214,7 @@ const faqJsonLd = {
                 </span>
                 <div class="sm:col-span-11">
                   <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
-                  <p class="mt-1.5 text-sm leading-relaxed text-assure-muted">{area.question}</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-stage-muted">{area.question}</p>
                 </div>
               </div>
             ))
@@ -247,72 +246,86 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* 5. Selected Production Proof */}
+  {/* 5. Selected engineering work: distinct organisation relationships */}
   <section class="border-b border-obsidian bg-chalk" aria-labelledby="proof-heading">
     <div class="container-page py-16 md:py-24">
-      <div class="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
+      <div class="grid items-end gap-6 md:grid-cols-12 md:gap-12">
+        <h2 id="proof-heading" class="display-xl max-w-[16ch] text-obsidian md:col-span-7">
+          Selected engineering work.
+        </h2>
         <div class="md:col-span-5">
-          <p class="label-mono text-cobalt">Case studies</p>
-          <h2 id="proof-heading" class="display-lg mt-3 text-obsidian">Fusion Engage</h2>
-          <p class="body-copy mt-4 max-w-[44ch]">
-            A live participation and policy platform where proposal wording, member ballots, and
-            ratified policy are stored as separate versioned records.
+          <p class="body-copy max-w-[48ch]">
+            Production systems built for organisations, alongside the professional engineering
+            experience behind Axion.
           </p>
-          <a href="/work/fusion-engage" class="link-arrow mt-6">
-            <span>Read the case study</span>
+          <a href="/work" class="link-arrow mt-5">
+            <span>Explore our work</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
         </div>
+      </div>
 
-        <div class="md:col-span-7">
-          <a
-            href="/work/fusion-engage"
-            class="block overflow-hidden border border-obsidian bg-engineering-surface p-2 transition-colors hover:border-cobalt"
-          >
+      <div class="mt-10 grid gap-5 lg:grid-cols-12">
+        <article class="work-feature flex min-w-0 flex-col overflow-hidden bg-engineering-surface text-stage-ink lg:col-span-7">
+          <div class="p-6 md:p-9">
+            <img src="/images/brands/fusion-wordmark.svg" alt="Fusion" width="9676" height="2181" class="h-auto w-32 max-w-full brightness-0 invert" loading="lazy" decoding="async" />
+            <h3 class="display-lg mt-7 text-stage-ink">Fusion Engage</h3>
+            <p class="mt-3 text-sm font-medium text-engineering-muted">Production system for Fusion Party Australia</p>
+            <p class="mt-4 max-w-[48ch] text-base leading-relaxed text-engineering-muted">
+              Members discuss and amend proposals, vote in ballots and publish policy. The
+              wording, vote and published policy remain separate, versioned records.
+            </p>
+            <a href="/work/fusion-engage" class="work-link mt-6">
+              Read the case study <IconArrow class="h-4 w-4" />
+            </a>
+          </div>
+          <a href="/work/fusion-engage" class="mt-auto block overflow-hidden border-t border-stage-rule-strong bg-stage p-3 sm:p-5" aria-label="See Fusion Engage case study">
             <Image
               src={fusionEngageShot}
-              alt="Screenshot of Fusion Engage showing policy proposal deliberation and member voting stages"
+              alt="Fusion Engage showing policy proposal deliberation and member voting stages"
               widths={[640, 960, 1280]}
-              sizes="(max-width: 768px) 100vw, 56rem"
+              sizes="(min-width: 1024px) 56vw, 100vw"
               class="block h-auto w-full"
-              loading="eager"
-              decoding="sync"
+              loading="lazy"
+              decoding="async"
             />
           </a>
+        </article>
+
+        <div class="grid min-w-0 gap-5 lg:col-span-5">
+          <article class="work-feature flex flex-col justify-between gap-8 bg-obsidian p-6 text-stage-ink md:p-9">
+            <div>
+              <h3 class="display-md text-stage-ink">Fusion Signal</h3>
+              <p class="mt-3 text-sm font-medium text-stage-muted">Internal publishing system for Fusion</p>
+              <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-stage-muted">
+                Source monitoring, draft verification and recorded human approval before publication.
+              </p>
+            </div>
+            <a href="/work/fusion-signal" class="work-link self-start">
+              Read the case study <IconArrow class="h-4 w-4" />
+            </a>
+          </article>
+
+          <article class="work-feature flex flex-col justify-between gap-7 border border-rule-strong bg-chalk-raised p-6 text-obsidian md:p-9">
+            <div>
+              <img src="/images/brands/magnetlab-mark.png" alt="" width="809" height="618" class="h-16 w-auto max-w-full object-contain" loading="lazy" decoding="async" />
+              <h3 class="display-md mt-5 text-obsidian">MagnetLab</h3>
+              <p class="mt-3 text-sm font-medium text-ink-soft">Founder’s prior professional experience</p>
+              <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-ink-mid">
+                Software engineering and technical leadership before founding Axion Ventures.
+              </p>
+            </div>
+            <a href="/ventures/magnetlab" class="work-link self-start">
+              Engineering background <IconArrow class="h-4 w-4" />
+            </a>
+          </article>
         </div>
       </div>
 
-      <div class="mt-12 grid divide-y divide-obsidian border border-obsidian bg-chalk-raised md:grid-cols-2 md:divide-x md:divide-y-0">
-        <a
-          href="/work/fusion-signal"
-          class="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-engineering-tint md:p-7"
-        >
-          <div>
-            <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-              Fusion Signal
-            </h3>
-            <p class="mt-1 text-sm text-ink-mid">
-              Editorial intake, source verification, and human-approved publishing infrastructure.
-            </p>
-          </div>
-          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
-        </a>
-
-        <a
-          href="/ventures/tie"
-          class="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-engineering-tint md:p-7"
-        >
-          <div>
-            <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-              Transport Inequality Engine
-            </h3>
-            <p class="mt-1 text-sm text-ink-mid">
-              Live public transport accessibility scoring across Victoria&rsquo;s timetable network.
-            </p>
-          </div>
-          <IconArrow class="arrow h-3.5 w-3.5 shrink-0 text-cobalt" />
-        </a>
-      </div>
+      <a href="/work/archive" class="link-arrow mt-7">
+        <span>Earlier engineering projects</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
     </div>
   </section>
 
@@ -418,7 +431,7 @@ const faqJsonLd = {
                 <p class="venture-status">{item.name === 'Forge' ? 'In active development' : 'In development'}</p>
                 <p class="venture-description">{item.note.replace(/ In active development\.$/, '')}</p>
               </div>
-              <span class="venture-mark" aria-hidden="true">{item.name.slice(0, 1).toLowerCase()}</span>
+              <img src={`/images/brands/${item.name.toLowerCase()}.svg`} alt="" aria-hidden="true" width="64" height="64" class="venture-mark" loading="lazy" decoding="async" />
               <span class="venture-cta">
                 Explore {item.name}
                 <IconArrow direction="up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -430,7 +443,10 @@ const faqJsonLd = {
           <article class="venture-tile venture-tile--tie">
             <a href={`/ventures/${item.routeSlug}`} class="venture-link group">
               <div class="venture-content">
-                <h3 class="venture-title venture-title--long">{item.name}</h3>
+                <div class="flex items-start justify-between gap-4">
+                  <h3 class="venture-title venture-title--long">{item.name}</h3>
+                  <img src="/images/brands/tie.svg" alt="" aria-hidden="true" width="64" height="64" class="h-12 w-12 shrink-0 md:h-16 md:w-16" loading="lazy" decoding="async" />
+                </div>
                 <p class="venture-status">Live tool</p>
                 <p class="venture-description">{item.summary}</p>
               </div>
@@ -488,6 +504,28 @@ const faqJsonLd = {
 </BaseLayout>
 
 <style>
+  .assure-gradient {
+    background-color: #111315;
+    background-image: radial-gradient(ellipse at 0% 15%, #121b38 0%, #151922 33%, transparent 69%);
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    width: fit-content;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid currentColor;
+    color: inherit;
+    font-weight: 650;
+    font-size: .875rem;
+  }
+
+  .work-link:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
   .venture-portfolio {
     display: grid;
     gap: 1rem;
@@ -574,19 +612,19 @@ const faqJsonLd = {
 
   .venture-mark {
     position: absolute;
-    right: .75rem;
-    bottom: -.5rem;
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: clamp(7rem, 14vw, 14rem);
-    line-height: .9;
-    opacity: .17;
+    right: clamp(1.5rem, 3vw, 2.5rem);
+    bottom: clamp(1.5rem, 3vw, 2.5rem);
+    width: clamp(4rem, 10vw, 8.5rem);
+    height: auto;
+    opacity: .9;
     pointer-events: none;
     transition: transform 180ms ease;
   }
 
+  .venture-tile--nexus .venture-mark,
+  .venture-tile--forge .venture-mark,
   .venture-tile--zetto .venture-mark {
-    color: white;
+    max-width: 30%;
   }
 
   .venture-route-mark {
