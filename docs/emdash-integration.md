@@ -1,6 +1,6 @@
 # EmDash integration — architecture, workflow, evidence
 
-Status: **staging live (pre-wizard), production untouched by this change**
+Status: **staging live with migrated content (wizard completed 2026-12-15), production untouched by this change**
 Branch: `feature/emdash-integration` (from `origin/main` 78fb1b0)
 Staging: https://axion-ventures-staging.finneh.workers.dev (Worker `axion-ventures-staging`, D1 `axion-emdash-staging`, R2 `axion-emdash-staging-media`, KV `axion-emdash-staging-session`)
 Production (not promoted): Worker `axion-ventures`, version `cbdc66fa…` (see Incident)
@@ -167,13 +167,17 @@ Code rollback (no migration involved): `wrangler rollback <version-id>`
 
 Not yet verified (explicit):
 
-- **Admin-editor round trip of custom blocks** (`axionCode/Table/Compare`)
-  through the Tiptap editor — needs a browser session (Ethan wizard step):
-  open `what-makes-an-effective-small-business-website`, make a trivial
-  edit, save, then MCP `content_get` and confirm compare/table blocks intact.
-  If the editor renames/drops unknown types, fallback is documented in
-  the PR (keep that one post file-based or store compare as a `blocks` field).
+- **Admin-editor (Tiptap) round trip of custom blocks**
+  (`axionCode/Table/Compare`) through the browser editor — still needs a
+  30-second browser check (open the compare post, type+delete a character,
+  save). The MCP/API update round trip IS verified: identical-data
+  `content_update` on staging returned a deep-equal body (compare ×4,
+  table ×1 intact, FAQ equal). If the Tiptap save renames/drops unknown
+  types, fallback: keep that one post file-based or store compare as a
+  `blocks` field (see PR discussion).
 - **Workers Free CPU headroom** under real SSR/admin load (see Costs).
+  Staging served 18/18 smoke requests 200; `wrangler tail` is outside the
+  axion-cf OAuth token's scopes (auth 10000), so CPU-ms remains unmeasured.
 - **llms.txt** is a static asset listing posts by hand; new EmDash posts do
   not auto-appear. Pre-existing pattern (it already required manual edits);
   acceptable for now, revisit if post cadence rises.
@@ -218,18 +222,24 @@ top-level and under `previews`; local `wrangler preview` then succeeds
 (preview URL on workers.dev; previews share prod-named bindings, so do
 not use a preview URL's EmDash admin for editing — staging is the editor).
 
-## Founder step remaining (staging wizard, ~3 minutes)
+## Founder step (staging wizard) — completed 2026-12-15
 
-1. Open https://axion-ventures-staging.finneh.workers.dev/_emdash/admin/
-2. Complete setup: create first user with a **passkey** (domain-bound to the
-   staging origin — production will need its own passkey at promotion).
-3. When offered seed/sample content, **choose the Axion writing seed**
-   (schema already applied; this imports the 6 migrated posts).
-4. Create integration user `Stallard` (Author role) and a PAT with scopes
-   `content:read, content:write, media:read, media:write`; hand the PAT to
-   Stallard for `~/.config/emdash/staging.pat` (0600). Never commit it.
-5. Tell Stallard when done: content round-trip check (custom blocks),
-   `emdash:check`, and `emdash:verify` against staging complete the gate.
+Ethan completed the wizard (passkey + seed content choice) and issued the
+Stallard PAT (`~/.config/emdash/staging.pat`, chmod 0600 enforced by
+Stallard on receipt; he created it 0644 — tightened immediately). Verified
+afterwards: MCP `tools/list` 200/78 tools; `content_list` shows all 6
+writing posts published, 0 drafts; `npm run emdash:check` passes on
+staging; `npm run emdash:verify` passes 61/61 URLs; staging compare-post
+article text + JSON-LD identical to production. (One false alarm en route:
+Cloudflare error 1010 bot-signature ban on Python-urllib's default UA —
+not an auth failure; browser UA header resolves it. Node fetch unaffected.)
+
+OpenClaw MCP wiring (done 2026-12-15): server `emdash-staging` in
+`mcp.servers` → `https://axion-ventures-staging.finneh.workers.dev/_emdash/api/mcp`,
+`transport: streamable-http`, header `Authorization: Bearer ${EMDASH_STAGING_PAT}`
+with the PAT in `env.vars` (substitution; value sourced from the 0600 file,
+never a literal in chat/transcript). Gateway restarted to apply. At
+promotion, add the twin `emdash-production` entry the same way.
 
 Promotion to production (separate, deliberate step after staging gate):
 merge via Git Flow (feature→develop→release→main), provision prod
