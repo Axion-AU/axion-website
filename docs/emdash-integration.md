@@ -200,6 +200,17 @@ directly on adapter v14 (virtual-module bundling fails loudly) — hence the
 generated-config staging script. `src/worker.ts` + `main` stay so
 `emdash doctor` verifies scheduler wiring (✔ passes: cron + handler found).
 
+**Workers Builds uses pnpm, not npm** (PR #191 first build failed:
+`ERR_PNPM_OUTDATED_LOCKFILE`). Cloudflare's git build installs with pnpm
+frozen-lockfile regardless of package.json scripts, while GitHub CI uses
+`npm ci`. Both lockfiles must therefore stay in sync on this branch until
+the separate pnpm-standardisation branch merges. `pnpm-lock.yaml` was
+regenerated with pnpm 12.16.1 and frozen install verified in a clean copy.
+Workers Builds preview trigger for feature branches runs `npm run build`
++ `npx wrangler preview` (never deploys production from a PR branch); the
+production trigger on `main` is the promotion deploy path — re-verify its
+build log (`cf builds logs get <uuid>`) at promotion time.
+
 ## Founder step remaining (staging wizard, ~3 minutes)
 
 1. Open https://axion-ventures-staging.finneh.workers.dev/_emdash/admin/
