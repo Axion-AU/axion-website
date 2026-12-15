@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Quote Margin Check</title></head>
+<body>
+<h1>Quote Margin Check</h1>
+<label>Labour hours <input id="hours" type="number" step="any"></label><br>
+<label>Hourly cost (AUD) <input id="rate" type="number" step="any"></label><br>
+<label>Other costs (AUD) <input id="other" type="number" step="any"></label><br>
+<label>Quoted price (AUD ex GST) <input id="quote" type="number" step="any"></label><br>
+<label>Target margin (%) <input id="target" type="number" step="any"></label><br>
+<button id="calc" type="button">Calculate</button><p id="validation" role="alert" tabindex="-1" hidden></p><pre id="out" aria-live="polite"></pre>
+<script src="calculator.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var v = function (id) { return parseFloat(document.getElementById(id).value); };
+  var n = ['hours', 'rate', 'other', 'quote', 'target'].map(v), out = document.getElementById('out');
+  var validation = document.getElementById('validation');
+  function showError(message) {
+    out.textContent = '';
+    validation.textContent = message;
+    validation.hidden = false;
+    validation.focus();
+  }
+  validation.hidden = true;
+  validation.textContent = '';
+  if (n.some(function (x) { return !Number.isFinite(x); })) { showError('Enter a number in all five fields.'); return; }
+  try {
+    var r = calculate(n[0], n[1], n[2], n[3], n[4]);
+    out.textContent = 'Cost: ' + formatAUD(r.cost) + '\nProfit: ' + formatAUD(r.profit) + '\nMargin: ' + formatPercent(r.margin) + '\nTarget quote: ' + formatAUD(r.targetQuote);
+  } catch (e) { showError(e.message); }
+});
+</script>
+</body>
+</html>
