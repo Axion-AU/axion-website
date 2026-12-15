@@ -4,11 +4,13 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
 import '../styles/global.css';
+import '../styles/motion.css';
 
 import { ClientRouter } from 'astro:transitions';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import SearchBootstrap from '@/components/SearchBootstrap.astro';
+import SiteMotion from '@/components/SiteMotion.astro';
 import { site } from '@/data/site';
 
 interface BreadcrumbItem {
@@ -409,5 +411,6 @@ const usesDefaultOg = image === '/og.png';
       <Footer />
     </div>
     <SearchBootstrap />
+    <SiteMotion />
   </body>
 </html>
