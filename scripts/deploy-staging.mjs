@@ -45,6 +45,14 @@ config.d1_databases = [
 ];
 config.r2_buckets = [{ binding: 'MEDIA', bucket_name: 'axion-emdash-staging-media' }];
 config.kv_namespaces = [{ binding: 'SESSION', id: '928d7064740246e1b02177db8b5109e0' }];
+// The generated config now carries a previews section (prod IDs, for
+// Workers Builds previews). Point it at staging too so a stray
+// `wrangler preview` against this config can never bind prod resources.
+if (config.previews && typeof config.previews === 'object') {
+  config.previews.kv_namespaces = config.kv_namespaces;
+  config.previews.d1_databases = config.d1_databases;
+  config.previews.r2_buckets = config.r2_buckets;
+}
 
 const outPath = resolve(root, 'dist/server/wrangler.staging.json');
 writeFileSync(outPath, JSON.stringify(config, null, 2), 'utf8');
