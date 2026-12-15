@@ -120,7 +120,7 @@ export const navSections: readonly NavSection[] = [
     accent: 'orange',
     summary:
       'Independent code audits, Australian tender claim verification, and automated release checks before you ship or submit.',
-    matchPrefixes: ['/assure', '/slopcheck', '/tender-check', '/mergegate'],
+    matchPrefixes: ['/assure', '/slopcheck', '/tender-check', '/mergegate', '/adm-check', '/bundlebound', '/quarantine-check'],
     groups: [
       {
         heading: 'Products & services',
@@ -144,7 +144,14 @@ export const navSections: readonly NavSection[] = [
             footerLabel: 'MergeGate Audit',
             href: '/mergegate',
             description:
-              'Checks whether your GitHub required checks actually run and block merges. Five free audits until 26 December 2026.',
+              'Checks whether your GitHub required checks actually run and block merges. Five free audits while we finish building MergeGate.',
+          },
+          {
+            label: 'ADM Check',
+            footerLabel: 'ADM Disclosure Check',
+            href: '/adm-check',
+            description:
+              'Free checker for APP 1.7–1.9 automated decision-making disclosures, plus the A$149 ex GST Technical ADM Inventory Pack.',
           },
           {
             label: 'Bundlebound',
