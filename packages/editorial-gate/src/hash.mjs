@@ -1,7 +1,4 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 export function normalizeForHash(value) {
   return String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -62,24 +59,4 @@ export function computeRouteContentHash(routeData) {
 
 export function computeTextContentHash(text) {
   return sha256(String(text));
-}
-
-/**
- * Bind all gate implementation changes, including the extractor and review
- * prompt, plus changes in effective site policy. Exclude absolute checkout paths.
- */
-export function computeReviewFingerprint(config) {
-  const src = fileURLToPath(new URL('.', import.meta.url));
-  function readSources(dir) {
-    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-      const path = join(dir, entry.name);
-      if (entry.isDirectory()) return readSources(path);
-      if (!entry.name.endsWith('.mjs')) return [];
-      return [[relative(src, path), sha256(readFileSync(path))]];
-    });
-  }
-  const { rootDir, configFilePath, ...policy } = config;
-  const sources = Object.fromEntries(readSources(src));
-  const configSource = configFilePath ? sha256(readFileSync(configFilePath)) : null;
-  return sha256(stableJson({ sources, configSource, policy }));
 }

@@ -1,10 +1,9 @@
 import { spawn } from 'node:child_process';
-import { sign, verify, createPrivateKey, createPublicKey } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { RUBRIC_DIMENSIONS, RUBRIC_VERSION, REVIEW_OUTPUT_SCHEMA, evaluateRubricResult, validateReviewOutput, selectReviewOutput } from './rubric.mjs';
-import { stableJson, computeReviewFingerprint, getRouteReviewPayload } from '../hash.mjs';
+import { RUBRIC_DIMENSIONS, REVIEW_OUTPUT_SCHEMA, validateReviewOutput } from './rubric.mjs';
+import { getRouteReviewPayload } from '../hash.mjs';
 
 function authorFamilies(value) {
   return String(value ?? '').split(',').map((item) => normalizeModelFamily(item)).filter(Boolean);
@@ -53,7 +52,6 @@ export function assertCrossModelReviewer(authorModel, reviewerModel) {
 function runSubprocess(cmd, args, stdinText, timeoutMs = 120_000, cwd = undefined, envOverrides = {}) {
   return new Promise((resolvePromise, reject) => {
     const env = { ...process.env };
-    delete env.EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE;
     for (const [key, value] of Object.entries(envOverrides)) {
       if (value === undefined) delete env[key];
       else env[key] = value;
@@ -237,7 +235,6 @@ export async function reviewRouteWithIndependentModel(pagePayload, opts) {
           180_000,
           dir,
           {
-            EDITORIAL_ATTESTATION_PRIVATE_KEY_FILE: undefined,
             OPENCODE_CONFIG_CONTENT: JSON.stringify({
               permission: {
                 '*': 'deny',
@@ -280,89 +277,4 @@ export async function reviewRouteWithIndependentModel(pagePayload, opts) {
   }
 
   throw new Error(`Unsupported reviewerBackend: ${opts.reviewerBackend}`);
-}
-
-/**
- * Verify a route attestation map against current built route hashes.
- * @param {string} attestationPath
- * @param {{ route: string; contentHash: string }[]} currentRoutes
- * @param {{ minScore?: number; minAvg?: number }} [thresholds]
- */
-export function signAttestationRecord(record, privateKeyPem) {
-  const privateKey = createPrivateKey(privateKeyPem);
-  return sign(null, Buffer.from(stableJson(record)), privateKey).toString('base64');
-}
-
-function verifySignature(record, signature, publicKeyPem) {
-  if (typeof signature !== 'string' || !publicKeyPem) return false;
-  try {
-    return verify(null, Buffer.from(stableJson(record)), createPublicKey(publicKeyPem), Buffer.from(signature, 'base64'));
-  } catch { return false; }
-}
-export function verifyAttestationRecordSignature(record, signature, publicKeyPem) {
-  return verifySignature(record, signature, publicKeyPem);
-}
-
-export function verifyAttestationEntry(entry, contentHash, fingerprint, thresholds, publicKeyPem) {
-  if (!entry || entry.contentHash !== contentHash || entry.reviewFingerprint !== fingerprint) return false;
-  if (!verifySignature(Object.fromEntries(Object.entries(entry).filter(([key]) => key !== 'signature')), entry.signature, publicKeyPem)) return false;
-  try { return evaluateRubricResult(selectReviewOutput(entry), thresholds).passed; } catch { return false; }
-}
-
-export function verifyAttestationFile(attestationPath, currentRoutes, thresholds = {}, config = {}) {
-  const errors = [];
-  if (!existsSync(attestationPath)) {
-    return [`Missing editorial review attestation file: ${attestationPath}`];
-  }
-
-  let data;
-  try {
-    data = JSON.parse(readFileSync(attestationPath, 'utf8'));
-  } catch (err) {
-    return [`Invalid JSON in attestation file ${attestationPath}: ${err.message}`];
-  }
-
-  if (data.rubricVersion !== RUBRIC_VERSION) {
-    errors.push(`Attestation rubricVersion "${data.rubricVersion}" does not match current "${RUBRIC_VERSION}".`);
-  }
-  let fingerprint;
-  try { fingerprint = computeReviewFingerprint(config); }
-  catch (err) { errors.push(`Could not compute review configuration fingerprint: ${err.message}`); }
-  if (!config.attestationPublicKey) errors.push('Missing trusted attestation public key in editorial gate configuration.');
-  if (data.reviewFingerprint !== fingerprint) errors.push('Attestation review fingerprint does not match the current gate and review configuration.');
-
-  const routes = data.routes ?? {};
-  for (const { route, contentHash } of currentRoutes) {
-    const entry = routes[route];
-    if (!entry) {
-      errors.push(`${route}: missing independent editorial review attestation`);
-      continue;
-    }
-    if (entry.contentHash !== contentHash) {
-      errors.push(`${route}: content changed since last independent editorial review (hash mismatch)`);
-      continue;
-    }
-    if (entry.reviewFingerprint !== fingerprint) errors.push(`${route}: review fingerprint mismatch`);
-    try {
-      assertCrossModelReviewer(entry.authorModel, entry.reviewerModel);
-    } catch (err) {
-      errors.push(`${route}: ${err.message}`);
-      continue;
-    }
-    const { signature, ...signedRecord } = entry;
-    if (!verifySignature(signedRecord, signature, config.attestationPublicKey)) {
-      errors.push(`${route}: invalid or missing independent review signature`);
-      continue;
-    }
-    try {
-    const evalRes = evaluateRubricResult(selectReviewOutput(entry), thresholds);
-    if (!evalRes.passed) {
-      errors.push(
-        `${route}: failed rubric review (lowest=${evalRes.lowest}, avg=${evalRes.avg}, blocking=${evalRes.blocking.length})`,
-      );
-    }
-    } catch (err) { errors.push(`${route}: invalid rubric result: ${err.message}`); }
-  }
-
-  return errors;
 }

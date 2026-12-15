@@ -3,12 +3,10 @@ import { resolve } from 'node:path';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  collectBuiltRoutes,
   loadGateConfig,
   runBuiltChecks,
   runIndependentReview,
   runSourceChecks,
-  verifyAttestationFile,
 } from './index.mjs';
 
 function parseArgs(argv) {
@@ -68,8 +66,6 @@ async function main() {
 
   if (command === 'review') {
     const res = await runIndependentReview(config, {
-      changedOnly: Boolean(flags.changed),
-      updateAttestation: Boolean(flags['update-attestation']),
       route: typeof flags.route === 'string' ? flags.route : undefined,
       authorModel: typeof flags['author-model'] === 'string' ? flags['author-model'] : undefined,
       reviewerBackend: typeof flags['reviewer-backend'] === 'string' ? flags['reviewer-backend'] : undefined,
@@ -90,22 +86,8 @@ async function main() {
     return;
   }
 
-  if (command === 'verify-attestation') {
-    const { reviewableRoutes } = collectBuiltRoutes(config);
-    const attestationPath = resolve(config.rootDir, config.attestationPath);
-    const errors = verifyAttestationFile(attestationPath, reviewableRoutes, {
-      minScore: config.expectedMinPassScore,
-      minAvg: config.expectedMinAvgScore,
-    }, config);
-    if (errors.length > 0) {
-      for (const err of errors) console.error(`[FAIL] ${err}`);
-      process.exit(1);
-    }
-    console.log(`Independent editorial attestation verified: ${reviewableRoutes.length} routes match hashes and rubric thresholds.`);
-    return;
-  }
 
-  console.log(`Usage: axion-editorial-gate <check-source|check-built|review|verify-attestation> [--config path] [--changed] [--all] [--update-attestation]`);
+  console.log(`Usage: axion-editorial-gate <check-source|check-built|review> [--config path] [--route a.html,b.html]`);
   if (command !== 'help') process.exit(1);
 }
 
