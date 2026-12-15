@@ -404,3 +404,21 @@ in `src/data/policies.ts` stays frozen in git until production cutover
 verifies, then it is removed in a deliberate cleanup change. The full
 sequence, stop conditions, and rollback path live in the operations
 repository governance pack dated 2026-12-15.
+
+## Policies cutover record (2026-12-16)
+
+Founder approvals received 2026-12-16: rewrite drafts approved, governance
+dates set to the publication day, no version field, public pages render the
+last updated date only, owner Ethan Cornwill. The production `policy`
+collection (singular slug, created by the founder on 2026-12-15) was
+fielded during cutover. All nine migrated entries were created as drafts
+from the frozen static source, passed the editorial gate for the policy
+collection, and were published with current wording unchanged. PR 208
+merged to develop as 6c3a324. Release PR 209 promoted the check-green
+feature head to main. Workers Builds deployed production. Live verification
+passed on 67 merged sitemap URLs, including all nine policy URLs and the
+index. The founder approved privacy and AI revisions were then published as
+the next EmDash revisions and verified live. A headless Chrome run against
+production confirmed zero analytics or tag manager requests on /adm-check
+and negated wording reported as contradiction. Staging parity for the
+policy collection remains outstanding and did not block production.
