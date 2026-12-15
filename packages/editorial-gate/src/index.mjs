@@ -322,6 +322,7 @@ export function runBuiltChecks(config) {
         distDir,
         redirects,
         dynamicRoutePrefixes: config.dynamicRoutePrefixes ?? [],
+        additionalRoutes: new Set(Object.keys(config.additionalHtml ?? {})),
         snapshotPrefix: config.snapshotUrlPrefix,
         requireAbsoluteJsonLdUrls: config.requireAbsoluteJsonLdUrls,
       }),

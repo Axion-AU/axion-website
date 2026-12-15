@@ -11,7 +11,8 @@ import PtBulletList from '@/components/writing/PtBulletList.astro';
 import AxionCode from '@/components/writing/AxionCode.astro';
 import AxionTable from '@/components/writing/AxionTable.astro';
 import AxionCompare from '@/components/writing/AxionCompare.astro';
-import { getWritingPost } from '@/lib/emdash-writing';
+import { getWritingPost, listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
+import type { WritingPost } from '@/lib/emdash-writing';
 import { site, slopcheck } from '@/data/site';
 
 export const prerender = false;
@@ -26,6 +27,63 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!post) {
   return Astro.rewrite('/404');
 }
+
+// Related reading by simple relevance: latest posts from the same public
+// category first, then the most recent other posts, excluding this
+// article, capped at four. A CMS failure here degrades to no related
+// list rather than failing the article itself.
+let relatedPosts: WritingPost[] = [];
+try {
+  const { posts: allPosts } = await listWritingPosts();
+  const sorted = sortWritingPosts([...allPosts]).filter((p) => p.slug !== post.slug);
+  const sameCategory = sorted.filter((p) => p.category === post.category);
+  const others = sorted.filter((p) => p.category !== post.category);
+  relatedPosts = [...sameCategory, ...others].slice(0, 4);
+} catch {
+  relatedPosts = [];
+}
+
+// Commercial CTA driven by the post's internal commercial_objective,
+// never by its public category. Unset, 'none' or an unknown key renders
+// no commercial block at all, so credibility-only pieces carry no pitch.
+// The EmDash schema field is internal setup still to create; until then
+// every post renders without this block. Prices are the published offers:
+// second opinion A$490 ex GST, Prototype Rescue Sprint A$2,490 ex GST.
+const commercialByObjective: Record<string, { heading: string; intro: string; links: { label: string; href: string; external?: boolean }[] }> = {
+  'slopcheck-scan': {
+    heading: 'Check your own codebase',
+    intro:
+      'SlopCheck scans a public GitHub repository, a private ZIP archive or a live web URL in your browser, free. ZIP scans stay in your browser and are never uploaded.',
+    links: [{ label: 'Try SlopCheck free', href: slopcheck.url, external: true }],
+  },
+  'second-opinion': {
+    heading: 'Want a second opinion on your own build?',
+    intro:
+      'Our second opinion reviews one technical decision for A$490 ex GST and returns a written recommendation within 3 working days of access.',
+    links: [{ label: 'Book a second opinion (A$490 ex GST)', href: '/assess#second-opinion' }],
+  },
+  assure: {
+    heading: 'Independent checks before you launch or submit',
+    intro:
+      'Axion Assure covers code audits and checks of Australian tender and grant claims against their source documents.',
+    links: [{ label: 'See Axion Assure', href: '/assure' }],
+  },
+  'prototype-rescue': {
+    heading: 'Fix one workflow properly',
+    intro:
+      'Our five-day Prototype Rescue Sprint fixes one agreed workflow in staging or preview for A$2,490 ex GST. Scope and fee are agreed in writing before work starts.',
+    links: [{ label: 'Prototype Rescue Sprint (A$2,490 ex GST)', href: '/prototype-rescue' }],
+  },
+  'on-call': {
+    heading: 'Ongoing engineering, scaled to need',
+    intro:
+      'Axion engineers embed with your team to plan, build, rescue and maintain production software. Code, infrastructure and accounts stay in your name.',
+    links: [{ label: 'See on-call engineering', href: '/services' }],
+  },
+};
+const objectiveKey = post.commercialObjective?.trim().toLowerCase();
+const commercial =
+  objectiveKey && objectiveKey !== 'none' ? commercialByObjective[objectiveKey] : null;
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
@@ -146,30 +204,73 @@ const portableTextComponents = {
     )
   }
 
+  {
+    relatedPosts.length > 0 && (
+      <section class="border-t border-rule" aria-labelledby="related-reading-heading">
+        <div class="container-page py-14 md:py-20">
+          <h2 id="related-reading-heading" class="display-md text-obsidian">
+            Related reading
+          </h2>
+          <div class="mt-8 divide-y divide-rule border-y border-obsidian">
+            {relatedPosts.map((related) => (
+              <article class="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline">
+                <p class="font-mono text-[11px] text-ink-soft tabular md:col-span-3">
+                  {related.category} · {formatDate(related.date)}
+                </p>
+                <div class="md:col-span-9">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">
+                    <a
+                      href={`/writing/${related.slug}`}
+                      class="transition-colors group-hover:text-cobalt"
+                    >
+                      {related.title}
+                    </a>
+                  </h3>
+                  <p class="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-ink-mid">
+                    {related.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    commercial && (
+      <section class="border-t border-obsidian bg-chalk-ash" aria-labelledby="article-next-step-heading">
+        <div class="container-page grid gap-8 py-12 md:grid-cols-12 md:py-16">
+          <div class="md:col-span-7">
+            <h2 id="article-next-step-heading" class="display-md text-obsidian">
+              {commercial.heading}
+            </h2>
+            <p class="body-copy mt-4 max-w-[56ch]">{commercial.intro}</p>
+          </div>
+          <div class="flex flex-col items-start gap-5 md:col-span-5 md:items-end md:self-center">
+            {commercial.links.map((link) => (
+              <a href={link.href} class="link-arrow">
+                <span>{link.label}</span>
+                {link.external ? (
+                  <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
+                ) : (
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="border-t border-obsidian bg-chalk-ash" aria-label="Further reading">
-    <div class="container-page flex flex-wrap items-center justify-between gap-6 py-10">
+    <div class="container-page py-8">
       <a href="/writing" class="link-arrow">
         <span>All articles</span>
         <IconArrow class="arrow h-3.5 w-3.5" />
       </a>
-      <div class="flex flex-wrap items-center gap-6">
-        <a href={slopcheck.url} class="link-arrow">
-          <span>Try SlopCheck free</span>
-          <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/prototype-rescue" class="link-arrow">
-          <span>Prototype Rescue Sprint (A$2,490 excluding GST)</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/assure" class="link-arrow">
-          <span>Axion Assure</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/services" class="link-arrow">
-          <span>On-call Engineering</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-      </div>
     </div>
   </section>
 </BaseLayout>

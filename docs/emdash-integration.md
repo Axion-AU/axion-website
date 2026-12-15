@@ -306,3 +306,70 @@ Production and start publishing content"), after staging verification.
   cleanup once EmDash publishing has operated for a while — until then
   the TS files are a frozen snapshot, not a second source of truth, and
   must not be edited (edits there no longer reach the site).
+
+## 3H publishing + discovery (2026-12-15)
+
+### Internal metadata model
+
+Three separate things live on each article; only the first is public.
+
+| Field | Public? | Meaning |
+|---|---|---|
+| `category` (Research / Guides / Engineering) | **Yes** — the only taxonomy rendered on the site | Public editorial category |
+| `internal_3h` (Hero / Hub / Help) | No | Internal production tier: Hero = evidence-led research, Hub = practical guides, Help = fixes and build notes. Informs planning, distribution and measurement only; **never appears in rendered output, URLs or labels** (founder correction, 2026-12-15) |
+| `commercial_objective` | No | Internal CTA selector: `slopcheck-scan`, `second-opinion`, `assure`, `prototype-rescue`, `on-call`, or `none`. Decides which single commercial block (if any) an article carries |
+| related posts | Yes | Template-selected (below); no manual wiring per article |
+
+Daily publishing quota is 3 posts, one per internal tier. Evening
+counting uses `internal_3h`, not the public category, so a Research
+category post can still count as whichever tier it was produced for.
+
+Publishing checklist (at draft creation, before review):
+
+1. Set `category` (public), `internal_3h` and `commercial_objective`
+   (internal). `commercial_objective: none` is a deliberate choice for
+   credibility-only pieces; unset also renders no CTA.
+2. Pass an explicit `slug`: short (≤ ~55 characters), keyword-led, no
+   leading symbol/number titles (`%`, `7 ways`) that slugify badly.
+   Never let the CMS derive it from the title; the slug is the public
+   URL and is stable once published.
+3. Editorial gate + independent review as usual, then publish.
+
+Template support for `commercial_objective` is code-ready but the
+EmDash schema field itself must still be created in the CMS
+(schema changes are admin actions, not code):
+`src/lib/emdash-writing.ts` maps `commercial_objective` to
+`post.commercialObjective` when present, and the article template
+renders the matching block only for a known non-`none` key. Until the
+field exists and is set per article, article pages render no commercial
+block. Prices in the blocks are the published offers (second opinion
+A$490 ex GST, Prototype Rescue Sprint A$2,490 ex GST), never invented
+in the template.
+
+Discovery is template-driven, no per-article wiring:
+
+- Homepage (`/`, SSR since this change) shows the three most recently
+  published posts by date in a "Latest writing" section after Proof,
+  cards labelled with the public category only. It renders only when
+  at least one post exists and degrades to nothing if the CMS query
+  fails.
+- `/writing` groups posts by public category (Research, Guides,
+  Engineering, then any others) with simple headings and counts,
+  date-desc within each group; the ItemList JSON-LD still lists every
+  post.
+- Article pages show Related reading (latest same-category first, then
+  most recent others, self excluded, capped at four) and, only when the
+  internal objective calls for one, the matching commercial block.
+  The old always-on generic commercial row is gone: it forced a pitch
+  onto credibility-only pieces.
+
+Side effects of the homepage SSR flip, handled in the same change: `/`
+is added explicitly to the merged sitemap (`src/pages/sitemap.xml.ts`)
+because it no longer appears in the prerendered URL set, and the
+built-site editorial gate verifies the homepage from captured SSR HTML
+(`scripts/capture-editorial-ssr.mjs` + `additionalHtml` in
+`editorial-gate.config.mjs`), the same pattern as newsletter/confirm.
+The Astro-generated `sitemap-index.xml` no longer lists `/` (it only
+covers prerendered pages); `/sitemap.xml` remains the complete sitemap.
+`OpenSourceActivity` and `ExperienceStrip` need no changes: both render
+from bundled data/markup with no per-request fetch.

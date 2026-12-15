@@ -22,6 +22,14 @@ export interface WritingPost {
   category: string;
   readingMinutes: number;
   targetQuery: string;
+  /**
+   * Internal-only commercial objective key (e.g. 'slopcheck-scan',
+   * 'second-opinion', 'assure', 'prototype-rescue', 'on-call', 'none').
+   * The EmDash schema field does not exist yet (see
+   * docs/emdash-integration.md); mapped defensively so it flows through
+   * when set. Never rendered as text; it only selects a template CTA.
+   */
+  commercialObjective?: string;
   ogImage?: string;
   faq?: {
     heading: string;
@@ -75,6 +83,9 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
     body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
   };
   if (typeof data.og_image === 'string' && data.og_image) post.ogImage = data.og_image;
+  if (typeof data.commercial_objective === 'string' && data.commercial_objective) {
+    post.commercialObjective = data.commercial_objective;
+  }
 
   const faqItems = Array.isArray(data.faq_items)
     ? data.faq_items
