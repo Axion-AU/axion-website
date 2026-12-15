@@ -70,4 +70,4 @@ Disallow: /newsletter/problem
 Disallow: /newsletter/unsubscribed
 Disallow: /writing/tradie-redesign-snapshots/
 
-Sitemap: https://axionventures.com.au/sitemap-index.xml
+Sitemap: https://axionventures.com.au/sitemap.xml
