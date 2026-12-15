@@ -27,6 +27,70 @@ const stats = [
 ];
 ---
 
+{variant === 'strip' ? (
+
+  <div>
+    {/* Tailark Dusk Stats 02 (MIT), adapted to three source-backed metrics. */}
+    <ul class="mt-10 grid gap-6 sm:grid-cols-3 md:mt-14 md:gap-12">
+      {stats.map((stat) => (
+        <li class="min-w-0 space-y-3 border-t border-obsidian pt-5">
+          <p class="text-5xl font-semibold leading-none tracking-tight text-obsidian tabular md:text-6xl">{stat.value}</p>
+          <p class="text-sm leading-relaxed text-ink-mid md:text-base">{stat.label}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 grid gap-6 border-t border-rule-strong pt-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <h3 class="display-md text-obsidian">Recent merged pull requests</h3>
+        <p class="mt-3 max-w-[36ch] text-sm leading-relaxed text-ink-mid">
+          Inspect the changes and the discussion on GitHub.
+        </p>
+        <a href="/writing/first-external-contributions" class="link-arrow mt-5">
+          <span>How we reviewed them</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+        <p class="mt-5 text-xs leading-relaxed text-ink-soft">
+          GitHub snapshot: {generatedDate}.
+        </p>
+      </div>
+      <div class="min-w-0 lg:col-span-8">
+        {recentMerges.length > 0 ? (
+          <ul class="divide-y divide-rule border-y border-rule-strong">
+            {recentMerges.map((merge) => (
+              <li class="flex min-w-0 items-start gap-3 py-4 sm:gap-4">
+                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-cobalt-wash text-cobalt-deep" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                    <circle cx="6" cy="5" r="2.5" />
+                    <circle cx="6" cy="19" r="2.5" />
+                    <circle cx="18" cy="9" r="2.5" />
+                    <path d="M6 7.5v9M8.5 19h1.5a8 8 0 0 0 8-7.5" />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <a href={merge.url} class="block break-words text-base font-semibold leading-snug text-obsidian hover:text-cobalt-deep hover:underline">
+                    {merge.title}
+                  </a>
+                  <p class="mt-1 flex flex-wrap items-baseline gap-x-2 text-xs leading-relaxed text-ink-soft">
+                    <span class="break-all font-mono">{merge.repository} #{merge.number}</span>
+                    <span aria-hidden="true">·</span>
+                    <a href={merge.authorUrl} class="break-all underline underline-offset-2 hover:text-cobalt-deep">@{merge.author}</a>
+                  </p>
+                </div>
+                <a href={merge.url} aria-label={`View pull request ${merge.repository} #${merge.number} on GitHub`} class="shrink-0 p-2 text-cobalt-deep hover:text-obsidian">
+                  <IconArrow direction="up-right" class="h-4 w-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="border-y border-rule py-5 text-sm text-ink-mid">No recent merged pull requests in this snapshot.</p>
+        )}
+      </div>
+    </div>
+  </div>
+) : (
+
 <div>
   <ul class="grid divide-y divide-obsidian border-y border-obsidian bg-chalk-raised sm:grid-cols-3 sm:divide-x sm:divide-y-0">
     {
@@ -66,23 +130,9 @@ const stats = [
     }
   </ul>
 
-  {
-    variant === 'strip' ? (
-      <div class="mt-8 flex flex-wrap items-center gap-6">
-        <a href="/contributors" class="link-arrow">
-          <span>Contributors and open source</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-        <a href="/writing/first-external-contributions" class="link-arrow">
-          <span>How we reviewed them</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
-      </div>
-    ) : (
-      <p class="mt-8 font-mono text-[11px] font-medium text-ink-soft">
-        Figures generated {generatedDate} from the GitHub API. A contributor here is the author of a
-        merged pull request, excluding the Axion owner account and bot accounts.
-      </p>
-    )
-  }
+  <p class="mt-8 font-mono text-[11px] font-medium text-ink-soft">
+    Figures generated {generatedDate} from the GitHub API. A contributor here is the author of a
+    merged pull request, excluding the Axion owner account and bot accounts.
+  </p>
 </div>
+)}
