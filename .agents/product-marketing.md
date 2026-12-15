@@ -17,7 +17,7 @@
 
 **Positioning direction under evaluation (not approved copy):** "You built it with AI. We'll make it ready for customers." Axion becomes the destination for founders who built with Claude Code, Codex, Cursor, Lovable, Bolt, Replit or GitHub Copilot and need a commercially viable, professionally designed, production-ready product. Status: **UNVALIDATED**, do not treat as settled positioning until researched and approved. Partial support already exists in live copy: `/services` describes "AI-built application rescue and production hardening", and four evidence-backed posts target AI-built app failure and readiness queries.
 
-**What it does:** Client engineering (On-call Forward Deployed Engineering: decide what to build, build and ship, harden and rescue, maintain and evolve), self-service and fixed-fee assessments (SlopCheck; A$690 second opinion; A$4,900 platform discovery), and a small number of Axion-owned ventures. Client work funds venture development.
+**What it does:** Client engineering (On-call Forward Deployed Engineering: decide what to build, build and ship, harden and rescue, maintain and evolve), self-service and fixed-fee assessments (SlopCheck; A$390 quote review; A$690 second opinion; A$4,900 platform discovery), and a small number of Axion-owned ventures. Client work funds venture development.
 
 **Assessment inputs (founder-confirmed 2026-12-09):** SlopCheck accepts public GitHub repositories, local private ZIP archives and published web URLs. Live URL analysis is a real capability; do not describe SlopCheck as source-code-only.
 
@@ -25,7 +25,7 @@
 
 **Product type:** Services + self-service software product (SlopCheck) + ventures.
 
-**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving both quotes); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access). No new pricing without founder approval.
+**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving both quotes, up to two short quotes for the same project); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access). Note: A$490 ex GST is Tender Check (tender and grant claim verification), a different offer, not Second Opinion. No new pricing without founder approval.
 
 ## Target Audience
 
@@ -150,8 +150,9 @@ Anticipated, not observed in sales. Validate with real enquiries.
 | Engineering slop | Fragile architecture, vulnerabilities, technical debt, unfinished functionality |
 | On-call FDE | Ongoing engineering partnership with continuity, scaled up or down as needed |
 | SlopCheck | Self-service software assessment; free in-browser scan and A$79 full-tree report. Accepts public GitHub repos, local private ZIPs and published web URLs |
-| Second opinion | A$690 fixed-fee review of one technical decision, written up in 3 working days from access |
-| Platform discovery | A$4,900 fixed-fee two-week investigation ending in a costed, portable brief |
+| Quote review | A$390 ex GST fixed-fee verdict on up to two short quotes for the same project, in 2 working days from receiving both quotes |
+| Second opinion | A$690 ex GST fixed-fee review of one technical decision, with a one-page recommendation within 3 working days of receiving access |
+| Platform discovery | A$4,900 ex GST fixed-fee two-week investigation ending in a costed, portable brief |
 | Keep / Improve / Remove / Defer | The four recommendations for every significant feature |
 
 ## Brand Voice
@@ -201,7 +202,7 @@ Source: `docs/project/editorial-guide.md` and approved copy deck, not invented a
 
 **Business goal:** Revenue generation is the immediate priority. Prefer service delivery over speculative platform development; client work funds venture development.
 
-**Conversion actions:** Run SlopCheck free → order A$79 full-tree report → book A$690 second opinion → book A$4,900 platform discovery → guided project enquiry (`/contact`, deterministic intake → Attio) → scoped engineering engagement → ongoing maintenance.
+**Conversion actions:** Run SlopCheck free → order A$79 full-tree report → book A$390 quote review or A$690 second opinion → book A$4,900 platform discovery → guided project enquiry (`/contact`, deterministic intake → Attio) → scoped engineering engagement → ongoing maintenance.
 
 **Current metrics:** **MISSING**, no analytics, advertising scripts or conversion baselines in the repo (by design). Do not infer performance.
 
