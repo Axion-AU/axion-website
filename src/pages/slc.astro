@@ -74,102 +74,147 @@ const slcJsonLd = [
   jsonLd={slcJsonLd}
   headerTheme="dark"
 >
-  <section class="stage-grid-bg flex min-h-[calc(100svh-4.5rem)] flex-col justify-center bg-stage text-stage-ink">
-    <div class="container-page py-24 md:py-32">
-      <h1 class="slc-opening-word">
-        <span class="block">Simple.</span>
-        <span class="block">Lovable.</span>
-        <span class="block text-stage-cobalt">Complete.</span>
-      </h1>
-      <p class="mt-10 max-w-[54ch] text-base leading-relaxed text-stage-muted md:text-lg">
-        Simple, Lovable, Complete (SLC) is a product framework by Jason Cohen. Axion applies it to
-        software built with AI tools and to digital products getting ready for paying customers.{' '}
-        <a
-          href="https://longform.asmartbear.com/slc/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-stage-ink underline decoration-stage-vermilion underline-offset-4 hover:text-stage-cobalt"
-        >
-          Read the original framework
+  <section class="slc-hero surface-dark bg-stage text-stage-ink" data-motion-skip>
+    <div class="container-page grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h1 class="slc-title">
+          <span class="slc-hero-line">Simple.</span>
+          <span class="slc-hero-line">Lovable.</span>
+          <span class="slc-hero-line text-stage-cobalt">Complete.</span>
+        </h1>
+        <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-stage-ink md:mt-10 md:text-xl">
+          Reduce scope rather than quality. Finish the whole customer journey.
+        </p>
+        <p class="mt-5 max-w-[55ch] text-base leading-relaxed text-stage-muted">
+          Simple, Lovable, Complete (SLC) is a product framework by Jason Cohen. Axion applies it to
+          software built with AI tools and to digital products getting ready for paying customers.
+          <a
+            href="https://longform.asmartbear.com/slc/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-stage-ink underline decoration-stage-vermilion underline-offset-4 hover:text-stage-cobalt"
+          >Read the original framework</a>.
+        </p>
+      </div>
+
+      <nav aria-label="Explore the three SLC principles" class="slc-map lg:col-span-5">
+        <a href="#simple" class="slc-hero-step group">
+          <svg viewBox="0 0 112 78" fill="none" aria-hidden="true" class="slc-map-icon">
+            <g stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="9" width="23" height="23"/><rect x="33" y="9" width="23" height="23"/>
+              <rect x="5" y="37" width="23" height="23" opacity=".4"/><rect x="33" y="37" width="23" height="23" opacity=".4"/>
+              <path d="M65 34h14m-5-5 5 5-5 5" opacity=".7"/>
+              <rect x="86" y="19" width="21" height="32" fill="#5e87ff" stroke="#5e87ff"/>
+              <path d="m10 42 13 13m0-13-13 13m28-13 13 13m0-13-13 13" stroke="#ff5a33"/>
+            </g>
+          </svg>
+          <span class="min-w-0">
+            <span class="block text-xl font-bold text-stage-ink">Simple</span>
+            <span class="mt-1 block text-sm text-stage-muted">Keep what the customer needs.</span>
+          </span>
+          <IconArrow class="h-5 w-5 shrink-0 text-stage-cobalt transition-transform group-hover:translate-x-1" />
         </a>
-      </p>
+        <a href="#lovable" class="slc-hero-step group">
+          <svg viewBox="0 0 112 78" fill="none" aria-hidden="true" class="slc-map-icon">
+            <rect x="10" y="12" width="92" height="54" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 24h92M21 34h44M21 42h29" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+            <rect x="21" y="50" width="37" height="8" rx="1" fill="#ff5a33"/>
+            <path d="m78 32 4 6 7 2-7 3-4 7-3-7-7-3 7-2 3-6Z" fill="#5e87ff"/>
+          </svg>
+          <span class="min-w-0">
+            <span class="block text-xl font-bold text-stage-ink">Lovable</span>
+            <span class="mt-1 block text-sm text-stage-muted">Make the core task feel effortless.</span>
+          </span>
+          <IconArrow class="h-5 w-5 shrink-0 text-stage-cobalt transition-transform group-hover:translate-x-1" />
+        </a>
+        <a href="#complete" class="slc-hero-step group">
+          <svg viewBox="0 0 112 78" fill="none" aria-hidden="true" class="slc-map-icon">
+            <path d="M15 39h82" stroke="#5e87ff" stroke-width="2"/>
+            {[15, 42, 69, 97].map((x) => (
+              <g>
+                <circle cx={x} cy="39" r="10" fill="#111315" stroke="#5e87ff" stroke-width="1.5"/>
+                <path d={`m${x-4} 39 3 3 5-6`} stroke="#f4f4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            ))}
+          </svg>
+          <span class="min-w-0">
+            <span class="block text-xl font-bold text-stage-ink">Complete</span>
+            <span class="mt-1 block text-sm text-stage-muted">Finish every essential step.</span>
+          </span>
+          <IconArrow class="h-5 w-5 shrink-0 text-stage-cobalt transition-transform group-hover:translate-x-1" />
+        </a>
+      </nav>
     </div>
   </section>
 
-  <section id="simple" class="border-b border-obsidian bg-chalk" data-slc-section>
-    <div class="container-page py-20 md:py-28">
-      <h2 class="slc-word slc-word-simple text-obsidian">Simple.</h2>
-      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
-        <div class="md:col-span-5">
-          <p class="lede text-obsidian">Trim excess scope early.</p>
-          <p class="body-copy mt-5 max-w-[52ch]">
-            AI coding tools make adding extra screens, settings, and dashboards effortless. Left
-            unchecked, prototypes accumulate features nobody asked for. We audit every capability
-            and classify it into four clear choices: keep, improve, remove, or defer.
-          </p>
-          <p class="body-copy mt-4 max-w-[52ch]">
-            Cutting unused code lowers ongoing support cost and makes the product far easier for
-            new customers to understand.
-          </p>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <FeatureInventory />
-        </div>
+  <section id="simple" class="slc-chapter border-b border-obsidian bg-chalk" data-slc-section>
+    <div class="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16 lg:items-start">
+      <div class="lg:col-span-5" data-motion>
+        <h2 class="slc-chapter-title text-obsidian">Simple.</h2>
+        <p class="display-md mt-7 text-obsidian">Trim excess scope early.</p>
+        <p class="body-copy mt-5 max-w-[52ch]">
+          AI coding tools make adding extra screens, settings, and dashboards effortless. Left
+          unchecked, prototypes accumulate features nobody asked for. We audit every capability
+          and classify it into four clear choices: keep, improve, remove, or defer.
+        </p>
+        <p class="body-copy mt-4 max-w-[52ch]">
+          Cutting unused code lowers ongoing support cost and makes the product far easier for
+          new customers to understand.
+        </p>
+      </div>
+      <div class="slc-exhibit lg:col-span-7" data-motion="1">
+        <FeatureInventory />
       </div>
     </div>
   </section>
 
-  <section id="lovable" class="border-b border-obsidian bg-engineering-tint" data-slc-section>
-    <div class="container-page py-20 md:py-28">
-      <h2 class="slc-word slc-word-lovable text-right text-obsidian">Lovable.</h2>
-      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
-        <div class="md:col-span-5">
-          <p class="lede text-obsidian">Make it a pleasure to use.</p>
-          <p class="body-copy mt-5 max-w-[52ch]">
-            Software can pass basic technical checks and still feel unfinished. Generic templates,
-            unclear hierarchy, robotic copy, and confusing navigation make prospective buyers
-            hesitate.
-          </p>
-          <p class="body-copy mt-4 max-w-[52ch]">
-            We review the user experience (UX), interface design, public copy, and core user path
-            together so important tasks feel straightforward from the first visit.
-          </p>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <BeforeAfter />
-        </div>
+  <section id="lovable" class="slc-chapter border-b border-obsidian bg-engineering-tint" data-slc-section>
+    <div class="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16 lg:items-center">
+      <div class="lg:col-span-4 lg:col-start-9 lg:row-start-1" data-motion>
+        <h2 class="slc-chapter-title text-cobalt-deep">Lovable.</h2>
+        <p class="display-md mt-7 text-obsidian">Make it a pleasure to use.</p>
+        <p class="body-copy mt-5 max-w-[52ch]">
+          Software can pass basic technical checks and still feel unfinished. Generic templates,
+          unclear hierarchy, robotic copy, and confusing navigation make prospective buyers
+          hesitate.
+        </p>
+        <p class="body-copy mt-4 max-w-[52ch]">
+          We review the user experience (UX), interface design, public copy, and core user path
+          together so important tasks feel straightforward from the first visit.
+        </p>
+      </div>
+      <div class="min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-1" data-motion="1">
+        <BeforeAfter />
       </div>
     </div>
   </section>
 
-  <section id="complete" class="border-b border-obsidian bg-chalk-ash" data-slc-section>
-    <div class="container-page py-20 md:py-28">
-      <h2 class="slc-word slc-word-complete text-obsidian">Complete.</h2>
-      <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
-        <div class="md:col-span-5">
-          <p class="lede text-obsidian">Finish what you start.</p>
-          <p class="body-copy mt-5 max-w-[52ch]">
-            An interactive demo still needs real plumbing before launch. We trace core journeys
-            end to end, replacing placeholders and dead ends while verifying authentication,
-            payments, data integrity, error recovery, and deployment safety.
-          </p>
-          <p class="body-copy mt-4 max-w-[52ch]">
-            Serious security, privacy, and data-integrity gaps are treated as strict release
-            blockers before going live.
-          </p>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <JourneyAssembly />
-        </div>
+  <section id="complete" class="slc-chapter border-b border-obsidian bg-chalk" data-slc-section>
+    <div class="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16 lg:items-start">
+      <div class="lg:col-span-5" data-motion>
+        <h2 class="slc-chapter-title text-obsidian">Complete.</h2>
+        <p class="display-md mt-7 text-obsidian">Finish what you start.</p>
+        <p class="body-copy mt-5 max-w-[52ch]">
+          An interactive demo still needs real plumbing before launch. We trace core journeys
+          end to end, replacing placeholders and dead ends while verifying authentication,
+          payments, data integrity, error recovery, and deployment safety.
+        </p>
+        <p class="body-copy mt-4 max-w-[52ch]">
+          Serious security, privacy, and data-integrity gaps are treated as strict release
+          blockers before going live.
+        </p>
+      </div>
+      <div class="slc-exhibit lg:col-span-7" data-motion="1">
+        <JourneyAssembly />
       </div>
     </div>
   </section>
 
   <section class="border-b border-obsidian bg-chalk">
     <div class="container-page py-20 md:py-28">
-      <div class="border border-obsidian bg-chalk-raised p-6" aria-labelledby="slc-faq-heading">
-        <h2 id="slc-faq-heading" class="display-md">Questions about Simple, Lovable, Complete</h2>
-        <div class="mt-5 border-t border-obsidian">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-16" aria-labelledby="slc-faq-heading">
+        <h2 id="slc-faq-heading" class="display-lg max-w-[18ch] lg:col-span-4">Questions about Simple, Lovable, Complete</h2>
+        <div class="border-t border-obsidian lg:col-span-8">
           {
             faqEntries.map((entry) => (
               <details class="group border-b border-rule">
@@ -191,7 +236,7 @@ const slcJsonLd = [
     </div>
   </section>
 
-  <section class="bg-stage text-stage-ink">
+  <section class="surface-dark bg-stage text-stage-ink">
     <div class="container-page py-20 md:py-28">
       <div class="grid gap-10 md:grid-cols-12 md:gap-10">
         <div class="md:col-span-8">
@@ -242,27 +287,71 @@ const slcJsonLd = [
   </section>
 </BaseLayout>
 
-<script>
-  const initSectionEffects = () => {
-    const sections = document.querySelectorAll<HTMLElement>('[data-slc-section]');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('slc-active');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      sections.forEach((section) => observer.observe(section));
-    } else {
-      sections.forEach((section) => section.classList.add('slc-active'));
-    }
-  };
+<style>
+  .slc-hero {
+    background-image: radial-gradient(ellipse at 100% 15%, #16254c 0%, transparent 64%);
+  }
 
-  initSectionEffects();
-  document.addEventListener('astro:page-load', initSectionEffects);
-</script>
+  .slc-title {
+    font-size: clamp(3.45rem, 8.3vw, 8.2rem);
+    line-height: .91;
+    letter-spacing: -.058em;
+    font-weight: 800;
+  }
+
+  .slc-hero-line { display: block; }
+
+  .slc-map {
+    min-width: 0;
+    border-top: 1px solid var(--color-stage-rule-strong);
+  }
+
+  .slc-hero-step {
+    display: grid;
+    grid-template-columns: minmax(3.6rem, 6.5rem) minmax(0, 1fr) auto;
+    gap: clamp(.65rem, 1.6vw, 1.5rem);
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.65rem) .25rem;
+    border-bottom: 1px solid var(--color-stage-rule-strong);
+    transition: background-color 180ms ease;
+  }
+
+  .slc-hero-step:hover, .slc-hero-step:focus-visible {
+    background-color: rgba(94, 135, 255, .08);
+  }
+
+  .slc-map-icon {
+    width: 100%;
+    height: auto;
+    color: var(--color-stage-muted);
+  }
+
+  .slc-chapter { scroll-margin-top: 6rem; }
+
+  .slc-chapter-title {
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    line-height: .95;
+    letter-spacing: -.055em;
+    font-weight: 790;
+  }
+
+  #lovable .slc-chapter-title { font-size: clamp(3rem, 5.25vw, 5.2rem); }
+
+  .slc-exhibit {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 1px solid var(--color-rule-strong);
+    background: var(--color-chalk-raised);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slc-hero-line, .slc-hero-step {
+      animation: axion-enter 620ms var(--motion-ease) both;
+    }
+    .slc-hero-line:nth-child(2) { animation-delay: 90ms; }
+    .slc-hero-line:nth-child(3) { animation-delay: 180ms; }
+    .slc-hero-step:nth-child(1) { animation-delay: 160ms; }
+    .slc-hero-step:nth-child(2) { animation-delay: 245ms; }
+    .slc-hero-step:nth-child(3) { animation-delay: 330ms; }
+  }
+</style>
