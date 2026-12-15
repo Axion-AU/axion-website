@@ -13,7 +13,7 @@
  *
  * Usage:
  *   EMDASH_BASE_URL=https://axion-ventures-staging.finneh.workers.dev \
- *   EMDASH_PAT=ec_pat_... node scripts/emdash-check-editorial.mjs [--collection writing]
+ *   EMDASH_PAT=ec_pat_... node scripts/emdash-check-editorial.mjs [--collection writing or policy]
  *
  * The PAT must belong to a user with content:read (and, for drafts,
  * content:read_drafts permission via role). Stallard's integration user is
@@ -89,7 +89,7 @@ for (const item of items) {
   const commitmentParagraphs = (Array.isArray(data.commitments) ? data.commitments : [])
     .map((c) => (typeof c === 'string' ? c : c?.paragraph ?? c?.text ?? ''))
     .filter((t) => typeof t === 'string' && t.length > 0);
-  const texts = collection === 'policies'
+  const texts = collection === 'policy'
     ? [
         data.title,
         data.summary,
@@ -109,7 +109,7 @@ for (const item of items) {
         bodyText(data.body),
       ].filter((t) => typeof t === 'string' && t.length > 0);
   for (const text of texts) {
-    const findings = auditEditorialText(text, { scope: collection === 'policies' ? 'public-copy' : 'writing-post' });
+    const findings = auditEditorialText(text, { scope: collection === 'policy' ? 'public-copy' : 'writing-post' });
     for (const f of findings) {
       failures++;
       const extra = f.message ? ` — ${f.message}` : f.suggestion ? ` (use "${f.suggestion}")` : '';
