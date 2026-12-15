@@ -161,6 +161,7 @@ export const slopCheckTiers: SlopCheckTier[] = [
 
 export type AssessmentTier = {
   topic: 'quote-review' | 'second-opinion' | 'discovery';
+  featured?: boolean;
   title: string;
   price: string;
   duration: string;
@@ -189,14 +190,15 @@ export const assessmentTiers: AssessmentTier[] = [
   },
   {
     topic: 'second-opinion',
+    featured: true,
     title: 'Second opinion',
-    price: 'A$490',
+    price: 'A$690',
     duration: 'Fixed fee · 3 working days from access',
     suits:
       'Founders or engineering leads deciding one technical question: build versus buy, architecture direction, or checking a vendor quote.',
     access:
       'Read-only repository access (GitHub or GitLab) plus a short note describing the decision and constraints.',
-    ctaLabel: 'Book A$490 second opinion',
+    ctaLabel: 'Book A$690 second opinion',
     highlights: [
       'One-page written engineering assessment sent by email',
       'Trade-offs weighed against your budget, timeline and team constraints',
@@ -206,13 +208,13 @@ export const assessmentTiers: AssessmentTier[] = [
   {
     topic: 'discovery',
     title: 'Platform discovery',
-    price: 'A$9,900',
+    price: 'A$4,900',
     duration: 'Fixed fee · 2 weeks from access',
     suits:
       'Organisations facing a slow, fragile or stalled system before funding a rebuild, repair or partner handover.',
     access:
       'Read-only access to repositories, hosting and deployment panels, plus brief conversations with people using the system.',
-    ctaLabel: 'Book A$9,900 platform discovery',
+    ctaLabel: 'Book A$4,900 platform discovery',
     highlights: [
       'Plain-English inventory of what exists, what is duplicated and how access works',
       'Prioritised list of issues with effort estimates',

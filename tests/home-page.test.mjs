@@ -16,6 +16,10 @@ test('Homepage FAQ answers stay grounded in the published homepage facts', () =>
   assert.ok(page.includes('Melbourne'));
   assert.ok(page.includes('SlopCheck'));
   assert.ok(page.includes('A$79'));
+  assert.ok(page.includes('A$759 including GST'));
+  assert.ok(page.includes('A$5,390 including GST'));
+  assert.ok(!page.includes('A$539 including GST'));
+  assert.ok(!page.includes('A$10,890 including GST'));
   assert.ok(page.includes('Fusion'));
   assert.ok(page.includes('Zetto') || page.includes('Ventures'));
 });

@@ -49,8 +49,9 @@ export default {
   commercialRegistry: [
     { id: 'slopcheck-free', name: 'SlopCheck Free', price: 'A$0', gst: 'n/a' },
     { id: 'slopcheck-report', name: 'SlopCheck Full-Tree Report', price: 'A$79', gst: 'incl. GST', turnaround: '30–90 minutes' },
-    { id: 'second-opinion', name: 'Engineering Second Opinion', price: 'A$490', gst: 'ex GST', turnaround: '3 working days' },
-    { id: 'platform-discovery', name: 'Platform Discovery', price: 'A$9,900', gst: 'ex GST', turnaround: '2 weeks' },
+    { id: 'quote-review', name: 'Quote Review', price: 'A$390', gst: 'ex GST', turnaround: '2 working days' },
+    { id: 'second-opinion', name: 'Engineering Second Opinion', price: 'A$690', gst: 'ex GST', turnaround: '3 working days' },
+    { id: 'platform-discovery', name: 'Platform Discovery', price: 'A$4,900', gst: 'ex GST', turnaround: '2 weeks' },
     { id: 'prototype-rescue', name: 'AI Prototype Rescue Sprint', price: 'A$2,490', gst: 'ex GST', turnaround: '5 working days' },
     { id: 'launch-readiness', name: 'Axion Assure Launch-Readiness Pass', price: 'A$990', gst: 'ex GST', turnaround: '3 working days' },
     { id: 'tender-check', name: 'Tender and Grant Claim Check', price: 'A$490', gst: 'ex GST', turnaround: '3 working days' },

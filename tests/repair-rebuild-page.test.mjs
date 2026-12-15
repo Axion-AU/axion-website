@@ -16,7 +16,7 @@ test('Repair-or-rebuild page carries WebApplication and FAQPage schema without d
 test('Repair-or-rebuild FAQ answers stay grounded in the published decision guide and limits', () => {
   assert.ok(page.includes('six questions'));
   assert.ok(page.includes('action plan'));
-  assert.ok(page.includes('A$490'));
+  assert.ok(page.includes('A$690'));
   assert.ok(page.includes('A$2,490'));
   assert.ok(page.includes('ex GST'));
   assert.ok(page.includes('id="repair-faq-heading"'));

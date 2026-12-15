@@ -8,7 +8,7 @@ web
 
 ## Users
 
-1. **Organisations evaluating technical help:** Technical leaders, founders, and operational decision-makers who need a fixed-scope second opinion (A$490), a platform discovery (A$9,900), system modernisation/rescue, or product engineering.
+1. **Organisations evaluating technical help:** Technical leaders, founders, and operational decision-makers who need a fixed-scope second opinion (A$690), a platform discovery (A$4,900), system modernisation/rescue, or product engineering.
 2. **Venture partners, collaborators, and investors:** People evaluating Axion's shared-prosperity thesis, commercial alignment, and venture track record.
 3. **Public and policy stakeholders:** Visitors, clients, and regulators checking Axion's nine public operating commitments, AI disclosure, privacy practices, and honest venture status.
 
@@ -18,7 +18,7 @@ Axion Ventures is an independent, for-profit venture studio and software enginee
 
 ## Positioning
 
-Axion combines verified production engineering case studies (Fusion Engage, Fusion Signal, Transport Inequality Engine) with explicit public operating commitments (nine linked policy pages), transparent fixed-fee entry assessments (A$490 second opinion and A$9,900 platform discovery, AUD ex-GST), and unvarnished venture status disclosures where concepts on hold are stated plainly rather than dressed up as live products.
+Axion combines verified production engineering case studies (Fusion Engage, Fusion Signal, Transport Inequality Engine) with explicit public operating commitments (nine linked policy pages), transparent fixed-fee entry assessments (A$690 second opinion and A$4,900 platform discovery, AUD ex-GST), and unvarnished venture status disclosures where concepts on hold are stated plainly rather than dressed up as live products.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ Axion combines verified production engineering case studies (Fusion Engage, Fusi
 
 ## Capabilities and Constraints
 
-- **Assessments & Services:** Must preserve the A$490 second opinion (three working days from access) and A$9,900 platform discovery (two weeks from access), plus four engineering disciplines (technical discovery, product engineering, modernisation and rescue, AI and automation). Fees are in Australian dollars, excluding GST, and assessments identify issues needing further assurance without certifying a platform as safe for live use.
+- **Assessments & Services:** Must preserve the A$690 second opinion (three working days from access) and A$4,900 platform discovery (two weeks from access), plus four engineering disciplines (technical discovery, product engineering, modernisation and rescue, AI and automation). Fees are in Australian dollars, excluding GST, and assessments identify issues needing further assurance without certifying a platform as safe for live use.
 - **Ventures & Regulatory Accuracy:** Nexus, Forge and Zetto are the studio's current work and share the adaptive coach as a foundation. Public copy names that foundation and adds no detail about it. Nexus has no authorisation to take deposits and offers no financial products; that notice is retained. MunchRun remains paused and offers no delivery service; its route is preserved but it is not listed as current work.
 - **Fusion Work (editorial):** Case studies and marketing copy for Fusion Engage, Fusion Signal and TIE describe the problem solved, the software designed and delivered, the engineering capability demonstrated and the outcome achieved. Do not volunteer relationship, association or compensation details, and do not invent commercial arrangements, endorsements or testimonials. Disclose only where legally required or material to a specific claim. Known gaps stay where they qualify a specific claim about the system; internal implementation detail and unnecessary caveats stay out of public copy. See `docs/project/decisions.md` D11.
 - **Attribution & Ownership:** Ethan Cornwill brings 13 years of open-source software experience; his father, an occasional collaborator, brings 32 years in enterprise software environments; network contributors participate as confirmed in writing before an engagement starts. Client code, infrastructure, and accounts remain in the client's name.
@@ -47,7 +47,7 @@ Axion combines verified production engineering case studies (Fusion Engage, Fusi
 - Production MDX case studies: `src/content/work/fusion-engage.mdx` and `src/content/work/fusion-signal.mdx` (with real codebase metrics, architectural gates, and known gaps).
 - Live public tool: Transport Inequality Engine (`https://transportscore.fusionparty.org.au` and `/methodology`).
 - Nine public operating policies (`ethics`, `ai`, `privacy`, `commercial`, `open-source`, `product-design`, `security`, `outreach`, `venture-development`).
-- Fixed-fee assessment offers (`A$490` second opinion, `A$9,900` platform discovery).
+- Fixed-fee assessment offers (`A$690` second opinion, `A$4,900` platform discovery).
 - **Absences (must never be fabricated):** No invented client testimonials, no unverified customer logos, no fabricated metrics or live-user claims for Nexus Mutual or MunchRun.
 
 ## Product Principles
