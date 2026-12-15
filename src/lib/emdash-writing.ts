@@ -20,6 +20,8 @@ export interface WritingPost {
   /** YYYY-MM-DD (UTC date of the published datetime), as rendered before. */
   date: string;
   category: string;
+  /** Entry-level publication timestamp (ISO) when EmDash provides it; used only as a same-date sort tie-break, never rendered. */
+  publishedAt?: string;
   readingMinutes: number;
   targetQuery: string;
   /**
@@ -43,6 +45,8 @@ export interface WritingPost {
 type EntryLike = {
   id?: unknown;
   slug?: unknown;
+  publishedAt?: unknown;
+  createdAt?: unknown;
   data?: Record<string, unknown>;
 };
 
@@ -82,6 +86,13 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
     targetQuery: String(data.target_query ?? ''),
     body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
   };
+  const publishedAt =
+    typeof entry?.publishedAt === 'string' && entry.publishedAt
+      ? entry.publishedAt
+      : typeof entry?.createdAt === 'string' && entry.createdAt
+        ? entry.createdAt
+        : undefined;
+  if (publishedAt) post.publishedAt = publishedAt;
   if (typeof data.og_image === 'string' && data.og_image) post.ogImage = data.og_image;
   if (typeof data.commercial_objective === 'string' && data.commercial_objective) {
     post.commercialObjective = data.commercial_objective;
@@ -110,12 +121,17 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
   return post;
 }
 
-/** Newest first; slug-desc tie-break keeps same-date order deterministic
- *  and identical to the pre-migration index order. */
+/** Newest first by publication date; same-date posts order by actual
+ *  publish timestamp when available (3 posts/day means same-date ties are
+ *  routine, and slug order would bury the newest). Slug-desc remains the
+ *  final deterministic fallback. */
 export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
   return posts.sort((a, b) => {
-    if (a.date === b.date) return a.slug < b.slug ? 1 : -1;
-    return a.date < b.date ? 1 : -1;
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.publishedAt && b.publishedAt && a.publishedAt !== b.publishedAt) {
+      return a.publishedAt < b.publishedAt ? 1 : -1;
+    }
+    return a.slug < b.slug ? 1 : -1;
   });
 }
 
