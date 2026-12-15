@@ -16,6 +16,30 @@ test('Assure page carries CollectionPage, Service and FAQPage schema', () => {
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
 });
 
+test('Assure catalogue surfaces ADM Check and routes OSS tools to their own pages', () => {
+  const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+  // ADM Check (A$149) is in the product cards, the ItemList schema and the Assure nav.
+  assert.ok(page.includes("name: 'ADM Check'"));
+  assert.ok(page.includes("href: '/adm-check'"));
+  assert.ok(page.includes('A$149 ex GST'));
+  assert.ok(page.includes("name: 'ADM Check', url: `${site.url}/adm-check`"));
+  assert.ok(site.includes("label: 'ADM Check'"));
+  assert.ok(site.includes("href: '/adm-check'"));
+  assert.ok(site.includes("'/adm-check'"));
+  // Bundlebound and QuarantineCheck route to their axion-website pages, not straight to GitHub.
+  assert.ok(page.includes("href: '/bundlebound'"));
+  assert.ok(page.includes("href: '/quarantine-check'"));
+  assert.ok(!page.includes('github.com/Axion-AU/bundlebound'));
+  assert.ok(!page.includes('github.com/Axion-AU/quarantinecheck'));
+  assert.ok(site.includes("'/bundlebound'"));
+  assert.ok(site.includes("'/quarantine-check'"));
+});
+
+test('Assure page carries no decorative label above a heading', () => {
+  assert.ok(!page.includes('slot="meta"'));
+  assert.ok(!page.includes('label-mono'));
+});
+
 test('Assure FAQ answers stay grounded in the published products, fees and limits', () => {
   assert.ok(page.includes('SlopCheck'));
   assert.ok(page.includes('Tender Check'));
