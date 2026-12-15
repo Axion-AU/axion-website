@@ -209,11 +209,14 @@ regenerated with pnpm 12.16.1 and frozen install verified in a clean copy.
 Workers Builds preview trigger for feature branches runs `npm run build`
 + `npx wrangler preview` (never deploys production from a PR branch); the
 production trigger on `main` is the promotion deploy path — re-verify its
-build log (`cf builds logs get <uuid>`) at promotion time. Preview also
-requires explicit binding IDs: the adapter-generated SESSION KV had no
-namespace_id and preview creation failed with error 10021, so the root
-config now pins the provisioned prod SESSION KV (`axion-ventures-session`)
-and D1 (`axion-emdash`) IDs explicitly.
+build log (`cf builds logs get <uuid>`) at promotion time. Preview needs
+the root config's `previews` section: the adapter injects a bare SESSION
+binding (no namespace_id) into preview config unless previews declare one
+(error 10021, builds b7e03e23/1268adbc; mechanism read in the installed
+adapter source). Root config therefore pins prod D1/SESSION IDs both
+top-level and under `previews`; local `wrangler preview` then succeeds
+(preview URL on workers.dev; previews share prod-named bindings, so do
+not use a preview URL's EmDash admin for editing — staging is the editor).
 
 ## Founder step remaining (staging wizard, ~3 minutes)
 
