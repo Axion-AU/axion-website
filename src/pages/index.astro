@@ -22,7 +22,7 @@ import { listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
 // down with it, so a fetch failure degrades to no writing section.
 let latestWriting: { category: string; slug: string; title: string; description: string; date: string; readingMinutes: number }[] = [];
 try {
-  const { posts, cacheHint } = await listWritingPosts();
+  const { posts, cacheHint } = await listWritingPosts({ limit: 3 });
   if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
   latestWriting = sortWritingPosts([...posts]).slice(0, 3);
 } catch {

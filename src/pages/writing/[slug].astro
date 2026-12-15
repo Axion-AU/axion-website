@@ -34,7 +34,7 @@ if (!post) {
 // list rather than failing the article itself.
 let relatedPosts: WritingPost[] = [];
 try {
-  const { posts: allPosts } = await listWritingPosts();
+  const { posts: allPosts } = await listWritingPosts({ limit: 12 });
   const sorted = sortWritingPosts([...allPosts]).filter((p) => p.slug !== post.slug);
   const sameCategory = sorted.filter((p) => p.category === post.category);
   const others = sorted.filter((p) => p.category !== post.category);
