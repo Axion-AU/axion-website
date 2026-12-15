@@ -73,10 +73,10 @@ export default defineConfig({
     mdx(),
     react(),
     emdash({
-      // Public origin for sitemap/robots/MCP/JSON-LD URLs. Set at build time
-      // per environment (staging workers.dev URL; production sets
-      // https://axionventures.com.au). Unset = request origin.
-      ...(process.env.EMDASH_SITE_URL ? { siteUrl: process.env.EMDASH_SITE_URL } : {}),
+      // Public origin for EmDash-generated URLs (sitemap/robots/MCP/previews).
+      // Production builds (Workers Builds, no env override) default to the
+      // canonical origin; staging builds override via EMDASH_SITE_URL.
+      siteUrl: process.env.EMDASH_SITE_URL ?? 'https://axionventures.com.au',
       database: d1({ binding: 'DB' }),
       storage: r2({ binding: 'MEDIA' }),
     }),
