@@ -12,7 +12,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .motion-entered {
-    animation: axion-enter var(--motion-enter) var(--motion-ease) both;
+    animation: axion-enter var(--motion-enter) var(--motion-ease) backwards;
   }
 
   [data-motion="1"].motion-entered { animation-delay: 55ms; }
