@@ -453,8 +453,8 @@ export function buildInternalBrief(
   if (data.need === 'assessment') {
     recommendedTrack =
       data.budgetBand === 'under-2k' || data.budgetBand === 'unsure'
-        ? 'A$490 Second Opinion (or SlopCheck Free first)'
-        : 'A$490 Second Opinion / A$9,900 Platform Discovery';
+        ? 'A$690 Second Opinion (or SlopCheck Free first)'
+        : 'A$690 Second Opinion / A$4,900 Platform Discovery';
   } else if (data.need === 'ai-remediation' || data.maturity === 'ai-built') {
     recommendedTrack = 'SlopCheck assessment -> Hardening / Rescue sprint';
   } else if (data.need === 'rescue') {

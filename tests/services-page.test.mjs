@@ -15,9 +15,9 @@ test('Services page carries Service and FAQPage schema without duplicate Breadcr
 
 test('Services FAQ answers stay grounded in published areas, fees and terms', () => {
   assert.ok(page.includes('platform discovery'));
-  assert.ok(page.includes('A$490'));
+  assert.ok(page.includes('A$690'));
   assert.ok(page.includes('A$2,490'));
-  assert.ok(page.includes('A$9,900'));
+  assert.ok(page.includes('A$4,900'));
   assert.ok(page.includes('ex GST'));
   assert.ok(page.includes('id="services-faq-heading"'));
 });
