@@ -1,0 +1,240 @@
+# EmDash integration — architecture, workflow, evidence
+
+Status: **staging live (pre-wizard), production untouched by this change**
+Branch: `feature/emdash-integration` (from `origin/main` 78fb1b0)
+Staging: https://axion-ventures-staging.finneh.workers.dev (Worker `axion-ventures-staging`, D1 `axion-emdash-staging`, R2 `axion-emdash-staging-media`, KV `axion-emdash-staging-session`)
+Production (not promoted): Worker `axion-ventures`, version `cbdc66fa…` (see Incident)
+
+EmDash version: **1.8.0 stable** (published 2026-12-14, MIT, Cloudflare/emdash-cms).
+Sources: docs.emdashcms.com, github.com/emdash-cms/emdash releases, npm registry (checked 2026-12-15).
+
+## Decision summary
+
+Adopt EmDash as the editorial CMS for **writing** only, in staging first, at $0:
+
+- Site output flips `static → server` (EmDash requirement — admin/API/live
+  content are runtime-served). All 49 existing pages keep rendering
+  identically via `export const prerender = true`; only `/writing`,
+  `/writing/[slug]`, `/rss.xml`, `/sitemap.xml` and `/404` render per-request.
+  API endpoints were already `prerender = false` SSR, so the Worker already
+  ran server code in production.
+- File-based Astro collections (`src/content/work` MDX case studies) coexist
+  unchanged. Research pages + datasets stay in git (requirement: repo owns
+  research artefacts). Policies and marketing pages stay code (see Scope).
+- Publishing is runtime: publish in EmDash → page live immediately, no build
+  or deploy (proven locally, see Evidence). This is the point of the change.
+- Merged sitemap: EmDash serves its own `/sitemap.xml` index covering only
+  EmDash collections, which would drop all static pages from search engines.
+  `src/pages/sitemap.xml.ts` owns `/sitemap.xml` instead (page route wins
+  over the injected route — verified) and merges the build-time prerendered
+  URL set (`src/lib/generated-static-urls.json`, written by an Astro build
+  hook) with live writing posts + lastmod. `/sitemap-index.xml` (Astro) and
+  the hand-written `/robots.txt` remain static assets and win in production
+  (verified on staging; dev-mode shadowing differs — production truth counts).
+
+## Content model (collection `writing`)
+
+Fields (snake_case — EmDash slugs must be lowercase; the seed validator
+enforces this): `title` (string, req), `description` (text, req),
+`category` (string, req), `date` (datetime, req), `reading_minutes`
+(integer), `target_query` (string, editorial intent, not rendered),
+`og_image` (string, optional), `faq_heading`, `faq_heading_id`, `faq_intro`
+(texts, optional), `faq_items` (repeater: question/answer), `body`
+(Portable Text, req). Byline seeded: Ethan Cornwill.
+
+Block conversion from `src/data/writing/types.ts`:
+`p→normal`, `h2→h2`, `ul→bullet list items`, `quote→blockquote`,
+`code→axionCode{text}`, `table→axionTable{headers,rows}`,
+`compare→axionCompare{…}` (custom Portable Text types rendered by
+`src/components/writing/*` with the exact pre-migration markup/classes).
+
+Migration tooling: `scripts/emdash-generate-seed.mjs` (`npm run emdash:seed`)
+regenerates `seed/seed.json` deterministically from `src/data/writing/posts/*`.
+Verified lossless before any deletion: 248 source texts (blocks, FAQ, meta)
+all present in seed output, 0 missing; `emdash seed --validate` passes
+(after fixing two real schema errors it caught: camelCase slugs, byline ref
+must be the byline **id**). Seed *schema* auto-applies to an empty DB on
+first request; seed *content* is applied only when an administrator chooses
+sample content in the setup wizard (❗ remaining founder step on staging).
+
+Scope (Hero/Hub/Help): Hero = offer/product pages — code, unchanged (design
+and conversion paths are engineering artefacts, not editorial copy). Hub =
+`/writing` + `/research` indexes — writing list is now EmDash-driven;
+research index stays code because studies are bespoke data pages.
+Help = policies/tools — code, unchanged (stable, legally sensitive, no
+editorial velocity benefit). Work case studies (MDX) are the natural
+phase-2 candidate once writing proves out; converting them now would add
+Portable Text risk for embedded-component MDX with no editorial gain.
+
+## Editorial workflow (Stallard via MCP)
+
+EmDash exposes a native MCP server at `/_emdash/api/mcp` (78 tools:
+content CRUD/publish/schedule/revisions/trash, media, schema, taxonomies,
+site transfer). Auth is Bearer PAT only (session cookies do not work);
+scopes are checked separately from role. Least-privilege Stallard identity:
+
+- User: **Author** (30) — can publish own content, cannot touch schema,
+  settings, users or transfers.
+- PAT scopes: `content:read`, `content:write`, `media:read`, `media:write`.
+  Explicitly **no** `schema:*`, `settings:*`, `transfer:*`, `admin`.
+  (Note: `content:write` also grants taxonomies/menus manage per EmDash
+  docs — accepted, recorded.)
+- Writes are optimistic-concurrency checked (`_rev` required; stale token →
+  CONFLICT, proven locally). Updating published content stages a draft;
+  publish is a separate explicit call.
+
+Publish path (no step may be skipped):
+
+1. Create draft via MCP `content_create` (status=draft) or admin UI.
+2. `EMDASH_PAT=… npm run emdash:check` — deterministic editorial gate over
+   MCP-read content (same rules as build-time `qa:editorial`). Must pass.
+3. Independent non-author review under the content-production gate
+   (humanizer/copywriting/copy-editing skills + repo editorial context;
+   reviewer is not the author). CMS does not bypass this.
+4. Preview via per-entry signed `_preview` URL (or publish then verify).
+5. `content_publish` with current `_rev`.
+6. `npm run emdash:verify <baseUrl>` — merged sitemap fetch, every URL 200,
+   writing canonicals + JSON-LD parse. Evidence goes in the ops log.
+7. Distribution (existing infra, no new build): RSS updates automatically
+   from the same live query. Newsletter = Resend broadcast referencing the
+   article (existing double-opt-in list; interests: research/assurance/
+   products). Social = manual/agent post linking the article. Neither is
+   automated by EmDash; nothing duplicated.
+
+OpenClaw MCP wiring (after Ethan's staging wizard creates the PAT):
+add server `emdash-staging` → `https://axion-ventures-staging.finneh.workers.dev/_emdash/api/mcp`,
+transport http, header `Authorization: Bearer ${EMDASH_STAGING_PAT}` with the
+PAT stored at `~/.config/emdash/staging.pat` (0600, outside git). Same shape
+for production at promotion (`emdash-production`).
+
+## Costs (all $0, verified against free tiers 2026-12-15)
+
+| Resource | Free allowance | Expected use |
+|---|---|---|
+| Workers | 100k req/day, 10 ms CPU/invocation | Trivial traffic; SSR only on writing/rss/sitemap |
+| D1 | 5M reads/day, 100k writes/day, 5 GB | Ample |
+| R2 | 10 GB-month, 1M Class A, 10M Class B | Ample |
+| KV (SESSION) | 100k reads/day, 1k writes/day | Sign-ins only |
+| Images transforms | 5,000 unique/mo | `cloudflare-binding` service; watch if media grows |
+
+Paid gates to avoid (the $0 constraint bites here, documented honestly):
+site-package import/export requires Workers Paid ($5/mo floor — media
+hashing exceeds 10 ms CPU), and sandboxed/marketplace plugins require Paid
+(Worker Loader). We use neither. Backup therefore uses D1 export + R2 sync
+(below), not site packages. Routine SSR/admin CPU under the 10 ms cap is
+**not benchmarked by EmDash** — unverified; staging observability
+(`wrangler tail`, `exceededCpu`) is the check before promotion.
+
+## Backup, restore, rollback
+
+Recovery point = three things together (EmDash docs: JSON backups alone
+cannot be restored):
+
+1. **D1 export** — `wrangler d1 export axion-emdash[-staging] --remote`
+   (exclude `_emdash_fts_*` tables; plain export fails once FTS5 exists).
+   D1 Time Travel also retains 7 days on Free.
+2. **R2 media sync** — bucket contents are the originals (served via
+   `/_emdash/api/media/file/`; do not expose `backups/` prefix publicly).
+3. **`EMDASH_ENCRYPTION_KEY`** — staging key backed up at
+   `~/.config/emdash/staging-encryption-key` (0600, outside git).
+   Loss = encrypted plugin settings unreadable. Generate one per environment.
+
+Restore: redeploy prior Worker version, restore D1 from export/Time Travel,
+sync R2, set the same encryption key, stop writes during the window. Core
+DB migrations are **forward-only** — rollback after a migration means
+restore-the-recovery-point, not a down-migration.
+Code rollback (no migration involved): `wrangler rollback <version-id>`
+(proven in the Incident below). Content rollback: EmDash revision restore
+(replaces draft; re-publish to go live) or trash/restore + unpublish.
+
+## Acceptance evidence (2026-12-15)
+
+| Requirement | Evidence | Result |
+|---|---|---|
+| Current stable EmDash + docs compat | 1.8.0 (2026-12-14), MIT; docs prescribe `output:"server"`, D1+R2, live collections | ✔ assessed |
+| Existing arch preserved, no rewrite | Astro 7.4 kept; 49 pages prerender-identical; adapter stays v14; `astro check` 0 errors; full `npm run qa` exit 0 (editorial 118 files, built gate 69 HTML/6077 links, tests 179/179) | ✔ |
+| Design/components unchanged | Local CF-dev vs production HTML: article visible text **identical** (4,632 and 7,861 chars), element/class counts identical (h2/p/ul/pre), compare images 12/12 | ✔ |
+| URLs, canonical, JSON-LD | Title/canonical/description identical; JSON-LD **byte-identical** (5 blocks incl. Article + FAQPage) both sampled posts | ✔ |
+| Sitemap | Merged endpoint: 61 URLs local (54 static + `/writing` + 6 posts with lastmod); staging 55 pre-wizard; `/sitemap-index.xml` asset still 200 | ✔ |
+| RSS | 15 items (6 writing + 9 research) after restoring research entries the first rewrite dropped — caught by prod parity check, fixed | ✔ |
+| Robots / AI crawlers | Prod staging serves hand-written `/robots.txt` asset verbatim; pages SSR with full HTML (no JS-only content) | ✔ |
+| AI Search | `/api/search` untouched (proxies `search.axionventures.com.au`); it indexes by crawling site URLs — merged sitemap is the crawl feed. Freshness follows crawler, not publish instant | ✔ (unchanged mechanism) |
+| Internal linking | Built gate passes with SSR routes declared dynamic; live verify script checks every sitemap URL on the target origin (61/61 local, 55/55 staging) | ✔ |
+| Publish without deploy | MCP locally: create draft → publish → live page 200 immediately; unpublish/trash clean; stale `_rev` → CONFLICT | ✔ |
+| MCP least privilege | Local test user Author(30) + scopes content/media read+write only: 78 tools listed, 401 without token, workflow completed; test user/token deleted after | ✔ |
+| Editorial gate not bypassed | `emdash:check` over MCP passes on all 6 migrated entries; independent review step remains mandatory in workflow | ✔ |
+| Staging before prod | Staging Worker/D1/R2/KV separate resources; schema auto-applied (83 tables, `ec_writing` 0 rows pre-wizard); prod verified untouched after incident rollback | ✔ |
+
+Not yet verified (explicit):
+
+- **Admin-editor round trip of custom blocks** (`axionCode/Table/Compare`)
+  through the Tiptap editor — needs a browser session (Ethan wizard step):
+  open `what-makes-an-effective-small-business-website`, make a trivial
+  edit, save, then MCP `content_get` and confirm compare/table blocks intact.
+  If the editor renames/drops unknown types, fallback is documented in
+  the PR (keep that one post file-based or store compare as a `blocks` field).
+- **Workers Free CPU headroom** under real SSR/admin load (see Costs).
+- **llms.txt** is a static asset listing posts by hand; new EmDash posts do
+  not auto-appear. Pre-existing pattern (it already required manual edits);
+  acceptable for now, revisit if post cadence rises.
+
+## Incident — accidental production deploy (2026-12-15, contained)
+
+First staging deploy used `wrangler deploy --env staging` with an
+`env.staging` block. Wrangler deployed the **top-level production config**
+instead (`axion-ventures`, prod-named D1/R2 auto-provisioned empty, SESSION
+KV auto-created, cron attached) — version `565dc543…`, live on the
+production custom domain for ~10 minutes (homepage/assets fine; `/writing`
+SSR errored against the empty DB). Detected by post-deploy checks, rolled
+back with `wrangler rollback cbdc66fa…` (pre-deploy version); production
+re-verified 200 on `/`, `/writing`, a post, `/rss.xml`, `/sitemap-index.xml`.
+Root-cause fixes shipped in this branch: `env` block removed from
+`wrangler.jsonc`; staging deploys only via `scripts/deploy-staging.mjs`
+(patches the generated config to staging resources, explicit `-c`).
+Lesson encoded: with @astrojs/cloudflare v14, plain `wrangler deploy` uses
+the generated `dist/server/wrangler.json` derived from the root config at
+build time — the root config *is* production. Treat any deploy from this
+repo root as production until the staging script says otherwise.
+Also note: hand-written `main: ./src/worker.ts` configs cannot be deployed
+directly on adapter v14 (virtual-module bundling fails loudly) — hence the
+generated-config staging script. `src/worker.ts` + `main` stay so
+`emdash doctor` verifies scheduler wiring (✔ passes: cron + handler found).
+
+## Founder step remaining (staging wizard, ~3 minutes)
+
+1. Open https://axion-ventures-staging.finneh.workers.dev/_emdash/admin/
+2. Complete setup: create first user with a **passkey** (domain-bound to the
+   staging origin — production will need its own passkey at promotion).
+3. When offered seed/sample content, **choose the Axion writing seed**
+   (schema already applied; this imports the 6 migrated posts).
+4. Create integration user `Stallard` (Author role) and a PAT with scopes
+   `content:read, content:write, media:read, media:write`; hand the PAT to
+   Stallard for `~/.config/emdash/staging.pat` (0600). Never commit it.
+5. Tell Stallard when done: content round-trip check (custom blocks),
+   `emdash:check`, and `emdash:verify` against staging complete the gate.
+
+Promotion to production (separate, deliberate step after staging gate):
+merge via Git Flow (feature→develop→release→main), provision prod
+`EMDASH_SITE_URL=https://axionventures.com.au` build, set prod encryption
+key secret, prod-resources IDs in `wrangler.jsonc`, first-admin passkey +
+seed content choice in prod wizard, MCP PAT, then `emdash:verify` on the
+custom domain and delete `src/data/writing/*` + generator script together
+(tests referencing them updated in that same change).
+
+## Case-study findings (genuine, for later publication)
+
+- EmDash 1.8 is production-claimed but <9 months old (repo Apr 2026, weekly
+  minors, 247 open issues); core is semver-stable, plugins are 0.x.
+- Site-package portability — EmDash's headline exit story — is gated behind
+  Workers Paid. Free-plan severity: backup story falls back to raw D1+R2,
+  which is more operational work than the marketing implies.
+- Static Astro sites cannot adopt EmDash incrementally: `output:"server"`
+  is mandatory, and the sitemap/robots ownership conflicts are real
+  integration work the docs do not cover (merged-sitemap pattern here).
+- The deterministic editorial gate survives a CMS move only if it is
+  re-pointed at API-read content; build-time source gates silently stop
+  covering migrated content otherwise (118 files → fewer, correctly).
+- Dry deploy lesson: generated-config tooling (adapter v14) makes the repo
+  root config production by construction; environment blocks created a
+  false sense of isolation. Structural separation (separate generated
+  config + explicit script) beat configuration.

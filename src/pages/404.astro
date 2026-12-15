@@ -1,4 +1,7 @@
 ---
+// Not prerendered: server-output rewrites (e.g. unknown writing slug via
+// Astro.rewrite('/404')) cannot target a static route.
+export const prerender = false;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import IconArrow from '@/components/IconArrow.astro';
 ---

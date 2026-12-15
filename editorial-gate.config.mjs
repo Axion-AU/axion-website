@@ -29,6 +29,10 @@ export default {
     'X-Robots-Tag: noindex, nofollow',
   ],
   additionalHtml: { 'newsletter/confirm.html': '.astro/editorial-ssr/newsletter/confirm.html' },
+  // SSR routes with no dist file (EmDash live content + merged sitemap).
+  // Internal links to these are verified against the live/staging site by
+  // scripts/emdash-verify.mjs, not against dist.
+  dynamicRoutePrefixes: ['/writing', '/rss.xml', '/sitemap.xml', '/sitemap-index.xml'],
   authorModel: 'gemini-4-neon,openai/gpt-6',
   reviewerBackend: 'opencode',
   reviewerModel: 'opencode-go/claude-haiku-5-5',

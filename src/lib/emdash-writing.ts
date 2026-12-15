@@ -1,0 +1,122 @@
+import { getEmDashCollection, getEmDashEntry } from 'emdash';
+import type { PortableTextBlock } from 'emdash/ui';
+
+/**
+ * View model for the EmDash `writing` collection, shaped to match the
+ * pre-migration Post type (src/data/writing/types.ts) so page markup,
+ * JSON-LD and RSS output stay identical. Single source of truth for
+ * migrated editorial content is EmDash (D1); the old TS files remain in
+ * git only until production migration is accepted.
+ */
+export interface WritingFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface WritingPost {
+  slug: string;
+  title: string;
+  description: string;
+  /** YYYY-MM-DD (UTC date of the published datetime), as rendered before. */
+  date: string;
+  category: string;
+  readingMinutes: number;
+  targetQuery: string;
+  ogImage?: string;
+  faq?: {
+    heading: string;
+    headingId: string;
+    intro: string;
+    items: WritingFaqItem[];
+  };
+  body: PortableTextBlock[];
+}
+
+type EntryLike = {
+  id?: unknown;
+  slug?: unknown;
+  data?: Record<string, unknown>;
+};
+
+function slugOf(entry: EntryLike): string {
+  if (typeof entry?.slug === 'string' && entry.slug) return entry.slug;
+  if (typeof entry?.id === 'string' && entry.id) return entry.id;
+  const dataSlug = entry?.data?.slug;
+  return typeof dataSlug === 'string' ? dataSlug : '';
+}
+
+function dateOnly(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (typeof value === 'string') {
+    const d = new Date(value);
+    if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+    return value.slice(0, 10);
+  }
+  return '';
+}
+
+function slugifyHeading(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function entryToWritingPost(entry: EntryLike): WritingPost {
+  const data = (entry?.data ?? {}) as Record<string, unknown>;
+  const post: WritingPost = {
+    slug: slugOf(entry),
+    title: String(data.title ?? ''),
+    description: String(data.description ?? ''),
+    date: dateOnly(data.date),
+    category: String(data.category ?? ''),
+    readingMinutes: typeof data.reading_minutes === 'number' ? data.reading_minutes : 0,
+    targetQuery: String(data.target_query ?? ''),
+    body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
+  };
+  if (typeof data.og_image === 'string' && data.og_image) post.ogImage = data.og_image;
+
+  const faqItems = Array.isArray(data.faq_items)
+    ? data.faq_items
+        .map((item) => {
+          const it = (item ?? {}) as Record<string, unknown>;
+          return { question: String(it.question ?? ''), answer: String(it.answer ?? '') };
+        })
+        .filter((item) => item.question.length > 0)
+    : [];
+  const faqHeading = typeof data.faq_heading === 'string' ? data.faq_heading : '';
+  if (faqHeading && faqItems.length > 0) {
+    post.faq = {
+      heading: faqHeading,
+      headingId:
+        typeof data.faq_heading_id === 'string' && data.faq_heading_id
+          ? data.faq_heading_id
+          : slugifyHeading(faqHeading),
+      intro: typeof data.faq_intro === 'string' ? data.faq_intro : '',
+      items: faqItems,
+    };
+  }
+  return post;
+}
+
+/** Newest first; slug-desc tie-break keeps same-date order deterministic
+ *  and identical to the pre-migration index order. */
+export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
+  return posts.sort((a, b) => {
+    if (a.date === b.date) return a.slug < b.slug ? 1 : -1;
+    return a.date < b.date ? 1 : -1;
+  });
+}
+
+export async function listWritingPosts() {
+  const { entries, error, cacheHint } = await getEmDashCollection('writing', { limit: 100 });
+  if (error) throw error;
+  const posts = sortWritingPosts((entries ?? []).map((e) => entryToWritingPost(e as unknown as EntryLike)));
+  return { posts, cacheHint };
+}
+
+export async function getWritingPost(slug: string) {
+  const { entry, error, cacheHint } = await getEmDashEntry('writing', slug);
+  if (error) throw error;
+  return { post: entry ? entryToWritingPost(entry as unknown as EntryLike) : null, cacheHint };
+}

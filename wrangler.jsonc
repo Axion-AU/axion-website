@@ -1,9 +1,44 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "axion-ventures",
+  // NOTE: production deploy is plain `wrangler deploy`, which uses the
+  // @astrojs/cloudflare-v14 generated dist/server/wrangler.json +
+  // entry.mjs derived from this file at build time. "main" below exists
+  // so `emdash doctor` can verify scheduler wiring in src/worker.ts;
+  // deploying this file directly with -c fails to bundle (virtual
+  // modules) — that failure is loud, never silent. Staging deploy:
+  // scripts/deploy-staging.mjs. See docs/emdash-integration.md.
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
+  },
+  // EmDash production resources. D1 axion-emdash + R2 axion-emdash-media
+  // exist (empty, provisioned 2026-12-15); add database_id at promotion.
+  // Staging uses the separate wrangler.staging.jsonc — do NOT rely on
+  // wrangler --env here: the one tested deploy with an env block applied
+  // the top-level (production) config instead. See docs/emdash-integration.md.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "axion-emdash"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "axion-emdash-media"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
   }
 }

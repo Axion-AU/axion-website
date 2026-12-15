@@ -321,6 +321,7 @@ export function runBuiltChecks(config) {
       ...checkStructuredDataAndHtml(page, {
         distDir,
         redirects,
+        dynamicRoutePrefixes: config.dynamicRoutePrefixes ?? [],
         snapshotPrefix: config.snapshotUrlPrefix,
         requireAbsoluteJsonLdUrls: config.requireAbsoluteJsonLdUrls,
       }),
