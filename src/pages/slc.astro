@@ -74,6 +74,7 @@ const slcJsonLd = [
   jsonLd={slcJsonLd}
   headerTheme="dark"
 >
+  <div data-slc-progress aria-hidden="true"></div>
   <section class="slc-hero surface-dark bg-stage text-stage-ink" data-motion-skip>
     <div class="container-page grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
@@ -82,10 +83,10 @@ const slcJsonLd = [
           <span class="slc-hero-line">Lovable.</span>
           <span class="slc-hero-line text-stage-cobalt">Complete.</span>
         </h1>
-        <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-stage-ink md:mt-10 md:text-xl">
+        <p data-slc-intro class="mt-8 max-w-[52ch] text-lg leading-relaxed text-stage-ink md:mt-10 md:text-xl">
           Reduce scope rather than quality. Finish the whole customer journey.
         </p>
-        <p class="mt-5 max-w-[55ch] text-base leading-relaxed text-stage-muted">
+        <p data-slc-intro class="mt-5 max-w-[55ch] text-base leading-relaxed text-stage-muted">
           Simple, Lovable, Complete (SLC) is a product framework by Jason Cohen. Axion applies it to
           software built with AI tools and to digital products getting ready for paying customers.
           <a
@@ -351,14 +352,19 @@ const slcJsonLd = [
     background: var(--color-chalk-raised);
   }
 
+  [data-slc-progress] {
+    display: none;
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    height: 3px;
+    z-index: 70;
+    background: var(--color-stage-cobalt);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .slc-hero-line, .slc-hero-step {
-      animation: axion-enter 620ms var(--motion-ease) backwards;
-    }
-    .slc-hero-line:nth-child(2) { animation-delay: 90ms; }
-    .slc-hero-line:nth-child(3) { animation-delay: 180ms; }
-    .slc-hero-step:nth-child(1) { animation-delay: 160ms; }
-    .slc-hero-step:nth-child(2) { animation-delay: 245ms; }
-    .slc-hero-step:nth-child(3) { animation-delay: 330ms; }
+    [data-slc-progress].motion-progress-active { display: block; }
   }
 </style>
