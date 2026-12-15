@@ -632,17 +632,6 @@
 .feature-row[data-fate='remove'] .feature-decision { color: var(--color-orange-ink); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-entered .slc-demo-reveal {
-    animation: axion-enter 440ms var(--motion-ease) backwards;
-    animation-delay: calc(90ms + var(--slc-step, 0) * 65ms);
-  }
-
-  .slc-demo-reveal:nth-child(2) { --slc-step: 1; }
-  .slc-demo-reveal:nth-child(3) { --slc-step: 2; }
-  .slc-demo-reveal:nth-child(4) { --slc-step: 3; }
-  .slc-demo-reveal:nth-child(5) { --slc-step: 4; }
-  .slc-demo-reveal:nth-child(6) { --slc-step: 5; }
-
   [data-reserved]:not(.hidden) {
     animation: axion-enter 240ms var(--motion-ease) backwards;
   }
