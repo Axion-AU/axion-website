@@ -9,8 +9,9 @@ const description =
   'Identify flaky tests from same-commit pass and fail JUnit evidence, track exceptions with an owner and expiry date in CI, and keep test data local. Free MIT GitHub Action.';
 const pageUrl = `${site.url}/quarantine-check`;
 const repositoryUrl = 'https://github.com/Axion-AU/quarantinecheck';
+const supportEnquiryUrl = '/contact?topic=quarantinecheck';
 const supportSubject = encodeURIComponent('QuarantineCheck support enquiry');
-const supportEnquiryUrl = `mailto:${site.email}?subject=${supportSubject}`;
+const supportEmailUrl = `mailto:${site.email}?subject=${supportSubject}`;
 const publicActionCommit = 'fec0bbbd20ee45a786a16811a260cab84fd5c7f3';
 
 const faqEntries = [
@@ -300,6 +301,7 @@ const cliQuickStart = `python3 quarantinecheck.py \\
           <h3 class="mt-3 text-xl font-bold text-chalk">Supporter support</h3>
           <p class="mt-3 flex-1 text-sm leading-relaxed text-chalk/75">Available at A$29/month ex GST, A$290/year ex GST (A$58 less than twelve monthly payments), or A$790 ex GST one-off. Support covers priority triage and setup help across all repositories in one organisation.</p>
           <a href={supportEnquiryUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">Enquire about paid support <IconArrow /></a>
+          <a href={supportEmailUrl} class="mt-3 text-sm text-chalk underline underline-offset-4 hover:text-[#b9c8ff]">Email us instead</a>
           <a href={`${repositoryUrl}#support-optional`} class="mt-3 text-sm text-chalk underline underline-offset-4 hover:text-[#b9c8ff]">Read the support terms</a>
         </article>
         <article class="flex flex-col bg-obsidian p-6">

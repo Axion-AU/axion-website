@@ -4,6 +4,7 @@ export const topics = [
   ['assure', 'Launch-Readiness Pass (A$990 ex GST)'],
   ['tender-check', 'Tender and grant claim check (A$490 ex GST)'],
   ['slopcheck', 'SlopCheck code audit support or billing'],
+  ['quarantinecheck', 'QuarantineCheck support'],
   ['mergegate', 'MergeGate GitHub check audit'],
   ['ai-remediation', 'Fixing or hardening an AI-built app'],
   ['rescue', 'Software rescue or stabilisation'],
@@ -35,7 +36,7 @@ export function getTopicLabel(key: string): string {
 }
 
 // Named fixed-fee offers need an enquiry, not a new-project questionnaire.
-const directEnquiryTopics = new Set(['assure', 'second-opinion', 'tender-check', 'policy', 'slopcheck']);
+const directEnquiryTopics = new Set(['assure', 'second-opinion', 'tender-check', 'policy', 'slopcheck', 'quarantinecheck']);
 
 export function opensDirectEnquiry(topic: string | null, mode: string | null): boolean {
   return mode === 'direct' || (topic !== null && directEnquiryTopics.has(topic));

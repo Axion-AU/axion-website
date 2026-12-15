@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { normalizeTopic, opensDirectEnquiry } from '../src/data/contact.ts';
+import { getTopicLabel, normalizeTopic, opensDirectEnquiry } from '../src/data/contact.ts';
 
 function entry(url) {
   const { searchParams } = new URL(url, 'https://axionventures.com.au');
@@ -24,4 +24,9 @@ test('existing direct routes stay short and project leads remain guided', () => 
   assert.deepEqual(entry('/contact?topic=client&mode=direct'), [true, 'client']);
   assert.deepEqual(entry('/contact?topic=invalid'), [false, 'general']);
   assert.deepEqual(entry('/contact'), [false, 'general']);
+});
+
+test('QuarantineCheck support opens a direct enquiry with a distinct topic', () => {
+  assert.deepEqual(entry('/contact?topic=quarantinecheck'), [true, 'quarantinecheck']);
+  assert.equal(getTopicLabel('quarantinecheck'), 'QuarantineCheck support');
 });
