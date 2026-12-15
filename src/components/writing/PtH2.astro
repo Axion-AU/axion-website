@@ -1,0 +1,4 @@
+---
+const { index } = Astro.props;
+---
+<h2 class={`mx-auto max-w-[68ch] ${index === 0 ? '!mt-0' : ''}`}><slot /></h2>

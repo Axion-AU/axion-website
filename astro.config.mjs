@@ -1,14 +1,55 @@
-import { defineConfig, sessionDrivers } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { posts } from './src/data/writing/index.ts';
+import emdash from 'emdash/astro';
+import { d1, r2 } from '@emdash-cms/cloudflare';
+import { readdirSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const writingLastmod = new Map(
-  posts.map((post) => [`https://axionventures.com.au/writing/${post.slug}`, post.date]),
-);
+// Records the prerendered URL set at build time so the merged SSR sitemap
+// (src/pages/sitemap.xml.ts) cannot drift from the static routes. Mirrors
+// the @astrojs/sitemap filter below.
+const SITEMAP_EXCLUDE_PREFIXES = [
+  '/contact/thanks',
+  '/404',
+  '/newsletter/confirm',
+  '/newsletter/check-your-email',
+  '/newsletter/link-expired',
+  '/newsletter/problem',
+  '/newsletter/unsubscribed',
+  '/writing/tradie-redesign-snapshots/',
+];
+function staticUrlsJson() {
+  return {
+    name: 'axion-static-urls-json',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        const root = fileURLToPath(dir);
+        const urls = [];
+        const walk = (d) => {
+          for (const entry of readdirSync(d, { withFileTypes: true })) {
+            const full = join(d, entry.name);
+            if (entry.isDirectory()) walk(full);
+            else if (entry.name.endsWith('.html')) {
+              let url = `/${relative(root, full).split(/\\/).join('/')}`;
+              url = url.replace(/\.html$/, '').replace(/\/index$/, '/');
+              if (url.length > 1 && url.endsWith('/')) url = url.slice(0, -1);
+              if (!SITEMAP_EXCLUDE_PREFIXES.some((p) => url.startsWith(p))) urls.push(url);
+            }
+          }
+        };
+        walk(root);
+        urls.sort();
+        const out = new URL('./src/lib/generated-static-urls.json', import.meta.url);
+        writeFileSync(out, `${JSON.stringify(urls, null, 2)}\n`, 'utf8');
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: 'https://axionventures.com.au',
@@ -16,14 +57,29 @@ export default defineConfig({
   build: {
     format: 'file',
   },
-  output: 'static',
-  adapter: cloudflare({ imageService: 'compile' }),
-  session: {
-    driver: sessionDrivers.memory(),
-  },
+  // EmDash requires server output: admin, API and live content are served at
+  // runtime (docs.emdashcms.com/concepts/architecture). Existing pages opt
+  // back into static rendering with `export const prerender = true`; only
+  // writing routes and server endpoints render per-request.
+  output: 'server',
+  // 'compile' leaves the IMAGES binding out, which breaks EmDash media
+  // transforms; the binding service is the documented EmDash pairing.
+  adapter: cloudflare({ imageService: 'cloudflare-binding' }),
+  // Sessions: no explicit driver. The Cloudflare adapter defaults to KV
+  // (SESSION binding); the previous memory driver would not persist EmDash
+  // sign-ins across isolates.
   integrations: [
+    staticUrlsJson(),
     mdx(),
     react(),
+    emdash({
+      // Public origin for EmDash-generated URLs (sitemap/robots/MCP/previews).
+      // Production builds (Workers Builds, no env override) default to the
+      // canonical origin; staging builds override via EMDASH_SITE_URL.
+      siteUrl: process.env.EMDASH_SITE_URL ?? 'https://axionventures.com.au',
+      database: d1({ binding: 'DB' }),
+      storage: r2({ binding: 'MEDIA' }),
+    }),
     sitemap({
       filter: (page) =>
         !page.includes('/contact/thanks') &&
@@ -35,10 +91,6 @@ export default defineConfig({
         !page.includes('/newsletter/problem') &&
         !page.includes('/newsletter/unsubscribed') &&
         !page.includes('/writing/tradie-redesign-snapshots/'),
-      serialize: (item) => {
-        const lastmod = writingLastmod.get(item.url.replace(/\/$/, ''));
-        return lastmod ? { ...item, lastmod } : item;
-      },
     }),
   ],
   vite: {
@@ -64,7 +116,10 @@ export default defineConfig({
     '/deslop': { destination: '/slopcheck', status: 301 },
     '/fde': { destination: '/services', status: 301 },
     '/after-the-cut': { destination: '/ventures/munchrun', status: 301 },
-    '/sitemap.xml': { destination: '/sitemap-index.xml', status: 301 },
+    // '/sitemap.xml' redirect removed: EmDash serves /sitemap.xml itself.
+    // Staging must verify the merged sitemap story before promotion (see
+    // docs/emdash-integration.md). The Astro-generated /sitemap-index.xml
+    // for prerendered pages is unaffected.
     '/writing/blind-ai-prompting-vs-software-engineering-ten-site-redesign': {
       destination: '/writing/what-makes-an-effective-small-business-website',
       status: 301,

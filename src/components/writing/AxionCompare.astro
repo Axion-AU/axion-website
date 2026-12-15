@@ -1,0 +1,72 @@
+---
+const { node } = Astro.props;
+const block = node ?? {};
+const hasMobile = Boolean(block.mobileBefore && block.mobileAfter);
+---
+<section class="mx-auto max-w-5xl border border-rule bg-chalk-raised p-6 md:p-8" aria-label={block.title}>
+  <div class="border-b border-rule pb-4">
+    <p class="label-mono !mt-0 text-ink-soft">{block.focus}</p>
+    <h3 class="!mt-1 font-display text-xl font-bold text-obsidian">{block.title}</h3>
+    <p class="!mt-2 max-w-[64ch] text-sm leading-relaxed text-ink-mid">{block.summary}</p>
+  </div>
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    <figure class="min-w-0 border border-rule bg-chalk">
+      <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs text-ink-soft">
+        <span>Generic baseline</span>
+        <a href={block.beforeHref} target="_blank" rel="noopener noreferrer" class="text-obsidian">View demo</a>
+      </figcaption>
+      <img
+        src={block.desktopBefore?.src}
+        alt={block.desktopBefore?.alt}
+        width={block.desktopBefore?.width}
+        height={block.desktopBefore?.height}
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full"
+      />
+    </figure>
+    <figure class="min-w-0 border border-obsidian bg-chalk">
+      <figcaption class="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-2.5 font-mono text-xs font-semibold text-cobalt">
+        <span>Trade-specific design</span>
+        <a href={block.afterHref} target="_blank" rel="noopener noreferrer">View demo</a>
+      </figcaption>
+      <img
+        src={block.desktopAfter?.src}
+        alt={block.desktopAfter?.alt}
+        width={block.desktopAfter?.width}
+        height={block.desktopAfter?.height}
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full"
+      />
+    </figure>
+  </div>
+  {hasMobile && (
+    <div class="mt-5 grid max-w-[560px] grid-cols-1 gap-5 sm:grid-cols-2">
+      <figure class="min-w-0 border border-rule bg-chalk">
+        <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs text-ink-soft">Mobile baseline</figcaption>
+        <img
+          src={block.mobileBefore.src}
+          alt={block.mobileBefore.alt}
+          width={block.mobileBefore.width}
+          height={block.mobileBefore.height}
+          loading="lazy"
+          decoding="async"
+          class="block h-auto w-full"
+        />
+      </figure>
+      <figure class="min-w-0 border border-obsidian bg-chalk">
+        <figcaption class="border-b border-rule px-3.5 py-2 font-mono text-xs font-semibold text-cobalt">Mobile refined</figcaption>
+        <img
+          src={block.mobileAfter.src}
+          alt={block.mobileAfter.alt}
+          width={block.mobileAfter.width}
+          height={block.mobileAfter.height}
+          loading="lazy"
+          decoding="async"
+          class="block h-auto w-full"
+        />
+      </figure>
+    </div>
+  )}
+</section>

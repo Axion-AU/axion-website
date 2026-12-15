@@ -20,13 +20,19 @@
     "qa": "npm run qa:editorial:regression && npm run build && npm test",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "deploy": "npm run qa && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "emdash:seed": "node --experimental-strip-types scripts/emdash-generate-seed.mjs",
+    "build:staging": "EMDASH_SITE_URL=https://axion-ventures-staging.finneh.workers.dev astro build",
+    "deploy:staging": "npm run build:staging && node scripts/deploy-staging.mjs",
+    "emdash:check": "node scripts/emdash-check-editorial.mjs",
+    "emdash:verify": "node scripts/emdash-verify.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.5",
+    "@emdash-cms/cloudflare": "^1.8.0",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@radix-ui/react-slot": "^1.2.3",
@@ -34,6 +40,7 @@
     "astro": "^7.4.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "emdash": "^1.8.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.4.0",

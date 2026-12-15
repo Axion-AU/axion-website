@@ -1,0 +1,23 @@
+---
+const { node } = Astro.props;
+const headers: string[] = Array.isArray(node?.headers) ? node.headers : [];
+const rows: string[][] = Array.isArray(node?.rows) ? node.rows : [];
+---
+<div class="mx-auto max-w-4xl overflow-x-auto py-4">
+  <table>
+    <thead>
+      <tr class="border-b border-obsidian">
+        {headers.map((h: string) => <th scope="col">{h}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row: string[]) => (
+        <tr>
+          {row.map((cell: string, ci: number) => (
+            <td class={ci === 0 ? 'font-semibold text-obsidian whitespace-nowrap pr-6' : 'text-sm leading-relaxed text-ink-mid'}>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

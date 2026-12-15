@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { posts } from '@/data/writing';
+import { listWritingPosts } from '@/lib/emdash-writing';
 import { site } from '@/data/site';
 
-export const prerender = true;
+export const prerender = false;
 
 type FeedEntry = {
   title: string;
@@ -87,6 +87,8 @@ const researchStudies: FeedEntry[] = [
   },
 ];
 
+
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -96,7 +98,8 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const { posts } = await listWritingPosts();
   const allEntries: FeedEntry[] = [
     ...posts.map((post) => ({
       title: post.title,
