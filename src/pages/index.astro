@@ -134,10 +134,10 @@ const faqJsonLd = {
         </div>
 
         <div class="md:col-span-7">
-          <ol class="divide-y divide-cobalt/25 border-y border-obsidian">
+          <ol data-motion="1" class="divide-y divide-cobalt/25 border-y border-obsidian">
             {
               fdeAreas.map((area, idx) => (
-                <li class="grid gap-3 pb-6 pt-7 sm:grid-cols-12 sm:items-start sm:gap-5">
+                <li data-motion-row class="grid gap-3 pb-6 pt-7 sm:grid-cols-12 sm:items-start sm:gap-5">
                   <span class="index-condensed inline-flex h-7 w-7 items-center justify-center bg-cobalt text-sm text-chalk-raised sm:col-span-1">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -205,10 +205,10 @@ const faqJsonLd = {
           </div>
         </div>
 
-        <div class="divide-y divide-stage-rule border border-stage-rule-strong bg-stage/70 text-stage-ink md:col-span-7">
+        <div data-motion="1" class="divide-y divide-stage-rule border border-stage-rule-strong bg-stage/70 text-stage-ink md:col-span-7">
           {
             slopCheckAreas.map((area, idx) => (
-              <div class="grid gap-2 p-6 sm:grid-cols-12 sm:items-start sm:gap-4 md:px-9 md:py-7">
+              <div data-motion-row class="grid gap-2 p-6 sm:grid-cols-12 sm:items-start sm:gap-4 md:px-9 md:py-7">
                 <span class="index-condensed text-base text-stage-vermilion sm:col-span-1">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
@@ -620,7 +620,6 @@ const faqJsonLd = {
     height: auto;
     opacity: .9;
     pointer-events: none;
-    transition: transform 180ms ease;
   }
 
   .venture-tile--nexus .venture-mark,
@@ -651,9 +650,6 @@ const faqJsonLd = {
     font-weight: 650;
   }
 
-  .venture-link:hover .venture-mark {
-    transform: translate(-.25rem, -.25rem);
-  }
 
   @media (min-width: 48rem) {
     .venture-portfolio {
