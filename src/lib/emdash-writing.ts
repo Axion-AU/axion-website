@@ -121,22 +121,26 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
   return post;
 }
 
-/** Newest first by publication date; same-date posts order by actual
- *  publish timestamp when available (3 posts/day means same-date ties are
- *  routine, and slug order would bury the newest). Slug-desc remains the
- *  final deterministic fallback. */
+/** Newest first by publication date. Same-date ties (routine at 3
+ *  posts/day) keep the order listWritingPosts requested from EmDash
+ *  (published_at desc) via stable sort; a publishedAt on the view
+ *  model, when present, breaks ties first. The astro query layer's
+ *  ContentEntry carries no timestamps, so DB order is authoritative. */
 export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
   return posts.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     if (a.publishedAt && b.publishedAt && a.publishedAt !== b.publishedAt) {
       return a.publishedAt < b.publishedAt ? 1 : -1;
     }
-    return a.slug < b.slug ? 1 : -1;
+    return 0;
   });
 }
 
 export async function listWritingPosts() {
-  const { entries, error, cacheHint } = await getEmDashCollection('writing', { limit: 100 });
+  const { entries, error, cacheHint } = await getEmDashCollection('writing', {
+    limit: 100,
+    orderBy: { published_at: 'desc' },
+  });
   if (error) throw error;
   const posts = sortWritingPosts((entries ?? []).map((e) => entryToWritingPost(e as unknown as EntryLike)));
   return { posts, cacheHint };
