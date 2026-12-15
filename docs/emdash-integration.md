@@ -335,16 +335,20 @@ Publishing checklist (at draft creation, before review):
    URL and is stable once published.
 3. Editorial gate + independent review as usual, then publish.
 
-Template support for `commercial_objective` is code-ready but the
-EmDash schema field itself must still be created in the CMS
-(schema changes are admin actions, not code):
-`src/lib/emdash-writing.ts` maps `commercial_objective` to
-`post.commercialObjective` when present, and the article template
-renders the matching block only for a known non-`none` key. Until the
-field exists and is set per article, article pages render no commercial
-block. Prices in the blocks are the published offers (second opinion
-A$490 ex GST, Prototype Rescue Sprint A$2,490 ex GST), never invented
-in the template.
+Both internal fields were created in the production EmDash
+collection on 2026-12-15 (`internal_3h` select Hero/Hub/Help;
+`commercial_objective` select none/slopcheck-scan/second-opinion/
+assure/prototype-rescue/on-call) and set on the first 3H posts that
+day. Staging parity is pending: the staging Worker returned
+Cloudflare 1102 (CPU limit) on schema creation, so staging does not
+have the fields yet — do not retry blindly; resolve staging CPU or
+accept prod-only until then. `src/lib/emdash-writing.ts` maps
+`commercial_objective` to `post.commercialObjective` when present,
+and the article template renders the matching block only for a known
+non-`none` key. Until the field is set per article, article pages
+render no commercial block. Prices in the blocks are the published
+offers (second opinion A$490 ex GST, Prototype Rescue Sprint
+A$2,490 ex GST), never invented in the template.
 
 Discovery is template-driven, no per-article wiring:
 
