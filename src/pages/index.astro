@@ -510,7 +510,7 @@ const faqJsonLd = {
 
   .venture-tile--zetto {
     --venture-bg: #d94032;
-    --venture-ink: #0d0d0d;
+    --venture-ink: #000000;
   }
 
   .venture-tile--tie {
@@ -585,11 +585,15 @@ const faqJsonLd = {
     transition: transform 180ms ease;
   }
 
+  .venture-tile--zetto .venture-mark {
+    color: white;
+  }
+
   .venture-route-mark {
-    position: absolute;
+    align-self: flex-end;
     width: min(52%, 23rem);
-    right: 2rem;
-    bottom: 3.7rem;
+    height: auto;
+    margin-top: -1.5rem;
     opacity: .7;
     pointer-events: none;
   }
@@ -629,6 +633,6 @@ const faqJsonLd = {
   }
 
   @media (max-width: 47.99rem) {
-    .venture-route-mark { bottom: 2.8rem; opacity: .4; }
+    .venture-route-mark { width: min(65%, 18rem); opacity: .55; }
   }
 </style>
