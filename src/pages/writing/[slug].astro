@@ -205,8 +205,8 @@ const portableTextComponents = {
         link.href = '#' + encodeURIComponent(heading.id);
         link.textContent = heading.textContent;
         link.className = 'underline underline-offset-4';
-        item.append(link);
-        list.append(item);
+        item.appendChild(link);
+        list.appendChild(item);
       });
       toc.hidden = false;
     }
