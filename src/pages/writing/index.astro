@@ -103,7 +103,7 @@ const itemListJsonLd = {
     function initWritingFilters() {
       const controls = document.querySelector<HTMLElement>('[data-writing-controls]');
       const search = document.querySelector<HTMLInputElement>('#writing-search');
-      const category = document.querySelector<HTMLSelectElement>('#writing-category');
+      const category = document.querySelector('#writing-category') as (HTMLElement & { value: string }) | null;
       const count = document.querySelector<HTMLElement>('[data-writing-count]');
       const empty = document.querySelector<HTMLElement>('[data-writing-empty]');
       const cards = [...document.querySelectorAll<HTMLElement>('[data-writing-card]')];
