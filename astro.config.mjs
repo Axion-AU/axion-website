@@ -22,6 +22,7 @@ const SITEMAP_EXCLUDE_PREFIXES = [
   '/newsletter/problem',
   '/newsletter/unsubscribed',
   '/writing/tradie-redesign-snapshots/',
+  '/_emdash/',
 ];
 function staticUrlsJson() {
   return {
@@ -90,7 +91,8 @@ export default defineConfig({
         !page.includes('/newsletter/link-expired') &&
         !page.includes('/newsletter/problem') &&
         !page.includes('/newsletter/unsubscribed') &&
-        !page.includes('/writing/tradie-redesign-snapshots/'),
+        !page.includes('/writing/tradie-redesign-snapshots/') &&
+        !page.includes('/_emdash/'),
     }),
   ],
   vite: {
