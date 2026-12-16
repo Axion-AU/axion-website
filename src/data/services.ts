@@ -176,7 +176,7 @@ export const assessmentTiers: AssessmentTier[] = [
     topic: 'quote-review',
     title: 'Quote review',
     price: 'A$390',
-    duration: 'Fixed fee · 2 working days from receiving both quotes',
+    duration: 'Fixed fee · 2 working days after we receive the agreed quote documents',
     suits:
       'Buyers about to sign one software project and deciding whether the short quotes in hand price the same job.',
     access:
