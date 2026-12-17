@@ -126,5 +126,14 @@ export default defineConfig({
       destination: '/writing/what-makes-an-effective-small-business-website',
       status: 301,
     },
+    // Consolidated into the evolving 210-website audit record (2026-12-17).
+    '/writing/unreachable-websites-recheck-44-domains': {
+      destination: '/writing/210-business-website-pilot-audit-december-2026',
+      status: 301,
+    },
+    '/writing/timeouts-recovered-403-dns-persisted': {
+      destination: '/writing/210-business-website-pilot-audit-december-2026',
+      status: 301,
+    },
   },
 });
