@@ -21,8 +21,9 @@ test('Homepage is SSR and shows the three latest posts by date', () => {
 test('Writing index leads with a featured article and filters live posts progressively, with no chip nav', () => {
   assert.ok(index.includes("'@type': 'ItemList'"), 'ItemList JSON-LD must cover all posts');
   assert.ok(index.includes("posts.find((post) => post.category === 'Research')"), 'featured lead must prefer research from live posts');
-  assert.ok(index.includes('new Set(posts.map((post) => post.category))'), 'topic filter must be built from live posts');
-  assert.ok(index.includes('posts.filter((post) => post.slug !== featured?.slug).map'), 'non-featured posts must render in the grid without duplicating the lead');
+  assert.ok(index.includes('const gridPosts = posts.filter((post) => post.slug !== featured?.slug)'), 'grid posts must exclude the featured lead');
+  assert.ok(index.includes('new Set(gridPosts.map((post) => post.category))'), 'topic filter must be built from the posts in the grid');
+  assert.ok(index.includes('{gridPosts.map((post) => ('), 'non-featured posts must render in the grid without duplicating the lead');
   assert.ok(index.includes('data-writing-controls hidden'), 'filters must be progressive enhancement, hidden until the script is ready');
   assert.ok(!index.includes('aria-label="Article categories"'), 'no anchor-chip nav system (KISS)');
   assert.ok(!/>\s*(Hero|Hub|Help)\s*</.test(index), 'writing index must not render internal tier labels');
