@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-const rootDir = new URL('..', import.meta.url).pathname;
+const rootDir = fileURLToPath(new URL('..', import.meta.url));
 const configSource = readFileSync(join(rootDir, 'astro.config.mjs'), 'utf8');
 
 test('Astro sitemap excludes internal EmDash routes', () => {
