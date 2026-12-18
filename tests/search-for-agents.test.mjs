@@ -199,5 +199,6 @@ test('Search for Agents wiring: Header triggers, Footer link, /agents page, robo
     assert.ok(sitemap.includes('/agents'));
     assert.ok(!sitemap.includes('/newsletter/confirmed'));
     assert.ok(!sitemap.includes('/contact/thanks'));
+    assert.ok(!sitemap.includes('/_emdash/'));
   }
 });
