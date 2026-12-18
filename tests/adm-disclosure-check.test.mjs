@@ -199,7 +199,7 @@ test('rendered ADM page includes WebApplication, Service, BreadcrumbList and FAQ
   try {
     await access(htmlPath);
   } catch {
-    t.skip('dist/client/adm-check.html not built yet (CI runs npm test before npm run build)');
+    t.skip('dist/client/adm-check.html not built yet (run npm run build first; CI runs npm run qa, which builds before npm test)');
     return;
   }
   const html = await readFile(htmlPath, 'utf8');

@@ -5,6 +5,7 @@ export const topics = [
   ['tender-check', 'Tender and grant claim check (A$490 ex GST)'],
   ['slopcheck', 'SlopCheck code audit support or billing'],
   ['quarantinecheck', 'QuarantineCheck support'],
+  ['bundlebound', 'Bundlebound CI implementation and support'],
   ['mergegate', 'MergeGate GitHub check audit'],
   ['ai-remediation', 'Fixing or hardening an AI-built app'],
   ['rescue', 'Software rescue or stabilisation'],
@@ -45,6 +46,7 @@ const directEnquiryTopics = new Set([
   'policy',
   'slopcheck',
   'quarantinecheck',
+  'bundlebound',
 ]);
 
 export function opensDirectEnquiry(topic: string | null, mode: string | null): boolean {
