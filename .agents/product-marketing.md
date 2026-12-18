@@ -25,7 +25,7 @@
 
 **Product type:** Services + self-service software product (SlopCheck) + ventures.
 
-**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving both quotes, up to two short quotes for the same project); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access). Note: A$490 ex GST is Tender Check (tender and grant claim verification), a different offer, not Second Opinion. No new pricing without founder approval.
+**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving the agreed quote documents, one or two short quotes for the same project); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access). Note: A$490 ex GST is Tender Check (tender and grant claim verification), a different offer, not Second Opinion. No new pricing without founder approval.
 
 ## Target Audience
 
@@ -150,7 +150,7 @@ Anticipated, not observed in sales. Validate with real enquiries.
 | Engineering slop | Fragile architecture, vulnerabilities, technical debt, unfinished functionality |
 | On-call FDE | Ongoing engineering partnership with continuity, scaled up or down as needed |
 | SlopCheck | Self-service software assessment; free in-browser scan and A$79 full-tree report. Accepts public GitHub repos, local private ZIPs and published web URLs |
-| Quote review | A$390 ex GST fixed-fee verdict on up to two short quotes for the same project, in 2 working days from receiving both quotes |
+| Quote review | A$390 ex GST fixed-fee verdict on one or two short quotes for the same project, in 2 working days from receiving the agreed quote documents |
 | Second opinion | A$690 ex GST fixed-fee review of one technical decision, with a one-page recommendation within 3 working days of receiving access |
 | Platform discovery | A$4,900 ex GST fixed-fee two-week investigation ending in a costed, portable brief |
 | Keep / Improve / Remove / Defer | The four recommendations for every significant feature |
