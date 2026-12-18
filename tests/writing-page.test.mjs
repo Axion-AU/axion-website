@@ -14,7 +14,7 @@ test('Writing page carries ItemList schema without an unnecessary FAQ', () => {
 
 test('Writing page provides article and subscription information', () => {
   assert.ok(page.includes('AI-built software'));
-  assert.ok(page.includes('Research'));
+  assert.ok(page.includes('href="/research"'), 'writing page must route to research');
   assert.ok(page.includes('/rss.xml'));
   assert.match(page, /one-click\s+unsubscribe/);
   assert.ok(!page.includes('A$'), 'no price invented for the writing page');
