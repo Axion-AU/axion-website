@@ -29,6 +29,47 @@ const paths = [...new Set(locs.map((u) => new URL(u).pathname))].sort();
 console.log(`Merged sitemap: ${paths.length} unique paths on ${base}`);
 
 let failures = 0;
+
+// Discovery check (added 2026-12-15 after robots.txt advertised the old
+// static sitemap-index, which missed new EmDash articles): follow the
+// Sitemap: URLs in robots.txt — resolving sitemap indexes to their
+// children — and assert every /writing/* path from the merged sitemap is
+// present in the advertised set. Crawlers follow robots.txt, so an
+// advertised sitemap that omits new articles is a real discovery gap even
+// when /sitemap.xml itself is correct.
+try {
+  const robotsRes = await fetch(`${base}/robots.txt`);
+  if (!robotsRes.ok) throw new Error(`HTTP ${robotsRes.status}`);
+  const robots = await robotsRes.text();
+  const advertisedUrls = [...robots.matchAll(/^Sitemap:\s*(\S+)/gm)].map((m) => m[1]);
+  if (advertisedUrls.length === 0) throw new Error('no Sitemap: line in robots.txt');
+  const advertisedPaths = new Set();
+  const collect = async (url, depth) => {
+    if (depth > 2) return;
+    const res = await fetch(url, { redirect: 'follow' });
+    if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+    const doc = await res.text();
+    const childLocs = [...doc.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    if (doc.includes('<sitemapindex')) {
+      for (const child of childLocs) await collect(child, depth + 1);
+    } else {
+      for (const loc of childLocs) advertisedPaths.add(new URL(loc).pathname);
+    }
+  };
+  for (const url of advertisedUrls) await collect(url, 0);
+  const writingPaths = paths.filter((p) => p.startsWith('/writing/'));
+  const missing = writingPaths.filter((p) => !advertisedPaths.has(p));
+  for (const p of missing) {
+    failures++;
+    console.error(`[FAIL] ${p}: in merged sitemap but NOT in robots-advertised sitemap(s) ${advertisedUrls.join(', ')}`);
+  }
+  if (missing.length === 0) {
+    console.log(`Robots discovery check passed: ${writingPaths.length} writing paths present in advertised sitemap(s).`);
+  }
+} catch (err) {
+  failures++;
+  console.error(`[FAIL] robots discovery check: ${err.message}`);
+}
 for (const path of paths) {
   const url = `${base}${path}`;
   let res;
