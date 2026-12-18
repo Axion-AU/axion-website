@@ -12,7 +12,8 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 // Prefer research as the lead story, without inventing editorial metadata.
 const featured = posts.find((post) => post.category === 'Research') ?? posts[0];
-const categories = [...new Set(posts.map((post) => post.category))].filter(Boolean);
+const gridPosts = posts.filter((post) => post.slug !== featured?.slug);
+const categories = [...new Set(gridPosts.map((post) => post.category))].filter(Boolean);
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
     day: 'numeric',
@@ -88,7 +89,7 @@ const itemListJsonLd = {
     </div>
     <p data-writing-count class="mt-4 text-sm text-ink-mid" aria-live="polite"></p>
     <div class="mt-5 grid gap-4 md:grid-cols-2">
-      {posts.filter((post) => post.slug !== featured?.slug).map((post) => (
+      {gridPosts.map((post) => (
         <article data-writing-card data-category={post.category} data-search={`${post.title} ${post.description} ${post.category}`.toLocaleLowerCase('en-AU')} class="min-w-0 border border-rule p-5 md:p-7">
           <h3 class="text-xl font-bold leading-tight text-obsidian"><a href={`/writing/${post.slug}`} class="hover:text-cobalt hover:underline underline-offset-4">{post.title}</a></h3>
           <p class="mt-3 text-xs text-ink-mid">{post.category} · {formatDate(post.date)} · {post.readingMinutes} min read</p>
