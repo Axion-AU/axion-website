@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 // (src/pages/sitemap.xml.ts) cannot drift from the static routes. Mirrors
 // the @astrojs/sitemap filter below.
 const SITEMAP_EXCLUDE_PREFIXES = [
+  '/_emdash/',
   '/contact/thanks',
   '/404',
   '/newsletter/confirm',
@@ -83,6 +84,7 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) =>
+        !page.includes('/_emdash/') &&
         !page.includes('/contact/thanks') &&
         !page.includes('/404') &&
         !page.includes('/rss.xml') &&

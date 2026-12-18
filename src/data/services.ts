@@ -176,12 +176,12 @@ export const assessmentTiers: AssessmentTier[] = [
     topic: 'quote-review',
     title: 'Quote review',
     price: 'A$390',
-    duration: 'Fixed fee · 2 working days from receiving both quotes',
+    duration: 'Fixed fee · 2 working days after we receive the agreed quote documents',
     suits:
       'Buyers about to sign one software project and deciding whether the short quotes in hand price the same job.',
     access:
       'Up to two short quote documents for the same project, plus a short note on what you need to decide. No repository access is needed for this review.',
-    ctaLabel: 'Book A$390 quote review',
+    ctaLabel: 'Enquire about the A$390 quote review',
     highlights: [
       'Written verdict on whether the quotes price the same project',
       'Exact questions to send back before you sign',
@@ -198,7 +198,7 @@ export const assessmentTiers: AssessmentTier[] = [
       'Founders or engineering leads deciding one technical question: build versus buy, architecture direction, or checking a vendor quote.',
     access:
       'Read-only repository access (GitHub or GitLab) plus a short note describing the decision and constraints.',
-    ctaLabel: 'Book A$690 second opinion',
+    ctaLabel: 'Enquire about the A$690 second opinion',
     highlights: [
       'One-page written engineering assessment sent by email',
       'Trade-offs weighed against your budget, timeline and team constraints',
@@ -214,7 +214,7 @@ export const assessmentTiers: AssessmentTier[] = [
       'Organisations facing a slow, fragile or stalled system before funding a rebuild, repair or partner handover.',
     access:
       'Read-only access to repositories, hosting and deployment panels, plus brief conversations with people using the system.',
-    ctaLabel: 'Book A$4,900 platform discovery',
+    ctaLabel: 'Enquire about the A$4,900 platform discovery',
     highlights: [
       'Plain-English inventory of what exists, what is duplicated and how access works',
       'Prioritised list of issues with effort estimates',
