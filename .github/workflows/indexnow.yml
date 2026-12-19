@@ -54,7 +54,14 @@ jobs:
           key: indexnow-state-${{ github.run_id }}
           restore-keys: indexnow-state-
 
+      - name: Probe sitemap access
+        run: |
+          curl -sS -o /dev/null -w 'curl default UA: %{http_code}\n' https://axionventures.com.au/sitemap.xml || true
+          curl -sS -o /dev/null -w 'curl honest UA: %{http_code}\n' -A 'Axion-IndexNow/1.0 (+https://axionventures.com.au)' https://axionventures.com.au/sitemap.xml || true
+          curl -sS -o /dev/null -w 'curl browser UA: %{http_code}\n' -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' https://axionventures.com.au/sitemap.xml || true
+
       - name: Preview dry run, sends nothing
+        continue-on-error: true
         if: github.event_name == 'pull_request'
         run: node scripts/indexnow.mjs --host "$SITE_HOST" --key "$INDEXNOW_KEY" --state .indexnow-preview.json --dry-run
 
