@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+/**
+ * IndexNow submission for changed canonical URLs.
+ *
+ * Axion website issue 40. The production sitemap is the canonical URL source.
+ * A run reports only what changed since the previous accepted run (added,
+ * removed, or changed <lastmod>), never the whole site on every deployment.
+ * The previous snapshot lives in a JSON state file kept between CI runs, so a
+ * URL is not resubmitted while the sitemap still says the same thing.
+ *
+ * IndexNow acceptance is not index inclusion. This script records the HTTP
+ * response of the submission and never claims a URL was indexed.
+ */
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+export const USER_AGENT = 'Axion-IndexNow/1.0 (+https://axionventures.com.au)';
+export const MAX_URLS_PER_REQUEST = 10000;
+const KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
+
+export function decodeXml(value) {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+/**
+ * Parses a sitemap urlset into an insertion-ordered Map of loc to lastmod.
+ * A loc without lastmod maps to null, which means "no change signal", not
+ * "changed every time".
+ */
+export function parseSitemap(xml) {
+  const entries = new Map();
+  const blocks = String(xml).match(/<url>[\s\S]*?<\/url>/g) ?? [];
+  for (const block of blocks) {
+    const loc = block.match(/<loc>\s*([\s\S]*?)\s*<\/loc>/)?.[1];
+    if (!loc) continue;
+    const lastmod = block.match(/<lastmod>\s*([\s\S]*?)\s*<\/lastmod>/)?.[1] ?? null;
+    entries.set(decodeXml(loc.trim()), lastmod ? lastmod.trim() : null);
+  }
+  return entries;
+}
+
+/** Returns added, changed (lastmod moved), removed and the deduplicated union. */
+export function diffSitemaps(previous, current) {
+  const added = [];
+  const changed = [];
+  const removed = [];
+  for (const [loc, lastmod] of current) {
+    if (!previous.has(loc)) {
+      added.push(loc);
+    } else if (lastmod !== null && previous.get(loc) !== null && lastmod !== previous.get(loc)) {
+      changed.push(loc);
+    }
+  }
+  for (const loc of previous.keys()) {
+    if (!current.has(loc)) removed.push(loc);
+  }
+  added.sort();
+  changed.sort();
+  removed.sort();
+  return { added, changed, removed, urls: [...new Set([...added, ...changed, ...removed])].sort() };
+}
+
+const IGNORED_PATHS = ['docs/', 'tests/', 'scripts/', 'packages/', '.github/'];
+const IGNORED_FILES = new Set(['package.json', 'package-lock.json', 'pnpm-lock.yaml', 'README.md']);
+
+/**
+ * Maps changed repository files to canonical URLs that need resubmission.
+ *
+ * A change confined to one page file maps to that page. A change to shared
+ * code (components, layouts, lib, data, styles, config) affects every page.
+ * Changes to docs, tests, tooling or public assets affect no page HTML.
+ * Dynamic routes are treated as shared because their URL set is not knowable
+ * from the file name alone. Routes are resolved against known canonical URLs
+ * so a deleted page still resolves to its previous URL.
+ */
+export function urlsForChangedFiles(changedFiles, knownUrls) {
+  const known = [...new Set(knownUrls)].sort();
+  const affected = new Set();
+  let all = false;
+  for (const raw of changedFiles) {
+    const file = String(raw).trim();
+    if (!file) continue;
+    if (IGNORED_FILES.has(file)) continue;
+    if (IGNORED_PATHS.some((prefix) => file.startsWith(prefix))) continue;
+    if (file.startsWith('public/')) continue;
+    if (!file.startsWith('src/pages/')) {
+      all = true;
+      continue;
+    }
+    const rel = file.slice('src/pages/'.length).replace(/\.(astro|mdx|md|ts|tsx|js|jsx)$/, '');
+    if (rel.includes('[')) {
+      all = true;
+      continue;
+    }
+    const route = `/${rel.replace(/\/index$/, '').replace(/^index$/, '')}`;
+    const wanted = route.length > 1 ? route.replace(/\/$/, '') : '/';
+    for (const url of known) {
+      let pathname;
+      try {
+        pathname = new URL(url).pathname;
+      } catch {
+        continue;
+      }
+      const normalised = pathname.length > 1 ? pathname.replace(/\/$/, '') : '/';
+      if (normalised === wanted) affected.add(url);
+    }
+  }
+  return all ? known : [...affected].sort();
+}
+
+/** Splits a list into request-sized batches. */
+export function chunk(values, size = MAX_URLS_PER_REQUEST) {
+  if (!Number.isInteger(size) || size < 1) throw new RangeError('size must be a positive integer');
+  const batches = [];
+  for (let index = 0; index < values.length; index += size) {
+    batches.push(values.slice(index, index + size));
+  }
+  return batches;
+}
+
+function normaliseUrls(urls, host) {
+  const unique = new Set();
+  for (const value of urls) {
+    let parsed;
+    try {
+      parsed = new URL(value);
+    } catch {
+      continue;
+    }
+    if (parsed.host !== host || parsed.protocol !== 'https:') continue;
+    unique.add(parsed.href);
+  }
+  return [...unique].sort();
+}
+
+/**
+ * Posts URL batches to IndexNow with bounded retry on 429 and 5xx.
+ * Returns one result per batch. Retry-After is honoured up to maxRetryAfterMs.
+ */
+export async function submitIndexNow(
+  urls,
+  {
+    host,
+    key,
+    keyLocation,
+    endpoint = INDEXNOW_ENDPOINT,
+    fetchImpl = fetch,
+    retries = 3,
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    maxRetryAfterMs = 60000,
+  } = {},
+) {
+  if (!host) throw new Error('host is required');
+  if (!KEY_PATTERN.test(key ?? '')) throw new Error('key must be 8 to 128 letters, digits or dashes');
+  const eligible = normaliseUrls(urls, host);
+  const results = [];
+  for (const batch of chunk(eligible)) {
+    const body = JSON.stringify({
+      host,
+      key,
+      keyLocation: keyLocation ?? `https://${host}/${key}.txt`,
+      urlList: batch,
+    });
+    let attempt = 0;
+    for (;;) {
+      attempt += 1;
+      let response;
+      try {
+        response = await fetchImpl(endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json; charset=utf-8' },
+          body,
+        });
+      } catch (error) {
+        if (attempt > retries) {
+          results.push({ urls: batch, ok: false, status: null, error: String(error) });
+          break;
+        }
+        await sleep(1000 * 2 ** (attempt - 1));
+        continue;
+      }
+      if (response.ok) {
+        results.push({ urls: batch, ok: true, status: response.status });
+        break;
+      }
+      const retryable = response.status === 429 || response.status >= 500;
+      if (!retryable || attempt > retries) {
+        results.push({ urls: batch, ok: false, status: response.status });
+        break;
+      }
+      const retryAfter = Number(response.headers?.get?.('retry-after'));
+      const waitMs =
+        Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, maxRetryAfterMs)
+          : 1000 * 2 ** (attempt - 1);
+      await sleep(waitMs);
+    }
+  }
+  return results;
+}
+
+export function stateFromSitemap(entries, { host, capturedAt }) {
+  return {
+    host,
+    capturedAt,
+    entries: Object.fromEntries([...entries].sort(([a], [b]) => a.localeCompare(b))),
+  };
+}
+
+export function readState(path) {
+  if (!existsSync(path)) return null;
+  const parsed = JSON.parse(readFileSync(path, 'utf8'));
+  if (!parsed || typeof parsed.entries !== 'object' || parsed.entries === null) {
+    throw new Error(`state file ${path} has no entries object`);
+  }
+  return parsed;
+}
+
+export function writeState(path, state) {
+  writeFileSync(path, `${JSON.stringify(state, null, 2)}\n`, 'utf8');
+}
+
+/** Verifies the host-scoped key file is served by the production host. */
+export async function verifyKey({ host, key, fetchImpl = fetch }) {
+  const url = `https://${host}/${key}.txt`;
+  const response = await fetchImpl(url, { headers: { 'user-agent': USER_AGENT } });
+  const body = (await response.text()).trim();
+  return { url, status: response.status, ok: response.ok && body === key };
+}
+
+function parseArgs(argv) {
+  const args = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (!token.startsWith('--')) continue;
+    const name = token.slice(2);
+    const next = argv[index + 1];
+    if (next === undefined || next.startsWith('--')) {
+      args[name] = true;
+    } else {
+      args[name] = next;
+      index += 1;
+    }
+  }
+  return args;
+}
+
+function markdownSummary({ host, sitemapUrl, total, diff, fileUrls, submitUrls, keyCheck, submissions, dryRun, baseline }) {
+  const lines = [
+    '## IndexNow submission',
+    '',
+    `Host: ${host}`,
+    `Sitemap: ${sitemapUrl} (${total} canonical URLs)`,
+    '',
+    '### Production acceptance',
+    `- Key route: ${keyCheck ? `${keyCheck.url} HTTP ${keyCheck.status} ${keyCheck.ok ? 'matches the key' : 'DOES NOT match the key'}` : 'not checked'}`,
+    `- Mode: ${dryRun ? 'dry run, nothing submitted' : 'live'}`,
+  ];
+  if (baseline) lines.push('- Baseline recorded from the sitemap (first run)');
+  lines.push(
+    `- Sitemap changes: ${diff.urls.length} (added ${diff.added.length}, changed ${diff.changed.length}, removed ${diff.removed.length})`,
+    `- Source-mapped URLs: ${fileUrls.length}`,
+    `- Submission set: ${submitUrls.length}`,
+  );
+  for (const result of submissions) {
+    lines.push(`- Submission batch of ${result.urls.length}: ${result.ok ? `HTTP ${result.status}` : `FAILED ${result.status ?? result.error}`}`);
+  }
+  lines.push('', '### Index state', 'Not measured here. An IndexNow response is not proof that a URL was indexed.');
+  return `${lines.join('\n')}\n`;
+}
+
+export async function main(argv = process.argv.slice(2), env = process.env) {
+  const args = parseArgs(argv);
+  const host = args.host ?? 'axionventures.com.au';
+  const sitemapUrl = args.sitemap ?? `https://${host}/sitemap.xml`;
+  const key = args.key ?? env.INDEXNOW_KEY;
+  const statePath = args.state ?? '.indexnow-state.json';
+  const dryRun = args['dry-run'] === true;
+  if (!KEY_PATTERN.test(key ?? '')) throw new Error('pass --key or set INDEXNOW_KEY');
+
+  let sitemapXml;
+  if (args['sitemap-file']) {
+    sitemapXml = readFileSync(args['sitemap-file'], 'utf8');
+  } else {
+    const sitemapResponse = await fetch(sitemapUrl, { headers: { 'user-agent': USER_AGENT } });
+    if (!sitemapResponse.ok) throw new Error(`sitemap ${sitemapUrl} returned HTTP ${sitemapResponse.status}`);
+    sitemapXml = await sitemapResponse.text();
+  }
+  const current = parseSitemap(sitemapXml);
+  if (current.size === 0) throw new Error(`sitemap ${sitemapUrl} produced no URLs`);
+
+  const previousState = readState(statePath);
+  const baseline = !previousState;
+  const previous = previousState ? new Map(Object.entries(previousState.entries)) : new Map();
+  const diff = baseline
+    ? { added: [], changed: [], removed: [], urls: [] }
+    : diffSitemaps(previous, current);
+  console.log(
+    baseline
+      ? `IndexNow baseline: ${current.size} canonical URLs recorded, nothing submitted from the sitemap.`
+      : `IndexNow diff: ${diff.urls.length} from the sitemap (added ${diff.added.length}, changed ${diff.changed.length}, removed ${diff.removed.length})`,
+  );
+
+  let fileUrls = [];
+  if (args['changed-files']) {
+    const files = readFileSync(args['changed-files'], 'utf8').split('\n').filter(Boolean);
+    const known = new Set([...previous.keys(), ...current.keys()]);
+    fileUrls = urlsForChangedFiles(files, known);
+    console.log(`Source-mapped URLs: ${fileUrls.length} from ${files.length} changed files.`);
+  }
+  const submitUrls = [...new Set([...(baseline ? [] : diff.urls), ...fileUrls])].sort();
+
+  let keyCheck = null;
+  let submissions = [];
+  if (submitUrls.length > 0) {
+    keyCheck = args['key-file']
+      ? { url: `https://${host}/${key}.txt`, status: 200, ok: readFileSync(args['key-file'], 'utf8').trim() === key }
+      : await verifyKey({ host, key });
+    console.log(`Key route ${keyCheck.url}: HTTP ${keyCheck.status} ${keyCheck.ok ? 'ok' : 'MISMATCH'}`);
+    if (!keyCheck.ok) throw new Error('host-scoped key verification failed, refusing to submit');
+    if (dryRun) {
+      console.log(`Dry run: would submit ${submitUrls.length} URLs.`);
+    } else {
+      submissions = await submitIndexNow(submitUrls, { host, key });
+      const failed = submissions.filter((result) => !result.ok);
+      for (const result of submissions) {
+        console.log(`Submission of ${result.urls.length}: ${result.ok ? `HTTP ${result.status}` : `FAILED ${result.status ?? result.error}`}`);
+      }
+      if (failed.length > 0) throw new Error(`${failed.length} submission batches failed, state not advanced`);
+    }
+  } else {
+    console.log('No canonical URL changes, nothing submitted.');
+  }
+  if (!dryRun && submissions.every((result) => result.ok)) {
+    writeState(statePath, stateFromSitemap(current, { host, capturedAt: new Date().toISOString() }));
+  }
+
+  if (env.GITHUB_STEP_SUMMARY) {
+    writeFileSync(
+      env.GITHUB_STEP_SUMMARY,
+      markdownSummary({ host, sitemapUrl, total: current.size, diff, fileUrls, submitUrls, keyCheck, submissions, dryRun, baseline }),
+      { flag: 'a' },
+    );
+  }
+  return { baseline, diff, fileUrls, submitUrls, submissions };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}

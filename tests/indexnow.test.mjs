@@ -1,0 +1,283 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import {
+  chunk,
+  main,
+  diffSitemaps,
+  parseSitemap,
+  readState,
+  stateFromSitemap,
+  submitIndexNow,
+  urlsForChangedFiles,
+  verifyKey,
+  writeState,
+} from '../scripts/indexnow.mjs';
+
+const HOST = 'axionventures.com.au';
+const KEY = '4aebd308bf7d186bfe990218201edb9c';
+
+const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://axionventures.com.au/about</loc>
+  </url>
+  <url>
+    <loc>https://axionventures.com.au/services</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://axionventures.com.au/writing/a&amp;b</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+</urlset>`;
+
+test('parseSitemap reads loc and lastmod, decodes entities and keeps null lastmod', () => {
+  const entries = parseSitemap(SITEMAP);
+  assert.equal(entries.size, 3);
+  assert.equal(entries.get('https://axionventures.com.au/about'), null);
+  assert.equal(entries.get('https://axionventures.com.au/services'), '2026-12-01');
+  assert.equal(entries.get('https://axionventures.com.au/writing/a&b'), '2026-12-18');
+});
+
+test('parseSitemap ignores blocks without a loc', () => {
+  const entries = parseSitemap('<urlset><url><lastmod>2026-12-01</lastmod></url></urlset>');
+  assert.equal(entries.size, 0);
+});
+
+test('diffSitemaps separates added, changed by lastmod and removed URLs', () => {
+  const previous = new Map([
+    ['https://axionventures.com.au/about', null],
+    ['https://axionventures.com.au/services', '2026-12-01'],
+    ['https://axionventures.com.au/old', null],
+  ]);
+  const current = new Map([
+    ['https://axionventures.com.au/about', null],
+    ['https://axionventures.com.au/services', '2026-12-05'],
+    ['https://axionventures.com.au/new', '2026-12-19'],
+  ]);
+  const diff = diffSitemaps(previous, current);
+  assert.deepEqual(diff.added, ['https://axionventures.com.au/new']);
+  assert.deepEqual(diff.changed, ['https://axionventures.com.au/services']);
+  assert.deepEqual(diff.removed, ['https://axionventures.com.au/old']);
+  assert.deepEqual(diff.urls, [
+    'https://axionventures.com.au/new',
+    'https://axionventures.com.au/old',
+    'https://axionventures.com.au/services',
+  ]);
+});
+
+test('diffSitemaps treats a missing lastmod as no change signal, not as changed', () => {
+  const previous = new Map([['https://axionventures.com.au/about', null]]);
+  const current = new Map([['https://axionventures.com.au/about', null]]);
+  const diff = diffSitemaps(previous, current);
+  assert.deepEqual(diff.urls, []);
+});
+
+test('chunk splits into request-sized batches and rejects a bad size', () => {
+  assert.deepEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
+  assert.deepEqual(chunk([], 2), []);
+  assert.throws(() => chunk([1], 0), RangeError);
+});
+
+test('submitIndexNow deduplicates, drops foreign hosts and posts the IndexNow payload', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return { ok: true, status: 200 };
+  };
+  const results = await submitIndexNow(
+    [
+      `https://${HOST}/about`,
+      `https://${HOST}/about`,
+      `https://${HOST}/services`,
+      'https://elsewhere.example/about',
+      'http://axionventures.com.au/insecure',
+    ],
+    { host: HOST, key: KEY, fetchImpl },
+  );
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://api.indexnow.org/indexnow');
+  assert.deepEqual(calls[0].body, {
+    host: HOST,
+    key: KEY,
+    keyLocation: `https://${HOST}/${KEY}.txt`,
+    urlList: [`https://${HOST}/about`, `https://${HOST}/services`],
+  });
+  assert.equal(results.length, 1);
+  assert.equal(results[0].ok, true);
+});
+
+test('submitIndexNow retries 429 honouring Retry-After, then succeeds', async () => {
+  const waits = [];
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    if (attempts === 1) {
+      return { ok: false, status: 429, headers: { get: () => '2' } };
+    }
+    return { ok: true, status: 200 };
+  };
+  const results = await submitIndexNow([`https://${HOST}/about`], {
+    host: HOST,
+    key: KEY,
+    fetchImpl,
+    sleep: async (ms) => waits.push(ms),
+  });
+  assert.equal(attempts, 2);
+  assert.deepEqual(waits, [2000]);
+  assert.equal(results[0].ok, true);
+});
+
+test('submitIndexNow does not retry a non-retryable response', async () => {
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    return { ok: false, status: 400, headers: { get: () => null } };
+  };
+  const results = await submitIndexNow([`https://${HOST}/about`], { host: HOST, key: KEY, fetchImpl });
+  assert.equal(attempts, 1);
+  assert.equal(results[0].ok, false);
+  assert.equal(results[0].status, 400);
+});
+
+test('submitIndexNow gives up after the retry budget on repeated 500', async () => {
+  let attempts = 0;
+  const fetchImpl = async () => {
+    attempts += 1;
+    return { ok: false, status: 500, headers: { get: () => null } };
+  };
+  const results = await submitIndexNow([`https://${HOST}/about`], {
+    host: HOST,
+    key: KEY,
+    fetchImpl,
+    retries: 2,
+    sleep: async () => {},
+  });
+  assert.equal(attempts, 3);
+  assert.equal(results[0].ok, false);
+});
+
+test('submitIndexNow rejects an invalid key before any request', async () => {
+  let called = false;
+  await assert.rejects(
+    submitIndexNow([`https://${HOST}/about`], {
+      host: HOST,
+      key: 'short',
+      fetchImpl: async () => {
+        called = true;
+        return { ok: true, status: 200 };
+      },
+    }),
+    /key must be/,
+  );
+  assert.equal(called, false);
+});
+
+test('verifyKey accepts only a 200 whose body is the key', async () => {
+  const ok = await verifyKey({
+    host: HOST,
+    key: KEY,
+    fetchImpl: async (url) => ({ ok: true, status: 200, text: async () => `${KEY}\n`, url }),
+  });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.url, `https://${HOST}/${KEY}.txt`);
+  const wrongBody = await verifyKey({
+    host: HOST,
+    key: KEY,
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => 'not-the-key' }),
+  });
+  assert.equal(wrongBody.ok, false);
+  const notFound = await verifyKey({
+    host: HOST,
+    key: KEY,
+    fetchImpl: async () => ({ ok: false, status: 404, text: async () => '' }),
+  });
+  assert.equal(notFound.ok, false);
+});
+
+test('urlsForChangedFiles maps a page change to its canonical URL only', () => {
+  const known = [`https://${HOST}/about`, `https://${HOST}/services`, `https://${HOST}/`];
+  assert.deepEqual(urlsForChangedFiles(['src/pages/about.astro'], known), [`https://${HOST}/about`]);
+  assert.deepEqual(urlsForChangedFiles(['src/pages/index.astro'], known), [`https://${HOST}/`]);
+  assert.deepEqual(urlsForChangedFiles(['src/pages/about/index.astro'], known), [`https://${HOST}/about`]);
+});
+
+test('urlsForChangedFiles treats shared code and dynamic routes as every page', () => {
+  const known = [`https://${HOST}/about`, `https://${HOST}/services`];
+  assert.deepEqual(urlsForChangedFiles(['src/components/Header.astro'], known), known);
+  assert.deepEqual(urlsForChangedFiles(['src/pages/writing/[slug].astro'], known), known);
+  assert.deepEqual(urlsForChangedFiles(['astro.config.mjs'], known), known);
+});
+
+test('urlsForChangedFiles ignores docs, tests, tooling and public assets', () => {
+  const known = [`https://${HOST}/about`];
+  assert.deepEqual(urlsForChangedFiles(['docs/project/editorial-guide.md', 'tests/indexnow.test.mjs', 'scripts/indexnow.mjs', 'public/robots.txt', '.github/workflows/indexnow.yml', 'package.json'], known), []);
+});
+
+test('urlsForChangedFiles resolves a deleted page from the previous canonical URL', () => {
+  const known = [`https://${HOST}/retired-page`, `https://${HOST}/about`];
+  assert.deepEqual(urlsForChangedFiles(['src/pages/retired-page.astro'], known), [`https://${HOST}/retired-page`]);
+});
+
+test('state round-trips through a JSON file and a missing file reads as null', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-'));
+  try {
+    const path = join(dir, 'state.json');
+    assert.equal(readState(path), null);
+    const entries = new Map([[`https://${HOST}/about`, null], [`https://${HOST}/services`, '2026-12-01']]);
+    const state = stateFromSitemap(entries, { host: HOST, capturedAt: '2026-12-19T00:00:00.000Z' });
+    writeState(path, state);
+    assert.deepEqual(readState(path), state);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('main baselines from a sitemap file and writes no submission', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-main-'));
+  try {
+    const sitemapPath = join(dir, 'sitemap.xml');
+    const keyPath = join(dir, 'key.txt');
+    const statePath = join(dir, 'state.json');
+    writeFileSync(sitemapPath, SITEMAP);
+    writeFileSync(keyPath, `${KEY}\n`);
+    const result = await main(
+      ['--host', HOST, '--key', KEY, '--state', statePath, '--sitemap-file', sitemapPath, '--key-file', keyPath],
+      {},
+    );
+    assert.equal(result.baseline, true);
+    assert.deepEqual(result.submissions, []);
+    assert.equal(Object.keys(readState(statePath).entries).length, 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('main dry run reports a lastmod change against saved state and submits nothing', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-main-'));
+  try {
+    const sitemapPath = join(dir, 'sitemap.xml');
+    const keyPath = join(dir, 'key.txt');
+    const statePath = join(dir, 'state.json');
+    writeFileSync(sitemapPath, SITEMAP);
+    writeFileSync(keyPath, KEY);
+    const previous = new Map([
+      ['https://axionventures.com.au/about', null],
+      ['https://axionventures.com.au/services', '2026-11-01'],
+      ['https://axionventures.com.au/writing/a&b', '2026-12-18'],
+    ]);
+    writeState(statePath, stateFromSitemap(previous, { host: HOST, capturedAt: '2026-12-18T00:00:00.000Z' }));
+    const result = await main(
+      ['--host', HOST, '--key', KEY, '--state', statePath, '--sitemap-file', sitemapPath, '--key-file', keyPath, '--dry-run'],
+      {},
+    );
+    assert.deepEqual(result.submitUrls, ['https://axionventures.com.au/services']);
+    assert.deepEqual(result.submissions, []);
+    assert.equal(readState(statePath).capturedAt, '2026-12-18T00:00:00.000Z');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
