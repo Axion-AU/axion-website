@@ -21,6 +21,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "deploy": "npm run qa && wrangler deploy",
     "cf-typegen": "wrangler types",
+    "indexnow": "node scripts/indexnow.mjs",
     "emdash:seed": "node --experimental-strip-types scripts/emdash-generate-seed.mjs",
     "build:staging": "EMDASH_SITE_URL=https://axion-ventures-staging.finneh.workers.dev astro build",
     "deploy:staging": "npm run build:staging && node scripts/deploy-staging.mjs",
