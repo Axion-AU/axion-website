@@ -15,6 +15,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+export const USER_AGENT = 'Axion-IndexNow/1.0 (+https://axionventures.com.au)';
 export const MAX_URLS_PER_REQUEST = 10000;
 const KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
 
@@ -228,7 +229,7 @@ export function writeState(path, state) {
 /** Verifies the host-scoped key file is served by the production host. */
 export async function verifyKey({ host, key, fetchImpl = fetch }) {
   const url = `https://${host}/${key}.txt`;
-  const response = await fetchImpl(url);
+  const response = await fetchImpl(url, { headers: { 'user-agent': USER_AGENT } });
   const body = (await response.text()).trim();
   return { url, status: response.status, ok: response.ok && body === key };
 }
@@ -283,7 +284,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const dryRun = args['dry-run'] === true;
   if (!KEY_PATTERN.test(key ?? '')) throw new Error('pass --key or set INDEXNOW_KEY');
 
-  const sitemapResponse = await fetch(sitemapUrl);
+  const sitemapResponse = await fetch(sitemapUrl, { headers: { 'user-agent': USER_AGENT } });
   if (!sitemapResponse.ok) throw new Error(`sitemap ${sitemapUrl} returned HTTP ${sitemapResponse.status}`);
   const current = parseSitemap(await sitemapResponse.text());
   if (current.size === 0) throw new Error(`sitemap ${sitemapUrl} produced no URLs`);
