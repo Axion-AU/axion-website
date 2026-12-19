@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
   chunk,
+  main,
   diffSitemaps,
   parseSitemap,
   readState,
@@ -230,6 +231,52 @@ test('state round-trips through a JSON file and a missing file reads as null', (
     const state = stateFromSitemap(entries, { host: HOST, capturedAt: '2026-12-19T00:00:00.000Z' });
     writeState(path, state);
     assert.deepEqual(readState(path), state);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('main baselines from a sitemap file and writes no submission', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-main-'));
+  try {
+    const sitemapPath = join(dir, 'sitemap.xml');
+    const keyPath = join(dir, 'key.txt');
+    const statePath = join(dir, 'state.json');
+    writeFileSync(sitemapPath, SITEMAP);
+    writeFileSync(keyPath, `${KEY}\n`);
+    const result = await main(
+      ['--host', HOST, '--key', KEY, '--state', statePath, '--sitemap-file', sitemapPath, '--key-file', keyPath],
+      {},
+    );
+    assert.equal(result.baseline, true);
+    assert.deepEqual(result.submissions, []);
+    assert.equal(Object.keys(readState(statePath).entries).length, 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('main dry run reports a lastmod change against saved state and submits nothing', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-main-'));
+  try {
+    const sitemapPath = join(dir, 'sitemap.xml');
+    const keyPath = join(dir, 'key.txt');
+    const statePath = join(dir, 'state.json');
+    writeFileSync(sitemapPath, SITEMAP);
+    writeFileSync(keyPath, KEY);
+    const previous = new Map([
+      ['https://axionventures.com.au/about', null],
+      ['https://axionventures.com.au/services', '2026-11-01'],
+      ['https://axionventures.com.au/writing/a&b', '2026-12-18'],
+    ]);
+    writeState(statePath, stateFromSitemap(previous, { host: HOST, capturedAt: '2026-12-18T00:00:00.000Z' }));
+    const result = await main(
+      ['--host', HOST, '--key', KEY, '--state', statePath, '--sitemap-file', sitemapPath, '--key-file', keyPath, '--dry-run'],
+      {},
+    );
+    assert.deepEqual(result.submitUrls, ['https://axionventures.com.au/services']);
+    assert.deepEqual(result.submissions, []);
+    assert.equal(readState(statePath).capturedAt, '2026-12-18T00:00:00.000Z');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

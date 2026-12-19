@@ -54,9 +54,22 @@ jobs:
           key: indexnow-state-${{ github.run_id }}
           restore-keys: indexnow-state-
 
+      - name: Fetch sitemap and key route
+        env:
+          USER_AGENT: Axion-IndexNow/1.0 (+https://axionventures.com.au)
+        run: |
+          set -euo pipefail
+          curl -fsS -A "$USER_AGENT" "https://${SITE_HOST}/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"
+          if curl -fsS -A "$USER_AGENT" "https://${SITE_HOST}/${INDEXNOW_KEY}.txt" -o "$RUNNER_TEMP/indexnow-key.txt"; then
+            echo "Key route is served."
+          else
+            echo "Key route is not served yet, submission will refuse."
+            rm -f "$RUNNER_TEMP/indexnow-key.txt"
+          fi
+
       - name: Preview dry run, sends nothing
         if: github.event_name == 'pull_request'
-        run: node scripts/indexnow.mjs --host "$SITE_HOST" --key "$INDEXNOW_KEY" --state .indexnow-preview.json --dry-run
+        run: node scripts/indexnow.mjs --host "$SITE_HOST" --key "$INDEXNOW_KEY" --state .indexnow-preview.json --sitemap-file "$RUNNER_TEMP/sitemap.xml" --dry-run
 
       - name: Submit changed canonical URLs
         if: github.event_name != 'pull_request'
@@ -65,7 +78,10 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          args=(--host "$SITE_HOST" --key "$INDEXNOW_KEY" --state .indexnow-state.json)
+          args=(--host "$SITE_HOST" --key "$INDEXNOW_KEY" --state .indexnow-state.json --sitemap-file "$RUNNER_TEMP/sitemap.xml")
+          if [ -f "$RUNNER_TEMP/indexnow-key.txt" ]; then
+            args+=(--key-file "$RUNNER_TEMP/indexnow-key.txt")
+          fi
           if [ "${SUBMIT}" != "true" ]; then
             args+=(--dry-run)
           fi

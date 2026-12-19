@@ -284,9 +284,15 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const dryRun = args['dry-run'] === true;
   if (!KEY_PATTERN.test(key ?? '')) throw new Error('pass --key or set INDEXNOW_KEY');
 
-  const sitemapResponse = await fetch(sitemapUrl, { headers: { 'user-agent': USER_AGENT } });
-  if (!sitemapResponse.ok) throw new Error(`sitemap ${sitemapUrl} returned HTTP ${sitemapResponse.status}`);
-  const current = parseSitemap(await sitemapResponse.text());
+  let sitemapXml;
+  if (args['sitemap-file']) {
+    sitemapXml = readFileSync(args['sitemap-file'], 'utf8');
+  } else {
+    const sitemapResponse = await fetch(sitemapUrl, { headers: { 'user-agent': USER_AGENT } });
+    if (!sitemapResponse.ok) throw new Error(`sitemap ${sitemapUrl} returned HTTP ${sitemapResponse.status}`);
+    sitemapXml = await sitemapResponse.text();
+  }
+  const current = parseSitemap(sitemapXml);
   if (current.size === 0) throw new Error(`sitemap ${sitemapUrl} produced no URLs`);
 
   const previousState = readState(statePath);
@@ -313,7 +319,9 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   let keyCheck = null;
   let submissions = [];
   if (submitUrls.length > 0) {
-    keyCheck = await verifyKey({ host, key });
+    keyCheck = args['key-file']
+      ? { url: `https://${host}/${key}.txt`, status: 200, ok: readFileSync(args['key-file'], 'utf8').trim() === key }
+      : await verifyKey({ host, key });
     console.log(`Key route ${keyCheck.url}: HTTP ${keyCheck.status} ${keyCheck.ok ? 'ok' : 'MISMATCH'}`);
     if (!keyCheck.ok) throw new Error('host-scoped key verification failed, refusing to submit');
     if (dryRun) {
