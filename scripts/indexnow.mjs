@@ -19,13 +19,11 @@ export const USER_AGENT = 'Axion-IndexNow/1.0 (+https://axionventures.com.au)';
 export const MAX_URLS_PER_REQUEST = 10000;
 const KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
 
+const XML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+
+/** Decodes the five XML entities in one pass, so an escaped entity is not decoded twice. */
 export function decodeXml(value) {
-  return value
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'");
+  return value.replace(/&(amp|lt|gt|quot|apos);/g, (_, name) => XML_ENTITIES[name]);
 }
 
 /**
@@ -140,6 +138,20 @@ function normaliseUrls(urls, host) {
 }
 
 /**
+ * Reads Retry-After in either allowed form: delay-seconds or an HTTP-date.
+ * Returns milliseconds, or null when the header is absent or unparseable.
+ */
+export function retryAfterMs(value, now = Date.now()) {
+  if (value === null || value === undefined) return null;
+  const text = String(value).trim();
+  if (!text) return null;
+  if (/^\d+$/.test(text)) return Number(text) * 1000;
+  const at = Date.parse(text);
+  if (Number.isNaN(at)) return null;
+  return Math.max(0, at - now);
+}
+
+/**
  * Posts URL batches to IndexNow with bounded retry on 429 and 5xx.
  * Returns one result per batch. Retry-After is honoured up to maxRetryAfterMs.
  */
@@ -194,10 +206,10 @@ export async function submitIndexNow(
         results.push({ urls: batch, ok: false, status: response.status });
         break;
       }
-      const retryAfter = Number(response.headers?.get?.('retry-after'));
+      const parsedRetryAfter = retryAfterMs(response.headers?.get?.('retry-after'));
       const waitMs =
-        Number.isFinite(retryAfter) && retryAfter > 0
-          ? Math.min(retryAfter * 1000, maxRetryAfterMs)
+        parsedRetryAfter !== null && parsedRetryAfter > 0
+          ? Math.min(parsedRetryAfter, maxRetryAfterMs)
           : 1000 * 2 ** (attempt - 1);
       await sleep(waitMs);
     }
@@ -205,11 +217,12 @@ export async function submitIndexNow(
   return results;
 }
 
-export function stateFromSitemap(entries, { host, capturedAt }) {
+export function stateFromSitemap(entries, { host, capturedAt, pending = [] }) {
   return {
     host,
     capturedAt,
     entries: Object.fromEntries([...entries].sort(([a], [b]) => a.localeCompare(b))),
+    pending: [...new Set(pending)].sort(),
   };
 }
 
@@ -219,7 +232,16 @@ export function readState(path) {
   if (!parsed || typeof parsed.entries !== 'object' || parsed.entries === null) {
     throw new Error(`state file ${path} has no entries object`);
   }
-  return parsed;
+  return { ...parsed, pending: Array.isArray(parsed.pending) ? parsed.pending : [] };
+}
+
+/**
+ * Returns the submitted URLs that no successful batch accepted. A failed batch
+ * is retried next run from the state file instead of being lost with the push.
+ */
+export function unacceptedUrls(submitUrls, submissions) {
+  const accepted = new Set(submissions.filter((result) => result.ok).flatMap((result) => result.urls));
+  return submitUrls.filter((url) => !accepted.has(url)).sort();
 }
 
 export function writeState(path, state) {
@@ -314,25 +336,41 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     fileUrls = urlsForChangedFiles(files, known);
     console.log(`Source-mapped URLs: ${fileUrls.length} from ${files.length} changed files.`);
   }
-  const submitUrls = [...new Set([...(baseline ? [] : diff.urls), ...fileUrls])].sort();
+  const pending = previousState?.pending ?? [];
+  if (pending.length > 0) console.log(`Retrying ${pending.length} pending URLs from a previous failed run.`);
+  const submitUrls = [...new Set([...(baseline ? [] : diff.urls), ...fileUrls, ...pending])].sort();
 
   let keyCheck = null;
   let submissions = [];
   if (submitUrls.length > 0) {
-    keyCheck = args['key-file']
-      ? { url: `https://${host}/${key}.txt`, status: 200, ok: readFileSync(args['key-file'], 'utf8').trim() === key }
-      : await verifyKey({ host, key });
-    console.log(`Key route ${keyCheck.url}: HTTP ${keyCheck.status} ${keyCheck.ok ? 'ok' : 'MISMATCH'}`);
-    if (!keyCheck.ok) throw new Error('host-scoped key verification failed, refusing to submit');
-    if (dryRun) {
-      console.log(`Dry run: would submit ${submitUrls.length} URLs.`);
-    } else {
-      submissions = await submitIndexNow(submitUrls, { host, key });
-      const failed = submissions.filter((result) => !result.ok);
-      for (const result of submissions) {
-        console.log(`Submission of ${result.urls.length}: ${result.ok ? `HTTP ${result.status}` : `FAILED ${result.status ?? result.error}`}`);
+    try {
+      keyCheck = args['key-file']
+        ? { url: `https://${host}/${key}.txt`, status: 200, ok: readFileSync(args['key-file'], 'utf8').trim() === key }
+        : await verifyKey({ host, key });
+      console.log(`Key route ${keyCheck.url}: HTTP ${keyCheck.status} ${keyCheck.ok ? 'ok' : 'MISMATCH'}`);
+      if (!keyCheck.ok) throw new Error('host-scoped key verification failed, refusing to submit');
+      if (dryRun) {
+        console.log(`Dry run: would submit ${submitUrls.length} URLs.`);
+      } else {
+        submissions = await submitIndexNow(submitUrls, { host, key });
+        const failed = submissions.filter((result) => !result.ok);
+        for (const result of submissions) {
+          console.log(`Submission of ${result.urls.length}: ${result.ok ? `HTTP ${result.status}` : `FAILED ${result.status ?? result.error}`}`);
+        }
+        if (failed.length > 0) throw new Error(`${failed.length} submission batches failed, state not advanced`);
       }
-      if (failed.length > 0) throw new Error(`${failed.length} submission batches failed, state not advanced`);
+    } catch (error) {
+      if (!dryRun) {
+        const unaccepted = unacceptedUrls(submitUrls, submissions);
+        if (unaccepted.length > 0) {
+          writeState(
+            statePath,
+            stateFromSitemap(current, { host, capturedAt: new Date().toISOString(), pending: unaccepted }),
+          );
+          console.log(`Kept ${unaccepted.length} unaccepted URLs pending for the next run.`);
+        }
+      }
+      throw error;
     }
   } else {
     console.log('No canonical URL changes, nothing submitted.');
