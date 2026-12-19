@@ -6,11 +6,14 @@ import test from 'node:test';
 import {
   chunk,
   main,
+  decodeXml,
   diffSitemaps,
   parseSitemap,
   readState,
+  retryAfterMs,
   stateFromSitemap,
   submitIndexNow,
+  unacceptedUrls,
   urlsForChangedFiles,
   verifyKey,
   writeState,
@@ -45,6 +48,32 @@ test('parseSitemap reads loc and lastmod, decodes entities and keeps null lastmo
 test('parseSitemap ignores blocks without a loc', () => {
   const entries = parseSitemap('<urlset><url><lastmod>2026-12-01</lastmod></url></urlset>');
   assert.equal(entries.size, 0);
+});
+
+test('decodeXml decodes each entity once, so an escaped entity stays escaped', () => {
+  assert.equal(decodeXml('a&amp;b'), 'a&b');
+  assert.equal(decodeXml('a&amp;lt;b'), 'a&lt;b');
+  assert.equal(decodeXml('&lt;tag&gt; &quot;q&quot; &apos;s&apos;'), '<tag> "q" \'s\'');
+  assert.equal(decodeXml('&unknown; &amp;'), '&unknown; &');
+});
+
+test('retryAfterMs reads delay-seconds and HTTP-date, and rejects junk', () => {
+  assert.equal(retryAfterMs('120'), 120000);
+  const now = Date.parse('2026-12-19T03:00:00Z');
+  assert.equal(retryAfterMs('Sat, 19 Dec 2026 03:00:30 GMT', now), 30000);
+  assert.equal(retryAfterMs('Sat, 19 Dec 2026 02:59:00 GMT', now), 0);
+  assert.equal(retryAfterMs('not-a-date'), null);
+  assert.equal(retryAfterMs(null), null);
+});
+
+test('unacceptedUrls keeps only URLs that no successful batch accepted', () => {
+  const urls = [`https://${HOST}/about`, `https://${HOST}/services`, `https://${HOST}/contact`];
+  const submissions = [
+    { urls: [`https://${HOST}/about`], ok: true, status: 200 },
+    { urls: [`https://${HOST}/services`, `https://${HOST}/contact`], ok: false, status: 500 },
+  ];
+  assert.deepEqual(unacceptedUrls(urls, submissions), [`https://${HOST}/contact`, `https://${HOST}/services`]);
+  assert.deepEqual(unacceptedUrls(urls, []), [...urls].sort());
 });
 
 test('diffSitemaps separates added, changed by lastmod and removed URLs', () => {
@@ -228,9 +257,14 @@ test('state round-trips through a JSON file and a missing file reads as null', (
     const path = join(dir, 'state.json');
     assert.equal(readState(path), null);
     const entries = new Map([[`https://${HOST}/about`, null], [`https://${HOST}/services`, '2026-12-01']]);
-    const state = stateFromSitemap(entries, { host: HOST, capturedAt: '2026-12-19T00:00:00.000Z' });
+    const state = stateFromSitemap(entries, {
+      host: HOST,
+      capturedAt: '2026-12-19T00:00:00.000Z',
+      pending: [`https://${HOST}/contact`, `https://${HOST}/contact`],
+    });
     writeState(path, state);
     assert.deepEqual(readState(path), state);
+    assert.deepEqual(readState(path).pending, [`https://${HOST}/contact`]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -251,6 +285,34 @@ test('main baselines from a sitemap file and writes no submission', async () => 
     assert.equal(result.baseline, true);
     assert.deepEqual(result.submissions, []);
     assert.equal(Object.keys(readState(statePath).entries).length, 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('main dry run retries pending URLs from a previous failed run', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-main-'));
+  try {
+    const sitemapPath = join(dir, 'sitemap.xml');
+    const keyPath = join(dir, 'key.txt');
+    const statePath = join(dir, 'state.json');
+    writeFileSync(sitemapPath, SITEMAP);
+    writeFileSync(keyPath, KEY);
+    const entries = parseSitemap(SITEMAP);
+    writeState(
+      statePath,
+      stateFromSitemap(entries, {
+        host: HOST,
+        capturedAt: '2026-12-18T00:00:00.000Z',
+        pending: [`https://${HOST}/services`],
+      }),
+    );
+    const result = await main(
+      ['--host', HOST, '--key', KEY, '--state', statePath, '--sitemap-file', sitemapPath, '--key-file', keyPath, '--dry-run'],
+      {},
+    );
+    assert.deepEqual(result.submitUrls, [`https://${HOST}/services`]);
+    assert.equal(readState(statePath).pending.length, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
