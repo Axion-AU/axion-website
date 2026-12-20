@@ -7,6 +7,45 @@ It prints the comparison tables with Wilson 95% intervals and writes
 agent-ready-repositories-2026.csv beside the script.
 
 Census: https://axionventures.com.au/research/agent-ready-repositories
+
+Methodology notes and known limits
+----------------------------------
+Replication: every table cell on /research/agent-ready-repositories and
+/research/agent-ready-repositories-by-stars reproduces from this JSON. The
+Wilson 95% intervals printed here are not shown on those pages, which quote
+point estimates and counts only.
+
+SIGNALS are presence checks on the root of the default branch, so they are
+floors, not measures of whether a project really tests or runs CI:
+  - root_test_dir misses tests kept under src/, tests/ inside packages, or the
+    per-package layouts common in monorepos. 122 of 200 repositories have no
+    root test directory, including 35 of the 74 with 30 or more root entries
+    (for example openai/openai-go, 415 root entries).
+  - ci_workflows only counts .github/workflows on the default branch. CI
+    hosted elsewhere (GitLab, Jenkins, CircleCI, Buildkite) or workflows in a
+    non-root path is missed: 17 repositories have a .github directory but no
+    detected workflow. Excluding those 17 raises CI from 90% to 97% for the
+    agent-file group and from 72% to 81% for the rest, so the gap does not
+    depend on them, but the absolute rates are lower bounds.
+  - env_committed is false for all 200 repositories, so it carries no
+    information in this sample and its interval is essentially 0 to 4%.
+  - Presence is not quality: a workflow file can check nothing, a docs
+    directory can be empty, and a licence file says nothing about the licence.
+
+AI_TOPICS is an exact-match allowlist of 13 topic strings, not a semantic
+classifier. It misses clearly AI-adjacent topics that occur in this dataset,
+such as claude-code (14), mcp-server (12), ai-agent (6), prompt-engineering
+(6), multi-agent (3) and agentic-ai (3), and 59 repositories carry no topics
+at all, so ai_topic is false by default for them. A broader keyword match
+tags 76 instead of 66 repositories. The non-AI-topic subgroup result is
+stable under that broader definition: CI 89% vs 69% with the allowlist,
+90% vs 69% with the broader match.
+
+wilson() is the standard score interval for one proportion. The "diff pp"
+column is a difference of two independent proportions with no interval of its
+own; for reference, a Newcombe interval for CI plus root tests (45/102 vs
+22/98, +21.7 pp) is about +8.6 to +33.7 pp, and for CI alone (+17.7 pp) about
++7.0 to +28.3 pp.
 """
 import csv, json, math, statistics
 from pathlib import Path
@@ -15,9 +54,13 @@ BASE = Path(__file__).resolve().parent
 records = [r for r in json.loads((BASE / "agent-ready-repositories-2026.json").read_text())
            if "error" not in r]
 
+# Root-level presence checks (see the limits in the module docstring).
 SIGNALS = ["ci_workflows", "root_test_dir", "license", "readme", "security_md_root",
            "contributing", "changelog", "lockfile", "env_example", "env_committed",
            "docker", "gitignore", "docs_dir", "examples_dir", "github_dir"]
+# Exact-match topic allowlist, deliberately narrow: it undercounts AI projects
+# (see the limits in the module docstring). Extend carefully; changing it moves
+# the ai_topic split and the non-AI-topic subgroup.
 AI_TOPICS = {"ai", "llm", "ai-agents", "agents", "claude", "mcp", "chatgpt",
              "openai", "llms", "generative-ai", "ai-tools", "copilot", "codex"}
 
