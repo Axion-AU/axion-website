@@ -12,7 +12,7 @@ import AxionCode from '@/components/writing/AxionCode.astro';
 import AxionTable from '@/components/writing/AxionTable.astro';
 import AxionCompare from '@/components/writing/AxionCompare.astro';
 import { getWritingPost, listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
-import type { WritingPost } from '@/lib/emdash-writing';
+import type { WritingPostSummary } from '@/lib/emdash-writing';
 import { site, slopcheck } from '@/data/site';
 
 export const prerender = false;
@@ -32,7 +32,7 @@ if (!post) {
 // category first, then the most recent other posts, excluding this
 // article, capped at four. A CMS failure here degrades to no related
 // list rather than failing the article itself.
-let relatedPosts: WritingPost[] = [];
+let relatedPosts: WritingPostSummary[] = [];
 try {
   const { posts: allPosts } = await listWritingPosts({ limit: 12 });
   const sorted = sortWritingPosts([...allPosts]).filter((p) => p.slug !== post.slug);
