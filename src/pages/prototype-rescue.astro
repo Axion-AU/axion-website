@@ -7,6 +7,11 @@ import { site } from '@/data/site';
 
 const faqEntries = [
   {
+    question: 'Do you fix Lovable apps that break in production?',
+    answer:
+      'Yes. The five-day AI Prototype Rescue Sprint covers one critical workflow in a Lovable, Bolt, Replit, Cursor or Claude Code prototype, including its database path, authentication, permissions, validation and tests, and returns a staging or preview result with a handover note.',
+  },
+  {
     question: 'What if more than one workflow in my AI-built app is broken?',
     answer:
       'We focus each five-day sprint on the single workflow blocking customers or pilots most, such as onboarding, checkout, or form intake. Fixing one core data path end to end usually resolves shared authentication and validation bugs too; additional workflows can be scoped afterwards if needed.',
@@ -43,7 +48,7 @@ const jsonLd = [
     areaServed: 'Australia',
     url: `${site.url}/prototype-rescue`,
     description:
-      'Fixed-scope A$2,490 ex GST engineering sprint to turn one critical workflow in an AI-built prototype into reliable software over five working days.',
+      'Fixed-scope A$2,490 ex GST engineering sprint for Australian teams to turn one critical workflow in a Lovable, Bolt, Replit, Cursor or Claude Code prototype into reliable software over five working days.',
     offers: {
       '@type': 'Offer',
       name: 'AI Prototype Rescue Sprint',
@@ -77,8 +82,8 @@ const deliverables = [
 ---
 
 <BaseLayout
-  title="AI Prototype Rescue Sprint (A$2,490 ex GST)"
-  description="A$2,490 ex GST, five-working-day sprint to fix and test one agreed workflow in staging or preview for an AI-built app. Live release work is scoped separately."
+  title="Lovable & AI Prototype Rescue in Australia (A$2,490 ex GST)"
+  description="Lovable or AI prototype breaking in production? Axion's A$2,490 ex GST five-day rescue fixes and tests one critical workflow for Australian teams."
   headerTheme="dark"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -88,13 +93,18 @@ const deliverables = [
   jsonLd={jsonLd}
 >
   <PageHeader tone="engineering">
-    <span slot="meta" class="label-mono">Engineering · Fixed-scope sprint · A$2,490 ex GST · 5 working days</span>
-    <span slot="title">Turn one demo workflow into a reliable product step.</span>
+    <span slot="meta" class="label-mono">Engineering · Lovable and AI prototype rescue · A$2,490 ex GST · 5 working days</span>
+    <span slot="title">Lovable and AI prototype rescue in Australia.</span>
     <p slot="intro">
       Prototypes built with Lovable, Bolt, Replit, Cursor, or Claude Code often look ready in a
       demo until real users test edge cases. In five working days, we take one critical workflow,
       such as intake, payment, onboarding, reporting, or support, and harden its code, permissions,
       and data path end to end.
+    </p>
+    <p slot="intro" class="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-mid">
+      If your Lovable or Bolt app works in the demo but breaks for real users, this is the focused
+      five-day fix. You get hands-on code changes, automated tests and a handover note, not a
+      report alone.
     </p>
     <a slot="intro" href="/contact?topic=prototype-rescue" class="link-arrow mt-5 inline-flex">
       <span>Scope a rescue sprint</span>
