@@ -74,9 +74,18 @@ function slugifyHeading(heading: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export function entryToWritingPost(entry: EntryLike): WritingPost {
+/**
+ * Everything a listing, feed or sitemap consumer needs, without the article
+ * body. Mapping the full PortableText array for entries that are only ever
+ * rendered as cards, links or metadata is wasted Worker CPU on every SSR
+ * request (the homepage 1102 failures); the EmDash 1.8 collection API has no
+ * field projection, so the saving has to happen here.
+ */
+export type WritingPostSummary = Omit<WritingPost, 'body'>;
+
+export function entryToWritingSummary(entry: EntryLike): WritingPostSummary {
   const data = (entry?.data ?? {}) as Record<string, unknown>;
-  const post: WritingPost = {
+  const post: WritingPostSummary = {
     slug: slugOf(entry),
     title: String(data.title ?? ''),
     description: String(data.description ?? ''),
@@ -84,7 +93,6 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
     category: String(data.category ?? ''),
     readingMinutes: typeof data.reading_minutes === 'number' ? data.reading_minutes : 0,
     targetQuery: String(data.target_query ?? ''),
-    body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
   };
   const publishedAt =
     typeof entry?.publishedAt === 'string' && entry.publishedAt
@@ -121,12 +129,20 @@ export function entryToWritingPost(entry: EntryLike): WritingPost {
   return post;
 }
 
+export function entryToWritingPost(entry: EntryLike): WritingPost {
+  const data = (entry?.data ?? {}) as Record<string, unknown>;
+  return {
+    ...entryToWritingSummary(entry),
+    body: Array.isArray(data.body) ? (data.body as PortableTextBlock[]) : [],
+  };
+}
+
 /** Newest first by publication date. Same-date ties (routine at 3
  *  posts/day) keep the order listWritingPosts requested from EmDash
  *  (published_at desc) via stable sort; a publishedAt on the view
  *  model, when present, breaks ties first. The astro query layer's
  *  ContentEntry carries no timestamps, so DB order is authoritative. */
-export function sortWritingPosts(posts: WritingPost[]): WritingPost[] {
+export function sortWritingPosts(posts: WritingPostSummary[]): WritingPostSummary[] {
   return posts.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     if (a.publishedAt && b.publishedAt && a.publishedAt !== b.publishedAt) {
@@ -148,7 +164,10 @@ export async function listWritingPosts(options?: { limit?: number }) {
     orderBy: { published_at: 'desc' },
   });
   if (error) throw error;
-  const posts = sortWritingPosts((entries ?? []).map((e) => entryToWritingPost(e as unknown as EntryLike)));
+  // Summaries only: no caller of this list needs article bodies, and the
+  // full entry mapping is what pushed the homepage Worker over its CPU
+  // limit. Article pages use getWritingPost, which keeps the body.
+  const posts = sortWritingPosts((entries ?? []).map((e) => entryToWritingSummary(e as unknown as EntryLike)));
   return { posts, cacheHint };
 }
 
