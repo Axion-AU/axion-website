@@ -69,7 +69,7 @@ wf_uses = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
 prod3, dyn3 = produced_names(wf_uses)
 check("uses: job not double-counted as a direct producer", prod3 == {})
 
-# --- resolve_reusable: local reference resolves to 'caller / job' context ---
+# --- resolve_reusable: local reference resolves to 'caller job / callee job' ---
 with tempfile.TemporaryDirectory() as tmp:
     dest = Path(tmp)
     wf_dir = dest / "workflows"
@@ -77,9 +77,16 @@ with tempfile.TemporaryDirectory() as tmp:
     (wf_dir / "reusable.yml").write_text(
         "name: Reusable\non:\n  workflow_call:\njobs:\n  lint:\n    name: Lint\n    steps: []\n")
     out = resolve_reusable(dest, wf_uses)
-    check("local reusable workflow resolved", "CI / Lint" in out)
-    callee_wf, cj_id, cj = out["CI / Lint"][0]
+    check("local reusable workflow resolved under the caller job id", "lint / Lint" in out)
+    callee_wf, cj_id, cj = out["lint / Lint"][0]
     check("producer is the callee job", cj_id == "lint" and callee_wf["file"] == "reusable.yml")
+
+    # the caller's display name wins over its id, matching GitHub's rendering
+    wf_named = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                "jobs": {"lint-call": {"name": "Lint caller", "uses": "./.github/workflows/reusable.yml"}}}
+    out_named = resolve_reusable(dest, wf_named)
+    check("caller job display name is used, not the workflow name",
+          "Lint caller / Lint" in out_named and "CI / Lint" not in out_named)
 
     # nested chain: caller -> middle -> inner
     (wf_dir / "middle.yml").write_text(
@@ -87,7 +94,7 @@ with tempfile.TemporaryDirectory() as tmp:
     wf_chain = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
                 "jobs": {"mid": {"uses": "./.github/workflows/middle.yml"}}}
     out_chain = resolve_reusable(dest, wf_chain)
-    check("nested chain yields 'CI / Middle / Lint'", "CI / Middle / Lint" in out_chain)
+    check("nested chain yields 'mid / inner-call / Lint'", "mid / inner-call / Lint" in out_chain)
 
     # cross-repo reference is unobservable: nothing resolved, no error
     wf_ext = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},

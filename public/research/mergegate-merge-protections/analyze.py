@@ -152,19 +152,21 @@ def resolve_reusable(dest, wf, depth=0, seen=None):
     names those jobs produce remain unobservable and continue to surface
     as 'no_workflow_producer_reusable_pattern'. Returns a mapping of
     check-name context -> (callee_wf_dict, job_id, job) using GitHub's
-    'caller-workflow-name / callee-job-name' display convention.
+    'caller-job-name / callee-job-name' display convention: the left side is
+    the calling job's display name (its `name`, falling back to its id), not
+    the caller workflow's name.
     """
     out = {}
     if depth > 3:
         return out
     seen = seen or set()
-    caller_label = str(wf.get("name", wf["file"]))
     wf_dir = dest / "workflows"
     for job_id, job in (wf["jobs"] or {}).items():
         job = job or {}
         uses = job.get("uses")
         if not isinstance(uses, str):
             continue
+        caller_label = str(job.get("name", job_id))
         m = re.match(r"^\./\.github/workflows/([^@]+)$", uses)
         if not m:
             continue  # cross-repo reusable workflow: not observable here
