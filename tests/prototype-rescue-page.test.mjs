@@ -24,3 +24,9 @@ test('Prototype Rescue FAQ answers stay grounded in the published sprint facts',
   assert.ok(page.includes('690'));
   assert.ok(page.includes('id="prototype-rescue-faq-heading"'));
 });
+
+test('Prototype Rescue page answers Lovable and Australian rescue searches', () => {
+  assert.ok(page.includes('Lovable & AI Prototype Rescue in Australia'));
+  assert.ok(page.includes('Do you fix Lovable apps that break in production?'));
+  assert.ok(page.includes('Lovable and AI prototype rescue in Australia.'));
+});
