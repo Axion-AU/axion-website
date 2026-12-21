@@ -74,6 +74,10 @@
     "binding": "ASSETS"
   },
   "triggers": {
-    "crons": ["* * * * *"]
+    // Every 5 minutes instead of every minute: the 24h profile showed the
+    // per-minute cron as a major CPU consumer (1,414 runs, ~11 ms each) on the
+    // Workers Free 10 ms cap. Scheduled publishes and cache purges can be up to
+    // 5 minutes late; that is acceptable for this site.
+    "crons": ["*/5 * * * *"]
   }
 }
