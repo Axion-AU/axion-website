@@ -26,8 +26,9 @@ function escapeXml(value: string): string {
 // asset for any previously submitted reference.
 import staticUrls from '@/lib/generated-static-urls.json';
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ cache }) => {
   const { posts } = await listWritingPosts();
+  cache?.set({ tags: ['writing', 'policy'] });
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -63,6 +64,7 @@ export const GET: APIRoute = async () => {
       lines.push('  </url>');
     }
   } catch {
+    cache?.set(false);
     // Policy entries are additive. Static URLs above already cover the
     // index, and writing entries must survive a policies collection
     // problem (for example before the collection is created).

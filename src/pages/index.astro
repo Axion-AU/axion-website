@@ -30,6 +30,7 @@ try {
   latestWriting = sortWritingPosts([...posts]).slice(0, 3);
 } catch {
   latestWriting = [];
+  if (Astro.cache?.enabled) Astro.cache.set(false);
 }
 
 function formatWritingDate(iso: string) {
