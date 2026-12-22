@@ -1,0 +1,79 @@
+---
+import IconArrow from '@/components/IconArrow.astro';
+import { listPublicWritingPosts } from '@/lib/emdash-public-writing';
+import type { WritingPostSummary } from '@/lib/writing-view-model';
+
+let latestWriting: WritingPostSummary[] = [];
+try {
+  const { posts } = await listPublicWritingPosts({ limit: 3 });
+  latestWriting = posts;
+  // Even a signed-in editor gets only published public cards here.
+  if (Astro.cache?.enabled) Astro.cache.set(posts.length > 0 ? { tags: ['writing'] } : false);
+} catch {
+  if (Astro.cache?.enabled) Astro.cache.set(false);
+  Astro.response.headers.set('Cache-Control', 'no-store');
+}
+
+function formatWritingDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+}
+---
+
+{latestWriting.length > 0 ? (
+  <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {latestWriting.map((post, index) => (
+      <article
+        class:list={[
+          'group relative min-w-0',
+          index === 0 ? 'sm:col-span-2' : '',
+          latestWriting.length === 1 ? 'lg:col-span-4' : '',
+          latestWriting.length === 2 && index === 1 ? 'lg:col-span-2' : '',
+        ]}
+      >
+        <a
+          href={`/writing/${post.slug}`}
+          class:list={[
+            'flex h-full min-w-0 flex-col justify-between gap-8 border p-6 transition-colors md:p-8',
+            index === 0
+              ? 'min-h-[19rem] border-cobalt-deep bg-engineering-surface text-chalk-raised hover:bg-engineering-surface-raised'
+              : 'border-rule-strong bg-chalk-raised text-obsidian hover:border-cobalt',
+          ]}
+        >
+          <div class="min-w-0">
+            <h3 class:list={[
+              'break-words font-bold tracking-[-0.025em] leading-[1.12]',
+              index === 0 ? 'text-3xl sm:text-4xl' : 'text-xl md:text-2xl group-hover:text-cobalt-deep',
+            ]}>
+              {post.title}
+            </h3>
+            <p class:list={[
+              'mt-4 max-w-[58ch] text-sm leading-relaxed',
+              index === 0 ? 'text-engineering-muted md:text-base' : 'text-ink-mid',
+            ]}>
+              {post.description}
+            </p>
+          </div>
+          <div class:list={[
+            'flex flex-wrap items-end justify-between gap-4 border-t pt-5',
+            index === 0 ? 'border-engineering-muted/30 text-engineering-muted' : 'border-rule text-ink-soft',
+          ]}>
+            <div class="min-w-0 text-xs leading-relaxed">
+              <p class="font-semibold">{post.category}</p>
+              <p class="mt-1 tabular">
+                <time datetime={post.date}>{formatWritingDate(post.date)}</time>
+                {' · '}{post.readingMinutes} min read
+              </p>
+            </div>
+            <IconArrow direction="up-right" class="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+) : (
+  <p class="mt-10 text-sm text-ink-mid">
+    <a href="/research" class="underline underline-offset-4">Explore our research</a>
+  </p>
+)}

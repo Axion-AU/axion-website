@@ -12,6 +12,9 @@
  * Usage: node scripts/emdash-verify.mjs <baseUrl>
  *   e.g. node scripts/emdash-verify.mjs https://axion-ventures-staging.finneh.workers.dev
  */
+import { readFile } from 'node:fs/promises';
+import { fetchPublishedInventory, comparePublishedInventory } from './emdash-published-inventory.mjs';
+
 const base = (process.argv[2] ?? '').replace(/\/$/, '');
 if (!base) {
   console.error('Usage: node scripts/emdash-verify.mjs <baseUrl>');
@@ -29,6 +32,46 @@ const paths = [...new Set(locs.map((u) => new URL(u).pathname))].sort();
 console.log(`Merged sitemap: ${paths.length} unique paths on ${base}`);
 
 let failures = 0;
+let inventoryVerified = false;
+
+// Full discovery verification needs a source independent of the sitemap.
+// Either use a read-only Subscriber PAT or a separately exported JSON array
+// of canonical published paths. Never derive the manifest from this sitemap.
+const inventoryArg = process.argv.indexOf('--inventory');
+try {
+  let expectedPaths;
+  if (inventoryArg >= 0) {
+    expectedPaths = JSON.parse(await readFile(process.argv[inventoryArg + 1], 'utf8'));
+    if (!Array.isArray(expectedPaths) || !expectedPaths.every((path) =>
+      typeof path === 'string' && /^\/(?:writing|policies)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) ||
+      new Set(expectedPaths).size !== expectedPaths.length) {
+      throw new Error('Invalid independent content inventory');
+    }
+  } else if (process.env.EMDASH_INVENTORY_PAT) {
+    expectedPaths = await fetchPublishedInventory(base, process.env.EMDASH_INVENTORY_PAT);
+  }
+  if (expectedPaths) {
+    const diff = comparePublishedInventory(expectedPaths, paths);
+    for (const path of diff.missing) {
+      failures++;
+      console.error(`[FAIL] ${path}: published but missing from sitemap`);
+    }
+    for (const path of diff.unexpected) {
+      failures++;
+      console.error(`[FAIL] ${path}: sitemap path not in published inventory`);
+    }
+    inventoryVerified = diff.missing.length === 0 && diff.unexpected.length === 0;
+    if (inventoryVerified) console.log(`Published inventory matches sitemap (${expectedPaths.length} CMS URLs).`);
+  } else if (process.argv.includes('--require-inventory')) {
+    throw new Error('EMDASH_INVENTORY_PAT or --inventory <manifest.json> is required');
+  } else {
+    console.warn('PARTIAL: no independent published inventory; sitemap completeness is not verified.');
+  }
+} catch (err) {
+  failures++;
+  console.error(`[FAIL] independent inventory: ${err.message}`);
+}
+
 
 // Discovery check (added 2026-12-15 after robots.txt advertised the old
 // static sitemap-index, which missed new EmDash articles): follow the
@@ -115,4 +158,4 @@ if (failures > 0) {
   console.error(`Live verification FAILED: ${failures} failure(s).`);
   process.exit(1);
 }
-console.log(`Live verification passed: ${paths.length} URLs OK (writing pages: canonical + JSON-LD checked).`);
+console.log(`Live URL verification passed: ${paths.length} URLs OK (writing pages: canonical + JSON-LD checked; independent completeness: ${inventoryVerified ? 'verified' : 'not verified'}).`);
