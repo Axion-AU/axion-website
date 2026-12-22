@@ -52,7 +52,8 @@ test('policy routes are server rendered from EmDash and drafts cannot render pub
   const detail = await readFile(new URL('../src/pages/policies/[slug].astro', import.meta.url), 'utf8');
   assert.match(detail, /export const prerender = false/);
   assert.match(detail, /getPolicy\(slug\)/);
-  assert.match(detail, /Astro\.rewrite\('\/404'\)/);
+  assert.match(detail, /Astro\.response\.status = 404/);
+  assert.match(detail, /<NotFoundPage \/>/);
   assert.doesNotMatch(detail, /eyebrow=/);
   assert.doesNotMatch(detail, /from '@\/data\/policies'/);
 

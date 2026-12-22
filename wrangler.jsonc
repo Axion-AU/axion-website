@@ -71,9 +71,43 @@
   },
   "assets": {
     "directory": "./dist/client",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // T-136: unknown paths and missing assets are crawler noise. Let the
+    // asset layer answer with the prerendered 404 page instead of invoking
+    // the Worker (which would pay EmDash middleware and an SSR page render).
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/writing",
+      "/writing/*",
+      "/policies",
+      "/policies/*",
+      "/sitemap.xml",
+      "/rss.xml",
+      "/api",
+      "/api/*",
+      "/newsletter/confirm",
+      "/_emdash",
+      "/_emdash/*",
+      "/_image",
+      "/_image/*",
+      // Astro redirect sources from astro.config.mjs. They are handled by
+      // the Worker, so every source must stay on this list.
+      "/approach",
+      "/culture",
+      "/team",
+      "/collaborate",
+      "/privacy",
+      "/ventures/policrm",
+      "/work/engage",
+      "/work/signal",
+      "/ventures/sparc",
+      "/deslop",
+      "/fde",
+      "/after-the-cut"
+    ]
   },
   "triggers": {
-    "crons": ["* * * * *"]
+    "crons": ["*/5 * * * *"]
   }
 }
