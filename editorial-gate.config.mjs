@@ -34,7 +34,8 @@ export default {
   // SSR routes with no dist file (EmDash live content + merged sitemap).
   // Internal links to these are verified against the live/staging site by
   // scripts/emdash-verify.mjs, not against dist.
-  dynamicRoutePrefixes: ['/writing', '/policies', '/rss.xml', '/sitemap.xml', '/sitemap-index.xml'],
+  // The exact generated island URL is exercised by capture-editorial-ssr.mjs.
+  dynamicRoutePrefixes: ['/writing', '/policies', '/rss.xml', '/sitemap.xml', '/sitemap-index.xml', '/_server-islands/LatestWritingCards'],
   authorModel: 'gemini-4-neon,openai/gpt-6',
   reviewerBackend: 'opencode',
   reviewerModel: 'opencode-go/claude-haiku-5-5',
