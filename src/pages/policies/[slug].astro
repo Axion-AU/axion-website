@@ -5,32 +5,36 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { getPolicy, listPolicies } from '@/lib/emdash-policies';
+import type { PolicyEntry } from '@/lib/emdash-policies';
+import NotFoundPage from '@/components/NotFoundPage.astro';
 import { site } from '@/data/site';
 
 const slug = decodeSlug(Astro.params.slug);
-if (!slug) {
-  return Astro.rewrite('/404');
+let policy: PolicyEntry | null = null;
+if (slug) {
+  const result = await getPolicy(slug);
+  policy = result.policy;
+  if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 }
-
-const { policy, cacheHint } = await getPolicy(slug);
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!policy) {
-  return Astro.rewrite('/404');
+  Astro.response.status = 404;
 }
 
 // Next policy follows the published display order. A failure of this
 // secondary fetch degrades to no next link rather than failing the page.
 let nextPolicy;
-try {
-  const { policies } = await listPolicies({ limit: 50 });
-  const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
-  nextPolicy = currentIndex >= 0 ? policies[(currentIndex + 1) % policies.length] : undefined;
-} catch {
-  nextPolicy = undefined;
+if (policy) {
+  try {
+    const { policies } = await listPolicies({ limit: 50 });
+    const currentIndex = policies.findIndex((item) => item.slug === policy.slug);
+    nextPolicy = currentIndex >= 0 ? policies[(currentIndex + 1) % policies.length] : undefined;
+  } catch {
+    nextPolicy = undefined;
+  }
 }
 
 const faqJsonLd =
-  policy.faq.length > 0
+  policy && policy.faq.length > 0
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -43,9 +47,10 @@ const faqJsonLd =
       }
     : undefined;
 
-const modifiedTime = policy.lastReviewedDate ?? policy.effectiveDate;
+const modifiedTime = policy?.lastReviewedDate ?? policy?.effectiveDate;
 ---
 
+{policy ? (
 <BaseLayout
   title={policy.title}
   description={policy.seoDescription}
@@ -169,3 +174,6 @@ const modifiedTime = policy.lastReviewedDate ?? policy.effectiveDate;
     </div>
   </section>
 </BaseLayout>
+) : (
+  <NotFoundPage />
+)}

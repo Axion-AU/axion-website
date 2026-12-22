@@ -1,4 +1,5 @@
-import { getEmDashCollection, getEmDashEntry } from 'emdash';
+import { getEmDashCollection, getEmDashEntry, getRequestContext } from 'emdash';
+import { directRows, rowToEntry } from './emdash-direct.ts';
 
 /**
  * View model for the EmDash `policy` collection (singular slug, as created in production).
@@ -151,6 +152,24 @@ export function sortPolicies(policies: PolicyEntry[]): PolicyEntry[] {
  * detail routes, or the merged sitemap built from this list.
  */
 export async function listPolicies(options?: { limit?: number }) {
+  if (!getRequestContext()) {
+    const limit = options?.limit ?? 50;
+    const rows = await directRows(
+      `SELECT id, slug, status, created_at, updated_at, published_at,
+              display_order, title, summary, seo_description, owner,
+              effective_date, last_reviewed_date, next_review_date, aims,
+              commitments, faq_items
+         FROM ec_policy
+        WHERE status = 'published' AND deleted_at IS NULL
+        ORDER BY display_order ASC, title ASC
+        LIMIT ?`,
+      [limit],
+    );
+    const policies = sortPolicies(
+      rows.map((row) => entryToPolicy(rowToEntry(row, ['commitments', 'faq_items']) as unknown as EntryLike)),
+    );
+    return { policies, cacheHint: { tags: ['policy'] } };
+  }
   const { entries, error, cacheHint } = await getEmDashCollection('policy', {
     limit: options?.limit ?? 50,
     orderBy: { display_order: 'asc' },
@@ -161,6 +180,25 @@ export async function listPolicies(options?: { limit?: number }) {
 }
 
 export async function getPolicy(slug: string) {
+  if (!getRequestContext()) {
+    const rows = await directRows(
+      `SELECT id, slug, status, created_at, updated_at, published_at,
+              display_order, title, summary, seo_description, owner,
+              effective_date, last_reviewed_date, next_review_date, aims,
+              commitments, faq_items
+         FROM ec_policy
+        WHERE slug = ? AND status = 'published' AND deleted_at IS NULL
+        LIMIT 1`,
+      [slug],
+    );
+    const row = rows[0];
+    return {
+      policy: row
+        ? entryToPolicy(rowToEntry(row, ['commitments', 'faq_items']) as unknown as EntryLike)
+        : null,
+      cacheHint: { tags: ['policy'] },
+    };
+  }
   const { entry, error, cacheHint } = await getEmDashEntry('policy', slug);
   if (error) throw error;
   return { policy: entry ? entryToPolicy(entry as unknown as EntryLike) : null, cacheHint };

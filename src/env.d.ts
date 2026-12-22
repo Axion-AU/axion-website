@@ -2,6 +2,7 @@
 
 declare namespace Cloudflare {
   interface Env {
+    DB?: D1Database;
     RESEND_API_KEY?: string;
     FORM_SUBMISSION_EMAIL?: string;
     FORM_FROM_EMAIL?: string;
