@@ -87,6 +87,7 @@
       "/api",
       "/api/*",
       "/newsletter/confirm",
+      "/_emdash",
       "/_emdash/*",
       "/_image",
       "/_image/*",
