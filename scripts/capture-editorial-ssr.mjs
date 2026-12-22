@@ -3,15 +3,26 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unstable_dev } from 'wrangler';
+import { parse } from 'parse5';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const serverDir = resolve(root, 'dist/server');
 const entry = resolve(serverDir, 'entry.mjs');
 const config = resolve(serverDir, 'wrangler.json');
 const output = resolve(root, '.astro/editorial-ssr/newsletter/confirm.html');
-// The homepage is SSR (live latest-writing section), so its HTML is captured
-// the same way and fed to the built-site gate via additionalHtml.
-const homeOutput = resolve(root, '.astro/editorial-ssr/index.html');
+const homeAsset = resolve(root, 'dist/client/index.html');
+
+function findIslandHref(node) {
+  const href = node.attrs?.find((attribute) => attribute.name === 'href')?.value;
+  if (href && new URL(href, 'https://local.invalid').pathname === '/_server-islands/LatestWritingCards') {
+    return href;
+  }
+  for (const child of node.childNodes ?? []) {
+    const found = findIslandHref(child);
+    if (found) return found;
+  }
+  return undefined;
+}
 
 async function main() {
   await readFile(entry);
@@ -40,15 +51,23 @@ async function main() {
     await writeFile(output, html, 'utf8');
     console.log(`Captured HTTP ${response.status} newsletter confirmation HTML at ${output}`);
 
-    const homeResponse = await worker.fetch('/');
-    const homeHtml = await homeResponse.text();
-    if (homeResponse.status !== 200) throw new Error(`Homepage returned HTTP ${homeResponse.status}`);
-    if (!homeHtml.includes('id="home-faq-heading"')) {
-      throw new Error('Homepage response did not contain the expected FAQ section.');
+    // The homepage must exist as an actual build asset, not an SSR capture.
+    // Exercise the generated island link with its encrypted build parameters
+    // rather than broadly exempting all island URLs from link verification.
+    const home = await readFile(homeAsset, 'utf8');
+    if (!home.includes('id="home-faq-heading"') || !home.includes('href="/writing"')) {
+      throw new Error('Static homepage missing FAQ or crawlable writing link');
     }
-    await mkdir(dirname(homeOutput), { recursive: true });
-    await writeFile(homeOutput, homeHtml, 'utf8');
-    console.log(`Captured HTTP ${homeResponse.status} homepage HTML at ${homeOutput}`);
+    const href = findIslandHref(parse(home));
+    if (!href) throw new Error('Static homepage missing generated latest-writing island URL');
+    const islandUrl = new URL(href, 'https://local.invalid');
+    const islandResponse = await worker.fetch(islandUrl.pathname + islandUrl.search);
+    const islandHtml = await islandResponse.text();
+    if (!islandResponse.ok || !(/href="\/writing\/|href="\/research"/.test(islandHtml))) {
+      throw new Error(`Latest-writing island returned HTTP ${islandResponse.status} without cards or research fallback`);
+    }
+    console.log(`Verified generated latest-writing island HTTP ${islandResponse.status} from static homepage HTML`);
+
   } finally {
     if (worker) await worker.stop();
   }

@@ -1,7 +1,7 @@
 ---
-// Server-rendered so the Latest writing section below can show the newest
-// published articles without a rebuild (see docs/emdash-integration.md).
-export const prerender = false;
+// The marketing homepage must survive a CMS outage. Only the latest-writing
+// cards are deferred; all commercial content is served as a static asset.
+export const prerender = true;
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import IconArrow from '@/components/IconArrow.astro';
@@ -12,35 +12,7 @@ import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
 import { currentWork, pastVentures } from '@/data/ventures';
-import { listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
-
-// The three most recently published articles, newest first. Cards show
-// only the public category name; internal planning labels are never
-// rendered on the site. listWritingPosts() already returns date-desc
-// order; sortWritingPosts is applied defensively so 'latest' never
-// depends on the CMS query order. The fetch pools the newest 12 by
-// publication time (not 3) because sorting above is by editorial date:
-// a limit of exactly 3 at the CMS could drop a newer-dated post whose
-// publication timestamp is older. A CMS outage must not take the homepage
-// down with it, so a fetch failure degrades to no writing section.
-let latestWriting: { category: string; slug: string; title: string; description: string; date: string; readingMinutes: number }[] = [];
-try {
-  const { posts, cacheHint } = await listWritingPosts({ limit: 12 });
-  if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-  latestWriting = sortWritingPosts([...posts]).slice(0, 3);
-} catch {
-  latestWriting = [];
-  if (Astro.cache?.enabled) Astro.cache.set(false);
-}
-
-function formatWritingDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
+import LatestWritingCards from '@/components/writing/LatestWritingCards.astro';
 
 const faqEntries = [
   {
@@ -330,81 +302,27 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* Blog 01 adapted from Shadcn Space (MIT): featured post spans two of four columns.
-      Text-led treatment for the existing editorial feed. See docs/homepage-blocks-provenance.md. */}
-  {
-    latestWriting.length > 0 && (
-      <section class="border-b border-obsidian bg-chalk" aria-labelledby="latest-writing-heading">
-        <div class="container-page py-16 md:py-24">
-          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <h2 id="latest-writing-heading" class="display-lg text-obsidian">Latest writing</h2>
-              <p class="body-copy mt-4 max-w-[52ch]">
-                Research, practical guides and notes on software engineering from Axion.
-              </p>
-            </div>
-            <a href="/writing" class="link-arrow shrink-0">
-              <span>All articles</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {latestWriting.map((post, index) => (
-              <article
-                data-motion={String(index)}
-                data-motion-card
-                class:list={[
-                  'group relative min-w-0',
-                  index === 0 ? 'sm:col-span-2' : '',
-                  latestWriting.length === 1 ? 'lg:col-span-4' : '',
-                  latestWriting.length === 2 && index === 1 ? 'lg:col-span-2' : '',
-                ]}
-              >
-                <a
-                  href={`/writing/${post.slug}`}
-                  class:list={[
-                    'flex h-full min-w-0 flex-col justify-between gap-8 border p-6 transition-colors md:p-8',
-                    index === 0
-                      ? 'min-h-[19rem] border-cobalt-deep bg-engineering-surface text-chalk-raised hover:bg-engineering-surface-raised'
-                      : 'border-rule-strong bg-chalk-raised text-obsidian hover:border-cobalt',
-                  ]}
-                >
-                  <div class="min-w-0">
-                    <h3 class:list={[
-                      'break-words font-bold tracking-[-0.025em] leading-[1.12]',
-                      index === 0 ? 'text-3xl sm:text-4xl' : 'text-xl md:text-2xl group-hover:text-cobalt-deep',
-                    ]}>
-                      {post.title}
-                    </h3>
-                    <p class:list={[
-                      'mt-4 max-w-[58ch] text-sm leading-relaxed',
-                      index === 0 ? 'text-engineering-muted md:text-base' : 'text-ink-mid',
-                    ]}>
-                      {post.description}
-                    </p>
-                  </div>
-                  <div class:list={[
-                    'flex flex-wrap items-end justify-between gap-4 border-t pt-5',
-                    index === 0 ? 'border-engineering-muted/30 text-engineering-muted' : 'border-rule text-ink-soft',
-                  ]}>
-                    <div class="min-w-0 text-xs leading-relaxed">
-                      <p class="font-semibold">{post.category}</p>
-                      <p class="mt-1 tabular">
-                        <time datetime={post.date}>{formatWritingDate(post.date)}</time>
-                        {' · '}{post.readingMinutes} min read
-                      </p>
-                    </div>
-                    <IconArrow direction="up-right" class="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
+  <section class="border-b border-obsidian bg-chalk" aria-labelledby="latest-writing-heading">
+    <div class="container-page py-16 md:py-24">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <h2 id="latest-writing-heading" class="display-lg text-obsidian">Latest writing</h2>
+          <p class="body-copy mt-4 max-w-[52ch]">
+            Research, practical guides and notes on software engineering from Axion.
+          </p>
         </div>
-      </section>
-    )
-  }
+        <a href="/writing" class="link-arrow shrink-0">
+          <span>All articles</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+      <LatestWritingCards server:defer>
+        <p slot="fallback" class="mt-10 text-sm text-ink-mid">
+          <a href="/research" class="underline underline-offset-4">Explore our research</a>
+        </p>
+      </LatestWritingCards>
+    </div>
+  </section>
 
   {/* 6. Venture portfolio, adapted from Round 5 B08 G2 */}
   <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="studio-heading">

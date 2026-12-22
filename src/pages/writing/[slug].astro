@@ -13,7 +13,7 @@ import AxionTable from '@/components/writing/AxionTable.astro';
 import AxionCompare from '@/components/writing/AxionCompare.astro';
 import { getWritingPost, listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
 import type { WritingPost, WritingPostSummary } from '@/lib/emdash-writing';
-import NotFoundPage from '@/components/NotFoundPage.astro';
+import { staticNotFound } from '@/lib/static-not-found';
 import { site, slopcheck } from '@/data/site';
 
 export const prerender = false;
@@ -26,7 +26,8 @@ if (slug) {
   if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 }
 if (!post) {
-  Astro.response.status = 404;
+  if (Astro.cache?.enabled) Astro.cache.set(false);
+  return staticNotFound(Astro.url);
 }
 
 // Related reading by simple relevance: latest posts from the same public
@@ -151,7 +152,6 @@ const portableTextComponents = {
 };
 ---
 
-{post ? (
 <BaseLayout
   title={post.title}
   description={post.description}
@@ -330,6 +330,3 @@ const portableTextComponents = {
     </div>
   </section>
 </BaseLayout>
-) : (
-  <NotFoundPage />
-)}

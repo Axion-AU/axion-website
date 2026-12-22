@@ -73,7 +73,6 @@ export default defineConfig({
   // within maxAge; swr keeps a stale response available while revalidating.
   cache: { provider: cacheCloudflare() },
   routeRules: {
-    '/': { maxAge: 1800, swr: 600 },
     '/writing': { maxAge: 1800, swr: 600 },
     '/writing/[slug]': { maxAge: 3600, swr: 600 },
     '/policies': { maxAge: 86400, swr: 600 },
