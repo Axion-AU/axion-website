@@ -73,13 +73,13 @@ export default defineConfig({
   // within maxAge; swr keeps a stale response available while revalidating.
   cache: { provider: cacheCloudflare() },
   routeRules: {
-    '/': { maxAge: 300, swr: 600 },
-    '/writing': { maxAge: 300, swr: 600 },
-    '/writing/[slug]': { maxAge: 600, swr: 600 },
-    '/policies': { maxAge: 3600, swr: 600 },
-    '/policies/[slug]': { maxAge: 3600, swr: 600 },
-    '/sitemap.xml': { maxAge: 600, swr: 600 },
-    '/rss.xml': { maxAge: 600, swr: 600 },
+    '/': { maxAge: 1800, swr: 600 },
+    '/writing': { maxAge: 1800, swr: 600 },
+    '/writing/[slug]': { maxAge: 3600, swr: 600 },
+    '/policies': { maxAge: 86400, swr: 600 },
+    '/policies/[slug]': { maxAge: 86400, swr: 600 },
+    '/sitemap.xml': { maxAge: 1800, swr: 600 },
+    '/rss.xml': { maxAge: 1800, swr: 600 },
   },
   // 'compile' leaves the IMAGES binding out, which breaks EmDash media
   // transforms; the binding service is the documented EmDash pairing.
