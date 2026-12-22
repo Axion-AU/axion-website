@@ -8,6 +8,63 @@ Production (not promoted): Worker `axion-ventures`, version `cbdc66fa…` (see I
 EmDash version: **1.8.0 stable** (published 2026-12-14, MIT, Cloudflare/emdash-cms).
 Sources: docs.emdashcms.com, github.com/emdash-cms/emdash releases, npm registry (checked 2026-12-15).
 
+## T-136 follow-up: static-first homepage and independent verification
+
+This change makes the homepage a prerendered static asset. The existing hero,
+offers, navigation, portfolios and FAQ remain in the initial HTML. The three
+latest published cards are fetched through a small Astro server island; static
+links to writing and research remain even if the CMS or JavaScript fails.
+The island is a transitional freshness mechanism, not a claim that the editorial
+surface is fully static. Route it through `/_server-islands/*`, not the root URL.
+
+The public writing summary query now selects listing fields only, with no silent
+100-entry default. Bounded consumers request an explicit limit. Authenticated
+queries traverse EmDash cursor pages. Missing dynamic slugs return the already-built
+404 asset with status 404 and no negative caching. PR preview bindings target
+existing staging D1/R2/KV, never production. They still share staging; don't use
+a PR preview as an independent editorial environment.
+
+Use a dedicated EmDash Subscriber PAT with `content:read` and no draft access:
+
+```sh
+EMDASH_INVENTORY_PAT=... node scripts/emdash-verify.mjs https://axionventures.com.au --require-inventory
+```
+
+Alternatively pass `--inventory /path/to/independently-exported-paths.json`
+with a JSON array containing all canonical published writing and policy paths.
+The manifest must come from the CMS, not a sitemap or writing index. Without
+either source the verification remains a partial URL/markup check; it cannot
+prove discovery completeness. A fresh sitemap that cannot read policies
+returns 503 rather than silently dropping published policy URLs.
+
+Release acceptance: run the complete repo build and tests on the exact PR head,
+verify explicitly that the generated asset config serves `/` without a Worker
+invocation (including cold locations), that the island preserves recent cards,
+that the no-JS and failed-island homepage still serves all commercial content,
+and that article/policy previews still work. Verify preview deployments use
+staging resource identifiers and cannot mutate production. Verify a missing
+writing/policy slug costs one lookup and serves the static 404; publish that slug
+and check it becomes visible. Compare the complete inventory with sitemap and
+robots, test the publish/unpublish/restore/scheduled lifecycle, and profile the
+island and remaining public routes.
+
+### Next, materialise the public editorial pages at publication
+
+The homepage split immediately isolates the key customer-facing document without
+a new credential, service or publishing dependency. It does not materialise
+writing, policies, RSS or sitemap, and their cache misses still need measurement.
+For that next slice, use EmDash's supported published-content API under a
+Subscriber-only credential to create one complete revision-consistent snapshot;
+compile all public HTML and XML from it in the existing Astro build. Keep preview
+rendering under a distinct path (EmDash supports `EMDASH_PREVIEW_PATH_PATTERN`);
+do not redirect signed previews to static public assets. Wire the existing
+editorial publish pipeline and EmDash lifecycle events to coalesce rebuilds,
+including scheduled publishes, unpublish/delete/restore and edits. Preserve the
+last successful deployment on any incomplete snapshot/build/release failure;
+measure publication-to-public freshness and free build quota before promotion.
+Only then remove the temporary direct-D1 query path and remaining public Worker
+routing. This is a separate staging-tested release, not a fallback to paid Workers.
+
 ## Decision summary
 
 Adopt EmDash as the editorial CMS for **writing** only, in staging first, at $0:
@@ -219,8 +276,8 @@ binding (no namespace_id) into preview config unless previews declare one
 (error 10021, builds b7e03e23/1268adbc; mechanism read in the installed
 adapter source). Root config therefore pins prod D1/SESSION IDs both
 top-level and under `previews`; local `wrangler preview` then succeeds
-(preview URL on workers.dev; previews share prod-named bindings, so do
-not use a preview URL's EmDash admin for editing — staging is the editor).
+(preview URL on workers.dev; previews previously shared prod-named bindings; the T-136 follow-up points
+them at staging instead. Do not use a preview URL's EmDash admin for editing — staging is the editor).
 
 ## Founder step (staging wizard) — completed 2026-12-15
 

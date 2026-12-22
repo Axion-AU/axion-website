@@ -38,25 +38,26 @@
   // Preview deployments (Workers Builds `wrangler preview` on PR branches)
   // resolve bindings from this section; without it the Astro adapter
   // injects a SESSION binding with no namespace_id and preview creation
-  // fails with error 10021 (proven locally + in build b7e03e23 logs).
+  // fails with error 10021. Preview resources are deliberately non-production;
+  // the staging environment is shared by previews until dedicated resources exist.
   "previews": {
     "kv_namespaces": [
       {
         "binding": "SESSION",
-        "id": "d1c399b827cc4334b13c86518fbb23a0"
+        "id": "928d7064740246e1b02177db8b5109e0"
       }
     ],
     "d1_databases": [
       {
         "binding": "DB",
-        "database_name": "axion-emdash",
-        "database_id": "f1ec6aaf-5fcd-42fe-92df-bccc5ea41200"
+        "database_name": "axion-emdash-staging",
+        "database_id": "9373addb-f282-4f0b-8461-5128a6430fec"
       }
     ],
     "r2_buckets": [
       {
         "binding": "MEDIA",
-        "bucket_name": "axion-emdash-media"
+        "bucket_name": "axion-emdash-staging-media"
       }
     ]
   },
@@ -77,9 +78,10 @@
     // the Worker (which would pay EmDash middleware and an SSR page render).
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/",
+      "/_server-islands/*",
       "/writing",
       "/writing/*",
+      "!/writing/tradie-redesign-snapshots/*",
       "/policies",
       "/policies/*",
       "/sitemap.xml",

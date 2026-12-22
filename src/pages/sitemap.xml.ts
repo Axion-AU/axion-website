@@ -21,7 +21,7 @@ function escapeXml(value: string): string {
 //     time by the `static-urls-json` integration in astro.config.mjs
 //   - writing posts: live from EmDash, with <lastmod> from the post date
 //   - policies: live from EmDash, with <lastmod> from the entry update or review date
-// A CMS failure for policies degrades to no policy entries rather than failing the whole sitemap.
+// Do not emit a successful, incomplete sitemap if a CMS query fails.
 // The Astro-generated /sitemap-index.xml continues to exist as a static
 // asset for any previously submitted reference.
 import staticUrls from '@/lib/generated-static-urls.json';
@@ -33,9 +33,8 @@ export const GET: APIRoute = async ({ cache }) => {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ];
-  // '/' , '/writing' and '/policies' are SSR (not in the prerendered set)
-  // but belong in the sitemap. The homepage flipped to SSR for live
-  // latest-writing; policies flipped for live EmDash policy content.
+  // Writing and policies remain dynamic. The root is now static; include it
+  // explicitly as protection against a stale build-generated URL inventory.
   const emitted = new Set<string>();
   for (const path of [...new Set([...(staticUrls as string[]), '/', '/writing', '/policies'])]) {
     const loc = new URL(path, site.url).href;
@@ -65,9 +64,9 @@ export const GET: APIRoute = async ({ cache }) => {
     }
   } catch {
     cache?.set(false);
-    // Policy entries are additive. Static URLs above already cover the
-    // index, and writing entries must survive a policies collection
-    // problem (for example before the collection is created).
+    return new Response('Sitemap temporarily unavailable', {
+      status: 503, headers: { 'Cache-Control': 'no-store' },
+    });
   }
   lines.push('</urlset>', '');
   return new Response(lines.join('\n'), {

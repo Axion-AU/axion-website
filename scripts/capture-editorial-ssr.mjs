@@ -9,9 +9,6 @@ const serverDir = resolve(root, 'dist/server');
 const entry = resolve(serverDir, 'entry.mjs');
 const config = resolve(serverDir, 'wrangler.json');
 const output = resolve(root, '.astro/editorial-ssr/newsletter/confirm.html');
-// The homepage is SSR (live latest-writing section), so its HTML is captured
-// the same way and fed to the built-site gate via additionalHtml.
-const homeOutput = resolve(root, '.astro/editorial-ssr/index.html');
 
 async function main() {
   await readFile(entry);
@@ -40,15 +37,7 @@ async function main() {
     await writeFile(output, html, 'utf8');
     console.log(`Captured HTTP ${response.status} newsletter confirmation HTML at ${output}`);
 
-    const homeResponse = await worker.fetch('/');
-    const homeHtml = await homeResponse.text();
-    if (homeResponse.status !== 200) throw new Error(`Homepage returned HTTP ${homeResponse.status}`);
-    if (!homeHtml.includes('id="home-faq-heading"')) {
-      throw new Error('Homepage response did not contain the expected FAQ section.');
-    }
-    await mkdir(dirname(homeOutput), { recursive: true });
-    await writeFile(homeOutput, homeHtml, 'utf8');
-    console.log(`Captured HTTP ${homeResponse.status} homepage HTML at ${homeOutput}`);
+
   } finally {
     if (worker) await worker.stop();
   }

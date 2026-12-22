@@ -4,7 +4,7 @@ import {
   entryToWritingPost,
   entryToWritingSummary,
   sortWritingPosts,
-} from '../src/lib/emdash-writing.ts';
+} from '../src/lib/writing-view-model.ts';
 
 const entry = {
   slug: 'example-post',

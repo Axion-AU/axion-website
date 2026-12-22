@@ -30,9 +30,6 @@ export default {
   ],
   additionalHtml: {
     'newsletter/confirm.html': '.astro/editorial-ssr/newsletter/confirm.html',
-    // Homepage is SSR for live latest-writing; captured HTML keeps its
-    // internal links and copy inside the built-site gate.
-    'index.html': '.astro/editorial-ssr/index.html',
   },
   // SSR routes with no dist file (EmDash live content + merged sitemap).
   // Internal links to these are verified against the live/staging site by
