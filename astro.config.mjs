@@ -116,6 +116,16 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // T-136: anonymous public pages bypass EmDash's request middleware.
+    // Public data is read directly from D1 with field projection; admin,
+    // preview and editor requests keep the unmodified EmDash middleware.
+    resolve: {
+      alias: {
+        'emdash/middleware': fileURLToPath(
+          new URL('./src/lib/emdash-middleware-gate.ts', import.meta.url),
+        ),
+      },
+    },
     environments: {
       ssr: {
         optimizeDeps: {

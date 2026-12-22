@@ -1,5 +1,6 @@
-import { getEmDashCollection, getEmDashEntry } from 'emdash';
+import { getEmDashCollection, getEmDashEntry, getRequestContext } from 'emdash';
 import type { PortableTextBlock } from 'emdash/ui';
+import { directRows, rowToEntry } from './emdash-direct.ts';
 
 /**
  * View model for the EmDash `writing` collection, shaped to match the
@@ -153,6 +154,24 @@ export function sortWritingPosts(posts: WritingPostSummary[]): WritingPostSummar
 }
 
 export async function listWritingPosts(options?: { limit?: number }) {
+  if (!getRequestContext()) {
+    const limit = options?.limit ?? 100;
+    const rows = await directRows(
+      `SELECT id, slug, status, created_at, updated_at, published_at,
+              title, description, category, date, reading_minutes,
+              target_query, og_image, faq_heading, faq_heading_id,
+              faq_intro, faq_items, commercial_objective
+         FROM ec_writing
+        WHERE status = 'published' AND deleted_at IS NULL
+        ORDER BY published_at DESC
+        LIMIT ?`,
+      [limit],
+    );
+    const posts = sortWritingPosts(
+      rows.map((row) => entryToWritingSummary(rowToEntry(row, ['faq_items']) as unknown as EntryLike)),
+    );
+    return { posts, cacheHint: { tags: ['writing'] } };
+  }
   const { entries, error, cacheHint } = await getEmDashCollection('writing', {
     // Callers that render only a few posts pass a small limit so the
     // Worker does not serialise every article body per request (the
@@ -172,6 +191,25 @@ export async function listWritingPosts(options?: { limit?: number }) {
 }
 
 export async function getWritingPost(slug: string) {
+  if (!getRequestContext()) {
+    const rows = await directRows(
+      `SELECT id, slug, status, created_at, updated_at, published_at,
+              title, description, category, date, reading_minutes,
+              target_query, og_image, faq_heading, faq_heading_id,
+              faq_intro, faq_items, body, commercial_objective
+         FROM ec_writing
+        WHERE slug = ? AND status = 'published' AND deleted_at IS NULL
+        LIMIT 1`,
+      [slug],
+    );
+    const row = rows[0];
+    return {
+      post: row
+        ? entryToWritingPost(rowToEntry(row, ['faq_items', 'body']) as unknown as EntryLike)
+        : null,
+      cacheHint: { tags: ['writing'] },
+    };
+  }
   const { entry, error, cacheHint } = await getEmDashEntry('writing', slug);
   if (error) throw error;
   return { post: entry ? entryToWritingPost(entry as unknown as EntryLike) : null, cacheHint };
