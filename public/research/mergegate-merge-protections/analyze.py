@@ -129,11 +129,15 @@ def matrix_suffix(combo, axes_order, include_extras=False):
     the values joined with ', ' inside parentheses, e.g. '(3.11, ubuntu-latest)'.
     Cross-product combinations carry only their axis values: include-added
     keys are not part of the runner's display name. Appended include entries
-    keep every value, so they pass include_extras=True.
+    keep every value in the include filter's own key order, so they pass
+    include_extras=True; GitHub's MatrixBuilder preserves that order rather
+    than re-sorting by axis.
     """
-    vals = [label_value(combo[k]) for k in axes_order if k in combo]
-    extra = [label_value(v) for k, v in combo.items() if k not in axes_order] if include_extras else []
-    return "(" + ", ".join(vals + extra) + ")"
+    if include_extras:
+        vals = [label_value(v) for v in combo.values()]
+    else:
+        vals = [label_value(combo[k]) for k in axes_order if k in combo]
+    return "(" + ", ".join(vals) + ")"
 
 def matrix_labels(matrix):
     """Check-name suffixes for a static matrix, as GitHub renders them.
@@ -167,12 +171,18 @@ def caller_labels(base, job):
 
     GitHub renders a matrix caller as 'name (v1, v2)', so one caller job can
     produce several context prefixes. Matrices that cannot be statically
-    enumerated fall back to the plain job name, mirroring produced_names.
+    enumerated fall back to the plain job name plus a template label: the
+    real context carries an unknown matrix suffix between the caller name and
+    the callee segment, and required-context matching must be able to find it
+    without matching a bare 'name (' prefix.
     """
     if "${{" in base:
         return [base]
     labels = matrix_labels(((job.get("strategy") or {}).get("matrix") or {}))
     if not labels:
+        matrix = (job.get("strategy") or {}).get("matrix")
+        if matrix:
+            return [base, f"{base} ${{{{ matrix }}}}"]
         return [base]
     return [f"{base} {label}" for label in labels]
 
@@ -181,9 +191,13 @@ def produced_names(wf):
     produced, dynamic = {}, 0
     for job_id, job in (wf["jobs"] or {}).items():
         job = job or {}
-        if job.get("uses"):
-            continue  # reusable-workflow call; resolved separately by resolve_reusable
         base = str(job.get("name", job_id))
+        if job.get("uses"):
+            # reusable-workflow call: resolved separately by resolve_reusable,
+            # but its expression-valued display name still counts as dynamic
+            if "${{" in base:
+                dynamic += 1
+            continue
         if "${{" in base:
             dynamic += 1
             # record template prefix for approximate matching
@@ -208,17 +222,21 @@ def template_matches(template, ctx):
 
     Each ${{ ... }} span is a wildcard; the remaining literal text must
     match, including separators such as ' / unit'. A non-template name
-    matches a matrix-expanded variant by its 'name (' prefix.
+    matches a matrix-expanded variant by its 'name (' prefix. A wildcard may
+    match the empty string (an expression can evaluate to ''), and adjacent
+    expressions collapse to one wildcard so an unmatched context cannot
+    cause exponential backtracking.
     """
     if "${{" not in template:
         return ctx.startswith(template + " (")
     parts = re.split(r"\$\{\{.*?\}\}", template)
     if len("".join(parts).strip()) < 3:
         return False
-    pattern = ".+?".join(re.escape(part) for part in parts)
+    pattern = ".*".join(re.escape(part) for part in parts)
+    pattern = re.sub(r"(?:\.\*)+", ".*", pattern)
     return re.fullmatch(pattern, ctx) is not None
 
-def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
+def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=(), controls=()):
     """Resolve jobs.<id>.uses references to local reusable workflows.
 
     Only repository-local references ('./.github/workflows/x.yml') can be
@@ -228,7 +246,8 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     callee repository's files are not part of the sample, so the check
     names those jobs produce remain unobservable and continue to surface
     as 'no_workflow_producer_reusable_pattern'. Returns a mapping of
-    check-name context -> (callee_wf_dict, job_id, job, entry_wf, chain)
+    check-name context -> (callee_wf_dict, job_id, job, entry_wf, chain,
+    controls)
     using GitHub's 'caller-job-name / callee-job-name' display convention:
     the left side is the calling job's display name (its `name`, falling
     back to its id), expanded per matrix combination when the caller has a
@@ -236,6 +255,8 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     workflow that received the event (its triggers carry merge_group and
     path filters), and chain is the caller path of (file, job id) pairs so
     sibling calls and same-named caller jobs stay distinct producers.
+    controls is the parallel caller path of (file, job id, job) triples so
+    each caller job's `if:` and `needs:` can be audited alongside the leaf.
     """
     out = {}
     if depth > 3:
@@ -263,20 +284,21 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
             continue
         callee = {"file": target.name, "name": doc.get("name", target.stem),
                   "triggers": {"workflow_call": None}, "jobs": doc.get("jobs") or {}}
-        path = chain + ((wf["file"], job_id),)
+        path = (*chain, (wf["file"], job_id))
+        controls_path = (*controls, (wf["file"], job_id, job))
         # path-local cycle detection: siblings each keep their own path
         nested = resolve_reusable(dest, callee, depth + 1,
-                                  seen | {str(target)}, entry, path)
+                                  seen | {str(target)}, entry, path, controls_path)
         produced, _ = produced_names(callee)
         for caller_label in caller_labels(base_label, job):
             for name, producers in produced.items():
                 for cj_id, cj in producers:
                     out.setdefault(f"{caller_label} / {name}", []).append(
-                        (callee, cj_id, cj, entry, path))
+                        (callee, cj_id, cj, entry, path, controls_path))
             for ctx, producers in nested.items():
-                for callee_wf, cj_id, cj, e, p in producers:
+                for callee_wf, cj_id, cj, e, p, c in producers:
                     out.setdefault(f"{caller_label} / {ctx}", []).append(
-                        (callee_wf, cj_id, cj, e, p))
+                        (callee_wf, cj_id, cj, e, p, c))
     return out
 
 def producer_identity(producer):
@@ -285,8 +307,8 @@ def producer_identity(producer):
     Two caller paths that render the same check name (same-named caller
     jobs calling different wrappers around one leaf) stay distinct.
     """
-    wf, job_id, _job, _entry, chain = producer
-    return chain + ((wf["file"], job_id),)
+    wf, job_id, _job, _entry, chain, _controls = producer
+    return (*chain, (wf["file"], job_id))
 
 def is_pr_workflow(wf):
     return "pull_request" in wf["triggers"] or "pull_request_target" in wf["triggers"]
@@ -324,10 +346,11 @@ def main():
             dynamic_jobs += dyn
             for name, producers in prod.items():
                 for job_id, job in producers:
-                    all_produced.setdefault(name, []).append((wf, job_id, job, wf, ()))
+                    all_produced.setdefault(name, []).append((wf, job_id, job, wf, (), ()))
             for ctx, producers in resolve_reusable(dest, wf).items():
-                for callee_wf, job_id, job, entry_wf, chain in producers:
-                    all_produced.setdefault(ctx, []).append((callee_wf, job_id, job, entry_wf, chain))
+                for callee_wf, job_id, job, entry_wf, chain, controls in producers:
+                    all_produced.setdefault(ctx, []).append(
+                        (callee_wf, job_id, job, entry_wf, chain, controls))
         gates = Counter()
         conditional_jobs = 0
         for wf in pr_wfs:
@@ -371,16 +394,18 @@ def main():
                         "no_workflow_producer_unexplained")
                 b_findings.append({"context": ctx, "code": code})
                 continue
-            for wf, job_id, job, entry_wf, _chain in producers:
+            for wf, job_id, job, entry_wf, _chain, caller_jobs in producers:
                 if path_filtered(entry_wf):
                     b_findings.append({"context": ctx, "code": "path_filtered_producer", "workflow": entry_wf["file"]})
                 if merge_queue and "merge_group" not in entry_wf["triggers"]:
                     b_findings.append({"context": ctx, "code": "missing_merge_group", "workflow": entry_wf["file"]})
-                gc = gate_class(job)
-                if gc in ("unsafe_always", "skipped_on_failure"):
-                    b_findings.append({"context": ctx, "code": f"aggregate_gate_{gc}", "workflow": wf["file"], "job": job_id})
-                if job.get("if") and not job.get("needs"):
-                    b_findings.append({"context": ctx, "code": "conditional_producer_job", "workflow": wf["file"], "job": job_id})
+                # audit every job on the call chain, not only the leaf callee
+                for path_file, path_job_id, path_job in (*caller_jobs, (wf["file"], job_id, job)):
+                    gc = gate_class(path_job)
+                    if gc in ("unsafe_always", "skipped_on_failure"):
+                        b_findings.append({"context": ctx, "code": f"aggregate_gate_{gc}", "workflow": path_file, "job": path_job_id})
+                    if path_job.get("if") and not path_job.get("needs"):
+                        b_findings.append({"context": ctx, "code": "conditional_producer_job", "workflow": path_file, "job": path_job_id})
         row = {
             "repo": meta["full_name"], "stars": meta["stars"], "language": meta["language"],
             "default_branch": meta["default_branch"],
