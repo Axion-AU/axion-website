@@ -8,7 +8,8 @@ import sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze import expand_matrix, produced_names, resolve_reusable, producer_identity
+from analyze import (expand_matrix, produced_names, resolve_reusable, producer_identity,
+                     caller_labels, matrix_labels, template_matches)
 
 failures = []
 
@@ -157,6 +158,53 @@ with tempfile.TemporaryDirectory() as tmp:
     check("same-named caller paths produce two producers", len(prods) == 2)
     check("producer identity keeps caller paths distinct",
           len({producer_identity(p) for p in prods}) == 2)
+
+# --- single-axis include/exclude apply to caller labels ---
+check("single-axis include adds a caller label",
+      caller_labels("lint", {"strategy": {"matrix": {
+          "python": ["3.11"], "include": [{"python": "3.13"}]}}}) == ["lint (3.11)", "lint (3.13)"])
+check("single-axis exclude drops a caller label",
+      caller_labels("lint", {"strategy": {"matrix": {
+          "python": ["3.11", "3.12"], "exclude": [{"python": "3.11"}]}}}) == ["lint (3.12)"])
+
+# --- boolean values render as GitHub does ---
+check("boolean matrix values render lowercase",
+      caller_labels("lint", {"strategy": {"matrix": {"experimental": [True, False]}}}) ==
+      ["lint (true)", "lint (false)"])
+wf_bool = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+           "jobs": {"lint": {"name": "lint", "strategy": {"matrix": {"experimental": [True]}}}}}
+prod_bool, _ = produced_names(wf_bool)
+check("produced_names renders booleans lowercase", "lint (true)" in prod_bool and "lint (True)" not in prod_bool)
+
+# --- cross-product names use axis values only; appended includes keep all ---
+m_cross = {"fruit": ["apple", "pear"], "animal": ["cat", "dog"], "include": [{"color": "green"}]}
+labels_cross = matrix_labels(m_cross)
+check("cross-product labels omit include extras",
+      len(labels_cross) == 4 and all("green" not in label for label in labels_cross))
+check("appended include label keeps all values",
+      "(banana, cat)" in matrix_labels({"fruit": ["apple"], "include": [{"fruit": "banana", "animal": "cat"}]}))
+
+# --- include-only matrices expand per entry ---
+check("include-only matrix expands one label per entry",
+      caller_labels("lint", {"strategy": {"matrix": {"include": [{"python": "3.11"}, {"python": "3.12"}]}}}) ==
+      ["lint (3.11)", "lint (3.12)"])
+
+# --- non-mapping matrices never crash produced_names ---
+wf_expr = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+           "jobs": {"build": {"name": "build",
+                              "strategy": {"matrix": "${{ fromJSON(needs.setup.outputs.m) }}"}}}}
+prod_expr, _ = produced_names(wf_expr)
+check("string matrix on a direct job falls back without crashing", "build" in prod_expr)
+
+# --- templated caller names keep the callee segment when matched ---
+check("caller template with expression falls back to the template",
+      caller_labels("Test ${{ matrix.py }}", {"strategy": {"matrix": {"py": ["3.11"]}}}) ==
+      ["Test ${{ matrix.py }}"])
+check("template matching keeps the callee segment",
+      template_matches("Test ${{ matrix.py }} / unit", "Test 3.11 / unit") and
+      not template_matches("Test ${{ matrix.py }} / lint", "Test 3.11 / unit"))
+check("non-template matching stays prefix-based",
+      template_matches("lint", "lint (3.11)") and not template_matches("lint", "lint extra"))
 
 # --- recursion terminates on self-referencing loops ---
 with tempfile.TemporaryDirectory() as tmp:
