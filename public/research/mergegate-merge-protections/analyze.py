@@ -129,11 +129,15 @@ def matrix_suffix(combo, axes_order, include_extras=False):
     the values joined with ', ' inside parentheses, e.g. '(3.11, ubuntu-latest)'.
     Cross-product combinations carry only their axis values: include-added
     keys are not part of the runner's display name. Appended include entries
-    keep every value, so they pass include_extras=True.
+    keep every value in the include filter's own key order, so they pass
+    include_extras=True; GitHub's MatrixBuilder preserves that order rather
+    than re-sorting by axis.
     """
-    vals = [label_value(combo[k]) for k in axes_order if k in combo]
-    extra = [label_value(v) for k, v in combo.items() if k not in axes_order] if include_extras else []
-    return "(" + ", ".join(vals + extra) + ")"
+    if include_extras:
+        vals = [label_value(v) for v in combo.values()]
+    else:
+        vals = [label_value(combo[k]) for k in axes_order if k in combo]
+    return "(" + ", ".join(vals) + ")"
 
 def matrix_labels(matrix):
     """Check-name suffixes for a static matrix, as GitHub renders them.
@@ -167,12 +171,18 @@ def caller_labels(base, job):
 
     GitHub renders a matrix caller as 'name (v1, v2)', so one caller job can
     produce several context prefixes. Matrices that cannot be statically
-    enumerated fall back to the plain job name, mirroring produced_names.
+    enumerated fall back to the plain job name plus a template label: the
+    real context carries an unknown matrix suffix between the caller name and
+    the callee segment, and required-context matching must be able to find it
+    without matching a bare 'name (' prefix.
     """
     if "${{" in base:
         return [base]
     labels = matrix_labels(((job.get("strategy") or {}).get("matrix") or {}))
     if not labels:
+        matrix = (job.get("strategy") or {}).get("matrix")
+        if matrix:
+            return [base, f"{base} ${{{{ matrix }}}}"]
         return [base]
     return [f"{base} {label}" for label in labels]
 
@@ -181,9 +191,13 @@ def produced_names(wf):
     produced, dynamic = {}, 0
     for job_id, job in (wf["jobs"] or {}).items():
         job = job or {}
-        if job.get("uses"):
-            continue  # reusable-workflow call; resolved separately by resolve_reusable
         base = str(job.get("name", job_id))
+        if job.get("uses"):
+            # reusable-workflow call: resolved separately by resolve_reusable,
+            # but its expression-valued display name still counts as dynamic
+            if "${{" in base:
+                dynamic += 1
+            continue
         if "${{" in base:
             dynamic += 1
             # record template prefix for approximate matching
@@ -208,14 +222,18 @@ def template_matches(template, ctx):
 
     Each ${{ ... }} span is a wildcard; the remaining literal text must
     match, including separators such as ' / unit'. A non-template name
-    matches a matrix-expanded variant by its 'name (' prefix.
+    matches a matrix-expanded variant by its 'name (' prefix. A wildcard may
+    match the empty string (an expression can evaluate to ''), and adjacent
+    expressions collapse to one wildcard so an unmatched context cannot
+    cause exponential backtracking.
     """
     if "${{" not in template:
         return ctx.startswith(template + " (")
     parts = re.split(r"\$\{\{.*?\}\}", template)
     if len("".join(parts).strip()) < 3:
         return False
-    pattern = ".+?".join(re.escape(part) for part in parts)
+    pattern = ".*".join(re.escape(part) for part in parts)
+    pattern = re.sub(r"(?:\.\*)+", ".*", pattern)
     return re.fullmatch(pattern, ctx) is not None
 
 def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):

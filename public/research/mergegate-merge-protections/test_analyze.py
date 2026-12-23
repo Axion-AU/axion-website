@@ -133,6 +133,14 @@ with tempfile.TemporaryDirectory() as tmp:
                                        "strategy": {"matrix": "${{ fromJSON(needs.setup.outputs.m) }}"}}}}
     out_str = resolve_reusable(dest, wf_str_matrix)
     check("string matrix caller falls back to the plain label", "Call / Lint" in out_str)
+    check("dynamic caller label is also a matchable template",
+          "Call ${{ matrix }} / Lint" in out_str)
+    check("dynamic caller template matches the rendered context",
+          template_matches("Call ${{ matrix }} / Lint", "Call (3.11) / Lint"))
+    check("dynamic caller template keeps the callee segment",
+          not template_matches("Call ${{ matrix }} / Lint", "Call (3.11) / Other"))
+    check("dynamic caller template does not match a bare prefix",
+          not template_matches("Call ${{ matrix }} / Lint", "Call (3.11)"))
 
     # sibling calls to the same cached workflow both resolve
     (wf_dir / "shared.yml").write_text(
@@ -176,6 +184,14 @@ wf_bool = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
 prod_bool, _ = produced_names(wf_bool)
 check("produced_names renders booleans lowercase", "lint (true)" in prod_bool and "lint (True)" not in prod_bool)
 
+# --- dynamic reusable-caller names still count as dynamic ---
+wf_uses_dyn = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+               "jobs": {"lint": {"name": "Test ${{ matrix.py }}",
+                                 "uses": "./.github/workflows/reusable.yml"}}}
+prod_uses_dyn, dyn_uses_dyn = produced_names(wf_uses_dyn)
+check("dynamic reusable caller name counted, not registered as producer",
+      prod_uses_dyn == {} and dyn_uses_dyn == 1)
+
 # --- cross-product names use axis values only; appended includes keep all ---
 m_cross = {"fruit": ["apple", "pear"], "animal": ["cat", "dog"], "include": [{"color": "green"}]}
 labels_cross = matrix_labels(m_cross)
@@ -183,11 +199,30 @@ check("cross-product labels omit include extras",
       len(labels_cross) == 4 and all("green" not in label for label in labels_cross))
 check("appended include label keeps all values",
       "(banana, cat)" in matrix_labels({"fruit": ["apple"], "include": [{"fruit": "banana", "animal": "cat"}]}))
+check("appended include label preserves include key order",
+      matrix_labels({"os": ["ubuntu-latest"], "python": ["3.11"],
+                     "include": [{"python": "3.12", "os": "windows"}]}) ==
+      ["(ubuntu-latest, 3.11)", "(3.12, windows)"])
 
 # --- include-only matrices expand per entry ---
 check("include-only matrix expands one label per entry",
       caller_labels("lint", {"strategy": {"matrix": {"include": [{"python": "3.11"}, {"python": "3.12"}]}}}) ==
       ["lint (3.11)", "lint (3.12)"])
+
+# --- expression wildcards accept empty strings and adjacent spans do not stall ---
+check("expression matches an empty string",
+      template_matches("Build${{ matrix.suffix }}Check", "BuildCheck"))
+check("expression still matches a non-empty value",
+      template_matches("Build${{ matrix.suffix }}Check", "Build-extra-Check"))
+import time
+twelve = "a" + "${{ x }}" * 12 + "b"
+start = time.monotonic()
+adjacent = template_matches(twelve, "a" + "z" * 53)
+elapsed = time.monotonic() - start
+check("adjacent expressions do not stall on an unmatched context",
+      adjacent is False and elapsed < 2)
+check("adjacent expressions match when the literals surround them",
+      template_matches("ab${{ x }}${{ y }}${{ z }}c", "abXYZc"))
 
 # --- non-mapping matrices never crash produced_names ---
 wf_expr = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
