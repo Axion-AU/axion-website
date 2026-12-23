@@ -8,7 +8,7 @@ import sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze import expand_matrix, matrix_suffix, produced_names, resolve_reusable
+from analyze import expand_matrix, produced_names, resolve_reusable, producer_identity
 
 failures = []
 
@@ -45,6 +45,20 @@ check("include merges matching and appends new", len(combos3) == 2)
 check("include merge carries the extra key",
       any(c.get("experimental") is True and c["python"] == "3.11" for c in combos3))
 
+# --- include is matched against the original combinations, not mutated ones ---
+m_inc = {"fruit": ["apple", "pear"], "animal": ["cat", "dog"],
+         "include": [{"color": "green"}, {"color": "pink", "animal": "cat"}]}
+combos_inc = expand_matrix(m_inc)
+check("include override keeps the original four combinations", len(combos_inc) == 4)
+check("later include overwrites a value added by an earlier include",
+      sum(1 for c in combos_inc if c.get("color") == "pink") == 2 and
+      sum(1 for c in combos_inc if c.get("color") == "green") == 2)
+
+# --- appended include combinations take no part in later merging ---
+m_app = {"fruit": ["apple"],
+         "include": [{"fruit": "banana"}, {"fruit": "banana", "animal": "cat"}]}
+check("appended include combinations stay separate", len(expand_matrix(m_app)) == 3)
+
 # --- expression-valued axes are not statically enumerable ---
 m4 = {"python": ["3.11"], "ver": "${{ matrix.python }}"}
 check("expression axis dropped from enumeration", len(expand_matrix(m4)) == 1)
@@ -78,8 +92,11 @@ with tempfile.TemporaryDirectory() as tmp:
         "name: Reusable\non:\n  workflow_call:\njobs:\n  lint:\n    name: Lint\n    steps: []\n")
     out = resolve_reusable(dest, wf_uses)
     check("local reusable workflow resolved under the caller job id", "lint / Lint" in out)
-    callee_wf, cj_id, cj = out["lint / Lint"][0]
+    callee_wf, cj_id, cj, entry_wf, chain = out["lint / Lint"][0]
     check("producer is the callee job", cj_id == "lint" and callee_wf["file"] == "reusable.yml")
+    check("entrypoint workflow carried separately from the callee",
+          entry_wf is wf_uses and callee_wf["triggers"] == {"workflow_call": None})
+    check("caller path starts at the entrypoint job", chain == (("ci.yml", "lint"),))
 
     # the caller's display name wins over its id, matching GitHub's rendering
     wf_named = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
@@ -100,6 +117,46 @@ with tempfile.TemporaryDirectory() as tmp:
     wf_ext = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
               "jobs": {"ext": {"uses": "owner/repo/.github/workflows/x.yml@main"}}}
     check("cross-repo reusable workflow left unresolved", resolve_reusable(dest, wf_ext) == {})
+
+    # matrix caller expands to one context per combination
+    wf_matrix = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                 "jobs": {"lint": {"name": "lint", "uses": "./.github/workflows/reusable.yml",
+                                    "strategy": {"matrix": {"python": ["3.11", "3.12"]}}}}}
+    out_matrix = resolve_reusable(dest, wf_matrix)
+    check("matrix caller expands to one context per combination",
+          "lint (3.11) / Lint" in out_matrix and "lint (3.12) / Lint" in out_matrix)
+
+    # expression-valued caller matrix is not a mapping: fall back, no crash
+    wf_str_matrix = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                     "jobs": {"call": {"name": "Call", "uses": "./.github/workflows/reusable.yml",
+                                       "strategy": {"matrix": "${{ fromJSON(needs.setup.outputs.m) }}"}}}}
+    out_str = resolve_reusable(dest, wf_str_matrix)
+    check("string matrix caller falls back to the plain label", "Call / Lint" in out_str)
+
+    # sibling calls to the same cached workflow both resolve
+    (wf_dir / "shared.yml").write_text(
+        "name: Shared\non:\n  workflow_call:\njobs:\n  inner:\n    name: Inner\n    steps: []\n")
+    wf_siblings = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                   "jobs": {"a": {"name": "build-a", "uses": "./.github/workflows/shared.yml"},
+                            "b": {"name": "build-b", "uses": "./.github/workflows/shared.yml"}}}
+    out_sib = resolve_reusable(dest, wf_siblings)
+    check("sibling calls to the same workflow both resolve",
+          "build-a / Inner" in out_sib and "build-b / Inner" in out_sib)
+
+    # same-named caller jobs through different wrappers stay distinct producers
+    (wf_dir / "leaf.yml").write_text(
+        "name: Leaf\non:\n  workflow_call:\njobs:\n  lint:\n    name: Lint\n    steps: []\n")
+    for wrapper in ("wrapper-a.yml", "wrapper-b.yml"):
+        (wf_dir / wrapper).write_text(
+            f"name: {wrapper}\non:\n  workflow_call:\njobs:\n  invoke:\n    uses: ./.github/workflows/leaf.yml\n")
+    wf_paths = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                "jobs": {"shared-a": {"name": "Shared", "uses": "./.github/workflows/wrapper-a.yml"},
+                         "shared-b": {"name": "Shared", "uses": "./.github/workflows/wrapper-b.yml"}}}
+    out_paths = resolve_reusable(dest, wf_paths)
+    prods = out_paths["Shared / invoke / Lint"]
+    check("same-named caller paths produce two producers", len(prods) == 2)
+    check("producer identity keeps caller paths distinct",
+          len({producer_identity(p) for p in prods}) == 2)
 
 # --- recursion terminates on self-referencing loops ---
 with tempfile.TemporaryDirectory() as tmp:

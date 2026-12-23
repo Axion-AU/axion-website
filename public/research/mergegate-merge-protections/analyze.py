@@ -75,8 +75,12 @@ def expand_matrix(matrix):
       - start with the cartesian product of list-valued axes;
       - an exclude combination removes any combination it matches exactly
         on the keys it mentions;
-      - an include combination that matches (or partially extends) an
-        existing combination merges into it, otherwise it is appended.
+      - an include combination is matched against the original combinations
+        only: it merges into every match, overwriting values added by
+        earlier includes but never an original axis value, and is appended
+        as a new combination when it matches none. Appended combinations
+        take no part in later include merging, matching GitHub's documented
+        behaviour.
     Expressions inside matrix values (${{ ... }}) are not evaluable from
     static YAML; such axes are dropped from enumeration and their job
     names stay dynamic-template matches instead.
@@ -92,16 +96,20 @@ def expand_matrix(matrix):
         if isinstance(exc, dict):
             combos = [c for c in combos
                       if not all(str(c.get(k)) == str(v) for k, v in exc.items())]
+    original = [dict(c) for c in combos]
+    appended = []
     for inc in matrix.get("include") or []:
         if not isinstance(inc, dict):
             continue
         merged = False
-        for c in combos:
-            if all(k not in c or str(c[k]) == str(v) for k, v in inc.items()):
-                c.update(inc); merged = True
+        for combo, base in zip(combos, original):
+            # match against the original combination: added keys never block,
+            # original axis values are never overwritten
+            if all(k not in base or str(base[k]) == str(v) for k, v in inc.items()):
+                combo.update(inc); merged = True
         if not merged:
-            combos.append(dict(inc))
-    return combos
+            appended.append(dict(inc))
+    return combos + appended
 
 def matrix_suffix(combo, axes_order):
     """Render a matrix combination the way GitHub labels the check run:
@@ -110,6 +118,27 @@ def matrix_suffix(combo, axes_order):
     vals = [str(combo[k]) for k in axes_order if k in combo]
     extra = [str(v) for k, v in combo.items() if k not in axes_order]
     return "(" + ", ".join(vals + extra) + ")"
+
+def caller_labels(base, job):
+    """Caller-side check-name labels for a reusable-workflow call job.
+
+    GitHub renders a matrix caller as 'name (v1, v2)', so one caller job can
+    produce several context prefixes. Matrices that cannot be statically
+    enumerated fall back to the plain job name, mirroring produced_names.
+    """
+    matrix = ((job.get("strategy") or {}).get("matrix") or {})
+    if not isinstance(matrix, dict):
+        return [base]
+    axes = {k: v for k, v in matrix.items()
+            if k not in ("include", "exclude") and isinstance(v, list)}
+    combos = expand_matrix(matrix)
+    if len(axes) == 1:
+        (axis, values), = axes.items()
+        return [f"{base} ({v})" for v in values]
+    if len(axes) > 1 and combos:
+        order = list(axes)
+        return sorted({f"{base} {matrix_suffix(c, order)}" for c in combos})
+    return [base]
 
 def produced_names(wf):
     """Static check names a workflow can produce: name -> [(job_id, job)]."""
@@ -141,7 +170,7 @@ def produced_names(wf):
             produced.setdefault(v, []).append((job_id, job))
     return produced, dynamic
 
-def resolve_reusable(dest, wf, depth=0, seen=None):
+def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     """Resolve jobs.<id>.uses references to local reusable workflows.
 
     Only repository-local references ('./.github/workflows/x.yml') can be
@@ -151,30 +180,33 @@ def resolve_reusable(dest, wf, depth=0, seen=None):
     callee repository's files are not part of the sample, so the check
     names those jobs produce remain unobservable and continue to surface
     as 'no_workflow_producer_reusable_pattern'. Returns a mapping of
-    check-name context -> (callee_wf_dict, job_id, job) using GitHub's
-    'caller-job-name / callee-job-name' display convention: the left side is
-    the calling job's display name (its `name`, falling back to its id), not
-    the caller workflow's name.
+    check-name context -> (callee_wf_dict, job_id, job, entry_wf, chain)
+    using GitHub's 'caller-job-name / callee-job-name' display convention:
+    the left side is the calling job's display name (its `name`, falling
+    back to its id), expanded per matrix combination when the caller has a
+    static matrix, not the caller workflow's name. entry_wf is the
+    workflow that received the event (its triggers carry merge_group and
+    path filters), and chain is the caller path of (file, job id) pairs so
+    sibling calls and same-named caller jobs stay distinct producers.
     """
     out = {}
     if depth > 3:
         return out
-    seen = seen or set()
+    seen = seen or frozenset()
+    entry = wf if entry is None else entry
     wf_dir = dest / "workflows"
     for job_id, job in (wf["jobs"] or {}).items():
         job = job or {}
         uses = job.get("uses")
         if not isinstance(uses, str):
             continue
-        caller_label = str(job.get("name", job_id))
+        base_label = str(job.get("name", job_id))
         m = re.match(r"^\./\.github/workflows/([^@]+)$", uses)
         if not m:
             continue  # cross-repo reusable workflow: not observable here
         target = wf_dir / m.group(1)
-        key = (str(target), depth)
-        if key in seen or not target.exists():
+        if str(target) in seen or not target.exists():
             continue
-        seen.add(key)
         try:
             doc = yaml.safe_load(target.read_text(errors="replace")) or {}
         except Exception:
@@ -183,15 +215,30 @@ def resolve_reusable(dest, wf, depth=0, seen=None):
             continue
         callee = {"file": target.name, "name": doc.get("name", target.stem),
                   "triggers": {"workflow_call": None}, "jobs": doc.get("jobs") or {}}
+        path = chain + ((wf["file"], job_id),)
+        # path-local cycle detection: siblings each keep their own path
+        nested = resolve_reusable(dest, callee, depth + 1,
+                                  seen | {str(target)}, entry, path)
         produced, _ = produced_names(callee)
-        for name, producers in produced.items():
-            for cj_id, cj in producers:
-                ctx = f"{caller_label} / {name}"
-                out.setdefault(ctx, []).append((callee, cj_id, cj))
-        for ctx, producers in resolve_reusable(dest, callee, depth + 1, seen).items():
-            for callee_wf, cj_id, cj in producers:
-                out.setdefault(f"{caller_label} / {ctx}", []).append((callee_wf, cj_id, cj))
+        for caller_label in caller_labels(base_label, job):
+            for name, producers in produced.items():
+                for cj_id, cj in producers:
+                    out.setdefault(f"{caller_label} / {name}", []).append(
+                        (callee, cj_id, cj, entry, path))
+            for ctx, producers in nested.items():
+                for callee_wf, cj_id, cj, e, p in producers:
+                    out.setdefault(f"{caller_label} / {ctx}", []).append(
+                        (callee_wf, cj_id, cj, e, p))
     return out
+
+def producer_identity(producer):
+    """Hashable producer identity: caller path plus leaf source job.
+
+    Two caller paths that render the same check name (same-named caller
+    jobs calling different wrappers around one leaf) stay distinct.
+    """
+    wf, job_id, _job, _entry, chain = producer
+    return chain + ((wf["file"], job_id),)
 
 def is_pr_workflow(wf):
     return "pull_request" in wf["triggers"] or "pull_request_target" in wf["triggers"]
@@ -229,10 +276,10 @@ def main():
             dynamic_jobs += dyn
             for name, producers in prod.items():
                 for job_id, job in producers:
-                    all_produced.setdefault(name, []).append((wf, job_id, job))
+                    all_produced.setdefault(name, []).append((wf, job_id, job, wf, ()))
             for ctx, producers in resolve_reusable(dest, wf).items():
-                for callee_wf, job_id, job in producers:
-                    all_produced.setdefault(ctx, []).append((callee_wf, job_id, job))
+                for callee_wf, job_id, job, entry_wf, chain in producers:
+                    all_produced.setdefault(ctx, []).append((callee_wf, job_id, job, entry_wf, chain))
         gates = Counter()
         conditional_jobs = 0
         for wf in pr_wfs:
@@ -243,7 +290,7 @@ def main():
                 if job.get("if") and not job.get("needs"):
                     conditional_jobs += 1
         duplicates = [n for n, ps in all_produced.items()
-                      if len({(w["file"], j) for w, j, _ in ps}) > 1 and "${{" not in n]
+                      if len({producer_identity(p) for p in ps}) > 1 and "${{" not in n]
         # rulesets
         rs = json.loads((dest / "rulesets.json").read_text())
         required, merge_queue, ruleset_applies = [], False, False
@@ -277,11 +324,11 @@ def main():
                         "no_workflow_producer_unexplained")
                 b_findings.append({"context": ctx, "code": code})
                 continue
-            for wf, job_id, job in producers:
-                if path_filtered(wf):
-                    b_findings.append({"context": ctx, "code": "path_filtered_producer", "workflow": wf["file"]})
-                if merge_queue and "merge_group" not in wf["triggers"]:
-                    b_findings.append({"context": ctx, "code": "missing_merge_group", "workflow": wf["file"]})
+            for wf, job_id, job, entry_wf, _chain in producers:
+                if path_filtered(entry_wf):
+                    b_findings.append({"context": ctx, "code": "path_filtered_producer", "workflow": entry_wf["file"]})
+                if merge_queue and "merge_group" not in entry_wf["triggers"]:
+                    b_findings.append({"context": ctx, "code": "missing_merge_group", "workflow": entry_wf["file"]})
                 gc = gate_class(job)
                 if gc in ("unsafe_always", "skipped_on_failure"):
                     b_findings.append({"context": ctx, "code": f"aggregate_gate_{gc}", "workflow": wf["file"], "job": job_id})
