@@ -10,10 +10,23 @@ Two tiers, kept separate because visibility differs:
      applying to the default branch declares required_status_checks):
      each required context audited against workflow-produced check names,
      reusing the MergeGate prototype's logic. Classic branch protection
-     is not public, so tier B is a visible subset, not the population.
+      is not public, so tier B is a visible subset, not the population.
+
+Static observability limits (documented in produced_names / resolve_reusable):
+  - Multi-axis matrices with scalar values are expanded statically
+    (cartesian product, then exclude/include), matching GitHub's
+    'name (v1, v2, ...)' rendering order. Matrix values containing
+    expressions (${{ ... }}) cannot be evaluated from YAML alone and
+    fall back to prefix/template matching.
+  - Reusable workflows referenced as './.github/workflows/x.yml' are
+    resolved recursively (depth-capped) when the callee file is cached,
+    producing 'caller / job' check contexts as shown in the GitHub UI.
+  - Cross-repository reusable workflows (owner/repo/path@ref) and
+    dynamic 'uses:' expressions are not observable from the caller's
+    public YAML alone: their callee files are outside the sample.
 Outputs data/dataset.csv (one row per repo) and data/findings.json.
 """
-import csv, json, math, re
+import csv, itertools, json, math, re
 from collections import Counter
 from pathlib import Path
 import yaml
@@ -55,27 +68,130 @@ def load_workflows(dest):
                     "triggers": trig or {}, "jobs": doc.get("jobs") or {}})
     return out
 
+def expand_matrix(matrix):
+    """Statically expand a job matrix to a list of combination dicts.
+
+    Handles multi-axis cartesian products plus include/exclude entries:
+      - start with the cartesian product of list-valued axes;
+      - an exclude combination removes any combination it matches exactly
+        on the keys it mentions;
+      - an include combination that matches (or partially extends) an
+        existing combination merges into it, otherwise it is appended.
+    Expressions inside matrix values (${{ ... }}) are not evaluable from
+    static YAML; such axes are dropped from enumeration and their job
+    names stay dynamic-template matches instead.
+    """
+    axes = {k: v for k, v in matrix.items()
+            if k not in ("include", "exclude") and isinstance(v, list)
+            and all(isinstance(x, (str, int, float, bool)) for x in v)}
+    if not axes:
+        return []
+    names = list(axes)
+    combos = [dict(zip(names, vals)) for vals in itertools.product(*(axes[n] for n in names))]
+    for exc in matrix.get("exclude") or []:
+        if isinstance(exc, dict):
+            combos = [c for c in combos
+                      if not all(str(c.get(k)) == str(v) for k, v in exc.items())]
+    for inc in matrix.get("include") or []:
+        if not isinstance(inc, dict):
+            continue
+        merged = False
+        for c in combos:
+            if all(k not in c or str(c[k]) == str(v) for k, v in inc.items()):
+                c.update(inc); merged = True
+        if not merged:
+            combos.append(dict(inc))
+    return combos
+
+def matrix_suffix(combo, axes_order):
+    """Render a matrix combination the way GitHub labels the check run:
+    the values joined with ', ' inside parentheses, e.g. '(3.11, ubuntu-latest)'.
+    """
+    vals = [str(combo[k]) for k in axes_order if k in combo]
+    extra = [str(v) for k, v in combo.items() if k not in axes_order]
+    return "(" + ", ".join(vals + extra) + ")"
+
 def produced_names(wf):
     """Static check names a workflow can produce: name -> [(job_id, job)]."""
     produced, dynamic = {}, 0
     for job_id, job in (wf["jobs"] or {}).items():
         job = job or {}
+        if job.get("uses"):
+            continue  # reusable-workflow call; resolved separately by resolve_reusable
         base = str(job.get("name", job_id))
         if "${{" in base:
             dynamic += 1
             # record template prefix for approximate matching
             produced.setdefault(base, []).append((job_id, job)); continue
         matrix = ((job.get("strategy") or {}).get("matrix") or {})
-        axes = {k: v for k, v in matrix.items() if k not in ("include", "exclude") and isinstance(v, list)}
+        axes = {k: v for k, v in matrix.items()
+                if k not in ("include", "exclude") and isinstance(v, list)}
+        combos = expand_matrix(matrix)
         variants = [base]
         if len(axes) == 1:
             (axis, values), = axes.items()
             variants = [f"{base} ({v})" for v in values]
+        elif len(axes) > 1 and combos:
+            order = list(axes)
+            variants = sorted({f"{base} {matrix_suffix(c, order)}" for c in combos})
+            variants.append(base)  # umbrella name still appears before matrix expansion in some UI contexts
         elif axes or matrix.get("include"):
-            variants = [base]  # matrix variants exist but not statically enumerable here
+            variants = [base]  # values contain expressions; not statically enumerable
         for v in variants:
             produced.setdefault(v, []).append((job_id, job))
     return produced, dynamic
+
+def resolve_reusable(dest, wf, depth=0, seen=None):
+    """Resolve jobs.<id>.uses references to local reusable workflows.
+
+    Only repository-local references ('./.github/workflows/x.yml') can be
+    resolved from the cached files, and only when the callee itself was
+    cached. Cross-repository reusable workflows (owner/repo/path@ref) are
+    not observable from public workflow YAML of the caller alone: the
+    callee repository's files are not part of the sample, so the check
+    names those jobs produce remain unobservable and continue to surface
+    as 'no_workflow_producer_reusable_pattern'. Returns a mapping of
+    check-name context -> (callee_wf_dict, job_id, job) using GitHub's
+    'caller-job-name / callee-job-name' display convention: the left side is
+    the calling job's display name (its `name`, falling back to its id), not
+    the caller workflow's name.
+    """
+    out = {}
+    if depth > 3:
+        return out
+    seen = seen or set()
+    wf_dir = dest / "workflows"
+    for job_id, job in (wf["jobs"] or {}).items():
+        job = job or {}
+        uses = job.get("uses")
+        if not isinstance(uses, str):
+            continue
+        caller_label = str(job.get("name", job_id))
+        m = re.match(r"^\./\.github/workflows/([^@]+)$", uses)
+        if not m:
+            continue  # cross-repo reusable workflow: not observable here
+        target = wf_dir / m.group(1)
+        key = (str(target), depth)
+        if key in seen or not target.exists():
+            continue
+        seen.add(key)
+        try:
+            doc = yaml.safe_load(target.read_text(errors="replace")) or {}
+        except Exception:
+            continue
+        if not isinstance(doc, dict):
+            continue
+        callee = {"file": target.name, "name": doc.get("name", target.stem),
+                  "triggers": {"workflow_call": None}, "jobs": doc.get("jobs") or {}}
+        produced, _ = produced_names(callee)
+        for name, producers in produced.items():
+            for cj_id, cj in producers:
+                ctx = f"{caller_label} / {name}"
+                out.setdefault(ctx, []).append((callee, cj_id, cj))
+        for ctx, producers in resolve_reusable(dest, callee, depth + 1, seen).items():
+            for callee_wf, cj_id, cj in producers:
+                out.setdefault(f"{caller_label} / {ctx}", []).append((callee_wf, cj_id, cj))
+    return out
 
 def is_pr_workflow(wf):
     return "pull_request" in wf["triggers"] or "pull_request_target" in wf["triggers"]
@@ -114,6 +230,9 @@ def main():
             for name, producers in prod.items():
                 for job_id, job in producers:
                     all_produced.setdefault(name, []).append((wf, job_id, job))
+            for ctx, producers in resolve_reusable(dest, wf).items():
+                for callee_wf, job_id, job in producers:
+                    all_produced.setdefault(ctx, []).append((callee_wf, job_id, job))
         gates = Counter()
         conditional_jobs = 0
         for wf in pr_wfs:
