@@ -6,16 +6,20 @@ const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 
 const index = readFileSync(new URL('../src/pages/writing/index.astro', import.meta.url), 'utf8');
 const article = readFileSync(new URL('../src/pages/writing/[slug].astro', import.meta.url), 'utf8');
 const lib = readFileSync(new URL('../src/lib/emdash-writing.ts', import.meta.url), 'utf8');
+const publicLib = readFileSync(new URL('../src/lib/emdash-public-writing.ts', import.meta.url), 'utf8');
+const model = readFileSync(new URL('../src/lib/writing-view-model.ts', import.meta.url), 'utf8');
+const cards = readFileSync(new URL('../src/components/writing/LatestWritingCards.astro', import.meta.url), 'utf8');
 
-test('Homepage is SSR and shows the three latest posts by date', () => {
-  assert.ok(home.includes('export const prerender = false'), 'homepage must render per-request for live writing');
-  assert.ok(home.includes('listWritingPosts({ limit: 12 })'), 'homepage must fetch a bounded pool (12) and slice to the latest 3, not the full corpus');
-  assert.ok(home.includes('Astro.cache.set(cacheHint)'), 'homepage must apply the EmDash cache hint');
-  assert.ok(home.includes('slice(0, 3)'), 'homepage shows the latest 3 posts overall');
-  assert.ok(home.includes('id="latest-writing-heading"'), 'missing Latest writing heading');
-  assert.ok(home.includes('href="/writing"'), 'missing All articles link');
-  // Internal planning labels must never reach rendered homepage markup.
-  assert.ok(!/>\s*(Hero|Hub|Help)\s*</.test(home), 'no Hero/Hub/Help chip may be rendered');
+test('Homepage is prerendered and defers only the three latest published cards', () => {
+  assert.ok(home.includes('export const prerender = true'));
+  assert.ok(!home.includes('listWritingPosts('), 'homepage document must not query CMS');
+  assert.ok(home.includes('<LatestWritingCards server:defer>'));
+  assert.ok(home.includes('slot="fallback"'));
+  assert.ok(cards.includes('listPublicWritingPosts({ limit: 3 })'));
+  assert.ok(!cards.includes('getEmDashCollection'), 'public cards must never use editor query context');
+  assert.ok(home.includes('id="latest-writing-heading"'));
+  assert.ok(home.includes('href="/writing"'));
+  assert.ok(!/>\s*(Hero|Hub|Help)\s*</.test(home + cards));
 });
 
 test('Writing index leads with a featured article and filters live posts progressively, with no chip nav', () => {
@@ -32,7 +36,7 @@ test('Writing index leads with a featured article and filters live posts progres
 test('Article template cross-links related posts and an objective-driven CTA', () => {
   assert.ok(article.includes('listWritingPosts({ limit: 12 })'), 'article must fetch a bounded recent set for related posts, not the full corpus');
   assert.ok(article.includes('id="related-reading-heading"'), 'missing Related reading section');
-  assert.ok(article.includes('post.commercialObjective'), 'CTA must be driven by the internal objective field');
+  assert.ok(article.includes('post?.commercialObjective'), 'CTA must be driven by the internal objective field');
   assert.ok(article.includes("objectiveKey !== 'none'"), 'none/unset objective must render no commercial block');
   assert.ok(article.includes("label: 'Book a second opinion (A$690 ex GST)'"), 'second-opinion objective uses the published price');
   assert.ok(article.includes("label: 'Prototype Rescue Sprint (A$2,490 ex GST)'"), 'prototype-rescue objective uses the published price');
@@ -43,12 +47,14 @@ test('Article template cross-links related posts and an objective-driven CTA', (
   assert.ok(!/>\s*(Hero|Hub|Help)\s*</.test(article), 'article page must not render internal tier labels');
 });
 
-test('Writing lib accepts a caller limit and defaults to the full recent set', () => {
-  assert.ok(lib.includes('listWritingPosts(options?: { limit?: number })'), 'lib must accept an optional limit');
-  assert.ok(lib.includes('limit: options?.limit ?? 100'), 'lib must default to 100 when no limit is passed');
+test('Writing lib only caps explicitly bounded listing callers', () => {
+  assert.ok(lib.includes('listWritingPosts(options?: { limit?: number })'));
+  assert.ok(lib.includes('collectCursorPages'));
+  assert.ok(publicLib.includes("limit === undefined ? '' : ' LIMIT ?'"));
+  assert.ok(!lib.includes('options?.limit ?? 100'));
 });
 
 test('Writing lib surfaces the optional internal commercial objective defensively', () => {
-  assert.ok(lib.includes('commercialObjective?: string'), 'view model must carry the optional objective');
-  assert.ok(lib.includes('data.commercial_objective'), 'mapping must read the EmDash field when present');
+  assert.ok(model.includes('commercialObjective?: string'), 'view model must carry the optional objective');
+  assert.ok(model.includes('data.commercial_objective'), 'mapping must read the EmDash field when present');
 });

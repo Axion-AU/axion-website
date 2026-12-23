@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import { cacheCloudflare } from '@astrojs/cloudflare/cache';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -64,6 +65,21 @@ export default defineConfig({
   // back into static rendering with `export const prerender = true`; only
   // writing routes and server endpoints render per-request.
   output: 'server',
+  // Workers Free allows 10 ms CPU per invocation (T-136: post-EmDash SSR
+  // measured p50 above that and returned Cloudflare 1102 under load).
+  // Serve anonymous GETs from Cloudflare's edge cache so repeat views skip
+  // SSR; EmDash's cacheHint (passed via Astro.cache.set in the routes) is
+  // folded into Cache-Tag for tag-based purge. Content changes surface
+  // within maxAge; swr keeps a stale response available while revalidating.
+  cache: { provider: cacheCloudflare() },
+  routeRules: {
+    '/writing': { maxAge: 1800, swr: 600 },
+    '/writing/[slug]': { maxAge: 3600, swr: 600 },
+    '/policies': { maxAge: 86400, swr: 600 },
+    '/policies/[slug]': { maxAge: 86400, swr: 600 },
+    '/sitemap.xml': { maxAge: 1800, swr: 600 },
+    '/rss.xml': { maxAge: 1800, swr: 600 },
+  },
   // 'compile' leaves the IMAGES binding out, which breaks EmDash media
   // transforms; the binding service is the documented EmDash pairing.
   adapter: cloudflare({ imageService: 'cloudflare-binding' }),
@@ -99,6 +115,16 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // T-136: anonymous public pages bypass EmDash's request middleware.
+    // Public data is read directly from D1 with field projection; admin,
+    // preview and editor requests keep the unmodified EmDash middleware.
+    resolve: {
+      alias: {
+        'emdash/middleware': fileURLToPath(
+          new URL('./src/lib/emdash-middleware-gate.ts', import.meta.url),
+        ),
+      },
+    },
     environments: {
       ssr: {
         optimizeDeps: {

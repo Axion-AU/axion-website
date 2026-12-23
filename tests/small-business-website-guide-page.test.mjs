@@ -113,7 +113,7 @@ test('All referenced images and interactive snapshots exist cleanly under public
 });
 
 test('Writing [slug].astro renders post.faq FAQPage JSON-LD alongside Article schema', () => {
-  assert.ok(templateSource.includes('const postFaqJsonLd = post.faq'));
+  assert.ok(templateSource.includes('const postFaqJsonLd = post?.faq'));
   assert.ok(templateSource.includes("'@type': 'FAQPage'"));
   assert.ok(templateSource.includes('postFaqJsonLd ? [articleJsonLd, postFaqJsonLd] : articleJsonLd'));
   assert.ok(templateSource.includes('post.faq && ('));

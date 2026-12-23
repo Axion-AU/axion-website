@@ -98,8 +98,9 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ cache }) => {
   const { posts } = await listWritingPosts();
+  cache?.set({ tags: ['writing'] });
   const allEntries: FeedEntry[] = [
     ...posts.map((post) => ({
       title: post.title,

@@ -1,4 +1,6 @@
-import { getEmDashCollection, getEmDashEntry } from 'emdash';
+import { getEmDashCollection, getEmDashEntry, getRequestContext } from 'emdash';
+import { directRows, rowToEntry } from './emdash-direct.ts';
+import { collectCursorPages } from './collect-cursor-pages.ts';
 
 /**
  * View model for the EmDash `policy` collection (singular slug, as created in production).
@@ -151,16 +153,58 @@ export function sortPolicies(policies: PolicyEntry[]): PolicyEntry[] {
  * detail routes, or the merged sitemap built from this list.
  */
 export async function listPolicies(options?: { limit?: number }) {
-  const { entries, error, cacheHint } = await getEmDashCollection('policy', {
-    limit: options?.limit ?? 50,
-    orderBy: { display_order: 'asc' },
-  });
-  if (error) throw error;
-  const policies = sortPolicies((entries ?? []).map((e) => entryToPolicy(e as unknown as EntryLike)));
-  return { policies, cacheHint };
+  if (!getRequestContext()) {
+    const limit = options?.limit;
+    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) {
+      throw new Error('Invalid policy limit');
+    }
+    const rows = await directRows(
+      `SELECT id, slug, created_at, updated_at, published_at,
+              display_order, title, summary, seo_description, owner,
+              effective_date, last_reviewed_date, next_review_date, aims,
+              commitments, faq_items
+         FROM ec_policy
+        WHERE status = 'published' AND deleted_at IS NULL
+        ORDER BY display_order ASC, title ASC, id ASC${limit === undefined ? '' : ' LIMIT ?'}`,
+      limit === undefined ? [] : [limit],
+    );
+    const policies = sortPolicies(
+      rows.map((row) => entryToPolicy(rowToEntry(row, ['commitments', 'faq_items']) as unknown as EntryLike)),
+    );
+    return { policies, cacheHint: { tags: ['policy'] } };
+  }
+  const entries = await collectCursorPages<EntryLike>(async (cursor, limit) => {
+    const { entries, error, nextCursor } = await getEmDashCollection('policy', {
+      limit,
+      cursor,
+      orderBy: { display_order: 'asc' },
+    });
+    if (error) throw error;
+    return { items: (entries ?? []) as unknown as EntryLike[], nextCursor };
+  }, options?.limit);
+  return { policies: sortPolicies(entries.map(entryToPolicy)), cacheHint: { tags: ['policy'] } };
 }
 
 export async function getPolicy(slug: string) {
+  if (!getRequestContext()) {
+    const rows = await directRows(
+      `SELECT id, slug, status, created_at, updated_at, published_at,
+              display_order, title, summary, seo_description, owner,
+              effective_date, last_reviewed_date, next_review_date, aims,
+              commitments, faq_items
+         FROM ec_policy
+        WHERE slug = ? AND status = 'published' AND deleted_at IS NULL
+        LIMIT 1`,
+      [slug],
+    );
+    const row = rows[0];
+    return {
+      policy: row
+        ? entryToPolicy(rowToEntry(row, ['commitments', 'faq_items']) as unknown as EntryLike)
+        : null,
+      cacheHint: { tags: ['policy'] },
+    };
+  }
   const { entry, error, cacheHint } = await getEmDashEntry('policy', slug);
   if (error) throw error;
   return { policy: entry ? entryToPolicy(entry as unknown as EntryLike) : null, cacheHint };

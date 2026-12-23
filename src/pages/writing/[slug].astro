@@ -12,20 +12,22 @@ import AxionCode from '@/components/writing/AxionCode.astro';
 import AxionTable from '@/components/writing/AxionTable.astro';
 import AxionCompare from '@/components/writing/AxionCompare.astro';
 import { getWritingPost, listWritingPosts, sortWritingPosts } from '@/lib/emdash-writing';
-import type { WritingPostSummary } from '@/lib/emdash-writing';
+import type { WritingPost, WritingPostSummary } from '@/lib/emdash-writing';
+import { staticNotFound } from '@/lib/static-not-found';
 import { site, slopcheck } from '@/data/site';
 
 export const prerender = false;
 
 const slug = decodeSlug(Astro.params.slug);
-if (!slug) {
-  return Astro.rewrite('/404');
+let post: WritingPost | null = null;
+if (slug) {
+  const result = await getWritingPost(slug);
+  post = result.post;
+  if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 }
-
-const { post, cacheHint } = await getWritingPost(slug);
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!post) {
-  return Astro.rewrite('/404');
+  if (Astro.cache?.enabled) Astro.cache.set(false);
+  return staticNotFound(Astro.url);
 }
 
 // Related reading by simple relevance: latest posts from the same public
@@ -33,14 +35,16 @@ if (!post) {
 // article, capped at four. A CMS failure here degrades to no related
 // list rather than failing the article itself.
 let relatedPosts: WritingPostSummary[] = [];
-try {
-  const { posts: allPosts } = await listWritingPosts({ limit: 12 });
-  const sorted = sortWritingPosts([...allPosts]).filter((p) => p.slug !== post.slug);
-  const sameCategory = sorted.filter((p) => p.category === post.category);
-  const others = sorted.filter((p) => p.category !== post.category);
-  relatedPosts = [...sameCategory, ...others].slice(0, 4);
-} catch {
-  relatedPosts = [];
+if (post) {
+  try {
+    const { posts: allPosts } = await listWritingPosts({ limit: 12 });
+    const sorted = sortWritingPosts([...allPosts]).filter((p) => p.slug !== post.slug);
+    const sameCategory = sorted.filter((p) => p.category === post.category);
+    const others = sorted.filter((p) => p.category !== post.category);
+    relatedPosts = [...sameCategory, ...others].slice(0, 4);
+  } catch {
+    relatedPosts = [];
+  }
 }
 
 // Commercial CTA driven by the post's internal commercial_objective,
@@ -81,7 +85,7 @@ const commercialByObjective: Record<string, { heading: string; intro: string; li
     links: [{ label: 'See on-call engineering', href: '/services' }],
   },
 };
-const objectiveKey = post.commercialObjective?.trim().toLowerCase();
+const objectiveKey = post?.commercialObjective?.trim().toLowerCase();
 const commercial =
   objectiveKey && objectiveKey !== 'none' ? commercialByObjective[objectiveKey] : null;
 
@@ -94,34 +98,36 @@ function formatDate(iso: string) {
   });
 }
 
-const pageUrl = `${site.url}/writing/${post.slug}`;
+const pageUrl = post ? `${site.url}/writing/${post.slug}` : '';
 
 // Identical to the pre-migration Article schema: same fields, same values.
-const articleJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: post.title,
-  description: post.description,
-  articleSection: post.category,
-  image: new URL(post.ogImage ?? '/og.png', site.url).toString(),
-  datePublished: post.date,
-  dateModified: post.date,
-  inLanguage: 'en-AU',
-  isPartOf: { '@id': `${site.url}/#website` },
-  author: {
-    '@type': 'Person',
-    name: 'Ethan Cornwill',
-  },
-  publisher: {
-    '@id': `${site.url}/#organization`,
-  },
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': pageUrl,
-  },
-};
+const articleJsonLd: any = post
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description: post.description,
+      articleSection: post.category,
+      image: new URL(post.ogImage ?? '/og.png', site.url).toString(),
+      datePublished: post.date,
+      dateModified: post.date,
+      inLanguage: 'en-AU',
+      isPartOf: { '@id': `${site.url}/#website` },
+      author: {
+        '@type': 'Person',
+        name: 'Ethan Cornwill',
+      },
+      publisher: {
+        '@id': `${site.url}/#organization`,
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+      },
+    }
+  : null;
 
-const postFaqJsonLd = post.faq
+const postFaqJsonLd = post?.faq
   ? {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
