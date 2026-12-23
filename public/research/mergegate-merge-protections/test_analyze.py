@@ -8,7 +8,7 @@ import sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze import expand_matrix, matrix_suffix, produced_names, resolve_reusable, producer_identity
+from analyze import expand_matrix, produced_names, resolve_reusable, producer_identity
 
 failures = []
 
@@ -125,6 +125,13 @@ with tempfile.TemporaryDirectory() as tmp:
     out_matrix = resolve_reusable(dest, wf_matrix)
     check("matrix caller expands to one context per combination",
           "lint (3.11) / Lint" in out_matrix and "lint (3.12) / Lint" in out_matrix)
+
+    # expression-valued caller matrix is not a mapping: fall back, no crash
+    wf_str_matrix = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                     "jobs": {"call": {"name": "Call", "uses": "./.github/workflows/reusable.yml",
+                                       "strategy": {"matrix": "${{ fromJSON(needs.setup.outputs.m) }}"}}}}
+    out_str = resolve_reusable(dest, wf_str_matrix)
+    check("string matrix caller falls back to the plain label", "Call / Lint" in out_str)
 
     # sibling calls to the same cached workflow both resolve
     (wf_dir / "shared.yml").write_text(

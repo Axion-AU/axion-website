@@ -123,10 +123,12 @@ def caller_labels(base, job):
     """Caller-side check-name labels for a reusable-workflow call job.
 
     GitHub renders a matrix caller as 'name (v1, v2)', so one caller job can
-    produce several context prefixes. Expression-valued matrices are not
-    statically enumerable and keep the plain name.
+    produce several context prefixes. Matrices that cannot be statically
+    enumerated fall back to the plain job name, mirroring produced_names.
     """
     matrix = ((job.get("strategy") or {}).get("matrix") or {})
+    if not isinstance(matrix, dict):
+        return [base]
     axes = {k: v for k, v in matrix.items()
             if k not in ("include", "exclude") and isinstance(v, list)}
     combos = expand_matrix(matrix)
