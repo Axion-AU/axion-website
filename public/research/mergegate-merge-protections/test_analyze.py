@@ -93,11 +93,14 @@ with tempfile.TemporaryDirectory() as tmp:
         "name: Reusable\non:\n  workflow_call:\njobs:\n  lint:\n    name: Lint\n    steps: []\n")
     out = resolve_reusable(dest, wf_uses)
     check("local reusable workflow resolved under the caller job id", "lint / Lint" in out)
-    callee_wf, cj_id, cj, entry_wf, chain = out["lint / Lint"][0]
+    callee_wf, cj_id, cj, entry_wf, chain, caller_jobs = out["lint / Lint"][0]
     check("producer is the callee job", cj_id == "lint" and callee_wf["file"] == "reusable.yml")
     check("entrypoint workflow carried separately from the callee",
           entry_wf is wf_uses and callee_wf["triggers"] == {"workflow_call": None})
     check("caller path starts at the entrypoint job", chain == (("ci.yml", "lint"),))
+    check("caller job controls carried alongside the caller path",
+          len(caller_jobs) == 1 and caller_jobs[0][:2] == ("ci.yml", "lint")
+          and caller_jobs[0][2] is wf_uses["jobs"]["lint"])
 
     # the caller's display name wins over its id, matching GitHub's rendering
     wf_named = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
@@ -113,6 +116,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 "jobs": {"mid": {"uses": "./.github/workflows/middle.yml"}}}
     out_chain = resolve_reusable(dest, wf_chain)
     check("nested chain yields 'mid / inner-call / Lint'", "mid / inner-call / Lint" in out_chain)
+    nested_controls = out_chain["mid / inner-call / Lint"][0][5]
+    check("nested chain carries every caller job's controls in order",
+          tuple(c[:2] for c in nested_controls) == (("ci.yml", "mid"), ("middle.yml", "inner-call")))
 
     # cross-repo reference is unobservable: nothing resolved, no error
     wf_ext = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
