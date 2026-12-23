@@ -68,28 +68,18 @@ def load_workflows(dest):
                     "triggers": trig or {}, "jobs": doc.get("jobs") or {}})
     return out
 
-def expand_matrix(matrix):
-    """Statically expand a job matrix to a list of combination dicts.
+def _expand_matrix(matrix):
+    """expand_matrix plus the count of leading cross-product combinations.
 
-    Handles multi-axis cartesian products plus include/exclude entries:
-      - start with the cartesian product of list-valued axes;
-      - an exclude combination removes any combination it matches exactly
-        on the keys it mentions;
-      - an include combination is matched against the original combinations
-        only: it merges into every match, overwriting values added by
-        earlier includes but never an original axis value, and is appended
-        as a new combination when it matches none. Appended combinations
-        take no part in later include merging, matching GitHub's documented
-        behaviour.
-    Expressions inside matrix values (${{ ... }}) are not evaluable from
-    static YAML; such axes are dropped from enumeration and their job
-    names stay dynamic-template matches instead.
+    The first returned count entries come from the cartesian product (with
+    exclusions and include merges applied); any entries after it were
+    appended by include matching no combination.
     """
     axes = {k: v for k, v in matrix.items()
             if k not in ("include", "exclude") and isinstance(v, list)
             and all(isinstance(x, (str, int, float, bool)) for x in v)}
     if not axes:
-        return []
+        return [], 0
     names = list(axes)
     combos = [dict(zip(names, vals)) for vals in itertools.product(*(axes[n] for n in names))]
     for exc in matrix.get("exclude") or []:
@@ -109,15 +99,68 @@ def expand_matrix(matrix):
                 combo.update(inc); merged = True
         if not merged:
             appended.append(dict(inc))
-    return combos + appended
+    return combos + appended, len(combos)
 
-def matrix_suffix(combo, axes_order):
+def expand_matrix(matrix):
+    """Statically expand a job matrix to a list of combination dicts.
+
+    Handles multi-axis cartesian products plus include/exclude entries:
+      - start with the cartesian product of list-valued axes;
+      - an exclude combination removes any combination it matches exactly
+        on the keys it mentions;
+      - an include combination is matched against the original combinations
+        only: it merges into every match, overwriting values added by
+        earlier includes but never an original axis value, and is appended
+        as a new combination when it matches none. Appended combinations
+        take no part in later include merging, matching GitHub's documented
+        behaviour.
+    Expressions inside matrix values (${{ ... }}) are not evaluable from
+    static YAML; such axes are dropped from enumeration and their job
+    names stay dynamic-template matches instead.
+    """
+    return _expand_matrix(matrix)[0]
+
+def label_value(v):
+    """Format a matrix value the way GitHub renders it in check names."""
+    return str(v).lower() if isinstance(v, bool) else str(v)
+
+def matrix_suffix(combo, axes_order, include_extras=False):
     """Render a matrix combination the way GitHub labels the check run:
     the values joined with ', ' inside parentheses, e.g. '(3.11, ubuntu-latest)'.
+    Cross-product combinations carry only their axis values: include-added
+    keys are not part of the runner's display name. Appended include entries
+    keep every value, so they pass include_extras=True.
     """
-    vals = [str(combo[k]) for k in axes_order if k in combo]
-    extra = [str(v) for k, v in combo.items() if k not in axes_order]
+    vals = [label_value(combo[k]) for k in axes_order if k in combo]
+    extra = [label_value(v) for k, v in combo.items() if k not in axes_order] if include_extras else []
     return "(" + ", ".join(vals + extra) + ")"
+
+def matrix_labels(matrix):
+    """Check-name suffixes for a static matrix, as GitHub renders them.
+
+    Returns None when the matrix cannot be statically enumerated (an axis
+    value is an expression, or the matrix is not a mapping). Cross-product
+    combinations render their axis values in axis order; entries that
+    include appends without matching a combination render all their values;
+    an include-only matrix renders one suffix per include entry.
+    """
+    if not isinstance(matrix, dict):
+        return None
+    axes = {k: v for k, v in matrix.items()
+            if k not in ("include", "exclude") and isinstance(v, list)}
+    if not axes:
+        return [matrix_suffix(inc, [], include_extras=True)
+                for inc in matrix.get("include") or []
+                if isinstance(inc, dict) and inc]
+    if any(not isinstance(x, (str, int, float, bool))
+           for v in axes.values() for x in v):
+        return None
+    order = list(axes)
+    combos, cross_count = _expand_matrix(matrix)
+    labels = []
+    for i, combo in enumerate(combos):
+        labels.append(matrix_suffix(combo, order, include_extras=i >= cross_count))
+    return list(dict.fromkeys(labels))
 
 def caller_labels(base, job):
     """Caller-side check-name labels for a reusable-workflow call job.
@@ -126,19 +169,12 @@ def caller_labels(base, job):
     produce several context prefixes. Matrices that cannot be statically
     enumerated fall back to the plain job name, mirroring produced_names.
     """
-    matrix = ((job.get("strategy") or {}).get("matrix") or {})
-    if not isinstance(matrix, dict):
+    if "${{" in base:
         return [base]
-    axes = {k: v for k, v in matrix.items()
-            if k not in ("include", "exclude") and isinstance(v, list)}
-    combos = expand_matrix(matrix)
-    if len(axes) == 1:
-        (axis, values), = axes.items()
-        return [f"{base} ({v})" for v in values]
-    if len(axes) > 1 and combos:
-        order = list(axes)
-        return sorted({f"{base} {matrix_suffix(c, order)}" for c in combos})
-    return [base]
+    labels = matrix_labels(((job.get("strategy") or {}).get("matrix") or {}))
+    if not labels:
+        return [base]
+    return [f"{base} {label}" for label in labels]
 
 def produced_names(wf):
     """Static check names a workflow can produce: name -> [(job_id, job)]."""
@@ -153,22 +189,34 @@ def produced_names(wf):
             # record template prefix for approximate matching
             produced.setdefault(base, []).append((job_id, job)); continue
         matrix = ((job.get("strategy") or {}).get("matrix") or {})
+        if not isinstance(matrix, dict):
+            matrix = {}
         axes = {k: v for k, v in matrix.items()
                 if k not in ("include", "exclude") and isinstance(v, list)}
-        combos = expand_matrix(matrix)
         variants = [base]
-        if len(axes) == 1:
-            (axis, values), = axes.items()
-            variants = [f"{base} ({v})" for v in values]
-        elif len(axes) > 1 and combos:
-            order = list(axes)
-            variants = sorted({f"{base} {matrix_suffix(c, order)}" for c in combos})
-            variants.append(base)  # umbrella name still appears before matrix expansion in some UI contexts
-        elif axes or matrix.get("include"):
-            variants = [base]  # values contain expressions; not statically enumerable
+        labels = matrix_labels(matrix)
+        if labels:
+            variants = [f"{base} {label}" for label in labels]
+            if len(axes) > 1:
+                variants.append(base)  # umbrella name still appears before matrix expansion in some UI contexts
         for v in variants:
             produced.setdefault(v, []).append((job_id, job))
     return produced, dynamic
+
+def template_matches(template, ctx):
+    """Match a check context against a job-name template.
+
+    Each ${{ ... }} span is a wildcard; the remaining literal text must
+    match, including separators such as ' / unit'. A non-template name
+    matches a matrix-expanded variant by its 'name (' prefix.
+    """
+    if "${{" not in template:
+        return ctx.startswith(template + " (")
+    parts = re.split(r"\$\{\{.*?\}\}", template)
+    if len("".join(parts).strip()) < 3:
+        return False
+    pattern = ".+?".join(re.escape(part) for part in parts)
+    return re.fullmatch(pattern, ctx) is not None
 
 def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     """Resolve jobs.<id>.uses references to local reusable workflows.
@@ -314,8 +362,7 @@ def main():
             if not producers:
                 # matrix variant of a known base, or dynamic template
                 for name, ps in all_produced.items():
-                    prefix = name.split("${{")[0].strip()
-                    if ctx.startswith(name + " (") or ("${{" in name and len(prefix) >= 3 and ctx.startswith(prefix)):
+                    if template_matches(name, ctx):
                         producers, match = ps, "matrix_or_dynamic"; break
             if not producers:
                 ext = any(h in ctx.lower() for h in EXTERNAL_HINTS)
