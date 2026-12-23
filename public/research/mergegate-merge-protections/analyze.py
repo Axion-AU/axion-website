@@ -236,7 +236,7 @@ def template_matches(template, ctx):
     pattern = re.sub(r"(?:\.\*)+", ".*", pattern)
     return re.fullmatch(pattern, ctx) is not None
 
-def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
+def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=(), controls=()):
     """Resolve jobs.<id>.uses references to local reusable workflows.
 
     Only repository-local references ('./.github/workflows/x.yml') can be
@@ -246,7 +246,8 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     callee repository's files are not part of the sample, so the check
     names those jobs produce remain unobservable and continue to surface
     as 'no_workflow_producer_reusable_pattern'. Returns a mapping of
-    check-name context -> (callee_wf_dict, job_id, job, entry_wf, chain)
+    check-name context -> (callee_wf_dict, job_id, job, entry_wf, chain,
+    controls)
     using GitHub's 'caller-job-name / callee-job-name' display convention:
     the left side is the calling job's display name (its `name`, falling
     back to its id), expanded per matrix combination when the caller has a
@@ -254,6 +255,8 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
     workflow that received the event (its triggers carry merge_group and
     path filters), and chain is the caller path of (file, job id) pairs so
     sibling calls and same-named caller jobs stay distinct producers.
+    controls is the parallel caller path of (file, job id, job) triples so
+    each caller job's `if:` and `needs:` can be audited alongside the leaf.
     """
     out = {}
     if depth > 3:
@@ -281,20 +284,21 @@ def resolve_reusable(dest, wf, depth=0, seen=None, entry=None, chain=()):
             continue
         callee = {"file": target.name, "name": doc.get("name", target.stem),
                   "triggers": {"workflow_call": None}, "jobs": doc.get("jobs") or {}}
-        path = chain + ((wf["file"], job_id),)
+        path = (*chain, (wf["file"], job_id))
+        controls_path = (*controls, (wf["file"], job_id, job))
         # path-local cycle detection: siblings each keep their own path
         nested = resolve_reusable(dest, callee, depth + 1,
-                                  seen | {str(target)}, entry, path)
+                                  seen | {str(target)}, entry, path, controls_path)
         produced, _ = produced_names(callee)
         for caller_label in caller_labels(base_label, job):
             for name, producers in produced.items():
                 for cj_id, cj in producers:
                     out.setdefault(f"{caller_label} / {name}", []).append(
-                        (callee, cj_id, cj, entry, path))
+                        (callee, cj_id, cj, entry, path, controls_path))
             for ctx, producers in nested.items():
-                for callee_wf, cj_id, cj, e, p in producers:
+                for callee_wf, cj_id, cj, e, p, c in producers:
                     out.setdefault(f"{caller_label} / {ctx}", []).append(
-                        (callee_wf, cj_id, cj, e, p))
+                        (callee_wf, cj_id, cj, e, p, c))
     return out
 
 def producer_identity(producer):
@@ -303,8 +307,8 @@ def producer_identity(producer):
     Two caller paths that render the same check name (same-named caller
     jobs calling different wrappers around one leaf) stay distinct.
     """
-    wf, job_id, _job, _entry, chain = producer
-    return chain + ((wf["file"], job_id),)
+    wf, job_id, _job, _entry, chain, _controls = producer
+    return (*chain, (wf["file"], job_id))
 
 def is_pr_workflow(wf):
     return "pull_request" in wf["triggers"] or "pull_request_target" in wf["triggers"]
@@ -342,10 +346,11 @@ def main():
             dynamic_jobs += dyn
             for name, producers in prod.items():
                 for job_id, job in producers:
-                    all_produced.setdefault(name, []).append((wf, job_id, job, wf, ()))
+                    all_produced.setdefault(name, []).append((wf, job_id, job, wf, (), ()))
             for ctx, producers in resolve_reusable(dest, wf).items():
-                for callee_wf, job_id, job, entry_wf, chain in producers:
-                    all_produced.setdefault(ctx, []).append((callee_wf, job_id, job, entry_wf, chain))
+                for callee_wf, job_id, job, entry_wf, chain, controls in producers:
+                    all_produced.setdefault(ctx, []).append(
+                        (callee_wf, job_id, job, entry_wf, chain, controls))
         gates = Counter()
         conditional_jobs = 0
         for wf in pr_wfs:
@@ -389,16 +394,18 @@ def main():
                         "no_workflow_producer_unexplained")
                 b_findings.append({"context": ctx, "code": code})
                 continue
-            for wf, job_id, job, entry_wf, _chain in producers:
+            for wf, job_id, job, entry_wf, _chain, caller_jobs in producers:
                 if path_filtered(entry_wf):
                     b_findings.append({"context": ctx, "code": "path_filtered_producer", "workflow": entry_wf["file"]})
                 if merge_queue and "merge_group" not in entry_wf["triggers"]:
                     b_findings.append({"context": ctx, "code": "missing_merge_group", "workflow": entry_wf["file"]})
-                gc = gate_class(job)
-                if gc in ("unsafe_always", "skipped_on_failure"):
-                    b_findings.append({"context": ctx, "code": f"aggregate_gate_{gc}", "workflow": wf["file"], "job": job_id})
-                if job.get("if") and not job.get("needs"):
-                    b_findings.append({"context": ctx, "code": "conditional_producer_job", "workflow": wf["file"], "job": job_id})
+                # audit every job on the call chain, not only the leaf callee
+                for path_file, path_job_id, path_job in (*caller_jobs, (wf["file"], job_id, job)):
+                    gc = gate_class(path_job)
+                    if gc in ("unsafe_always", "skipped_on_failure"):
+                        b_findings.append({"context": ctx, "code": f"aggregate_gate_{gc}", "workflow": path_file, "job": path_job_id})
+                    if path_job.get("if") and not path_job.get("needs"):
+                        b_findings.append({"context": ctx, "code": "conditional_producer_job", "workflow": path_file, "job": path_job_id})
         row = {
             "repo": meta["full_name"], "stars": meta["stars"], "language": meta["language"],
             "default_branch": meta["default_branch"],
