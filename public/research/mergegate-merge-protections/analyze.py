@@ -150,6 +150,10 @@ def matrix_labels(matrix):
     """
     if not isinstance(matrix, dict):
         return None
+    if any(not isinstance(v, list)
+           for k, v in matrix.items()
+           if k not in ("include", "exclude")):
+        return None
     axes = {k: v for k, v in matrix.items()
             if k not in ("include", "exclude") and isinstance(v, list)}
     if not axes:
@@ -217,11 +221,46 @@ def produced_names(wf):
             produced.setdefault(v, []).append((job_id, job))
     return produced, dynamic
 
+def split_template(template):
+    """Split a job-name template into literal parts around ${{ }} spans.
+
+    A span closes at the first }} outside a single-quoted expression string;
+    two single quotes inside a string are an escaped quote. An unclosed span
+    stays literal so a malformed name never becomes an all-matching wildcard.
+    """
+    parts = []
+    i = 0
+    while True:
+        start = template.find("${{", i)
+        if start < 0:
+            parts.append(template[i:])
+            return parts
+        parts.append(template[i:start])
+        j = start + 3
+        quoted = False
+        while j < len(template):
+            if quoted:
+                if template.startswith("''", j):
+                    j += 2
+                    continue
+                if template[j] == "'":
+                    quoted = False
+            elif template[j] == "'":
+                quoted = True
+            elif template.startswith("}}", j):
+                break
+            j += 1
+        if j >= len(template):
+            parts.append(template[start:])
+            return parts
+        i = j + 2
+
 def template_matches(template, ctx):
     """Match a check context against a job-name template.
 
-    Each ${{ ... }} span is a wildcard; the remaining literal text must
-    match, including separators such as ' / unit'. A non-template name
+    Each ${{ ... }} span is a wildcard, closed by the first }} outside a
+    quoted expression string; the remaining literal text must match,
+    including separators such as ' / unit'. A non-template name
     matches a matrix-expanded variant by its 'name (' prefix. A wildcard may
     match the empty string (an expression can evaluate to ''), and adjacent
     expressions collapse to one wildcard so an unmatched context cannot
@@ -229,7 +268,7 @@ def template_matches(template, ctx):
     """
     if "${{" not in template:
         return ctx.startswith(template + " (")
-    parts = re.split(r"\$\{\{.*?\}\}", template)
+    parts = split_template(template)
     if len("".join(parts).strip()) < 3:
         return False
     pattern = ".*".join(re.escape(part) for part in parts)
