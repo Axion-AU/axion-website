@@ -154,6 +154,9 @@ def matrix_labels(matrix):
            for k, v in matrix.items()
            if k not in ("include", "exclude")):
         return None
+    if any(k in matrix and matrix[k] is not None and not isinstance(matrix[k], list)
+           for k in ("include", "exclude")):
+        return None
     axes = {k: v for k, v in matrix.items()
             if k not in ("include", "exclude") and isinstance(v, list)}
     if not axes:
