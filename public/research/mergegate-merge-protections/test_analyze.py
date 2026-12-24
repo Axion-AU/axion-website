@@ -283,6 +283,20 @@ check("literal text after a quoted expression is still required",
       template_matches("Build ${{ '}}' }} end", "Build }} end") and
       not template_matches("Build ${{ '}}' }} end", "Build }} nope"))
 
+# --- expression-valued include/exclude disables enumeration ---
+m_expr_inc = {"python": ["3.11"], "include": "${{ fromJSON(needs.setup.outputs.extra) }}"}
+m_expr_exc = {"python": ["3.11"], "exclude": "${{ fromJSON(needs.setup.outputs.skip) }}"}
+check("expression-valued include returns no labels", matrix_labels(m_expr_inc) is None)
+check("expression-valued exclude returns no labels", matrix_labels(m_expr_exc) is None)
+wf_expr_inc2 = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+                "jobs": {"build": {"name": "build", "strategy": {"matrix": m_expr_inc}}}}
+prod_inc2, _ = produced_names(wf_expr_inc2)
+check("expression-valued include keeps the plain job name",
+      "build" in prod_inc2 and "build (3.11)" not in prod_inc2)
+check("expression-valued include keeps the caller template fallback",
+      caller_labels("lint", {"strategy": {"matrix": m_expr_inc}}) ==
+      ["lint", "lint ${{ matrix }}"])
+
 print()
 if failures:
     print(f"{len(failures)} failure(s)")
