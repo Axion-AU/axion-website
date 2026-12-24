@@ -221,9 +221,9 @@ check("expression matches an empty string",
 check("expression still matches a non-empty value",
       template_matches("Build${{ matrix.suffix }}Check", "Build-extra-Check"))
 import time
-twelve = "a" + "${{ x }}" * 12 + "b"
+twelve = "ab" + "${{ x }}" * 12 + "c"
 start = time.monotonic()
-adjacent = template_matches(twelve, "a" + "z" * 53)
+adjacent = template_matches(twelve, "ab" + "z" * 53)
 elapsed = time.monotonic() - start
 check("adjacent expressions do not stall on an unmatched context",
       adjacent is False and elapsed < 2)
