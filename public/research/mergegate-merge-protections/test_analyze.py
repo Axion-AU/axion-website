@@ -260,6 +260,29 @@ with tempfile.TemporaryDirectory() as tmp:
     check("self-referencing chain terminates without findings beyond depth cap",
           isinstance(out_loop, dict))
 
+# --- expression-valued matrix axes disable enumeration ---
+m_expr_axis = {"python": "${{ fromJSON(needs.setup.outputs.versions) }}",
+               "include": [{"python": "3.11"}]}
+check("expression axis with include returns no labels",
+      matrix_labels(m_expr_axis) is None)
+wf_expr_inc = {"file": "ci.yml", "name": "CI", "triggers": {"pull_request": None},
+               "jobs": {"build": {"name": "build", "strategy": {"matrix": m_expr_axis}}}}
+prod_inc, _ = produced_names(wf_expr_inc)
+check("expression axis with include keeps the plain job name",
+      "build" in prod_inc and "build (3.11)" not in prod_inc)
+check("expression axis with include keeps the caller template fallback",
+      caller_labels("lint", {"strategy": {"matrix": m_expr_axis}}) ==
+      ["lint", "lint ${{ matrix }}"])
+
+# --- expressions do not close inside quoted strings ---
+check("quoted closing delimiter does not end the expression",
+      template_matches("Build ${{ '}}' }}", "Build }}"))
+check("escaped single quote inside an expression is skipped",
+      template_matches("Build ${{ 'it''s }}' }}", "Build it's }}"))
+check("literal text after a quoted expression is still required",
+      template_matches("Build ${{ '}}' }} end", "Build }} end") and
+      not template_matches("Build ${{ '}}' }} end", "Build }} nope"))
+
 print()
 if failures:
     print(f"{len(failures)} failure(s)")
