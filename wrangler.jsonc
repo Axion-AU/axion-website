@@ -11,6 +11,14 @@
   "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Keep Workers Caching entries (the Cloudflare route cache used by
+  // cacheCloudflare() for writing/rss/sitemap responses) available across
+  // deploys. Without cross-version caching a new Worker version starts with an
+  // empty cache, so uncached writing SSR can hit the Workers Free CPU limit.
+  "cache": {
+    "enabled": true,
+    "cross_version_cache": true
+  },
   "observability": {
     "enabled": true
   },
