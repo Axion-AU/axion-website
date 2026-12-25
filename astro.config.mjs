@@ -70,15 +70,18 @@ export default defineConfig({
   // Serve anonymous GETs from Cloudflare's edge cache so repeat views skip
   // SSR; EmDash's cacheHint (passed via Astro.cache.set in the routes) is
   // folded into Cache-Tag for tag-based purge. Content changes surface
-  // within maxAge; swr keeps a stale response available while revalidating.
+  // within maxAge. The long SWR window keeps serving the last good cached
+  // response while a background revalidation retries an SSR pass that can
+  // exceed the Workers Free 10 ms CPU limit (observed 503s on writing routes
+  // when the short 600s window lapsed). maxAge still bounds normal freshness.
   cache: { provider: cacheCloudflare() },
   routeRules: {
-    '/writing': { maxAge: 1800, swr: 600 },
-    '/writing/[slug]': { maxAge: 3600, swr: 600 },
+    '/writing': { maxAge: 1800, swr: 86400 },
+    '/writing/[slug]': { maxAge: 3600, swr: 86400 },
     '/policies': { maxAge: 86400, swr: 600 },
     '/policies/[slug]': { maxAge: 86400, swr: 600 },
-    '/sitemap.xml': { maxAge: 1800, swr: 600 },
-    '/rss.xml': { maxAge: 1800, swr: 600 },
+    '/sitemap.xml': { maxAge: 1800, swr: 86400 },
+    '/rss.xml': { maxAge: 1800, swr: 86400 },
   },
   // 'compile' leaves the IMAGES binding out, which breaks EmDash media
   // transforms; the binding service is the documented EmDash pairing.
