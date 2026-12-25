@@ -149,10 +149,11 @@ export const slopCheckTiers: SlopCheckTier[] = [
     summary:
       'One-time automated whole-repository assessment for a single repository or connected multi-repository system.',
     details: [
-      'Up to 1,500 files (single repository) or 10 repositories / 2,500 files',
+      'Up to 1,500 files (8 MB) for one repository, or 10 repositories / 2,500 files (14 MB) total',
       'Consolidated PDF report, prioritised fix list and Markdown ticket backlog',
       'Structured JSON evidence and architecture diagrams',
       'Delivered by email (typically 30–90 minutes), with automatic refund on failed builds',
+      'Automated static analysis, not a human code review or penetration test',
     ],
     ctaLabel: 'Order whole-repository report',
     ctaHref: 'https://slopcheck.axionventures.com.au/report/',
