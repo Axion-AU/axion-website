@@ -29,6 +29,9 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   publishedTime?: string;
   modifiedTime?: string;
+  // Pages whose embedded content owns the canonical URL (for example the Holo
+  // blog, which injects one per post) omit the static canonical link.
+  includeCanonical?: boolean;
 }
 
 const {
@@ -42,6 +45,7 @@ const {
   jsonLd,
   publishedTime,
   modifiedTime,
+  includeCanonical = true,
 } = Astro.props;
 
 const canonicalPath = (pathname: string) => {
@@ -140,7 +144,7 @@ const usesDefaultOg = image === '/og.png';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {includeCanonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content={headerTheme === 'dark' ? '#0b0d10' : '#f4f4f0'} />
 
