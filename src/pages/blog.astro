@@ -1,0 +1,48 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+
+// Holo's Custom website integration supplies the embed script and renders
+// published posts into the #holo-blog container. The snippet is included once
+// on this page, unmodified, inside an inline block so Astro does not rewrite it.
+// Holo injects its own canonical link and Blog/BlogPosting JSON-LD, so this
+// page omits the static canonical to avoid conflicting tags when a post opens.
+---
+
+<BaseLayout
+  title="Blog"
+  description="Articles, research notes and product updates from Axion Ventures, an independent software engineering studio in Melbourne."
+  breadcrumbs={[{ name: 'Blog', href: '/blog' }]}
+  includeCanonical={false}
+>
+  <style is:inline>
+    body:has(#holo-blog .holo-blog-article) [data-blog-page-header] {
+      display: none;
+    }
+  </style>
+
+  <div data-blog-page-header>
+    <PageHeader>
+      <span slot="meta" class="label-mono">Latest articles</span>
+      <span slot="title">Blog</span>
+      <p slot="intro">
+        Articles, research notes and product updates from Axion Ventures.
+      </p>
+    </PageHeader>
+  </div>
+
+  <section class="container-page py-14 md:py-20" aria-label="Axion Ventures blog posts">
+    <div id="holo-blog"></div>
+    <script
+      is:inline
+      data-astro-rerun
+      src="https://prod-api-holo-ai.fly.dev/public/seo/embed/faf2bfdb-8c1e-459f-a871-8b890e50de78.js"
+      defer></script>
+    <noscript>
+      <p class="body-copy">
+        JavaScript is required to load the blog. Our engineering writing is also available at <a href="/writing" class="underline underline-offset-4">/writing</a> and by <a href="/rss.xml" class="underline underline-offset-4">RSS feed</a>.
+      </p>
+    </noscript>
+  </section>
+</BaseLayout>
