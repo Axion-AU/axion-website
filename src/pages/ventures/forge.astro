@@ -16,6 +16,16 @@ const forgeFaqEntries = [
     answer:
       'The design starts from the person’s goal, training experience, available equipment and the days they can train, then uses session logs and a weekly review to guide progression.',
   },
+  {
+    question: 'Does Forge replace a doctor or physiotherapist?',
+    answer:
+      'No. Forge is not a doctor, physiotherapist or medical service. It does not treat injuries or promise specific results.',
+  },
+  {
+    question: 'Can I export my data yet?',
+    answer:
+      'Not yet. Forge is in development, and the export and deletion features are planned for a later stage.',
+  },
 ];
 
 const faqJsonLd = {
@@ -154,6 +164,84 @@ const activeDays = new Set(['Monday', 'Wednesday', 'Saturday']);
     </div>
   </section>
 
+  <section class="border-y border-obsidian bg-chalk-ash" aria-labelledby="forge-weeks-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-7">
+          <h2 id="forge-weeks-heading" class="display-lg text-obsidian">Two weeks, two plans.</h2>
+        </div>
+        <div class="md:col-span-5">
+          <p class="body-copy max-w-[46ch]">
+            The same program cannot fit every person or every week. These are illustrative inputs,
+            not exercise recommendations.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <article class="border border-obsidian bg-chalk-raised p-6 md:p-8">
+          <p class="label-mono text-orange-ink">Three days at home</p>
+          <h3 class="display-md mt-3 text-obsidian">Dumbbells, a mat and 30 minutes.</h3>
+          <dl class="mt-5 space-y-3 text-sm text-ink-mid">
+            <div class="flex justify-between gap-4 border-b border-rule pb-3">
+              <dt class="font-semibold text-obsidian">Equipment</dt>
+              <dd>Dumbbells and a mat</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-rule pb-3">
+              <dt class="font-semibold text-obsidian">Days</dt>
+              <dd>Monday, Wednesday, Saturday</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="font-semibold text-obsidian">Session length</dt>
+              <dd>30 minutes</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="border border-obsidian bg-chalk-raised p-6 md:p-8">
+          <p class="label-mono text-orange-ink">Five days at a gym</p>
+          <h3 class="display-md mt-3 text-obsidian">Full equipment and 45 to 60 minutes.</h3>
+          <dl class="mt-5 space-y-3 text-sm text-ink-mid">
+            <div class="flex justify-between gap-4 border-b border-rule pb-3">
+              <dt class="font-semibold text-obsidian">Equipment</dt>
+              <dd>Full gym</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-rule pb-3">
+              <dt class="font-semibold text-obsidian">Days</dt>
+              <dd>Monday to Friday</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="font-semibold text-obsidian">Session length</dt>
+              <dd>45 to 60 minutes</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+      <p class="mt-5 text-xs leading-relaxed text-ink-soft">
+        Illustrative inputs only. Forge does not publish exercise recommendations or guarantee results.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page py-14 md:py-20" aria-labelledby="forge-information-heading">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-5">
+        <h2 id="forge-information-heading" class="display-md text-obsidian">
+          Your training, your information
+        </h2>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <p class="body-copy max-w-[52ch]">
+          Private training profiles are part of Forge&rsquo;s design. Data export and account
+          deletion are planned, and their scope will be confirmed before launch.
+        </p>
+        <p class="mt-5 max-w-[52ch] text-sm leading-relaxed text-ink-mid">
+          Forge is a training planning concept, not a medical service. It does not diagnose or
+          treat injuries, provide physiotherapy, or guarantee fitness results.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="border-y border-obsidian bg-assure-tint" aria-labelledby="forge-availability-heading">
     <div class="container-page py-14 md:py-20">
       <div class="grid gap-10 md:grid-cols-12 md:items-start">
@@ -186,7 +274,7 @@ const activeDays = new Set(['Monday', 'Wednesday', 'Saturday']);
         <div class="md:col-span-4">
           <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            Availability and the inputs behind the training concept.
+            Availability, the inputs behind the concept and the limits of the product.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">

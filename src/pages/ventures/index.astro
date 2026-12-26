@@ -16,7 +16,7 @@ const portfolioJsonLd = {
   name: 'Axion Ventures | Products built around real needs',
   url: `${site.url}/ventures`,
   description:
-    'Axion builds software for practical needs in financial planning, training, language learning and public transport access.',
+    'Axion builds software for practical needs in financial planning, training, language learning, autonomous business operations and public transport access.',
   publisher: { '@id': `${site.url}/#organization` },
 };
 
@@ -24,7 +24,7 @@ const faqEntries = [
   {
     question: 'Which products can I use today?',
     answer:
-      'Fusion Transport Score is live. Nexus and Forge are in development, Zetto is paused and MunchRun is a paused delivery concept.',
+      'Fusion Transport Score is live. Nexus, Forge and Aometry are in development, Zetto is paused and MunchRun is a paused delivery concept.',
   },
   {
     question: 'Where can I learn how the transport scores are calculated?',
@@ -57,7 +57,7 @@ const faqJsonLd = {
   <PageHeader tone="dark">
     <span slot="title">Products built around real needs.</span>
     <p slot="intro">
-      Axion builds software for practical needs in everyday life. Nexus and Forge are in
+      Axion builds software for practical needs in everyday life. Nexus, Forge and Aometry are in
       development. Zetto is paused. Fusion Transport Score is live.
     </p>
   </PageHeader>
@@ -110,7 +110,7 @@ const faqJsonLd = {
   <section class="border-b border-obsidian bg-chalk-ash" aria-labelledby="development-heading">
     <div class="container-page py-16 md:py-24">
       <SectionHeader id="development-heading" title="In development." />
-      <div class="mt-8 grid gap-8 md:grid-cols-2">
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
         {
           developingVentures.map((item) => (
             <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
@@ -121,9 +121,16 @@ const faqJsonLd = {
                 <p class="mt-4 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
               </div>
               <div class="border-t border-rule px-7 py-5 md:px-8">
-                <a href={item.href} class="link-arrow">
-                  <span>About {item.name}</span>
-                  <IconArrow class="arrow h-3.5 w-3.5" />
+                <a
+                  href={item.href}
+                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class="link-arrow"
+                >
+                  <span>{item.external ? `Visit ${item.name}` : `About ${item.name}`}</span>
+                  <IconArrow
+                    direction={item.external ? 'up-right' : 'right'}
+                    class={item.external ? 'h-3.5 w-3.5' : 'arrow h-3.5 w-3.5'}
+                  />
                 </a>
               </div>
             </article>

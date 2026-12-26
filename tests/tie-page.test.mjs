@@ -30,6 +30,10 @@ test('Transport Inequality Engine page leads with the live tool and verified met
   assert.ok(page.includes('Melton'));
   assert.ok(page.includes('Diggers Rest'));
   assert.ok(page.includes('Watergardens'));
+  assert.ok(page.includes('What the scores help you do.'));
+  assert.ok(page.includes('It is not a rating of actual passenger experience or universal accessibility.'));
+  assert.ok(page.includes('Who builds and runs Fusion Transport Score?'));
+  assert.ok(page.includes('Are the scores live or real time?'));
   assert.ok(!page.includes('A$'), 'no price invented for the Transport Inequality Engine');
 });
 

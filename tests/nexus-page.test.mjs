@@ -25,5 +25,7 @@ test('Nexus page follows the approved narrative and availability facts', () => {
   assert.ok(page.includes('Synthetic data'));
   assert.ok(page.includes('/contact?topic=nexus'));
   assert.ok(page.includes('Ask about Nexus'));
+  assert.ok(page.includes('https://nexus.axionventures.com.au/'));
+  assert.ok(page.includes('Visit Nexus'));
   assert.ok(!page.includes('A$'), 'no price invented for an in-development venture');
 });

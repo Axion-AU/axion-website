@@ -335,8 +335,9 @@ const faqJsonLd = {
         </h2>
         <div class="md:col-span-5">
           <p class="body-copy max-w-[48ch]">
-            We apply the same engineering standards to our ventures as to client work. Nexus and
-            Forge are in development, Zetto is paused and Fusion Transport Score is live.
+            We apply the same engineering standards to our ventures as to client work. Nexus,
+            Forge and Aometry are in development, Zetto is paused and Fusion Transport Score is
+            live.
           </p>
           <a href="/ventures" class="link-arrow mt-5">
             <span>Explore all ventures</span>
@@ -348,7 +349,11 @@ const faqJsonLd = {
       <div class="venture-portfolio mt-10 md:mt-14">
         {currentWork.map((item, index) => (
           <article data-motion={String(index)} data-motion-card class:list={['venture-tile', `venture-tile--${item.name.toLowerCase()}`]}>
-            <a href={item.href ?? '/ventures'} class="venture-link group">
+            <a
+            href={item.href ?? '/ventures'}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="venture-link group"
+          >
               <div class="venture-content">
                 <h3 class="venture-title">{item.name}</h3>
                 <p class="venture-status">{item.status}</p>

@@ -30,12 +30,26 @@ test('/ventures lists MunchRun in earlier studio work (internal-linking audit)',
 
 test('/ventures applies the approved availability labels', () => {
   assert.ok(page.includes('Products built around real needs.'));
+  assert.ok(venturesData.includes("name: 'Aometry'"));
+  assert.ok(venturesData.includes('An operating system for autonomous businesses.'));
   assert.ok(venturesData.includes('In development. No account is available to open.'));
+  assert.ok(venturesData.includes('In development. Not available for sign-up.'));
   assert.ok(venturesData.includes('In development. Not open for sign-up.'));
   assert.ok(venturesData.includes('Paused. No public product is available.'));
   assert.ok(venturesData.includes('Live. Open Fusion Transport Score. Read the published methodology.'));
   assert.ok(!page.includes('In progress'), 'Zetto and other ventures must not be shown as in progress');
   assert.ok(!venturesData.includes('In progress'), 'Zetto and other ventures must not be shown as in progress');
+});
+
+test('/ventures links Nexus and Aometry to their live subdomain landing pages', () => {
+  assert.ok(venturesData.includes("href: 'https://nexus.axionventures.com.au/'"));
+  assert.ok(venturesData.includes("href: 'https://aometry.axionventures.com.au/'"));
+  assert.ok(siteData.includes("href: 'https://nexus.axionventures.com.au/'"));
+  assert.ok(siteData.includes("href: 'https://aometry.axionventures.com.au/'"));
+  assert.ok(siteData.includes("label: 'Aometry'"));
+  assert.ok(page.includes('Visit ${item.name}'));
+  assert.ok(llms.includes('[Nexus](https://nexus.axionventures.com.au/)'));
+  assert.ok(llms.includes('[Aometry](https://aometry.axionventures.com.au/)'));
 });
 
 test('site navigation and llms.txt mirror the approved availability labels', () => {

@@ -191,7 +191,7 @@ export const navSections: readonly NavSection[] = [
     tier: 'informational',
     accent: 'neutral',
     summary:
-      'Software for practical needs in financial planning, training, language learning and public transport access. Nexus and Forge are in development, Zetto is paused and Fusion Transport Score is live.',
+      'Software for practical needs in financial planning, training, language learning, autonomous business operations and public transport access. Nexus, Forge and Aometry are in development, Zetto is paused and Fusion Transport Score is live.',
     matchPrefixes: ['/ventures'],
     groups: [
       {
@@ -205,9 +205,17 @@ export const navSections: readonly NavSection[] = [
           },
           {
             label: 'Nexus',
-            href: '/ventures/nexus',
+            href: 'https://nexus.axionventures.com.au/',
+            external: true,
             description:
               'In development shared financial planning and saving for individuals and couples.',
+          },
+          {
+            label: 'Aometry',
+            href: 'https://aometry.axionventures.com.au/',
+            external: true,
+            description:
+              'In development operating system for autonomous businesses.',
           },
           {
             label: 'Forge',

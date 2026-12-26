@@ -31,6 +31,12 @@ test('Forge page follows the approved narrative and availability facts', () => {
   assert.ok(page.includes('Design concept: training week'));
   assert.ok(page.includes('Illustrative concept. Not a live product screen'));
   assert.ok(page.includes('Ask about Forge'));
+  assert.ok(page.includes('Two weeks, two plans.'));
+  assert.ok(page.includes('Your training, your information'));
+  assert.ok(page.includes('not a medical service'));
+  assert.ok(page.includes('Data export and account'));
+  assert.ok(page.includes('Does Forge replace a doctor or physiotherapist?'));
+  assert.ok(page.includes('Can I export my data yet?'));
   assert.ok(!page.includes('A$'), 'no price may be invented for Forge');
 });
 

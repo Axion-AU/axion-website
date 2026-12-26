@@ -8,6 +8,7 @@ export type PortfolioVenture = {
   statusTone: StatusTone;
   availability: string;
   href: string;
+  external?: boolean;
 };
 
 export const liveVentures: PortfolioVenture[] = [
@@ -30,7 +31,18 @@ export const developingVentures: PortfolioVenture[] = [
     status: 'In development',
     statusTone: 'active',
     availability: 'In development. No account is available to open.',
-    href: '/ventures/nexus',
+    href: 'https://nexus.axionventures.com.au/',
+    external: true,
+  },
+  {
+    slug: 'aometry',
+    name: 'Aometry',
+    proposition: 'An operating system for autonomous businesses.',
+    status: 'In development',
+    statusTone: 'active',
+    availability: 'In development. Not available for sign-up.',
+    href: 'https://aometry.axionventures.com.au/',
+    external: true,
   },
   {
     slug: 'forge',
@@ -55,7 +67,12 @@ export const pausedVentures: PortfolioVenture[] = [
   },
 ];
 
-export const currentWork: PortfolioVenture[] = [...developingVentures, ...pausedVentures];
+// Homepage tiles stay to the three ventures that do not yet have their own
+// landing page, plus the live transport tool rendered separately.
+export const currentWork: PortfolioVenture[] = [
+  ...developingVentures.filter((item) => item.slug !== 'aometry'),
+  ...pausedVentures,
+];
 
 export type Venture = {
   slug: string;

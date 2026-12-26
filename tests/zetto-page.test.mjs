@@ -26,8 +26,11 @@ test('Zetto page follows the approved paused narrative and availability facts', 
   assert.ok(page.includes('From recognition to expression'));
   assert.ok(page.includes("Zetto&rsquo;s product build is paused pending demand evidence. No public product is"));
   assert.ok(page.includes('available.'));
+  assert.ok(page.includes('Practise across reading, writing and speech.'));
+  assert.ok(page.includes('No live AI tutor, speech scoring, app listing or public product is'));
   assert.ok(page.includes('Ask about Zetto'));
   assert.ok(page.includes('There is no waitlist or early access.'));
+  assert.ok(page.includes('Why is Zetto paused?'));
   assert.ok(page.includes('/images/brands/zetto.svg'));
   assert.ok(!page.includes('A$'), 'no price invented for a paused venture');
 });

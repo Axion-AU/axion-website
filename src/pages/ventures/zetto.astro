@@ -16,6 +16,11 @@ const faqEntries = [
     answer:
       'Zetto explores how learners move from recognising Japanese answers to finding and using their own words across reading, writing and speech.',
   },
+  {
+    question: 'Why is Zetto paused?',
+    answer:
+      'The product build is on hold until there is evidence of demand. Nothing is available for the public to use.',
+  },
 ];
 
 const faqJsonLd = {
@@ -28,6 +33,24 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: entry.answer },
   })),
 };
+
+const practiceAreas = [
+  {
+    name: 'Read',
+    summary: 'Understand written Japanese in context.',
+    detail: 'Working with written Japanese matters before a response can be formed.',
+  },
+  {
+    name: 'Write',
+    summary: 'Form responses rather than choosing from a list.',
+    detail: 'Producing a response asks for the words to be retrieved and put together.',
+  },
+  {
+    name: 'Speak',
+    summary: 'Practise spoken expression when the words have to come from you.',
+    detail: 'The same retrieval challenge appears when speaking without an answer in front of you.',
+  },
+];
 ---
 
 <BaseLayout
@@ -122,7 +145,41 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="border-b border-stage-rule-strong bg-stage-surface" aria-labelledby="zetto-availability-heading">
+    <section class="border-b border-stage-rule-strong bg-stage-surface" aria-labelledby="zetto-practice-heading">
+      <div class="container-page py-14 md:py-20">
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <h2 id="zetto-practice-heading" class="display-lg text-stage-ink">
+              Practise across reading, writing and speech.
+            </h2>
+          </div>
+          <div class="md:col-span-5">
+            <p class="body-copy max-w-[46ch] !text-stage-muted">
+              A connected learning experience should ask for the language in the ways people use
+              it, rather than stopping at recognition.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          {
+            practiceAreas.map((area) => (
+              <article class="border border-stage-rule-strong p-6 md:p-8">
+                <p class="font-mono text-[11px] font-semibold text-stage-vermilion">{area.name}</p>
+                <h3 class="display-md mt-3 text-stage-ink">{area.summary}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-stage-muted">{area.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="mt-5 text-xs leading-relaxed text-stage-muted">
+          Product direction. No live AI tutor, speech scoring, app listing or public product is
+          available.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b border-stage-rule-strong" aria-labelledby="zetto-availability-heading">
       <div class="container-page py-14 md:py-20">
         <div class="grid gap-10 md:grid-cols-12 md:items-start">
           <div class="md:col-span-5">
