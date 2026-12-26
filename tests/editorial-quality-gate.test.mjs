@@ -6,6 +6,8 @@ import { auditEditorialText } from '../scripts/check-editorial-quality.mjs';
 test('Editorial quality gate flags internal pipeline leakage, conflation, loss claims, AI-vs-engineering split, and slop', () => {
   const badSamples = [
     ['v2.1 baseline vs v3 rebuild', 'writing-post', 'internal-version-tag'],
+    ['Release v0.3.0 abstained on all mapped claims', 'public-copy', 'internal-version-tag'],
+    ['Benchmark sources: docs/ENGINEERING_REPORT.md', 'public-copy', 'internal-repo-ref'],
     ['Checked with verify.py at commit 300873a', 'writing-post', 'internal-script-name'],
     ['Reused four client logos from prospects', 'writing-post', 'prospect-client-conflation'],
     ['This defect led to lost customers every week', 'writing-post', 'unmeasured-loss-claim'],

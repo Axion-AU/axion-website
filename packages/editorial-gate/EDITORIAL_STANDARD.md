@@ -1,6 +1,6 @@
 # Axion Editorial Standard
 
-**Version:** `1.0.0`
+**Version:** `1.1.0`
 **Applies to:** `Axion-AU/axion-website`, all Axion Ventures web properties, and bespoke Australian small-business websites built by Axion.
 
 This document is the binding, version-controlled editorial standard enforced by `@axion-au/editorial-gate`. Every public-facing page, component, article, research report, FAQ, metadata field, structured data block, and `llms.txt` entry must comply.
@@ -76,3 +76,15 @@ Reject and rewrite sentences matching these structural AI patterns:
 ## 7. Independent Cross-Model Review Gate
 
 Public copy changes should pass an independent rubric review performed by a model from a **different model family** than the author model (`authorFamily !== reviewerFamily`) before publication, via `npm run qa:review` against the built site. The review reports results directly; there is no signed attestation file and no key to manage, so a copy edit never blocks the build or CI.
+
+---
+
+## 8. Product Value, Release Accuracy and Launch Acceptance
+
+This section applies before any new public product page, paid offer, catalogue placement or audio overview is published. It changes existing acceptance points rather than adding a new committee.
+
+1. **Value brief:** The author records four lines in the issue or pull request: (a) the user, (b) their problem in plain words, (c) what the shipped artefact does today, and (d) the worked-example evidence that it works (real or clearly labelled realistic example, not fixture precision). A missing value brief means the page stays in draft.
+2. **Blind-reader test:** A reviewer unfamiliar with the product reads only the page or audio transcript for 60 seconds, then answers: who is this for, what do they bring, what do they get back, and why install or pay. Record pass or fail in the pull request. A fail keeps the page in draft, or publishes it only as a clearly labelled preview or research note with no paid call to action.
+3. **Claim-release reconciliation:** Public product pages describe only capabilities present in a named public release or tag that a person can install today. Anything on main, an evaluation branch or research snapshot belongs in a linked research note labelled as not a public release. Benchmark tables must state the same version as the installable release and report useful coverage, not only false-acceptance or precision without accepted claims. Never publish commit hashes or internal file paths.
+4. **Abstention stop rule:** An honest limitation that empties the headline job is a launch stop condition, not a qualifying footnote. If an evaluation shows the engine cannot perform the headline job (for example, abstain-all on mapped prose claims), do not market or sell that job. Publish a narrower page that promises only the demonstrated checks with a worked example, or a clearly labelled research note.
+5. **Regression tests for product pages:** Page tests assert the demonstrated value and release truth: the page names the user and problem, states the shipped release or tag, links a worked example, contains no unreleased-version benchmark claims, and carries no paid call to action for an unproven capability. Do not pin benchmark literals or commit hashes as required evidence.
