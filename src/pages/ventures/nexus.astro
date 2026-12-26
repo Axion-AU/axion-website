@@ -1,23 +1,28 @@
 ---
 export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { ventures } from '@/data/ventures';
-
-const nexus = ventures.find((item) => item.slug === 'nexus')!;
+import { site } from '@/data/site';
 
 const faqEntries = [
   {
-    question: 'Can I use Nexus or open an account today?',
+    question: 'Can I open a Nexus account today?',
     answer:
-      'No. Nexus is in development and is not yet available for public use.',
+      'No. Nexus is in development and is not yet available for public use. There is no account to open.',
+  },
+  {
+    question: 'What information will each person choose to share?',
+    answer:
+      'Nexus is designed around user-controlled sharing, so each person can decide which financial information and decisions they manage together. The concept is still in development.',
   },
 ];
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  url: `${site.url}/ventures/nexus`,
   mainEntity: faqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
@@ -30,115 +35,176 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`${nexus.name}: Shared Financial Planning Venture`}
-  description={nexus.description}
+  title="Nexus: Shared financial planning | Axion Ventures"
+  description="Nexus is in development for shared financial planning and saving, with control over what information each person shares."
   breadcrumbs={[
     { name: 'Ventures', href: '/ventures' },
-    { name: nexus.name, href: '/ventures/nexus' },
+    { name: 'Nexus', href: '/ventures/nexus' },
   ]}
   jsonLd={faqJsonLd}
 >
-  <header class="swiss-grid-bg border-b border-obsidian bg-chalk">
-    <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
-      <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-12">
-        <div class="md:col-span-7">
-          <h1 class="display-xl text-obsidian">{nexus.name}</h1>
-          <p class="mt-4 text-xl font-medium text-ink-mid md:text-2xl">{nexus.tagline}</p>
-          <div class="mt-6 flex flex-wrap items-center gap-4">
-            <Status status={nexus.status} tone={nexus.statusTone} />
-            <a href="/ventures" class="link-arrow">
-              <span>All ventures</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
+  <PageHeader>
+    <div slot="meta">
+      <Status status="In development" tone="active" />
+    </div>
+    <span slot="title">Money should make sense together.</span>
+    <p slot="intro">
+      We are building Nexus for individuals and couples who want to plan shared financial goals
+      while choosing what they share.
+    </p>
+  </PageHeader>
+
+  <section class="border-b border-obsidian bg-chalk-ash" aria-labelledby="nexus-concept-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
         <div class="md:col-span-5">
-          <p class="lede max-w-[46ch]">{nexus.description}</p>
+          <h2 id="nexus-concept-heading" class="display-md text-obsidian">
+            Plan a life, not just a budget.
+          </h2>
+          <p class="body-copy mt-4 max-w-[42ch]">
+            Household finances rarely fit neatly inside one account. Saving for a home, building a
+            buffer or planning a shared expense often means negotiating across separate spreadsheets
+            and money tools.
+          </p>
+        </div>
+        <div class="md:col-span-7">
+          <figure class="border border-obsidian bg-chalk-raised">
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian bg-stage-surface px-6 py-3 text-stage-ink">
+              <span class="font-mono text-[11px] font-semibold tracking-[0.02em]">
+                Design concept: shared goals
+              </span>
+              <span class="font-mono text-[11px] text-stage-muted">Synthetic data</span>
+            </figcaption>
+            <div class="p-6 md:p-8">
+              <div class="grid gap-6 sm:grid-cols-2">
+                <div class="border border-rule p-5">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-lg font-bold text-obsidian">Home deposit</h3>
+                    <span class="font-mono text-[11px] font-semibold text-cobalt">Shared</span>
+                  </div>
+                  <p class="mt-3 font-mono text-2xl font-semibold text-obsidian tabular">
+                    $48,000
+                    <span class="text-sm font-normal text-ink-soft"> of $60,000</span>
+                  </p>
+                  <div class="mt-3 h-2 w-full bg-chalk-ash" aria-hidden="true">
+                    <div class="h-full w-4/5 bg-cobalt"></div>
+                  </div>
+                  <p class="mt-3 text-sm text-ink-mid">Shared goal visible to both people.</p>
+                </div>
+                <div class="border border-rule p-5">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-lg font-bold text-obsidian">Emergency buffer</h3>
+                    <span class="font-mono text-[11px] font-semibold text-cobalt">Shared</span>
+                  </div>
+                  <p class="mt-3 font-mono text-2xl font-semibold text-obsidian tabular">
+                    $9,500
+                    <span class="text-sm font-normal text-ink-soft"> of $12,000</span>
+                  </p>
+                  <div class="mt-3 h-2 w-full bg-chalk-ash" aria-hidden="true">
+                    <div class="h-full w-4/5 bg-cobalt"></div>
+                  </div>
+                  <p class="mt-3 text-sm text-ink-mid">Each person chooses what to share.</p>
+                </div>
+                <div class="border border-dashed border-rule-strong p-5 sm:col-span-2">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-lg font-bold text-obsidian">Personal savings</h3>
+                    <span class="font-mono text-[11px] font-semibold text-ink-soft">
+                      Private to you
+                    </span>
+                  </div>
+                  <p class="mt-3 text-sm text-ink-mid">
+                    The concept keeps personal goals separate from the plan you share.
+                  </p>
+                </div>
+              </div>
+              <p class="mt-5 text-xs leading-relaxed text-ink-soft">
+                Illustrative concept using synthetic data. Not a live product screen, and not
+                financial advice.
+              </p>
+            </div>
+          </figure>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <div class="container-page py-14 md:py-20">
-    <div class="grid gap-12 md:grid-cols-12 md:gap-10">
-      <aside class="md:col-span-3">
-        <dl class="border-t border-obsidian">
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Model</dt>
-            <dd class="mt-2 text-sm text-obsidian">Aligned incentives, no advertising</dd>
-          </div>
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Focus areas</dt>
-            <dd class="mt-2 font-mono text-[11px] leading-relaxed text-ink-mid">
-              {nexus.stack.map((item) => <span class="block">{item}</span>)}
-            </dd>
-          </div>
-        </dl>
-        <div class="mt-6 flex flex-col gap-3">
-          <a href="/about" class="link-arrow">
-            <span>Studio philosophy</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-      </aside>
-
-      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
-        <h2 class="!mt-0">The problem</h2>
-        <p>{nexus.problem}</p>
-
-        <h2>What we would build</h2>
-        <p>{nexus.proposal}</p>
-
-        <h2>How the business would work</h2>
-        <p>{nexus.economics}</p>
-
-        <h2>Current status</h2>
-        <p>{nexus.availability}</p>
-
-        <blockquote>
-          The test of a product is whether it creates enough real value that customers, workers and
-          the business all come out ahead.
-        </blockquote>
-
-        <div class="mt-8">
-          <a
-            href={`/contact?topic=${nexus.topic}`}
-            class="inline-flex h-11 items-center gap-2 rounded-[4px] border border-obsidian bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian no-underline transition-colors hover:bg-obsidian hover:text-chalk-raised"
-          >
-            <span>Ask about {nexus.name}</span>
-            <IconArrow />
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* FAQ */}
-  <section class="container-page border-t border-rule py-14 md:py-20" aria-labelledby="nexus-faq-heading">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-4">
-        <h2 id="nexus-faq-heading" class="display-md text-obsidian">Questions about shared financial planning</h2>
-        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Availability and the product’s current development stage.
+  <section class="container-page py-14 md:py-20" aria-label="How Nexus is designed">
+    <div class="grid gap-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="display-md text-obsidian">Plan around shared goals</h2>
+        <p class="body-copy mt-4 max-w-[48ch]">
+          Saving for a home, building a buffer or planning a shared expense can mean working
+          across separate accounts and spreadsheets. Nexus is being built around those shared
+          decisions and the goals behind them.
         </p>
       </div>
-      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-        {
-          faqEntries.map((entry) => (
-            <details class="group border-b border-rule">
-              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                  {entry.question}
-                </h3>
-                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                  <span class="group-open:hidden">+</span>
-                  <span class="hidden group-open:inline">−</span>
-                </span>
-              </summary>
-              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-            </details>
-          ))
-        }
+      <div>
+        <h2 class="display-md text-obsidian">Choose what you share</h2>
+        <p class="body-copy mt-4 max-w-[48ch]">
+          People should be able to plan together without giving up control over every part of their
+          financial life. Nexus is designed to let each person choose what information and decisions
+          they share.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="nexus-availability-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
+        <div class="md:col-span-5">
+          <h2 id="nexus-availability-heading" class="display-md text-obsidian">Availability</h2>
+          <p class="body-copy mt-4 max-w-[48ch]">
+            Nexus is in development. You cannot open an account. Nexus is not a bank, is not
+            authorised to accept deposits and offers no financial products.
+          </p>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
+          <a
+            href="/contact?topic=nexus"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+          >
+            <span>Ask about Nexus</span>
+            <IconArrow />
+          </a>
+          <p class="mt-4 max-w-[46ch] text-sm leading-relaxed text-ink-mid">
+            Enquiries reach Axion through the contact form. No account, waitlist or sign-up is
+            available.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" aria-labelledby="nexus-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="nexus-faq-heading" class="display-md text-obsidian">
+            Questions about shared financial planning
+          </h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            Availability and how Nexus intends to treat personal information.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            faqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

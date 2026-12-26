@@ -1,10 +1,69 @@
+export type StatusTone = 'active' | 'hold' | 'archive';
+
+export type PortfolioVenture = {
+  slug: string;
+  name: string;
+  proposition: string;
+  status: string;
+  statusTone: StatusTone;
+  availability: string;
+  href: string;
+};
+
+export const liveVentures: PortfolioVenture[] = [
+  {
+    slug: 'tie',
+    name: 'Transport Inequality Engine',
+    proposition: 'Explore public transport scores across Victoria with Fusion Transport Score.',
+    status: 'Live',
+    statusTone: 'active',
+    availability: 'Live. Open Fusion Transport Score. Read the published methodology.',
+    href: '/ventures/tie',
+  },
+];
+
+export const developingVentures: PortfolioVenture[] = [
+  {
+    slug: 'nexus',
+    name: 'Nexus',
+    proposition: 'Plan shared financial goals while choosing what you share.',
+    status: 'In development',
+    statusTone: 'active',
+    availability: 'In development. No account is available to open.',
+    href: '/ventures/nexus',
+  },
+  {
+    slug: 'forge',
+    name: 'Forge',
+    proposition: 'Shape a training plan around your goals, equipment and available time.',
+    status: 'In development',
+    statusTone: 'active',
+    availability: 'In development. Not open for sign-up.',
+    href: '/ventures/forge',
+  },
+];
+
+export const pausedVentures: PortfolioVenture[] = [
+  {
+    slug: 'zetto',
+    name: 'Zetto',
+    proposition: 'Explore Japanese practice that asks learners to find their own words.',
+    status: 'Paused',
+    statusTone: 'hold',
+    availability: 'Paused. No public product is available.',
+    href: '/ventures/zetto',
+  },
+];
+
+export const currentWork: PortfolioVenture[] = [...developingVentures, ...pausedVentures];
+
 export type Venture = {
   slug: string;
   number: string;
   name: string;
   tagline: string;
   status: string;
-  statusTone: 'active' | 'hold' | 'archive';
+  statusTone: StatusTone;
   topic: 'nexus' | 'munchrun';
   description: string;
   problem: string;
@@ -19,21 +78,21 @@ export const ventures: Venture[] = [
     slug: 'nexus',
     number: '01',
     name: 'Nexus',
-    tagline: 'Shared financial planning and saving for individuals and couples.',
-    status: 'In progress',
+    tagline: 'Plan shared financial goals while choosing what you share.',
+    status: 'In development',
     statusTone: 'active',
     topic: 'nexus',
     description:
-      'A proposed way for individuals and couples to manage money together, build savings and work towards financial independence.',
+      'Nexus is in development for shared financial planning and saving, with control over what information each person shares.',
     problem:
-      'Managing money as a household often means piecing together individual bank accounts, spreadsheets and spending trackers. These tools can show where money went while giving people little help planning together or building reserves.',
+      'Saving for a home, building a buffer or planning a shared expense can mean working across separate accounts and spreadsheets. Nexus is being built around those shared decisions and the goals behind them.',
     proposal:
-      'Nexus brings shared planning and saving into one experience while letting people decide which information and decisions they share.',
+      'People should be able to plan together without giving up control over every part of their financial life. Nexus is designed to let each person choose what information and decisions they share.',
     economics:
-      'Nexus aims to help customers build savings without selling user data, running ads or profiting from household debt. Its pricing and revenue model are still being developed.',
+      'Nexus aims to help customers build savings without selling user data, running ads or profiting from household debt.',
     availability:
-      'Nexus has no authorisation to take deposits and offers no financial products.',
-    stack: ['Shared planning', 'User-controlled sharing', 'Pricing in development'],
+      'Nexus is in development. You cannot open an account. Nexus is not a bank, is not authorised to accept deposits and offers no financial products.',
+    stack: ['Shared planning', 'User-controlled sharing'],
   },
   {
     slug: 'munchrun',
@@ -57,31 +116,42 @@ export const ventures: Venture[] = [
   },
 ];
 
-export type CurrentWork = {
-  name: string;
-  note: string;
-  availability?: string;
-  href?: string;
+export const transportVenture = {
+  slug: 'tie',
+  routeSlug: 'tie',
+  name: 'Transport Inequality Engine',
+  status: 'Live',
+  summary:
+    'See how public transport serves Victorian communities with Fusion Transport Score, a live tool built from Public Transport Victoria timetable data.',
+  seoDescription:
+    'Explore Fusion Transport Score, a live tool that scores Victorian public transport stops using Public Transport Victoria timetable data and a published methodology.',
+  href: 'https://transportscore.fusionparty.org.au',
+  methodologyHref: 'https://transportscore.fusionparty.org.au/methodology',
+  linkLabel: 'transportscore.fusionparty.org.au',
+  evidence: [
+    'Rust',
+    'TypeScript',
+    'Leaflet',
+    'Public Transport Victoria (PTV) General Transit Feed Specification (GTFS) open data',
+  ],
+  sections: [
+    {
+      heading: 'How the scoring engine works',
+      body: [
+        'Full-corpus General Transit Feed Specification (GTFS) processing: a Rust pipeline ingests the complete PTV GTFS feed without sampling a subset of routes.',
+        'Suburb-level aggregation & dasymetric population modelling: scores are weighted by residential land use so well-served train corridors do not mask poorly served residential pockets.',
+        'Route-level & orbital accessibility: measures individual route performance and suburb-to-suburb orbital connections alongside CBD-radial trips.',
+        'Reproducibility: scores use a dated General Transit Feed Specification (GTFS) timetable snapshot. The tool sends address queries to OpenStreetMap Nominatim for lookup. See the provider’s usage policy for information about its handling of requests.',
+      ],
+      links: [
+        {
+          label: 'Victorian Public Transport Accessibility Briefs',
+          href: '/transport-accessibility-report',
+        },
+      ],
+    },
+  ],
 };
-
-export const currentWork: CurrentWork[] = [
-  {
-    name: 'Nexus',
-    note: 'Shared financial planning and saving for individuals and couples.',
-    availability: 'Nexus has no authorisation to take deposits and offers no financial products.',
-    href: '/ventures/nexus',
-  },
-  {
-    name: 'Forge',
-    note: 'A personal training program that adapts to a person’s goals, equipment and available days. In active development.',
-    href: '/ventures/forge',
-  },
-  {
-    name: 'Zetto',
-    note: 'Japanese language learning through reading, writing and speech.',
-    href: '/ventures/zetto',
-  },
-];
 
 export type PastVentureSection = {
   heading: string;
@@ -105,74 +175,6 @@ export type PastVenture = {
 };
 
 export const pastVentures: PastVenture[] = [
-  {
-    slug: 'tie',
-    routeSlug: 'tie',
-    name: 'Transport Inequality Engine',
-    label: 'Civic tech · Live',
-    year: '2026',
-    status: 'Live in production',
-    summary:
-      'Explore public transport access with Fusion Transport Score, a live tool built using Public Transport Victoria (PTV) timetable data.',
-    seoDescription:
-      'Explore the methodology and public transport accessibility tooling developed for Melbourne.',
-    evidence: ['Rust', 'TypeScript', 'Leaflet', 'Public Transport Victoria (PTV) General Transit Feed Specification (GTFS) open data'],
-    href: 'https://transportscore.fusionparty.org.au',
-    linkLabel: 'transportscore.fusionparty.org.au',
-    sections: [
-      {
-        heading: 'Live deployment',
-        body: [
-          'Fusion Transport Score scores Victorian public transport stops from 0 to 100 using Public Transport Victoria timetable data. A score of 100 represents frequent services throughout the day, seven days a week. The published methodology explains the measures and their limits.',
-        ],
-        links: [
-          {
-            label: 'Open Fusion Transport Score',
-            href: 'https://transportscore.fusionparty.org.au',
-            external: true,
-          },
-          {
-            label: 'Read the published methodology',
-            href: 'https://transportscore.fusionparty.org.au/methodology',
-            external: true,
-          },
-          {
-            label: 'Victorian Public Transport Accessibility Briefs',
-            href: '/transport-accessibility-report',
-          },
-        ],
-      },
-      {
-        heading: 'How the scoring engine works',
-        body: [
-          'Full-corpus GTFS processing: a Rust pipeline ingests the complete PTV GTFS feed without sampling a subset of routes.',
-          'Suburb-level aggregation & dasymetric population modelling: scores are weighted by residential land use so well-served train corridors do not mask poorly served residential pockets.',
-          'Route-level & orbital accessibility: measures individual route performance and suburb-to-suburb orbital connections alongside CBD-radial trips.',
-          'Reproducibility: scores use a dated General Transit Feed Specification (GTFS) timetable snapshot. The tool sends address queries to OpenStreetMap Nominatim for lookup. See the provider’s usage policy for information about its handling of requests.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'zetto',
-    routeSlug: 'zetto',
-    name: 'Zetto',
-    label: 'Current venture',
-    year: '2026',
-    status: 'In progress',
-    summary: 'A Japanese language learning product built around reading, writing and speech.',
-    seoDescription: 'Zetto is a Japanese language learning product in development at Axion Ventures, focused on reading, writing and speaking.',
-    evidence: ['Real-time voice interfaces', 'TypeScript', 'Speech interfaces'],
-    sections: [
-      {
-        heading: 'Practise producing Japanese',
-        body: [
-          'Recognising a word in a multiple-choice quiz and recalling it mid-conversation are different skills. Zetto centres on reading, writing and live speech production so learners practise retrieving Japanese under real conversational prompts.',
-          'The planned experience is intended for people learning Japanese who want to practise reading, writing and speaking. Get in touch via Contact if you would like to hear when early access opens.',
-        ],
-      },
-    ],
-  },
   {
     slug: 'magnetlab',
     routeSlug: 'magnetlab',
@@ -241,18 +243,6 @@ export type ArchiveEntry = {
 };
 
 export const archive: ArchiveEntry[] = [
-  {
-    slug: 'transport-inequality-engine',
-    route: '/ventures/tie',
-    name: 'Transport Inequality Engine',
-    year: '2026',
-    summary:
-      'A public tool that scores every public transport stop in Victoria for access, frequency and connectivity. It uses the state’s General Transit Feed Specification (GTFS) timetable data and publishes its method so the results can be checked.',
-    status: 'Live',
-    evidence: ['Rust', 'TypeScript', 'Leaflet', 'General Transit Feed Specification (GTFS) open data'],
-    href: 'https://transportscore.fusionparty.org.au',
-    linkLabel: 'transportscore.fusionparty.org.au',
-  },
   {
     slug: 'policrm',
     name: 'PoliCRM',

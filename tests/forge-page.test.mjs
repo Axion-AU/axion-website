@@ -22,11 +22,15 @@ test('Forge page carries FAQPage schema generated from the same entries as the v
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"));
 });
 
-test('Forge page FAQ answers stay grounded in the published venture facts', () => {
-  assert.ok(page.includes('personal training program'));
-  assert.ok(page.includes('goal, available') && page.includes('equipment, training experience, and weekly schedule'));
-  assert.ok(page.includes('not yet open for sign-up'));
-  assert.ok(page.includes('Data export and account deletion are planned'));
+test('Forge page follows the approved narrative and availability facts', () => {
+  assert.ok(page.includes('Training that fits your life.'));
+  assert.ok(page.includes('Start with the week you have'));
+  assert.ok(page.includes('Let each session inform the next'));
+  assert.ok(page.includes('session logs and weekly review'));
+  assert.ok(page.includes('Forge is in development and is not open for sign-up.'));
+  assert.ok(page.includes('Design concept: training week'));
+  assert.ok(page.includes('Illustrative concept. Not a live product screen'));
+  assert.ok(page.includes('Ask about Forge'));
   assert.ok(!page.includes('A$'), 'no price may be invented for Forge');
 });
 

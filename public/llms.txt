@@ -22,7 +22,7 @@
 - [Victorian Public Transport Accessibility Briefs](https://axionventures.com.au/transport-accessibility-report): Freshly generated accessibility data from Victorian public transport timetable feeds: A$79 ex GST suburb/site brief (2 working days) and A$490 ex GST local government area pack (3 working days).
 
 ## Ventures
-- [Ventures Overview](https://axionventures.com.au/ventures): Independent studio ventures built alongside client engineering: [Transport Inequality Engine](https://axionventures.com.au/ventures/tie) (live), [Nexus](https://axionventures.com.au/ventures/nexus) (in progress; does not hold a banking licence, accept deposits, or offer financial products), [Forge](https://axionventures.com.au/ventures/forge) (in progress), and [Zetto](https://axionventures.com.au/ventures/zetto) (in progress), plus [Earlier Projects](https://axionventures.com.au/work/archive).
+- [Ventures Overview](https://axionventures.com.au/ventures): Products built around real needs: [Transport Inequality Engine](https://axionventures.com.au/ventures/tie) (Live: Fusion Transport Score), [Nexus](https://axionventures.com.au/ventures/nexus) (in development; no account is available to open; not a bank, not authorised to accept deposits and offers no financial products), [Forge](https://axionventures.com.au/ventures/forge) (in development; not open for sign-up), and [Zetto](https://axionventures.com.au/ventures/zetto) (paused; no public product is available), plus [Earlier Projects](https://axionventures.com.au/work/archive).
 
 ## Company, Writing & Research
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.

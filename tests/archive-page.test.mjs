@@ -12,11 +12,12 @@ test('Archive page carries FAQPage schema wired through BaseLayout jsonLd', () =
 });
 
 test('Archive FAQ answers stay grounded in the published archive entries', () => {
-  assert.equal(archive.length, 3);
-  assert.ok(page.includes('Transport Inequality Engine'));
+  assert.equal(archive.length, 2);
+  assert.ok(archive.some((item) => item.name === 'PoliCRM'));
+  assert.ok(archive.some((item) => item.name === 'Merry Berry Açaí'));
+  assert.ok(!archive.some((item) => item.slug === 'transport-inequality-engine'), 'live transport tool belongs on its venture page');
   assert.ok(page.includes('PoliCRM'));
   assert.ok(page.includes('Merry Berry Açaí'));
-  assert.ok(page.includes('General Transit Feed Specification (GTFS)'));
   assert.ok(page.includes('id="archive-faq-heading"'));
   assert.ok(!page.includes('A$'), 'no price may be invented for the archive');
 });

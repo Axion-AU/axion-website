@@ -12,11 +12,18 @@ test('Nexus page carries FAQPage schema wired through BaseLayout jsonLd', () => 
   assert.ok(!page.includes('BreadcrumbList'), 'BreadcrumbList must not be duplicated in the page');
 });
 
-test('Nexus FAQ answers stay grounded in the published page and venture facts', () => {
+test('Nexus page follows the approved narrative and availability facts', () => {
   assert.ok(nexus);
-  assert.ok(nexus.description.includes('manage money together'));
-  assert.ok(nexus.economics.includes('without selling user data, running ads'));
-  assert.ok(page.includes('not yet available for public use'));
-  assert.ok(nexus.availability.includes('no authorisation to take deposits and offers no financial products'));
+  assert.equal(nexus.status, 'In development');
+  assert.ok(page.includes('Money should make sense together.'));
+  assert.ok(page.includes('Plan around shared goals'));
+  assert.ok(page.includes('Choose what you share'));
+  assert.ok(page.includes('You cannot open an account'));
+  assert.ok(page.includes('Nexus is not a bank, is not'));
+  assert.ok(page.includes('authorised to accept deposits and offers no financial products'));
+  assert.ok(page.includes('Design concept: shared goals'));
+  assert.ok(page.includes('Synthetic data'));
+  assert.ok(page.includes('/contact?topic=nexus'));
+  assert.ok(page.includes('Ask about Nexus'));
   assert.ok(!page.includes('A$'), 'no price invented for an in-development venture');
 });

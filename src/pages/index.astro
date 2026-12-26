@@ -11,8 +11,10 @@ import OpenSourceActivity from '@/components/OpenSourceActivity.astro';
 import fusionEngageShot from '@/assets/fusion-engage.png';
 import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
-import { currentWork, pastVentures } from '@/data/ventures';
+import { currentWork, liveVentures } from '@/data/ventures';
 import LatestWritingCards from '@/components/writing/LatestWritingCards.astro';
+
+const liveVenture = liveVentures[0]!;
 
 const faqEntries = [
   {
@@ -333,8 +335,8 @@ const faqJsonLd = {
         </h2>
         <div class="md:col-span-5">
           <p class="body-copy max-w-[48ch]">
-            Client engineering funds our independent ventures. We apply the same engineering
-            standards to our own products as we do to client work.
+            We apply the same engineering standards to our ventures as to client work. Nexus and
+            Forge are in development, Zetto is paused and Fusion Transport Score is live.
           </p>
           <a href="/ventures" class="link-arrow mt-5">
             <span>Explore all ventures</span>
@@ -349,8 +351,8 @@ const faqJsonLd = {
             <a href={item.href ?? '/ventures'} class="venture-link group">
               <div class="venture-content">
                 <h3 class="venture-title">{item.name}</h3>
-                <p class="venture-status">{item.name === 'Forge' ? 'In active development' : 'In development'}</p>
-                <p class="venture-description">{item.note.replace(/ In active development\.$/, '')}</p>
+                <p class="venture-status">{item.status}</p>
+                <p class="venture-description">{item.proposition}</p>
               </div>
               <img src={`/images/brands/${item.name.toLowerCase()}.svg`} alt="" aria-hidden="true" width="64" height="64" class="venture-mark" loading="lazy" decoding="async" />
               <span class="venture-cta">
@@ -360,29 +362,27 @@ const faqJsonLd = {
             </a>
           </article>
         ))}
-        {pastVentures.filter((item) => item.slug === 'tie').map((item) => (
-          <article data-motion="3" data-motion-card class="venture-tile venture-tile--tie">
-            <a href={`/ventures/${item.routeSlug}`} class="venture-link group">
-              <div class="venture-content">
-                <div class="flex items-start justify-between gap-4">
-                  <h3 class="venture-title venture-title--long">{item.name}</h3>
-                  <img src="/images/brands/tie.svg" alt="" aria-hidden="true" width="64" height="64" class="h-12 w-12 shrink-0 md:h-16 md:w-16" loading="lazy" decoding="async" />
-                </div>
-                <p class="venture-status">Live tool</p>
-                <p class="venture-description">{item.summary}</p>
+        <article data-motion="3" data-motion-card class="venture-tile venture-tile--tie">
+          <a href={liveVenture.href} class="venture-link group">
+            <div class="venture-content">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="venture-title venture-title--long">{liveVenture.name}</h3>
+                <img src="/images/brands/tie.svg" alt="" aria-hidden="true" width="64" height="64" class="h-12 w-12 shrink-0 md:h-16 md:w-16" loading="lazy" decoding="async" />
               </div>
-              <svg class="venture-route-mark" viewBox="0 0 360 100" fill="none" aria-hidden="true" focusable="false">
-                <path d="M4 72C47 72 58 20 105 20S164 73 211 73 273 20 315 20 344 48 356 48" stroke="currentColor" stroke-opacity=".7" stroke-width="2" />
-                <path d="M4 29C51 29 67 80 110 80S173 13 216 13 277 81 322 81 344 65 356 65" stroke="currentColor" stroke-opacity=".35" stroke-width="2" />
-                {[{x:34,y:62},{x:105,y:20},{x:211,y:73},{x:315,y:20}].map(({x,y}) => <circle cx={x} cy={y} r="5" fill="var(--venture-bg)" stroke="currentColor" stroke-width="2" />)}
-              </svg>
-              <span class="venture-cta">
-                View the project
-                <IconArrow class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </a>
-          </article>
-        ))}
+              <p class="venture-status">{liveVenture.status}</p>
+              <p class="venture-description">{liveVenture.proposition}</p>
+            </div>
+            <svg class="venture-route-mark" viewBox="0 0 360 100" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 72C47 72 58 20 105 20S164 73 211 73 273 20 315 20 344 48 356 48" stroke="currentColor" stroke-opacity=".7" stroke-width="2" />
+              <path d="M4 29C51 29 67 80 110 80S173 13 216 13 277 81 322 81 344 65 356 65" stroke="currentColor" stroke-opacity=".35" stroke-width="2" />
+              {[{x:34,y:62},{x:105,y:20},{x:211,y:73},{x:315,y:20}].map(({x,y}) => <circle cx={x} cy={y} r="5" fill="var(--venture-bg)" stroke="currentColor" stroke-width="2" />)}
+            </svg>
+            <span class="venture-cta">
+              View the project
+              <IconArrow class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </a>
+        </article>
       </div>
       <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3">
         <a href="/about" class="link-arrow">About Axion <IconArrow class="arrow h-3.5 w-3.5" /></a>

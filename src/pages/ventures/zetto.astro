@@ -1,0 +1,182 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Status from '@/components/Status.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
+
+const faqEntries = [
+  {
+    question: 'Can I use Zetto now?',
+    answer:
+      'No. Zetto is a paused concept and no public product is available. There is no waitlist or early access.',
+  },
+  {
+    question: 'What is Zetto exploring?',
+    answer:
+      'Zetto explores how learners move from recognising Japanese answers to finding and using their own words across reading, writing and speech.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/zetto`,
+  mainEntity: faqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="Zetto: Japanese language practice concept | Axion Ventures"
+  description="Zetto is a paused Japanese learning concept. No public product is available."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Ventures', href: '/ventures' },
+    { name: 'Zetto', href: '/ventures/zetto' },
+  ]}
+  jsonLd={faqJsonLd}
+>
+  <div class="bg-stage text-stage-ink">
+    <header class="stage-grid-bg border-b border-stage-rule-strong">
+      <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
+        <div class="grid gap-10 md:grid-cols-12 md:items-end md:gap-12">
+          <div class="md:col-span-7">
+            <Status status="Paused" tone="hold" />
+            <h1 class="display-xl mt-5 text-stage-ink">Make Japanese a language you can use.</h1>
+          </div>
+          <div class="md:col-span-5">
+            <p class="lede !text-stage-muted">
+              Zetto explores the difference between recognising an answer and finding your own
+              words. The concept centres on reading, writing and expressing yourself when an answer
+              is not already in front of you.
+            </p>
+            <a href="/ventures" class="link-arrow mt-5 !text-stage-ink hover:!text-stage-vermilion">
+              <span>All ventures</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="border-b border-stage-rule-strong" aria-labelledby="zetto-concept-heading">
+      <div class="container-page py-14 md:py-20">
+        <div class="grid gap-10 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-5">
+            <img
+              src="/images/brands/zetto.svg"
+              alt="Zetto mark"
+              width="96"
+              height="96"
+              class="h-24 w-24"
+              loading="lazy"
+              decoding="async"
+            />
+            <h2 id="zetto-concept-heading" class="display-md mt-6 text-stage-ink">
+              From recognition to expression
+            </h2>
+            <p class="body-copy mt-4 max-w-[46ch] !text-stage-muted">
+              A quiz can help someone recognise a word. Forming a response asks them to find the
+              words and use them in context. That is the learning problem Zetto is exploring.
+            </p>
+          </div>
+
+          <div class="md:col-span-6 md:col-start-7">
+            <figure class="border border-stage-rule-strong bg-stage-surface">
+              <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-stage-rule-strong px-6 py-3">
+                <span class="font-mono text-[11px] font-semibold tracking-[0.02em] text-stage-ink">
+                  Concept direction: recognition and expression
+                </span>
+                <span class="font-mono text-[11px] text-stage-muted">Illustrative</span>
+              </figcaption>
+              <div class="grid gap-0 sm:grid-cols-2">
+                <div class="border-b border-stage-rule-strong p-6 sm:border-b-0 sm:border-r">
+                  <p class="font-mono text-[11px] font-semibold text-stage-muted">Recognise</p>
+                  <p class="mt-3 text-xl font-bold text-stage-ink">An answer is in front of you.</p>
+                  <p class="mt-3 text-sm leading-relaxed text-stage-muted">
+                    A familiar word is easier to pick from a list than to recall.
+                  </p>
+                </div>
+                <div class="bg-stage-elevated p-6">
+                  <p class="font-mono text-[11px] font-semibold text-stage-vermilion">
+                    Express
+                  </p>
+                  <p class="mt-3 text-xl font-bold text-stage-ink">
+                    You find the words yourself.
+                  </p>
+                  <p class="mt-3 text-sm leading-relaxed text-stage-muted">
+                    Reading, writing and speech ask for the word to come from you.
+                  </p>
+                </div>
+              </div>
+              <p class="border-t border-stage-rule-strong px-6 py-4 text-xs leading-relaxed text-stage-muted">
+                Illustrative concept. Not a live product screen.
+              </p>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-stage-rule-strong bg-stage-surface" aria-labelledby="zetto-availability-heading">
+      <div class="container-page py-14 md:py-20">
+        <div class="grid gap-10 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-5">
+            <h2 id="zetto-availability-heading" class="display-md text-stage-ink">Availability</h2>
+            <p class="body-copy mt-4 max-w-[48ch] !text-stage-muted">
+              Zetto&rsquo;s product build is paused pending demand evidence. No public product is
+              available.
+            </p>
+          </div>
+          <div class="md:col-span-6 md:col-start-7">
+            <a
+              href="/contact"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage no-underline transition-colors hover:bg-stage-ink"
+            >
+              <span>Ask about Zetto</span>
+              <IconArrow />
+            </a>
+            <p class="mt-4 max-w-[46ch] text-sm leading-relaxed text-stage-muted">
+              Enquiries reach Axion through the contact form. There is no waitlist or early access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="zetto-faq-heading">
+      <div class="container-page py-14 md:py-20">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <h2 id="zetto-faq-heading" class="display-md text-stage-ink">Questions about Zetto</h2>
+            <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-stage-muted">
+              Current availability and the idea behind the concept.
+            </p>
+          </div>
+          <div class="border-t border-stage-rule-strong md:col-span-7 md:col-start-6">
+            {
+              faqEntries.map((entry) => (
+                <details class="group border-b border-stage-rule-strong">
+                  <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                    <h3 class="text-lg font-bold tracking-[-0.02em] text-stage-ink transition-colors group-hover:text-stage-vermilion">
+                      {entry.question}
+                    </h3>
+                    <span class="shrink-0 font-mono text-sm font-semibold text-stage-vermilion" aria-hidden="true">
+                      <span class="group-open:hidden">+</span>
+                      <span class="hidden group-open:inline">−</span>
+                    </span>
+                  </summary>
+                  <p class="pb-6 pr-8 text-sm leading-relaxed text-stage-muted">{entry.answer}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

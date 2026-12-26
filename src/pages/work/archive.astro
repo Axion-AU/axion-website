@@ -7,14 +7,14 @@ import { archive } from '@/data/ventures';
 
 const faqEntries = [
   {
-    question: 'Which project can I still use?',
+    question: 'What sits in the archive?',
     answer:
-      'The Transport Inequality Engine is live at transportscore.fusionparty.org.au and can be opened from this page. PoliCRM is retired, and Merry Berry Açaí was a university student project.',
+      'Retired and historical projects that are not part of the current product line. PoliCRM is retired, and Merry Berry Açaí was a university student project.',
   },
   {
-    question: 'How does the Transport Inequality Engine connect to Victorian transport briefs?',
+    question: 'Where is the live transport tool?',
     answer:
-      'The Transport Inequality Engine analyses Victorian General Transit Feed Specification (GTFS) timetable data to score every stop for access, frequency and connectivity. The same scoring method informs the suburb and council briefs on our Victorian Public Transport Accessibility Briefs page.',
+      'Fusion Transport Score is presented on the Transport Inequality Engine venture page, alongside the published scoring method and links to the Victorian Public Transport Accessibility Briefs.',
   },
 ];
 
@@ -45,20 +45,18 @@ const faqJsonLd = {
     <span slot="meta" class="label-mono text-ink-soft">Historical record</span>
     <span slot="title">Earlier studio and project work.</span>
     <p slot="intro">
-      Explore earlier projects, including the live Transport Inequality Engine and retired and archived work.
+      Retired and historical projects that sit outside the current ventures. The live Transport
+      Inequality Engine has its own venture page.
     </p>
   </PageHeader>
 
   <section class="container-page py-14 md:py-20">
     <div class="border-t border-obsidian">
       {
-        archive.map((item, index) => (
+        archive.map((item) => (
           <article class="grid gap-6 border-b border-rule py-10 md:grid-cols-12 md:gap-10">
             <div class="md:col-span-3">
-              <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <p class="mt-2 font-mono text-[11px] text-ink-soft tabular">
+              <p class="font-mono text-[11px] font-semibold text-orange-ink tabular">
                 {item.year} · {item.status}
               </p>
             </div>
@@ -110,6 +108,10 @@ const faqJsonLd = {
       </a>
       <a href="/transport-accessibility-report" class="link-arrow">
         <span>Transport accessibility briefs</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+      <a href="/ventures/tie" class="link-arrow">
+        <span>Transport Inequality Engine</span>
         <IconArrow class="arrow h-3.5 w-3.5" />
       </a>
       <a href="/ventures" class="link-arrow">

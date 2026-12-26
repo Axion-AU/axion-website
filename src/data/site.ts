@@ -191,35 +191,35 @@ export const navSections: readonly NavSection[] = [
     tier: 'informational',
     accent: 'neutral',
     summary:
-      'Independent software ventures built alongside client engineering, designed so customer outcomes and commercial sustainability align.',
+      'Software for practical needs in financial planning, training, language learning and public transport access. Nexus and Forge are in development, Zetto is paused and Fusion Transport Score is live.',
     matchPrefixes: ['/ventures'],
     groups: [
       {
-        heading: 'Live & in progress',
+        heading: 'Products',
         items: [
           {
             label: 'Transport Inequality Engine',
             href: '/ventures/tie',
             description:
-              'Live Melbourne public transport accessibility scoring engine built on public timetable data.',
+              'Live public transport scoring tool for Victorian stops, built from Public Transport Victoria timetable data.',
           },
           {
             label: 'Nexus',
             href: '/ventures/nexus',
             description:
-              'In-progress shared financial planning and saving workspace for individuals and couples.',
-          },
-          {
-            label: 'Zetto',
-            href: '/ventures/zetto',
-            description:
-              'In-progress Japanese language learning built around reading, writing, and active speech.',
+              'In development shared financial planning and saving for individuals and couples.',
           },
           {
             label: 'Forge',
             href: '/ventures/forge',
             description:
-              'In-progress personal training and exercise program application.',
+              'In development training plan shaped around goals, equipment and available time.',
+          },
+          {
+            label: 'Zetto',
+            href: '/ventures/zetto',
+            description:
+              'Paused Japanese language practice concept built around reading, writing and speech.',
           },
         ],
       },

@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const page = readFileSync(new URL('../src/pages/ventures/index.astro', import.meta.url), 'utf8');
+const venturesData = readFileSync(new URL('../src/data/ventures.ts', import.meta.url), 'utf8');
+const siteData = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+const llms = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
 
 test('/ventures carries FAQPage schema with visible FAQ alongside breadcrumbs', () => {
   assert.ok(page.includes("'@type': 'FAQPage'"));
@@ -23,4 +26,21 @@ test('/ventures lists MunchRun in earlier studio work (internal-linking audit)',
   assert.ok(page.includes('href="/ventures/munchrun"'));
   assert.ok(page.includes('MunchRun'));
   assert.ok(page.includes('Paused delivery concept'));
+});
+
+test('/ventures applies the approved availability labels', () => {
+  assert.ok(page.includes('Products built around real needs.'));
+  assert.ok(venturesData.includes('In development. No account is available to open.'));
+  assert.ok(venturesData.includes('In development. Not open for sign-up.'));
+  assert.ok(venturesData.includes('Paused. No public product is available.'));
+  assert.ok(venturesData.includes('Live. Open Fusion Transport Score. Read the published methodology.'));
+  assert.ok(!page.includes('In progress'), 'Zetto and other ventures must not be shown as in progress');
+  assert.ok(!venturesData.includes('In progress'), 'Zetto and other ventures must not be shown as in progress');
+});
+
+test('site navigation and llms.txt mirror the approved availability labels', () => {
+  assert.ok(siteData.includes('Paused Japanese language practice concept'));
+  assert.ok(!siteData.includes('In-progress'));
+  assert.ok(llms.includes('Zetto](https://axionventures.com.au/ventures/zetto) (paused; no public product is available)'));
+  assert.ok(!llms.includes('in progress'));
 });

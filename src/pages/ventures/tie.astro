@@ -1,0 +1,257 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Status from '@/components/Status.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import { transportVenture } from '@/data/ventures';
+import { railSampleRows, transportSampleMeta } from '@/data/transport-accessibility-sample';
+import { site } from '@/data/site';
+
+const sampleNames = ['Melton', 'Diggers Rest', 'Watergardens'];
+const sampleRows = railSampleRows.filter((row) => sampleNames.includes(row.name));
+
+const tieFaqEntries = [
+  {
+    question: 'What does a score of 100 mean?',
+    answer:
+      'In the published scoring method, 100 represents frequent services throughout the day, seven days a week. Scores use a dated timetable snapshot and do not measure live delays or the whole passenger journey.',
+  },
+  {
+    question: 'Where can I check how a score is calculated?',
+    answer:
+      'The Fusion Transport Score methodology explains the measures, the timetable snapshot and the limits behind each score.',
+  },
+  {
+    question: 'Does a high score mean every part of the journey is easy?',
+    answer:
+      'No. The score covers scheduled service at a stop. It does not measure real time delays, crowding, or every connection and access barrier a passenger may meet.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${site.url}/ventures/tie`,
+  mainEntity: tieFaqEntries.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="Transport Inequality Engine: Fusion Transport Score | Axion Ventures"
+  description={transportVenture.seoDescription}
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Ventures', href: '/ventures' },
+    { name: 'Transport Inequality Engine', href: '/ventures/tie' },
+  ]}
+  jsonLd={faqJsonLd}
+>
+  <PageHeader tone="dark">
+    <div slot="meta">
+      <Status status={transportVenture.status} tone="active" />
+      <a href="/ventures" class="link-arrow ml-3">
+        <span>All ventures</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
+    </div>
+    <span slot="title">Explore public transport access across Victoria.</span>
+    <p slot="intro">
+      The Transport Inequality Engine analyses timetable data for Fusion Transport Score, a live
+      tool for exploring Victorian public transport stops. The tool uses Public Transport Victoria
+      data to score stops from 0 to 100.
+    </p>
+  </PageHeader>
+
+  <section class="border-b border-obsidian bg-chalk-raised" aria-labelledby="live-tool-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-6">
+          <h2 id="live-tool-heading" class="display-lg text-obsidian">
+            Use the live tool.
+          </h2>
+          <p class="body-copy mt-4 max-w-[52ch]">
+            Fusion Transport Score helps residents, researchers and planners see where scheduled
+            public transport serves communities well and where service is thinner. Axion built the
+            Transport Inequality Engine, and Fusion operates and deploys Fusion Transport Score.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-5">
+            <a
+              href={transportVenture.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 items-center gap-2 rounded-[4px] bg-obsidian px-6 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
+            >
+              <span>Open Fusion Transport Score</span>
+              <IconArrow direction="up-right" />
+            </a>
+            <a
+              href={transportVenture.methodologyHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-arrow"
+            >
+              <span>Read the scoring methodology</span>
+              <IconArrow direction="up-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div class="mt-9 border-t border-obsidian pt-6">
+            <h3 class="text-xl font-bold text-obsidian">How a score works</h3>
+            <dl class="mt-4 space-y-4 text-sm leading-relaxed text-ink-mid">
+              <div>
+                <dt class="label-mono text-ink-soft">What 100 means</dt>
+                <dd class="mt-1">
+                  In the published method, a score of 100 represents frequent services throughout
+                  the day, seven days a week.
+                </dd>
+              </div>
+              <div>
+                <dt class="label-mono text-ink-soft">What the score covers</dt>
+                <dd class="mt-1">
+                  Scores use a dated Public Transport Victoria timetable snapshot. They measure
+                  scheduled service at a stop.
+                </dd>
+              </div>
+              <div>
+                <dt class="label-mono text-ink-soft">What it does not cover</dt>
+                <dd class="mt-1">
+                  Scores do not report real time delays, crowding, or every part of a
+                  passenger&rsquo;s journey.
+                </dd>
+              </div>
+            </dl>
+            <a href="/transport-accessibility-report" class="link-arrow mt-6">
+              <span>Victorian Public Transport Accessibility Briefs</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 md:col-start-8">
+          <figure class="border border-obsidian bg-chalk">
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian bg-stage-surface px-6 py-3 text-stage-ink">
+              <span class="font-mono text-[11px] font-semibold tracking-[0.02em]">
+                Verified timetable scores
+              </span>
+              <span class="font-mono text-[11px] text-stage-muted">Melton and Western rail sample</span>
+            </figcaption>
+            <div class="p-6">
+              <ul class="divide-y divide-rule">
+                {
+                  sampleRows.map((row) => (
+                    <li class="flex items-baseline justify-between gap-4 py-4 first:pt-0">
+                      <div>
+                        <p class="text-lg font-bold text-obsidian">{row.name}</p>
+                        <p class="mt-1 font-mono text-[11px] text-ink-soft">
+                          {row.network} · {row.corridor}
+                        </p>
+                      </div>
+                      <p class="font-mono text-3xl font-semibold text-obsidian tabular">
+                        {row.score.toFixed(1)}
+                      </p>
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="mt-2 border-t border-obsidian pt-4">
+                <p class="text-xs leading-relaxed text-ink-soft">
+                  Example rows from Axion&rsquo;s published research sample for the Melton local government area (LGA) and Western comparison corridor. Source:{' '}
+                  {transportSampleMeta.gtfsSource}. General Transit Feed Specification (GTFS) modified {transportSampleMeta.gtfsModified}.
+                  Representative week: {transportSampleMeta.representativeWeek}.
+                </p>
+                <a
+                  href="/research/melton-transport-accessibility-scores"
+                  class="link-arrow mt-4"
+                >
+                  <span>See the full sample and method</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </figure>
+          <p class="mt-4 text-xs leading-relaxed text-ink-soft">
+            These are timetable-based scores, not observed passenger wait times, crowds or
+            accessibility on the ground.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-14 md:py-20" aria-labelledby="tie-method-heading">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 id="tie-method-heading" class="display-md text-obsidian">
+          How the scoring engine works
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+          The engineering behind the live tool, for readers who want to check the method.
+        </p>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <ul class="border-t border-obsidian">
+          {
+            transportVenture.sections[0]!.body.map((paragraph) => (
+              <li class="border-b border-rule py-5 text-base leading-relaxed text-ink-mid">
+                {paragraph}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-6">
+          <a
+            href={transportVenture.methodologyHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-arrow"
+          >
+            <span>Published methodology</span>
+            <IconArrow direction="up-right" class="h-3.5 w-3.5" />
+          </a>
+          <a href="/transport-accessibility-report" class="link-arrow">
+            <span>Victorian Public Transport Accessibility Briefs</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" aria-labelledby="tie-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="tie-faq-heading" class="display-md text-obsidian">
+            Questions about transport scores
+          </h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            What the score measures and where the method is published.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            tieFaqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

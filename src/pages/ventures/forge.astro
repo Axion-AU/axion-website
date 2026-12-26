@@ -1,89 +1,169 @@
 ---
 export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import { site } from '@/data/site';
 
 const forgeFaqEntries = [
   {
     question: 'Can I sign up for Forge?',
     answer:
-      'Forge is still in development and is not yet open for sign-up. You can contact Axion with questions about the project.',
+      'No. Forge is in development and is not yet open for sign-up. You can contact Axion with questions about the project.',
+  },
+  {
+    question: 'What shapes a Forge training plan?',
+    answer:
+      'The design starts from the person’s goal, training experience, available equipment and the days they can train, then uses session logs and a weekly review to guide progression.',
   },
 ];
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  url: `${site.url}/ventures/forge`,
   mainEntity: forgeFaqEntries.map((entry) => ({
     '@type': 'Question',
     name: entry.question,
     acceptedAnswer: { '@type': 'Answer', text: entry.answer },
   })),
 };
+
+const trainingDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const activeDays = new Set(['Monday', 'Wednesday', 'Saturday']);
 ---
 
 <BaseLayout
-  title="Forge"
-  description="Forge is an Axion venture in development: an adaptive personal training program tailored to goal, equipment, experience, and schedule."
+  title="Forge: Personal training shaped around your week | Axion Ventures"
+  description="Forge is in development. It is being built around a person's goals, experience, equipment and available training time."
   breadcrumbs={[
     { name: 'Ventures', href: '/ventures' },
     { name: 'Forge', href: '/ventures/forge' },
   ]}
   jsonLd={faqJsonLd}
 >
-  <PageHeader eyebrow="Current venture">
-    <a slot="meta" href="/ventures" class="link-arrow">
-      <span>All ventures</span>
-      <IconArrow class="arrow h-3.5 w-3.5" />
-    </a>
-    <span slot="title">Forge</span>
-    <p slot="intro">
-      A personal training program in active development that adapts to a person&rsquo;s goal,
-      equipment, experience and available days.
-    </p>
-  </PageHeader>
+  <header class="swiss-grid-bg border-b border-obsidian bg-assure-tint">
+    <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
+      <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-12">
+        <div class="md:col-span-7">
+          <Status status="In development" tone="active" />
+          <h1 class="display-xl mt-5 text-obsidian">Training that fits your life.</h1>
+        </div>
+        <div class="md:col-span-5">
+          <p class="lede max-w-[46ch]">
+            We are building Forge for people who want a training plan shaped around their goals,
+            equipment and the time they have.
+          </p>
+          <a href="/ventures" class="link-arrow mt-5">
+            <span>All ventures</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <section class="container-page py-14 md:py-20">
-    <div class="grid gap-12 md:grid-cols-12">
-      <aside class="md:col-span-3">
-        <dl class="border-t border-obsidian">
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Status</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">In active development</dd>
+  <section class="container-page py-14 md:py-20" aria-labelledby="forge-design-heading">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-5">
+        <h2 id="forge-design-heading" class="display-md text-obsidian">Start with the week you have</h2>
+        <p class="body-copy mt-4 max-w-[46ch]">
+          A plan should account for the equipment available and the days a person can train. Forge
+          is being built around those practical limits and the progress the person wants to make.
+        </p>
+
+        <h2 class="display-md mt-10 text-obsidian">Let each session inform the next</h2>
+        <p class="body-copy mt-4 max-w-[46ch]">
+          Forge&rsquo;s training loop uses session logs and weekly review to guide progression.
+        </p>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-6">
+        <figure class="border border-obsidian bg-chalk-raised">
+          <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian bg-orange px-6 py-3 text-obsidian">
+            <span class="font-mono text-[11px] font-semibold tracking-[0.02em]">
+              Design concept: training week
+            </span>
+            <span class="font-mono text-[11px] font-semibold">Illustrative</span>
+          </figcaption>
+          <div class="p-6 md:p-8">
+            <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <div>
+                <dt class="label-mono text-ink-soft">Goal</dt>
+                <dd class="mt-1 text-base font-semibold text-obsidian">Build strength for everyday activity</dd>
+              </div>
+              <div>
+                <dt class="label-mono text-ink-soft">Equipment</dt>
+                <dd class="mt-1 text-base font-semibold text-obsidian">Home: dumbbells and a mat</dd>
+              </div>
+              <div>
+                <dt class="label-mono text-ink-soft">Training days</dt>
+                <dd class="mt-1 text-base font-semibold text-obsidian">Monday, Wednesday, Saturday</dd>
+              </div>
+              <div>
+                <dt class="label-mono text-ink-soft">Session length</dt>
+                <dd class="mt-1 text-base font-semibold text-obsidian">30 minutes</dd>
+              </div>
+            </dl>
+
+            <div class="mt-8" role="img" aria-label="Illustrative week with training on Monday, Wednesday and Saturday">
+              <div class="grid grid-cols-7 gap-2">
+                {
+                  trainingDays.map((day) => (
+                    <div class="text-center">
+                      <span
+                        class:list={[
+                          'block h-16 border',
+                          activeDays.has(day)
+                            ? 'border-orange-ink bg-orange-wash'
+                            : 'border-dashed border-rule bg-chalk-ash',
+                        ]}
+                        aria-hidden="true"
+                      />
+                      <span class="mt-2 block font-mono text-[10px] font-semibold text-ink-soft">
+                        {day.slice(0, 3)}
+                      </span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="mt-8 grid gap-4 border-t border-rule pt-6 sm:grid-cols-3">
+              <div>
+                <p class="label-mono text-ink-soft">Session log</p>
+                <p class="mt-1 text-sm text-ink-mid">Record what was completed.</p>
+              </div>
+              <div>
+                <p class="label-mono text-ink-soft">Weekly review</p>
+                <p class="mt-1 text-sm text-ink-mid">Look at the week as a whole.</p>
+              </div>
+              <div>
+                <p class="label-mono text-ink-soft">Next week</p>
+                <p class="mt-1 text-sm text-ink-mid">Guide progression from the review.</p>
+              </div>
+            </div>
+
+            <p class="mt-5 text-xs leading-relaxed text-ink-soft">
+              Illustrative concept. Not a live product screen, and no exercise recommendations are
+              shown.
+            </p>
           </div>
-          <div class="border-b border-rule py-4">
-            <dt class="label-mono text-ink-soft">Access</dt>
-            <dd class="mt-2 text-sm font-medium text-obsidian">
-              Pre-release (not yet open for sign-up)
-            </dd>
-          </div>
-        </dl>
-      </aside>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <div class="article max-w-[68ch] md:col-span-8 md:col-start-5">
-        <h2 class="!mt-0">Training that fits your week</h2>
-        <p>
-          Forge builds a personal training program tailored to a person&rsquo;s goal, available
-          equipment, training experience, and weekly schedule. The web application covers user
-          accounts, onboarding, and private training profiles built around those constraints.
-        </p>
-        <p>
-          Keeping the profile intentionally small keeps plans practical: programming starts from what
-          equipment and days someone actually has available rather than forcing them into a rigid template.
-        </p>
-
-        <h2>Private profiles with clear data ownership</h2>
-        <p>
-          The current design gives each account a separate profile for its goal, experience,
-          equipment and available training days. Data export and account deletion are planned, and
-          their scope will be confirmed before launch.
-        </p>
-
-        <h2>Availability</h2>
-        <p>Forge is still in development. Pricing and public launch timing are not yet set.</p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-5 border-t border-rule pt-8">
+  <section class="border-y border-obsidian bg-assure-tint" aria-labelledby="forge-availability-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
+        <div class="md:col-span-5">
+          <h2 id="forge-availability-heading" class="display-md text-obsidian">Availability</h2>
+          <p class="body-copy mt-4 max-w-[48ch]">
+            Forge is in development and is not open for sign-up.
+          </p>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
           <a
             href="/contact"
             class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-obsidian px-5 text-[14px] font-semibold text-chalk-raised no-underline transition-colors hover:bg-cobalt"
@@ -91,48 +171,42 @@ const faqJsonLd = {
             <span>Ask about Forge</span>
             <IconArrow />
           </a>
-          <a href="/ventures" class="link-arrow !no-underline">
-            <span>All ventures</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/work" class="link-arrow !no-underline">
-            <span>Client work</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
-          <a href="/about" class="link-arrow !no-underline">
-            <span>About Axion</span>
-            <IconArrow class="arrow h-3.5 w-3.5" />
-          </a>
+          <p class="mt-4 max-w-[46ch] text-sm leading-relaxed text-ink-mid">
+            Enquiries reach Axion through the contact form. No sign-up, waitlist or public plan is
+            available.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-obsidian bg-chalk-raised" aria-labelledby="forge-faq-heading">
-    <div class="container-page grid gap-8 py-14 md:grid-cols-12 md:py-20">
-      <div class="md:col-span-4">
-        <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
-        <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-          Availability and how to enquire about the project.
-        </p>
-      </div>
-      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
-        {
-          forgeFaqEntries.map((entry) => (
-            <details class="group border-b border-rule">
-              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
-                  {entry.question}
-                </h3>
-                <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
-                  <span class="group-open:hidden">+</span>
-                  <span class="hidden group-open:inline">−</span>
-                </span>
-              </summary>
-              <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
-            </details>
-          ))
-        }
+  <section class="border-t border-rule" aria-labelledby="forge-faq-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 id="forge-faq-heading" class="display-md text-obsidian">Questions about Forge</h2>
+          <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
+            Availability and the inputs behind the training concept.
+          </p>
+        </div>
+        <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+          {
+            forgeFaqEntries.map((entry) => (
+              <details class="group border-b border-rule">
+                <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                    {entry.question}
+                  </h3>
+                  <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
+                    <span class="group-open:hidden">+</span>
+                    <span class="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-mid">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

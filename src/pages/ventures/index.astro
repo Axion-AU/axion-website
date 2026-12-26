@@ -5,26 +5,31 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import { currentWork, pastVentures } from '@/data/ventures';
+import { developingVentures, liveVentures, pausedVentures } from '@/data/ventures';
 import { site } from '@/data/site';
 
-const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
-const archivedVentures = pastVentures.filter(
-  (v) => v.slug !== 'tie' && v.slug !== 'zetto' && v.slug !== 'magnetlab'
-);
+const liveVenture = liveVentures[0]!;
 
-const portfolioJsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Axion software ventures and civic technology', url: `${site.url}/ventures`, description: 'Independent software ventures and civic technology projects from Axion Ventures.', publisher: { '@id': `${site.url}/#organization` } };
+const portfolioJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Axion Ventures | Products built around real needs',
+  url: `${site.url}/ventures`,
+  description:
+    'Axion builds software for practical needs in financial planning, training, language learning and public transport access.',
+  publisher: { '@id': `${site.url}/#organization` },
+};
 
 const faqEntries = [
   {
-    question: 'Which projects can I use today?',
+    question: 'Which products can I use today?',
     answer:
-      'Fusion Transport Score is live. Nexus, Forge and Zetto are in development, while MunchRun is paused and has no delivery service.',
+      'Fusion Transport Score is live. Nexus and Forge are in development, Zetto is paused and MunchRun is a paused delivery concept.',
   },
   {
     question: 'Where can I learn how the transport scores are calculated?',
     answer:
-      'The live Fusion Transport Score tool publishes its methodology alongside the scores. It uses Public Transport Victoria timetable data.',
+      'The published methodology sits beside the scores on Fusion Transport Score. It uses Public Transport Victoria timetable data and explains the limits of each score.',
   },
 ];
 
@@ -43,93 +48,84 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title="Software Ventures & Civic Tech"
-  description="Independent software ventures in financial planning, fitness and language learning, alongside a live Victorian public transport accessibility tool."
+  title="Axion Ventures | Products built around real needs"
+  description="Axion builds software for practical needs in financial planning, training, language learning and public transport access."
   headerTheme="dark"
   breadcrumbs={[{ name: 'Ventures', href: '/ventures' }]}
   jsonLd={[portfolioJsonLd, faqJsonLd]}
 >
   <PageHeader tone="dark">
-    <span slot="meta" class="label-mono">Ventures · Studio portfolio</span>
-    <span slot="title">Independent software ventures and civic technology.</span>
+    <span slot="title">Products built around real needs.</span>
     <p slot="intro">
-      Explore Fusion Transport Score, a live public transport tool, and our projects in development for financial planning, fitness and language learning.
+      Axion builds software for practical needs in everyday life. Nexus and Forge are in
+      development. Zetto is paused. Fusion Transport Score is live.
     </p>
   </PageHeader>
 
-  {/* Live in production first */}
   <section class="border-b border-obsidian bg-chalk-raised" aria-labelledby="live-venture-heading">
     <div class="container-page py-16 md:py-20">
-      <div class="grid gap-10 md:grid-cols-12 md:items-center">
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
         <div class="md:col-span-7">
-          <Status status={liveVenture.status} tone="active" />
+          <Status status={liveVenture.status} tone={liveVenture.statusTone} />
           <h2 id="live-venture-heading" class="display-lg mt-4 text-obsidian">
             {liveVenture.name}
           </h2>
-          <p class="body-copy mt-4 max-w-[56ch]">{liveVenture.summary}</p>
+          <p class="body-copy mt-4 max-w-[56ch]">{liveVenture.proposition}</p>
           <div class="mt-6 flex flex-wrap gap-6">
-            <a href={`/ventures/${liveVenture.routeSlug}`} class="link-arrow">
-              <span>Methodology &amp; architecture</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
+            <a
+              href="https://transportscore.fusionparty.org.au"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-arrow"
+            >
+              <span>Open Fusion Transport Score</span>
+              <IconArrow direction="up-right" class="h-3.5 w-3.5" />
             </a>
-            {
-              liveVenture.href && (
-                <a
-                  href={liveVenture.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-arrow"
-                >
-                  <span>{liveVenture.linkLabel}</span>
-                  <IconArrow direction="up-right" class="h-3.5 w-3.5" />
-                </a>
-              )
-            }
+            <a
+              href="https://transportscore.fusionparty.org.au/methodology"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-arrow"
+            >
+              <span>Read the published methodology</span>
+              <IconArrow direction="up-right" class="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
         <div class="border-t border-rule pt-6 md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-          <p class="label-mono text-ink-soft">Technology</p>
-          <ul class="mt-3 space-y-1.5 font-mono text-[12px] text-ink-mid">
-            {liveVenture.evidence.map((item) => <li>{item}</li>)}
-          </ul>
+          <p class="label-mono text-ink-soft">Audience</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-mid">
+            Residents, researchers and planners comparing public transport access across Victorian
+            stops and suburbs.
+          </p>
+          <a href={liveVenture.href} class="link-arrow mt-5">
+            <span>About the Transport Inequality Engine</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  {/* Current ventures */}
-  <section class="border-b border-obsidian bg-chalk-ash" aria-label="Current work">
+  <section class="border-b border-obsidian bg-chalk-ash" aria-labelledby="development-heading">
     <div class="container-page py-16 md:py-24">
-      <SectionHeader title="Current work." />
-
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <SectionHeader id="development-heading" title="In development." />
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
         {
-          currentWork.map((item, idx) => (
+          developingVentures.map((item) => (
             <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
-              <div>
-                <div class="flex items-center justify-between border-b border-obsidian bg-stage-surface px-7 py-3.5 text-stage-ink">
-                  <span class="font-mono text-[11px] font-semibold text-stage-muted tabular">
-                    0{idx + 1} · Studio venture
-                  </span>
-                </div>
-                <div class="p-7">
-                  <h3 class="display-md text-obsidian">{item.name}</h3>
-                  <p class="body-copy mt-4 max-w-[42ch]">{item.note}</p>
-                  {item.availability && (
-                    <p class="mt-3 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
-                  )}
-                </div>
+              <div class="p-7 md:p-8">
+                <Status status={item.status} tone={item.statusTone} />
+                <h3 class="display-md mt-4 text-obsidian">{item.name}</h3>
+                <p class="body-copy mt-4 max-w-[44ch]">{item.proposition}</p>
+                <p class="mt-4 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
               </div>
-              {
-                item.href && (
-                  <div class="border-t border-rule px-7 py-5">
-                    <a href={item.href} class="link-arrow">
-                      <span>About {item.name}</span>
-                      <IconArrow class="arrow h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                )
-              }
+              <div class="border-t border-rule px-7 py-5 md:px-8">
+                <a href={item.href} class="link-arrow">
+                  <span>About {item.name}</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
             </article>
           ))
         }
@@ -137,69 +133,64 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* Earlier projects */}
-  <section class="container-page py-16 md:py-24">
-    <div class="grid gap-10 md:grid-cols-12 md:gap-12">
-      <div class="md:col-span-5">
-        <SectionHeader title="Earlier studio work.">
-          <a href="/work/archive" class="link-arrow">
+  <section class="border-b border-obsidian bg-chalk" aria-labelledby="paused-heading">
+    <div class="container-page py-16 md:py-20">
+      <SectionHeader id="paused-heading" title="Paused." />
+      <div class="mt-8 grid gap-8 md:grid-cols-12">
+        {
+          pausedVentures.map((item) => (
+            <article class="border border-dashed border-rule-strong bg-chalk-ash md:col-span-6">
+              <div class="p-7">
+                <Status status={item.status} tone={item.statusTone} />
+                <h3 class="display-md mt-4 text-ink-mid">{item.name}</h3>
+                <p class="body-copy mt-4 max-w-[44ch]">{item.proposition}</p>
+                <p class="mt-4 text-sm leading-relaxed text-ink-mid">{item.availability}</p>
+              </div>
+              <div class="border-t border-dashed border-rule-strong px-7 py-5">
+                <a href={item.href} class="link-arrow">
+                  <span>About {item.name}</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+        <div class="md:col-span-5 md:col-start-8">
+          <p class="label-mono text-ink-soft">Earlier work</p>
+          <ul class="mt-4 border-t border-obsidian">
+            <li class="border-b border-rule py-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <a
+                  href="/ventures/munchrun"
+                  class="text-2xl font-bold tracking-[-0.02em] text-obsidian transition-colors hover:text-cobalt"
+                >
+                  MunchRun
+                </a>
+                <span class="font-mono text-[11px] font-medium text-ink-soft">
+                  Paused delivery concept
+                </span>
+              </div>
+              <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">
+                Food delivery designed around living wages and commission-free restaurants.
+              </p>
+            </li>
+          </ul>
+          <a href="/work/archive" class="link-arrow mt-5">
             <span>Work archive</span>
             <IconArrow class="arrow h-3.5 w-3.5" />
           </a>
-        </SectionHeader>
-        <p class="body-copy mt-5 max-w-[44ch]">
-          Earlier projects and the live public transport tool.
-        </p>
-      </div>
-      <div class="md:col-span-6 md:col-start-7">
-        <ul class="border-t border-obsidian">
-          {
-            archivedVentures.map((item) => (
-              <li class="border-b border-rule py-5">
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <a
-                    href={`/ventures/${item.routeSlug}`}
-                    class="text-2xl font-bold tracking-[-0.02em] text-obsidian transition-colors hover:text-cobalt"
-                  >
-                    {item.name}
-                  </a>
-                  <span class="font-mono text-[11px] font-medium text-ink-soft">
-                    {item.status}
-                  </span>
-                </div>
-                <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">{item.summary}</p>
-              </li>
-            ))
-          }
-          <li class="border-b border-rule py-5">
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <a
-                href="/ventures/munchrun"
-                class="text-2xl font-bold tracking-[-0.02em] text-obsidian transition-colors hover:text-cobalt"
-              >
-                MunchRun
-              </a>
-              <span class="font-mono text-[11px] font-medium text-ink-soft">
-                Paused delivery concept
-              </span>
-            </div>
-            <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-mid">
-              Food delivery designed around living wages and commission-free restaurants.
-            </p>
-          </li>
-        </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  {/* FAQ */}
   <section class="border-t border-obsidian" aria-labelledby="ventures-faq-heading">
     <div class="container-page py-14 md:py-20">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-4">
           <h2 id="ventures-faq-heading" class="display-md text-obsidian">Questions about Axion ventures</h2>
           <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-ink-mid">
-            Learn about our independent projects and the live transport tool.
+            Which products are available now and where to check the transport method.
           </p>
         </div>
         <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
