@@ -57,6 +57,7 @@ export const PROHIBITED_GROUPS = {
     { rule: 'internal-version-tag', regex: /\bv0\.1\.0 unreleased\b/i },
     { rule: 'internal-version-tag', regex: /\bv0\.3\.0 snapshot\b/i },
     { rule: 'internal-version-tag', regex: /\bv0\.4\.0 reproduction\b/i },
+    { rule: 'internal-version-tag', regex: /\bv0\.[3-9](?:\.\d+)?\b/i },
     { rule: 'internal-script-name', regex: /\bverify\.py\b/i },
     { rule: 'internal-script-name', regex: /\bbuild_(?:v21|batch2)/i },
     { rule: 'internal-script-name', regex: /\bscripts\/eval-benchmark\.mjs\b/i },
