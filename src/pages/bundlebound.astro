@@ -11,6 +11,7 @@ const description =
 const pageUrl = `${site.url}/bundlebound`;
 const repositoryUrl = 'https://github.com/Axion-AU/bundlebound';
 const releaseUrl = 'https://github.com/Axion-AU/bundlebound/releases/tag/v0.2.1';
+const hostedUrl = 'https://bundlebound.axionventures.com.au';
 const mandateUrl = 'https://github.com/Axion-AU/bundlebound/issues/20';
 
 const faqEntries = [
@@ -27,12 +28,12 @@ const faqEntries = [
   {
     question: 'Which version should I install today?',
     answer:
-      'Install the tagged v0.2.1 release from GitHub, the first public tag of the claim-level engine. Prose and semantic verification remain research-only, and a hosted assessment is not publicly deployed, so neither is offered as a working feature or on sale.',
+      'You can install the tagged v0.2.1 CLI or GitHub Action from GitHub, or open the hosted page in a browser and upload a report with its evidence files. General prose and semantic checking is still a research exercise, and there is nothing paid to buy on the hosted service or through an API or MCP.',
   },
   {
     question: 'Does any document or source leave my machine?',
     answer:
-      'No. The release runs offline using the Python standard library, and URL sources are recorded as citations only and never fetched. A hosted assessment is in development but not publicly available; it would require explicit consent before any document is sent to a server.',
+      'Local runs stay on your machine: the release uses the Python standard library offline, and cited URLs are never fetched. If you choose the hosted page, your uploads are handled in memory with a 60-minute ceiling, you can remove them from the result screen, and the service does not log them or pass them to an outside model.',
   },
   {
     question: 'How do I use Bundlebound in continuous integration?',
@@ -97,15 +98,18 @@ const actionQuickStart = `- uses: actions/checkout@v4
       For analysts, researchers, consultants and engineering teams who write Markdown reports from source notes, data exports or statements. Bundlebound checks the report locally and points to the exact line, claim and reason when a figure, quotation, date or table total does not match those sources, so you can fix it before publishing or fail a CI build that contains it.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={releaseUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
-        <span>Get Bundlebound v0.2.1 on GitHub</span><IconArrow />
+      <a href={hostedUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
+        <span>Try the free hosted assessment</span><IconArrow />
       </a>
-      <a href="#worked-example" class="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-obsidian px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk">
+      <a href={releaseUrl} class="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-obsidian px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk">
+        Get Bundlebound v0.2.1 on GitHub
+      </a>
+      <a href="#worked-example" class="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-cobalt underline underline-offset-4">
         See a worked example
       </a>
     </div>
     <p class="mt-4 max-w-[66ch] text-xs leading-relaxed text-ink-soft">
-      The free v0.2.1 release checks claim-level values, quotations, dates, attribution, links and table arithmetic. Prose and semantic verification are research-only, and a hosted assessment is planned and not yet available.
+      The free v0.2.1 release and the free hosted assessment check claim-level values, quotations, dates, attribution, links and table arithmetic. Prose and semantic verification are research-only, and no paid hosted option or API is on sale.
     </p>
   </PageHeader>
 
@@ -243,7 +247,7 @@ Verification coverage: 92% (11/12 mechanically resolved)
               <li>Prose and semantic verification are research-only. The pre-registered scientific prose evaluation did not meet its precision thresholds and remains a failed research record, so it is not offered as a working feature or marketed here.</li>
               <li>The narrow pre-registered evaluation covers 54 cases from open documents with mechanically seeded errors. It is small, and it is not a population accuracy estimate.</li>
               <li>External links are not fetched, sources are not judged for credibility, and the result is not a truth oracle.</li>
-              <li>A hosted assessment, hosted API and MCP integration are built in the release code but not publicly deployed or on sale.</li>
+              <li>The free hosted assessment is live and runs the same deterministic checks on one uploaded document and evidence files. Hosted API and MCP access are not on sale.</li>
             </ul>
           </div>
         </div>
@@ -287,17 +291,24 @@ Verification coverage: 92% (11/12 mechanically resolved)
           <p class="label-mono text-[#b9c8ff]">Free today and planned next</p>
           <h2 id="planned-heading" class="display-md mt-3 text-chalk">Know what is available now.</h2>
           <p class="mt-4 text-sm leading-relaxed text-chalk/75">
-            The offline command line tool, GitHub Action and Python library are free under the MIT licence. A hosted assessment and deeper integrations are planned and are not available to buy or use yet.
+            The offline command line tool, GitHub Action and Python library are free under the MIT licence. The free hosted deterministic assessment is live at bundlebound.axionventures.com.au. A deeper paid hosted assessment, hosted API and MCP access are planned and not on sale.
           </p>
+          <a href={hostedUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">
+            Open the free hosted assessment <IconArrow />
+          </a>
         </div>
         <div class="space-y-5 md:col-span-7">
           <div class="border border-chalk/30 p-5">
-            <h3 class="font-bold text-chalk">Free today</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The v0.2.1 release runs on your machine or in your CI, checks claim-level values, quotations, dates, attribution, links and table arithmetic, reports evidence excerpts, and needs no account or payment.</p>
+            <h3 class="font-bold text-chalk">Free today: local release and hosted assessment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The v0.2.1 release runs on your machine or in your CI and checks claim-level values, quotations, dates, attribution, links and table arithmetic with evidence excerpts. The free hosted assessment at bundlebound.axionventures.com.au accepts one report and up to 20 evidence files, reports each claim as supported, contradicted, conflicted or unresolved, and needs no account or payment.</p>
           </div>
           <div class="border border-chalk/30 p-5">
-            <h3 class="font-bold text-chalk">Planned hosted assessment</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A free hosted assessment and a deeper paid hosted assessment are planned, covering document and evidence upload, independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are also planned. No hosted Bundlebound service is on sale today.</p>
+            <h3 class="font-bold text-chalk">Hosted assessment limits</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">Uploads are limited to a 1 MiB document and 2 MiB of evidence in total (20 files, 1 MiB each). Files are processed by the service, kept in memory for at most 60 minutes, can be deleted from the result page, and are never logged or sent to an external model. It checks only the evidence you upload and is not a truth oracle. Prose and semantic verification remain research-only, and no paid hosted option is on sale.</p>
+          </div>
+          <div class="border border-chalk/30 p-5">
+            <h3 class="font-bold text-chalk">Planned hosted depth and API</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A deeper paid hosted assessment is planned, covering independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are planned and not on sale.</p>
           </div>
           <div class="border border-chalk/30 p-5">
             <h3 class="font-bold text-chalk">Follow the work</h3>
