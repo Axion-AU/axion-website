@@ -10,18 +10,22 @@ const requiredValueEvidence = [
   'Find the figures, quotations and totals that do not match your sources.',
   'write Markdown reports from source notes',
   'line, claim and reason',
-  'v0.1.0',
-  'https://github.com/Axion-AU/bundlebound/releases/tag/v0.1.0',
+  'v0.2.1',
+  'https://github.com/Axion-AU/bundlebound/releases/tag/v0.2.1',
   'id="worked-example"',
-  'currency_not_in_source',
-  'quote_not_in_source',
+  'contradicted_by_evidence',
+  'quote_modified',
   'table_arithmetic',
-  'Hosted assessment and prose verification are planned',
+  'Policy: PASS',
+  '--sources-dir',
+  'Prose and semantic verification are research-only',
+  'hosted assessment is planned and not yet available',
   'href="/slopcheck"',
   'href="/assure"',
 ];
 const forbiddenUnreleasedClaims = [
   'v0.3',
+  'v0.1.0',
   '0/176',
   '0/124',
   '0.571',
@@ -34,7 +38,7 @@ const forbiddenUnreleasedClaims = [
   'A$49',
 ];
 
-test('Bundlebound page leads with user value and the shipped v0.1.0 release', async () => {
+test('Bundlebound page leads with user value and the shipped v0.2.1 release', async () => {
   const source = await readFile(sourcePath, 'utf8');
   assert.match(source, new RegExp(`const title = '${expectedTitle}';`));
   for (const evidence of requiredValueEvidence) {
