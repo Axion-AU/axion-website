@@ -28,7 +28,7 @@ const faqEntries = [
   {
     question: 'Which version should I install today?',
     answer:
-      'You can install the tagged v0.2.1 CLI or GitHub Action from GitHub, or open the hosted page in a browser and upload a report with its evidence files. General prose and semantic checking is still a research exercise, and there is nothing paid to buy on the hosted service or through an API or MCP.',
+      'You can install the tagged v0.2.1 CLI or GitHub Action from GitHub, or open the hosted page in a browser and upload a report with its evidence files. General prose and semantic checking is not offered yet, and hosted API or MCP access is planned rather than available.',
   },
   {
     question: 'Does any document or source leave my machine?',
@@ -109,7 +109,7 @@ const actionQuickStart = `- uses: actions/checkout@v4
       </a>
     </div>
     <p class="mt-4 max-w-[66ch] text-xs leading-relaxed text-ink-soft">
-      The free v0.2.1 release and the free hosted assessment check claim-level values, quotations, dates, attribution, links and table arithmetic. Prose and semantic verification are research-only, and no paid hosted option or API is on sale.
+      The free v0.2.1 release and the free hosted assessment check claim-level values, quotations, dates, attribution, links and table arithmetic. General prose and paraphrase checks are not offered yet.
     </p>
   </PageHeader>
 
@@ -244,10 +244,10 @@ Verification coverage: 92% (11/12 mechanically resolved)
             <h3 class="text-lg font-bold text-obsidian">What it does not do yet</h3>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-mid">
               <li>The demonstrated headline job is deterministic evidence checking only. Claims outside those checks may be reported as insufficient evidence or unchecked.</li>
-              <li>Prose and semantic verification are research-only. The pre-registered scientific prose evaluation did not meet its precision thresholds and remains a failed research record, so it is not offered as a working feature or marketed here.</li>
-              <li>The narrow pre-registered evaluation covers 54 cases from open documents with mechanically seeded errors. It is small, and it is not a population accuracy estimate.</li>
+              <li>General prose and paraphrase checking is not offered yet. Claims outside the exact evidence checks may be reported as insufficient evidence or unchecked.</li>
+              <li>The checks are tested on a small set of open documents with seeded errors. That is not a guarantee of accuracy for every report; the <a class="text-cobalt underline underline-offset-4" href={releaseUrl}>v0.2.1 release notes</a> record the measured results and limits.</li>
               <li>External links are not fetched, sources are not judged for credibility, and the result is not a truth oracle.</li>
-              <li>The free hosted assessment is live and runs the same deterministic checks on one uploaded document and evidence files. Hosted API and MCP access are not on sale.</li>
+              <li>The free hosted assessment is live and runs the same deterministic checks on one uploaded document and evidence files. Hosted API and MCP access are planned and not yet available.</li>
             </ul>
           </div>
         </div>
@@ -291,7 +291,7 @@ Verification coverage: 92% (11/12 mechanically resolved)
           <p class="label-mono text-[#b9c8ff]">Free today and planned next</p>
           <h2 id="planned-heading" class="display-md mt-3 text-chalk">Know what is available now.</h2>
           <p class="mt-4 text-sm leading-relaxed text-chalk/75">
-            The offline command line tool, GitHub Action and Python library are free under the MIT licence. The free hosted deterministic assessment is live at bundlebound.axionventures.com.au. A deeper paid hosted assessment, hosted API and MCP access are planned and not on sale.
+            The offline command line tool, GitHub Action and Python library are free under the MIT licence. The free hosted deterministic assessment is live at bundlebound.axionventures.com.au. A deeper hosted assessment, hosted API and MCP access are planned and not yet available.
           </p>
           <a href={hostedUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">
             Open the free hosted assessment <IconArrow />
@@ -304,15 +304,15 @@ Verification coverage: 92% (11/12 mechanically resolved)
           </div>
           <div class="border border-chalk/30 p-5">
             <h3 class="font-bold text-chalk">Hosted assessment limits</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">Uploads are limited to a 1 MiB document and 2 MiB of evidence in total (20 files, 1 MiB each). Files are processed by the service, kept in memory for at most 60 minutes, can be deleted from the result page, and are never logged or sent to an external model. It checks only the evidence you upload and is not a truth oracle. Prose and semantic verification remain research-only, and no paid hosted option is on sale.</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">Uploads are limited to a 1 MiB document and 2 MiB of evidence in total (20 files, 1 MiB each). Files are processed by the service, kept in memory for at most 60 minutes, can be deleted from the result page, and are never logged or sent to an external model. It checks only the evidence you upload and is not a truth oracle. General prose and paraphrase checking is not offered yet.</p>
           </div>
           <div class="border border-chalk/30 p-5">
             <h3 class="font-bold text-chalk">Planned hosted depth and API</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A deeper paid hosted assessment is planned, covering independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are planned and not on sale.</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A deeper hosted assessment is planned, covering independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are planned and not yet available.</p>
           </div>
           <div class="border border-chalk/30 p-5">
             <h3 class="font-bold text-chalk">Follow the work</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The <a class="text-chalk underline underline-offset-4" href={mandateUrl}>product mandate and delivery issues</a> are public on GitHub. This page pins v0.2.1, the current public release; newer development on the main branch is a preview until tagged.</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The <a class="text-chalk underline underline-offset-4" href={mandateUrl}>public roadmap and delivery issues</a> are on GitHub. This page pins v0.2.1, the current public release; newer development on the main branch is a preview until tagged.</p>
           </div>
         </div>
       </div>
