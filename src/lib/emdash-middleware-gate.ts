@@ -11,6 +11,7 @@
  * the alias would otherwise resolve this file again.
  */
 import * as realModule from '../../node_modules/emdash/dist/astro/middleware.mjs';
+import { EMDASH_MCP_PATH, handleMcpFastPath } from './emdash-mcp-fast-path.ts';
 
 type Handler = (context: any, next: () => Promise<Response>) => Promise<Response> | Response;
 
@@ -60,7 +61,29 @@ function applyPublicBaseline(response: Response): Response {
   }
 }
 
+async function tryMcpReadFastPath(context: any): Promise<Response | null> {
+  try {
+    const workers = await import('cloudflare:workers');
+    const db = (workers.env as unknown as { DB?: D1Database }).DB;
+    if (!db) return null;
+    const waitUntil = (workers as { waitUntil?: (task: Promise<unknown>) => void }).waitUntil;
+    const schedule =
+      typeof waitUntil === 'function' ? (task: Promise<unknown>) => waitUntil.call(workers, task) : undefined;
+    return await handleMcpFastPath(context.request, db, { schedule });
+  } catch (error) {
+    console.error('[emdash-middleware-gate] MCP fast path unavailable:', error);
+    return null;
+  }
+}
+
 export const onRequest: Handler = async (context, next) => {
+  // AX-15: answer the read-only MCP polling calls (initialize,
+  // notifications/initialized, content_list) straight from D1 instead of
+  // booting EmDash's runtime and registering all MCP tools per request.
+  if (context.url.pathname === EMDASH_MCP_PATH && context.request.method === 'POST') {
+    const fast = await tryMcpReadFastPath(context);
+    if (fast) return fast;
+  }
   if (!shouldBypass(context)) return realOnRequest(context, next);
   (context.locals as Record<string, unknown>)[BYPASS_FLAG] = true;
   return applyPublicBaseline(await next());
