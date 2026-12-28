@@ -575,9 +575,180 @@ function drawAssembly(ctx, cx, cy, unit, showCoords, scanX, coordLabel) {
 
   ctx.restore();
 }
+
+function drawAvatarScene(cfg) {
+  const canvas = document.getElementById('scene');
+  if (!canvas) return;
+  const { size, theme, shape, box } = cfg;
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2;
+  const cy = size / 2;
+  const half = box / 2;
+  const isDark = theme === 'dark';
+
+  // Background fill
+  ctx.fillStyle = isDark ? '#0b0d10' : '#f4f4f0';
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle instrument glow behind mark on dark theme
+  if (isDark) {
+    const glow = ctx.createRadialGradient(cx, cy, box * 0.15, cx, cy, size * 0.56);
+    glow.addColorStop(0, 'rgba(26, 75, 255, 0.18)');
+    glow.addColorStop(0.55, 'rgba(26, 75, 255, 0.05)');
+    glow.addColorStop(1, 'rgba(11, 13, 16, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  // Architectural background grid (Cobalt lattice on dark; Swiss drafting grid on light)
+  const step = 50;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = isDark ? 'rgba(94, 135, 255, 0.14)' : 'rgba(17, 19, 21, 0.065)';
+  for (let p = step; p < size; p += step) {
+    ctx.beginPath();
+    ctx.moveTo(p + 0.5, 0);
+    ctx.lineTo(p + 0.5, size);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, p + 0.5);
+    ctx.lineTo(size, p + 0.5);
+    ctx.stroke();
+  }
+
+  // Subtle major vertex dots on dark lattice
+  if (isDark) {
+    ctx.fillStyle = 'rgba(94, 135, 255, 0.34)';
+    for (let y = step * 2; y < size; y += step * 2) {
+      for (let x = step * 2; x < size; x += step * 2) {
+        ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+      }
+    }
+  }
+
+  // Square inset hairline border (frames dark avatars cleanly in dark UIs)
+  if (shape === 'square') {
+    ctx.strokeStyle = isDark ? 'rgba(244, 244, 240, 0.16)' : 'rgba(17, 19, 21, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, size - 2, size - 2);
+  }
+
+  // Concentric structural tolerance ring for circular-crop profiles
+  if (shape === 'circle') {
+    const ringR = 352;
+    ctx.strokeStyle = isDark ? 'rgba(94, 135, 255, 0.5)' : 'rgba(17, 19, 21, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Secondary fine calibration ring
+    ctx.strokeStyle = isDark ? 'rgba(244, 244, 240, 0.1)' : 'rgba(26, 75, 255, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR - 18, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 8 radial cardinal/45-degree calibration ticks (cardinals reach 364px, clear of 400px mask)
+    for (let k = 0; k < 8; k++) {
+      const angle = (k * Math.PI) / 4;
+      const isCardinal = k % 2 === 0;
+      const innerR = ringR - (isCardinal ? 12 : 8);
+      const outerR = ringR + (isCardinal ? 12 : 7);
+      ctx.strokeStyle = isCardinal
+        ? (isDark ? 'rgba(94, 135, 255, 0.9)' : '#1a4bff')
+        : (isDark ? 'rgba(244, 244, 240, 0.35)' : 'rgba(17, 19, 21, 0.32)');
+      ctx.lineWidth = isCardinal ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * innerR, cy + Math.sin(angle) * innerR);
+      ctx.lineTo(cx + Math.cos(angle) * outerR, cy + Math.sin(angle) * outerR);
+      ctx.stroke();
+    }
+  }
+
+  // Mark backing plate (keeps mark crisp above grid)
+  ctx.fillStyle = isDark ? 'rgba(11, 13, 16, 0.88)' : 'rgba(244, 244, 240, 0.9)';
+  ctx.fillRect(cx - half, cy - half, box, box);
+
+  // Subtle inner blueprint triangulation hairlines inside square mark
+  ctx.strokeStyle = isDark ? 'rgba(94, 135, 255, 0.2)' : 'rgba(26, 75, 255, 0.12)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - half, cy - half);
+  ctx.lineTo(cx + half, cy + half);
+  ctx.moveTo(cx + half, cy - half);
+  ctx.lineTo(cx - half, cy + half);
+  ctx.moveTo(cx - half, cy);
+  ctx.lineTo(cx + half, cy);
+  ctx.moveTo(cx, cy - half);
+  ctx.lineTo(cx, cy + half);
+  ctx.stroke();
+
+  // Subtle translucent architectural planes echoing AxionHeroStage
+  const plane = box * 0.2;
+  ctx.fillStyle = isDark ? 'rgba(94, 135, 255, 0.08)' : 'rgba(26, 75, 255, 0.05)';
+  ctx.fillRect(cx - half, cy - half, plane, plane);
+  ctx.fillRect(cx + half - plane, cy + half - plane, plane, plane);
+
+  // Primary Axion square frame
+  const strokeW = shape === 'circle' ? 9 : 10;
+  ctx.strokeStyle = isDark ? '#f4f4f0' : '#111315';
+  ctx.lineWidth = strokeW;
+  ctx.strokeRect(cx - half + strokeW / 2, cy - half + strokeW / 2, box - strokeW, box - strokeW);
+
+  // Bold bottom-right Cobalt L-bracket (visible even at 32x32px avatar scale)
+  const arm = Math.round(box * 0.42);
+  const bracketT = shape === 'circle' ? 16 : 18;
+  ctx.fillStyle = isDark ? '#5e87ff' : '#1a4bff';
+  ctx.fillRect(cx + half - arm, cy + half - bracketT, arm, bracketT);
+  ctx.fillRect(cx + half - bracketT, cy + half - arm, bracketT, arm);
+
+  // Restrained Vermilion / Orange datum registration pip at inner top-right corner
+  const pip = shape === 'circle' ? 14 : 16;
+  const pipInset = strokeW + 18;
+  ctx.fillStyle = isDark ? '#ff5a33' : '#ff4518';
+  ctx.fillRect(cx + half - pipInset - pip, cy - half + pipInset, pip, pip);
+
+  // Subtle outer corner registration ticks on square variant
+  if (shape === 'square') {
+    const tickOff = 22;
+    const tickLen = 24;
+    ctx.strokeStyle = isDark ? 'rgba(94, 135, 255, 0.6)' : 'rgba(26, 75, 255, 0.45)';
+    ctx.lineWidth = 2;
+    for (const [sx, sy] of [
+      [-1, -1],
+      [1, -1],
+      [-1, 1],
+    ]) {
+      const tx = cx + sx * (half + tickOff);
+      const ty = cy + sy * (half + tickOff);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - sy * tickLen);
+      ctx.lineTo(tx, ty);
+      ctx.lineTo(tx - sx * tickLen, ty);
+      ctx.stroke();
+    }
+  }
+}
 `;
 
+function avatarBodyHtml({ size, theme, box }) {
+  const ink = theme === 'dark' ? '#f4f4f0' : '#111315';
+  const fontSize = Math.round(box * 0.62);
+  const cx = size / 2;
+  const cy = size / 2;
+  // Optical horizontal centering shifts slightly right so left/right serif feet sit evenly in the square.
+  const textX = Math.round(cx + box * 0.018);
+  const textY = Math.round(cy + box * 0.208);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="position:relative;z-index:2;display:block">
+    <text x="${textX}" y="${textY}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="${fontSize}" fill="${ink}">A</text>
+  </svg>`;
+}
+
 function buildPage({ width, height, bodyHtml, canvasConfig }) {
+  const renderer = canvasConfig.renderer === 'avatar' ? 'drawAvatarScene' : 'drawStageScene';
   return `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -595,7 +766,7 @@ ${SHARED_CSS}
 <script>
 ${CANVAS_SCRIPT}
 window.__render = function() {
-  drawStageScene(${JSON.stringify(canvasConfig)});
+  ${renderer}(${JSON.stringify(canvasConfig)});
 };
 window.__render();
 </script>
@@ -938,6 +1109,42 @@ const ASSETS = [
         </div>
       </div>
     `,
+  },
+
+  // 9. Square Dark Avatar (800 x 800) — LinkedIn Company, GitHub Org
+  {
+    out: 'public/images/social/avatar-square-dark.png',
+    width: 800,
+    height: 800,
+    canvasConfig: { renderer: 'avatar', size: 800, theme: 'dark', shape: 'square', box: 480 },
+    bodyHtml: avatarBodyHtml({ size: 800, theme: 'dark', box: 480 }),
+  },
+
+  // 10. Circle Dark Avatar (800 x 800) — X, Bluesky, Mastodon, YouTube, Facebook, LinkedIn Personal, Discord/Slack
+  {
+    out: 'public/images/social/avatar-circle-dark.png',
+    width: 800,
+    height: 800,
+    canvasConfig: { renderer: 'avatar', size: 800, theme: 'dark', shape: 'circle', box: 410 },
+    bodyHtml: avatarBodyHtml({ size: 800, theme: 'dark', box: 410 }),
+  },
+
+  // 11. Square Light Avatar (800 x 800) — Chalk Bone light variant for contrast over dark headers
+  {
+    out: 'public/images/social/avatar-square-light.png',
+    width: 800,
+    height: 800,
+    canvasConfig: { renderer: 'avatar', size: 800, theme: 'light', shape: 'square', box: 480 },
+    bodyHtml: avatarBodyHtml({ size: 800, theme: 'light', box: 480 }),
+  },
+
+  // 12. Circle Light Avatar (800 x 800) — Circular-crop Chalk Bone light variant
+  {
+    out: 'public/images/social/avatar-circle-light.png',
+    width: 800,
+    height: 800,
+    canvasConfig: { renderer: 'avatar', size: 800, theme: 'light', shape: 'circle', box: 410 },
+    bodyHtml: avatarBodyHtml({ size: 800, theme: 'light', box: 410 }),
   },
 ];
 
