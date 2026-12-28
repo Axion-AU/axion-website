@@ -1154,6 +1154,7 @@ class CdpClient {
     this.ws = new WebSocket(wsUrl);
     this.nextId = 1;
     this.pending = new Map();
+    this.closed = false;
     this.ws.addEventListener('message', (event) => {
       const msg = JSON.parse(String(event.data));
       if (msg.id && this.pending.has(msg.id)) {
@@ -1166,12 +1167,24 @@ class CdpClient {
         }
       }
     });
+    const handleClose = (err) => {
+      if (this.closed) return;
+      this.closed = true;
+      for (const { reject } of this.pending.values()) {
+        reject(err);
+      }
+      this.pending.clear();
+    };
+    this.ws.addEventListener('close', () => handleClose(new Error('CDP socket closed')));
+    this.ws.addEventListener('error', () => handleClose(new Error('CDP socket error')));
   }
 
   async open() {
     await new Promise((res, rej) => {
       this.ws.addEventListener('open', res, { once: true });
-      this.ws.addEventListener('error', rej, { once: true });
+      this.ws.addEventListener('error', () => rej(new Error('CDP socket failed to open')), {
+        once: true,
+      });
     });
   }
 
@@ -1179,16 +1192,38 @@ class CdpClient {
     const id = this.nextId++;
     const payload = sessionId ? { id, method, params, sessionId } : { id, method, params };
     return new Promise((resolve, reject) => {
+      if (this.closed || this.ws.readyState >= WebSocket.CLOSING) {
+        reject(new Error('CDP socket closed'));
+        return;
+      }
       this.pending.set(id, { resolve, reject });
-      this.ws.send(JSON.stringify(payload));
+      try {
+        this.ws.send(JSON.stringify(payload));
+      } catch (err) {
+        this.pending.delete(id);
+        reject(err);
+      }
     });
   }
 
   close() {
+    this.closed = true;
     try {
       this.ws.close();
     } catch {}
   }
+}
+
+async function stopChrome(proc) {
+  if (!proc || proc.exitCode !== null) return;
+  await new Promise((res) => {
+    proc.once('exit', res);
+    proc.kill('SIGTERM');
+    setTimeout(() => {
+      if (proc.exitCode === null) proc.kill('SIGKILL');
+      res();
+    }, 3000).unref();
+  });
 }
 
 async function launchChrome(userDataDir) {
@@ -1207,31 +1242,38 @@ async function launchChrome(userDataDir) {
 
   const proc = spawn(CHROME_PATH, args, { stdio: ['ignore', 'ignore', 'pipe'] });
 
-  const wsUrl = await new Promise((resolveUrl, rejectUrl) => {
-    let stderrBuf = '';
-    const timer = setTimeout(() => {
-      rejectUrl(new Error(`Timed out waiting for Chrome DevTools endpoint.\nStderr:\n${stderrBuf}`));
-    }, 15000);
+  try {
+    const wsUrl = await new Promise((resolveUrl, rejectUrl) => {
+      let stderrBuf = '';
+      const timer = setTimeout(() => {
+        rejectUrl(
+          new Error(`Timed out waiting for Chrome DevTools endpoint.\nStderr:\n${stderrBuf}`),
+        );
+      }, 15000);
 
-    proc.stderr.on('data', (chunk) => {
-      stderrBuf += chunk.toString('utf8');
-      const match = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (match) {
+      proc.stderr.on('data', (chunk) => {
+        stderrBuf += chunk.toString('utf8');
+        const match = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+        if (match) {
+          clearTimeout(timer);
+          resolveUrl(match[1]);
+        }
+      });
+      proc.once('error', (err) => {
         clearTimeout(timer);
-        resolveUrl(match[1]);
-      }
+        rejectUrl(err);
+      });
+      proc.once('exit', (code) => {
+        clearTimeout(timer);
+        rejectUrl(new Error(`Chrome exited prematurely with code ${code}.\nStderr:\n${stderrBuf}`));
+      });
     });
-    proc.once('error', (err) => {
-      clearTimeout(timer);
-      rejectUrl(err);
-    });
-    proc.once('exit', (code) => {
-      clearTimeout(timer);
-      rejectUrl(new Error(`Chrome exited prematurely with code ${code}.\nStderr:\n${stderrBuf}`));
-    });
-  });
 
-  return { proc, wsUrl };
+    return { proc, wsUrl };
+  } catch (err) {
+    await stopChrome(proc);
+    throw err;
+  }
 }
 
 function readPngDimensions(buf) {
@@ -1333,16 +1375,7 @@ async function main() {
     }
   } finally {
     cdp?.close();
-    if (proc && proc.exitCode === null) {
-      await new Promise((res) => {
-        proc.once('exit', res);
-        proc.kill('SIGTERM');
-        setTimeout(() => {
-          if (proc.exitCode === null) proc.kill('SIGKILL');
-          res();
-        }, 3000).unref();
-      });
-    }
+    await stopChrome(proc);
     try {
       rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
     } catch {}
