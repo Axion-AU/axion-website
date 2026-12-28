@@ -1215,14 +1215,18 @@ class CdpClient {
 }
 
 async function stopChrome(proc) {
-  if (!proc || proc.exitCode !== null) return;
+  if (!proc || proc.exitCode !== null || proc.signalCode !== null) return;
   await new Promise((res) => {
-    proc.once('exit', res);
-    proc.kill('SIGTERM');
-    setTimeout(() => {
-      if (proc.exitCode === null) proc.kill('SIGKILL');
+    const killTimer = setTimeout(() => {
+      if (proc.exitCode === null && proc.signalCode === null) proc.kill('SIGKILL');
       res();
-    }, 3000).unref();
+    }, 3000);
+    killTimer.unref();
+    proc.once('exit', () => {
+      clearTimeout(killTimer);
+      res();
+    });
+    proc.kill('SIGTERM');
   });
 }
 
