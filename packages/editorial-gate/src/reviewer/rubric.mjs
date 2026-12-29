@@ -1,4 +1,4 @@
-export const RUBRIC_VERSION = '2.0.0';
+export const RUBRIC_VERSION = '2.1.0';
 export const MIN_SCORE = 4;
 export const MIN_AVERAGE = 4.2;
 
@@ -7,7 +7,7 @@ export const RUBRIC_DIMENSIONS = [
     key: 'customer_first_clarity',
     label: 'Customer-First Clarity',
     criteria:
-      'A reader can tell what the page is for, who it helps, and the next step where appropriate. Explain specialised terms when readers need the explanation to act.',
+      'Judge four reader outcomes: the reader receives relevant information; the reader can locate necessary information; the reader can interpret it correctly; and the reader can act on it where appropriate. Explain specialised terms when readers need the explanation to interpret or act, and keep precise technical, legal or brand language where it is accurate and useful.',
   },
   {
     key: 'natural_australian_english',

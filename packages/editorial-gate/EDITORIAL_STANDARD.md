@@ -9,7 +9,7 @@ This document is the binding, version-controlled editorial standard enforced by 
 
 ## 1. Audience & Voice
 
-1. **Write for prospective customers first.** State clearly what the product or service does, who it is for, what they receive, how long it takes, and what it costs. Do not bury commercial clarity under internal philosophy or defensive caveats.
+1. **Write for prospective customers first.** State clearly what the product or service does, who it is for, what they receive, how long it takes, and what it costs. Do not bury commercial clarity under internal philosophy or defensive caveats. Judge clarity against four reader outcomes: the reader receives relevant information, can locate necessary information, can interpret it correctly, and can act on it. Explain specialised terms where the reader needs them to interpret or act, and keep precise technical, legal or brand language where it is accurate and useful.
 2. **Natural, confident Australian English.**
    - Use Australian spelling consistently: `organisation`, `prioritise`, `stabilise`, `optimise`, `customise`, `behaviour`, `colour`, `centre`, `artefact`, `enrolment`, `judgement`, `enquiry`, `authorisation`, `cancelled`, `licence` (noun) / `licensed` (adjective or verb), and `program` (Australian standard across all contexts, including software and training programs).
    - Never use `A$79 AUD` (double currency) or unprefixed `$` for Australian dollar amounts in commercial copy; always write `A$` (e.g., `A$490 ex GST`, `A$79 incl. GST`).
