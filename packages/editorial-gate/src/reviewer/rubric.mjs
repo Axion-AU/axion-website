@@ -1,4 +1,4 @@
-export const RUBRIC_VERSION = '2.1.0';
+export const RUBRIC_VERSION = '2.2.0';
 export const MIN_SCORE = 4;
 export const MIN_AVERAGE = 4.2;
 
@@ -7,7 +7,7 @@ export const RUBRIC_DIMENSIONS = [
     key: 'customer_first_clarity',
     label: 'Customer-First Clarity',
     criteria:
-      'Judge four reader outcomes: the reader receives relevant information; the reader can locate necessary information; the reader can interpret it correctly; and the reader can act on it where appropriate. Explain specialised terms when readers need the explanation to interpret or act, and keep precise technical, legal or brand language where it is accurate and useful.',
+      'Judge four reader outcomes: the reader receives relevant information; the reader can locate necessary information; the reader can interpret it correctly; and the reader can act on it where appropriate. Apply the Zero-Context Test to the rendered page alone, opening viewport first then full page, without relying on the brief, research pack, implementation history or author rationale: the product or business name is identifiable; an unfamiliar visitor can identify the category; the copy explains what it does; the intended customer is identifiable; there is a concrete reason to care; and the copy does not depend on author-only context. Explain specialised terms when readers need them to interpret or act. Creative or aspirational headlines remain acceptable when surrounding content grounds them; do not require a fixed headline formula. Distinguish stylistic slop from semantic slop: copy that passes stylistic checks but fails to communicate its purpose is not publication-ready.',
   },
   {
     key: 'natural_australian_english',

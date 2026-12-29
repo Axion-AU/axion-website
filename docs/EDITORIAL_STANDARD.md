@@ -1,6 +1,6 @@
 # Axion Editorial Standard
 
-The version-controlled editorial standard lives in [packages/editorial-gate/EDITORIAL_STANDARD.md](../packages/editorial-gate/EDITORIAL_STANDARD.md) (currently **v1.1.0**) and is enforced across this site by `editorial-gate.config.mjs` via:
+The version-controlled editorial standard lives in [packages/editorial-gate/EDITORIAL_STANDARD.md](../packages/editorial-gate/EDITORIAL_STANDARD.md) (currently **v1.2.0**) and is enforced across this site by `editorial-gate.config.mjs` via:
 
 - `npm run qa:editorial` (deterministic source linting)
 - `npm run qa:editorial:regression` (regression suite against real past bad copy and clean gold samples)

@@ -15,7 +15,7 @@ Reusable deterministic editorial quality gate and cross-model rubric reviewer fo
 
 2. **Cross-Model Rubric Review (`review`)**
    - Enforces `authorFamily !== reviewerFamily` across single or comma-separated `authorModel` values (refusing same-family self-review).
-   - Sends the complete, untruncated extracted review payload (`getRouteReviewPayload`) to an isolated independent reviewer backend (`opencode`, `codex`, `agy`, or `cmd`) using `RUBRIC_VERSION = 2.1.0`.
+   - Sends the complete, untruncated extracted review payload (`getRouteReviewPayload`) to an isolated independent reviewer backend (`opencode`, `codex`, `agy`, or `cmd`) using `RUBRIC_VERSION = 2.2.0`.
    - Reports each route's result to the caller and exits non-zero on any failure. Nothing is signed or persisted, and no key is required to change copy or build.
    - Supports `additionalHtml` in config for capturing server-rendered (SSR) routes after build so dynamic routes are reviewed alongside static HTML.
 

@@ -112,11 +112,20 @@ test('Customer-first clarity covers the four reader outcomes without changing th
     /locate necessary information/i,
     /interpret it correctly/i,
     /act on it/i,
+    /Zero-Context Test/i,
+    /opening viewport first then full page/i,
+    /product or business name is identifiable/i,
+    /category/i,
+    /intended customer is identifiable/i,
+    /concrete reason to care/i,
+    /author-only context/i,
+    /stylistic slop/i,
+    /semantic slop/i,
   ]) {
     assert.match(clarity.criteria, outcome);
   }
   assert.equal(RUBRIC_DIMENSIONS.length, 7);
-  assert.equal(RUBRIC_VERSION, '2.1.0');
+  assert.equal(RUBRIC_VERSION, '2.2.0');
 });
 
 test('Route content hash ignores dynamic copyright year bumps but changes on copy edits', () => {

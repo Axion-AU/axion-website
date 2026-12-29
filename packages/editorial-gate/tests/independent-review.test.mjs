@@ -28,6 +28,13 @@ test('review prompt contains the entire extracted payload without silent truncat
   assert.ok(prompt.includes('COMPLETE EXTRACTED REVIEW PAYLOAD'));
   assert.ok(prompt.includes('© 2026 Axion Ventures'));
   assert.equal(prompt.includes('© YEAR'), false);
+  assert.match(prompt, /Zero-Context Test/);
+  assert.match(prompt, /opening viewport first/);
+  assert.match(prompt, /brief, research pack, implementation history or author rationale/);
+  assert.match(prompt, /product identification, category clarity, functional clarity, audience clarity, value clarity and contextual dependency/);
+  assert.match(prompt, /stylistic slop/i);
+  assert.match(prompt, /semantic slop/i);
+  assert.match(prompt, /do not demand a fixed headline formula/i);
 });
 
 test('parseReviewerJson accepts plain or fenced JSON and rejects malformed text', () => {
