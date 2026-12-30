@@ -31,39 +31,47 @@
 </dialog>
 
 <script>
+  let studioLightboxClickBound = false;
+  let lastTrigger: HTMLElement | null = null;
+
+  function handleLightboxOpen(event: MouseEvent) {
+    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-lightbox-open]');
+    if (!target) return;
+
+    const dialog = document.getElementById('studio-lightbox') as HTMLDialogElement | null;
+    const titleEl = document.getElementById('studio-lightbox-title');
+    const captionEl = document.getElementById('studio-lightbox-caption');
+    const imgEl = document.getElementById('studio-lightbox-img') as HTMLImageElement | null;
+    const src = target.dataset.lightboxSrc;
+    if (!dialog || !dialog.isConnected || !src || !imgEl || !titleEl || !captionEl) return;
+
+    const title = target.dataset.lightboxTitle ?? 'Studio reference';
+    const caption = target.dataset.lightboxCaption ?? '';
+    lastTrigger = target;
+    titleEl.textContent = title;
+    captionEl.textContent = caption;
+    imgEl.src = src;
+    imgEl.alt = title;
+    dialog.showModal();
+  }
+
   function setupStudioLightbox() {
+    if (!studioLightboxClickBound) {
+      document.addEventListener('click', handleLightboxOpen);
+      studioLightboxClickBound = true;
+    }
+
     const dialog = document.getElementById('studio-lightbox') as HTMLDialogElement | null;
     if (!dialog || dialog.dataset.ready === 'true') return;
     dialog.dataset.ready = 'true';
 
-    const titleEl = document.getElementById('studio-lightbox-title');
-    const captionEl = document.getElementById('studio-lightbox-caption');
-    const imgEl = document.getElementById('studio-lightbox-img') as HTMLImageElement | null;
     const closeBtn = dialog.querySelector('[data-lightbox-close]');
-    let lastTrigger: HTMLElement | null = null;
-
-    document.addEventListener('click', (event) => {
-      const target = (event.target as Element | null)?.closest<HTMLElement>('[data-lightbox-open]');
-      if (!target) return;
-      const src = target.dataset.lightboxSrc;
-      const title = target.dataset.lightboxTitle ?? 'Studio reference';
-      const caption = target.dataset.lightboxCaption ?? '';
-      if (!src || !imgEl || !titleEl || !captionEl) return;
-
-      lastTrigger = target;
-      titleEl.textContent = title;
-      captionEl.textContent = caption;
-      imgEl.src = src;
-      imgEl.alt = title;
-      dialog.showModal();
-    });
-
     closeBtn?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
-      lastTrigger?.focus();
+      if (lastTrigger?.isConnected) lastTrigger.focus();
       lastTrigger = null;
     });
   }
