@@ -32,8 +32,14 @@ test('/life-at-axion is prerendered as animated workplace comedy with structured
   assert.ok(page.includes('breadcrumbs={['));
   assert.ok(!page.includes("'@type': 'BreadcrumbList'"), 'BreadcrumbList must not be duplicated');
   assert.ok(!page.includes('slot="meta"'), 'hero should avoid unnecessary eyebrow/kicker labels');
-  assert.ok(page.indexOf('<LifeAtAxionEpisodes') < page.indexOf('<CharacterCastGrid'), 'episodes should precede cast');
-  assert.ok(page.indexOf('<CharacterCastGrid') < page.indexOf('<LifeAtAxionMediaShelf'), 'cast should precede universe and BTS');
+  const episodesIdx = page.indexOf('<LifeAtAxionEpisodes');
+  const castIdx = page.indexOf('<CharacterCastGrid');
+  const mediaShelfIdx = page.indexOf('<LifeAtAxionMediaShelf');
+  assert.ok(episodesIdx >= 0, 'LifeAtAxionEpisodes must be rendered');
+  assert.ok(castIdx >= 0, 'CharacterCastGrid must be rendered');
+  assert.ok(mediaShelfIdx >= 0, 'LifeAtAxionMediaShelf must be rendered');
+  assert.ok(episodesIdx < castIdx, 'episodes should precede cast');
+  assert.ok(castIdx < mediaShelfIdx, 'cast should precede universe and BTS');
 });
 
 test('Life at Axion keeps Night Shift out of public brand copy and avoids hardcoded cast counts', () => {
