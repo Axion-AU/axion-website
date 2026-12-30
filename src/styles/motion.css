@@ -63,10 +63,52 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slc-hero-line, .slc-hero-step, .slc-demo-reveal {
+  .slc-hero-line, .slc-hero-step, .slc-demo-reveal,
+  .studio-lamp-breathe, .studio-parallax-media {
     animation: none !important;
     translate: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
 }
+
+/* Life at Axion Night Shift motion primitives */
+@keyframes studio-lamp-glow {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes studio-depth-shift {
+  from { transform: translate3d(0, -10px, 0) scale(1.045); }
+  to { transform: translate3d(0, 10px, 0) scale(1.045); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-lamp-breathe {
+    animation: studio-lamp-glow 7s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .studio-parallax-wrap {
+      view-timeline: --studio-frame;
+    }
+
+    .studio-parallax-media {
+      animation: studio-depth-shift linear both;
+      animation-timeline: --studio-frame;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .studio-interactive-frame img {
+      transition: transform 420ms var(--motion-ease);
+    }
+
+    .studio-interactive-frame:hover img,
+    .studio-interactive-frame:focus-within img {
+      transform: scale(1.028);
+    }
+  }
+}
+

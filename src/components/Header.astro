@@ -157,7 +157,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     </a>
 
     {/* Desktop Primary Navigation */}
-    <nav class="hidden items-center gap-1 md:flex lg:gap-2" aria-label="Primary">
+    <nav class="hidden items-center gap-1 lg:flex lg:gap-2" aria-label="Primary">
       {
         commercialSections.map((section) => {
           const active = isSectionActive(section.matchPrefixes);
@@ -246,7 +246,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       }
     </nav>
 
-    <div class="hidden shrink-0 items-center gap-2.5 md:flex">
+    <div class="hidden shrink-0 items-center gap-2.5 lg:flex">
       <button
         type="button"
         data-search-open="desktop_nav"
@@ -287,7 +287,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     </div>
 
     {/* Mobile Search & Expandable Navigation */}
-    <div class="flex items-center gap-2 md:hidden">
+    <div class="flex items-center gap-2 lg:hidden">
       <button
         type="button"
         data-search-open="mobile_nav"
@@ -497,7 +497,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     data-open="false"
     aria-hidden="true"
     class:list={[
-      'mega-backdrop fixed inset-x-0 bottom-0 top-16 z-40 hidden md:top-[4.5rem] md:block',
+      'mega-backdrop fixed inset-x-0 bottom-0 top-16 z-40 hidden md:top-[4.5rem] lg:block',
       dark ? 'bg-stage/70' : 'bg-obsidian/30',
     ]}
   />
@@ -516,7 +516,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
           role="region"
           aria-label={`${section.label} navigation`}
           class:list={[
-            'mega-panel absolute inset-x-0 top-full z-50 hidden border-b md:block',
+            'mega-panel absolute inset-x-0 top-full z-50 hidden border-b lg:block',
             panelShellClasses(section, dark),
           ]}
         >

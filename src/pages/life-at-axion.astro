@@ -1,0 +1,180 @@
+---
+export const prerender = true;
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import CharacterCastGrid from '@/components/studio/CharacterCastGrid.astro';
+import LifeAtAxionMediaShelf from '@/components/studio/LifeAtAxionMediaShelf.astro';
+import StudioLightboxDialog from '@/components/studio/StudioLightboxDialog.astro';
+import {
+  castLineup,
+  getPublishedEpisodes,
+  studioCharacters,
+  studioLocations,
+  studioScenes,
+  studioStudySheets,
+} from '@/data/life-at-axion';
+import { site } from '@/data/site';
+
+const publishedEpisodes = getPublishedEpisodes();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Life at Axion',
+  url: `${site.url}/life-at-axion`,
+  description:
+    'Meet the seven-character cast, Night Shift studio environments and production studies behind Axion Ventures in Melbourne.',
+  isPartOf: { '@id': `${site.url}/#website` },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntity: {
+    '@type': 'CreativeWorkSeries',
+    name: 'Life at Axion',
+    url: `${site.url}/life-at-axion`,
+    creator: { '@id': `${site.url}/#organization` },
+    inLanguage: 'en-AU',
+  },
+};
+---
+
+<BaseLayout
+  title="Life at Axion | After-Hours Studio & Cast"
+  description="Meet Ethan, Stallard and the Life at Axion cast alongside Night Shift studio environments, lighting studies and future episode releases from Melbourne."
+  headerTheme="dark"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Company', href: '/about' },
+    { name: 'Life at Axion', href: '/life-at-axion' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <PageHeader tone="dark">
+    <span slot="meta" class="label-mono">Melbourne studio · After hours</span>
+    <span slot="title">Life at Axion.</span>
+    <p slot="intro">
+      The characters, environments and lighting studies behind how we talk about engineering craft, code verification and building software carefully in Melbourne.
+    </p>
+    <div class="mt-7 flex flex-wrap items-center gap-4">
+      <a
+        href="#cast"
+        class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+      >
+        <span>Meet the cast</span>
+        <IconArrow />
+      </a>
+      <a
+        href="#environments"
+        class="inline-flex h-11 items-center rounded-[4px] border border-stage-rule-strong px-5 text-[14px] font-semibold text-stage-ink transition-colors hover:border-stage-cobalt hover:text-stage-cobalt"
+      >
+        Studio environments
+      </a>
+    </div>
+    <StudioSceneFrame
+      slot="media"
+      scene={studioScenes.studioFeature}
+      tone="dark"
+      aspectClass="aspect-[16/9]"
+      sizes="(min-width: 1024px) 40vw, 100vw"
+      priority
+    />
+  </PageHeader>
+
+  {/* Ensemble lineup overview */}
+  <section class="surface-dark studio-stage-lighting border-b border-stage-rule-strong bg-stage text-stage-ink" aria-labelledby="ensemble-heading">
+    <div class="container-page py-12 md:py-16">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h2 id="ensemble-heading" class="display-md text-stage-ink">One studio universe</h2>
+          <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-stage-muted">
+            Seven recurring perspectives reflecting the disciplines required to take software from a rough brief to reliable production operation.
+          </p>
+        </div>
+        <a href="#episodes" class="link-arrow shrink-0">
+          <span>Release status</span>
+          <IconArrow class="arrow h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <figure class="studio-frame mt-8 border border-stage-rule-strong bg-stage-surface">
+        <StudioPicture
+          src={castLineup.src}
+          fallbackSrc={castLineup.fallbackSrc}
+          srcsetWebp={castLineup.srcsetWebp}
+          sizes="(min-width: 1440px) 1344px, 100vw"
+          alt={castLineup.alt}
+          width={castLineup.width}
+          height={castLineup.height}
+          imgClass="block h-auto w-full object-cover"
+        />
+      </figure>
+    </div>
+  </section>
+
+  {/* Seven-character cast grid */}
+  <section
+    id="cast"
+    class="surface-dark border-b border-stage-rule-strong bg-stage-surface text-stage-ink scroll-mt-24"
+    aria-labelledby="cast-heading"
+  >
+    <div class="container-page py-16 md:py-24">
+      <div class="flex flex-col justify-between gap-5 border-b border-stage-rule pb-6 md:flex-row md:items-end">
+        <div>
+          <h2 id="cast-heading" class="display-lg text-stage-ink">The Night Shift cast</h2>
+          <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-stage-muted">
+            Each member keeps their original proportions, materials and role across episodes, product notes and editorial illustrations.
+          </p>
+        </div>
+        <p class="font-mono text-[12px] text-studio-lamp-soft tabular">7 characters</p>
+      </div>
+
+      <div class="mt-10">
+        <CharacterCastGrid characters={studioCharacters} variant="full" showDesks showReferenceCard />
+      </div>
+    </div>
+  </section>
+
+  <LifeAtAxionMediaShelf
+    episodes={publishedEpisodes}
+    locations={studioLocations}
+    studySheets={studioStudySheets}
+  />
+
+  {/* Commercial bridge back to engineering and verification */}
+  <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="work-with-axion-heading">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7">
+          <h2 id="work-with-axion-heading" class="display-lg text-obsidian">
+            Need help building or checking production software?
+          </h2>
+          <p class="body-copy mt-4 max-w-[56ch]">
+            Axion Ventures is an engineering practice first. Life at Axion reflects how we think, review and work with founders and teams across Australia.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-4 md:col-span-5 md:justify-end">
+          <a
+            href="/services"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-obsidian"
+          >
+            <span>Engineering services</span>
+            <IconArrow />
+          </a>
+          <a
+            href="/assure"
+            class="inline-flex h-11 items-center rounded-[4px] border border-obsidian bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk-raised"
+          >
+            Axion Assure
+          </a>
+          <a href="/contact" class="link-arrow w-full md:w-auto">
+            <span>Contact Axion</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StudioLightboxDialog />
+</BaseLayout>

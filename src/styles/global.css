@@ -37,6 +37,10 @@
   --color-assure-surface-raised: #3a1a12;
   --color-assure-muted: #f2c5b8;
   --color-assure-tint: #fae6df;
+  --color-studio-lamp: #f5b963;
+  --color-studio-lamp-soft: #f8d8a8;
+  --color-studio-window: #132245;
+  --color-studio-frame: #161a22;
 
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -266,6 +270,34 @@
   /* Axion Assure vermilion-slate flat surface */
   .assure-grid-bg {
     background-color: var(--color-assure-surface);
+  }
+
+  /* Night Shift ambient architectural lighting wash (subtle warm lamp vs cool twilight) */
+  .studio-stage-lighting {
+    background-color: var(--color-stage);
+    background-image:
+      radial-gradient(ellipse 52% 65% at 88% 28%, rgba(245, 185, 99, 0.14) 0%, transparent 66%),
+      radial-gradient(ellipse 46% 62% at 54% 12%, rgba(19, 34, 69, 0.52) 0%, transparent 72%);
+  }
+
+  /* Architectural flat media frame aligned to Axion's 1px rule language */
+  .studio-frame {
+    position: relative;
+    overflow: clip;
+    border-radius: 2px;
+    background-color: var(--color-studio-frame);
+  }
+
+  /* Hero desktop text-protection scrim for WCAG AAA contrast over Night Shift photography */
+  .studio-vignette-left {
+    background: linear-gradient(
+      90deg,
+      rgba(11, 13, 16, 0.98) 0%,
+      rgba(11, 13, 16, 0.96) 36%,
+      rgba(11, 13, 16, 0.72) 50%,
+      rgba(11, 13, 16, 0.16) 66%,
+      rgba(11, 13, 16, 0.24) 100%
+    );
   }
 
   .surface-dark .link-arrow {

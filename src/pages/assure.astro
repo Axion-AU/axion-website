@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
+import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import { studioScenes } from '@/data/life-at-axion';
 
 const faqEntries = [
   {
@@ -174,6 +176,14 @@ const products = [
       <span>Talk to Axion Assure</span>
       <IconArrow class="arrow h-3.5 w-3.5" />
     </a>
+    <StudioSceneFrame
+      slot="media"
+      scene={studioScenes.assureStallard}
+      tone="assure"
+      aspectClass="aspect-[3/2]"
+      sizes="(min-width: 1024px) 38vw, 100vw"
+      priority
+    />
   </PageHeader>
 
   <section class="container-page py-12 md:py-16" aria-label="Axion Assure products">

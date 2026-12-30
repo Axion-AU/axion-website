@@ -13,6 +13,9 @@ import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
 import { currentWork, pastVentures } from '@/data/ventures';
 import LatestWritingCards from '@/components/writing/LatestWritingCards.astro';
+import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import StudioBand from '@/components/studio/StudioBand.astro';
+import { studioScenes } from '@/data/life-at-axion';
 
 const faqEntries = [
   {
@@ -66,17 +69,17 @@ const faqJsonLd = {
   {/* 2. On-call Software Engineering (Cobalt / Engineering Tint) */}
   <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="fde-heading">
     <div class="container-page py-16 md:py-24">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-12">
-        <div class="md:col-span-5">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
           <p class="label-mono text-cobalt-deep">Engineering</p>
           <h2 id="fde-heading" class="display-lg mt-3 text-obsidian">
             Senior engineering embedded with your team.
           </h2>
-          <p class="body-copy mt-5 max-w-[44ch]">
+          <p class="body-copy mt-5 max-w-[46ch]">
             Bring a senior engineer into your team as needed to plan, build or maintain software.
             We learn how your business operates and help decide what is worth building.
           </p>
-          <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-mid">
+          <p class="mt-4 max-w-[46ch] text-sm leading-relaxed text-ink-mid">
             Support scales up or down without full-time hiring overhead, from{' '}
             <a href="/prototype-rescue" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
               five-day AI prototype rescue sprints
@@ -106,59 +109,64 @@ const faqJsonLd = {
           </div>
         </div>
 
-        <div class="md:col-span-7">
-          <ol data-motion="1" class="divide-y divide-cobalt/25 border-y border-obsidian">
-            {
-              fdeAreas.map((area, idx) => (
-                <li data-motion-row class="grid gap-3 pb-6 pt-7 sm:grid-cols-12 sm:items-start sm:gap-5">
-                  <span class="index-condensed inline-flex h-7 w-7 items-center justify-center bg-cobalt text-sm text-chalk-raised sm:col-span-1">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div class="sm:col-span-11">
-                    <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{area.title}</h3>
-                    <p class="mt-1.5 max-w-[56ch] text-sm leading-relaxed text-ink-mid">{area.summary}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
+        <div class="lg:col-span-7">
+          <StudioSceneFrame
+            scene={studioScenes.engineeringEthan}
+            tone="engineering"
+            aspectClass="aspect-[16/10]"
+            objectPosition="object-[50%_22%]"
+            sizes="(min-width: 1024px) 54vw, 100vw"
+            parallax
+          />
         </div>
       </div>
+
+      <ol data-motion="1" class="mt-12 grid gap-8 border-t border-obsidian pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          fdeAreas.map((area, idx) => (
+            <li data-motion-row class="flex flex-col gap-3">
+              <span class="index-condensed inline-flex h-7 w-7 items-center justify-center bg-cobalt text-sm text-chalk-raised">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{area.title}</h3>
+              <p class="text-sm leading-relaxed text-ink-mid">{area.summary}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   {/* 3. Axion Assure & SlopCheck (Dark Stage + Orange + Assure Surface) */}
   <section class="assure-gradient surface-dark border-b border-stage-rule-strong bg-obsidian text-stage-ink" aria-labelledby="slopcheck-heading">
     <div class="container-page py-16 md:py-24">
-      <div class="grid items-start gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
-        <div class="flex flex-col justify-between md:col-span-5">
-          <div>
-            <h2 id="slopcheck-heading" class="display-lg text-stage-ink">
-              Verify codebases and tender claims before launch.
-            </h2>
-            <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-stage-muted">
-              SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
-              public GitHub repository, private local ZIP archive, or live web URL, or order an
-              A$79 incl. GST whole-repository report.
-            </p>
-            <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-stage-muted">
-              Part of{' '}
-              <a href="/assure" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-                Axion Assure
-              </a>
-              , alongside{' '}
-              <a href="/tender-check" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-                Australian tender and grant claim checks
-              </a>{' '}
-              and free open-source continuous integration tools that verify report citations and
-              flaky tests. Outside engineers also contribute to those tools under the same independent
-              review standard described below, listed on our{' '}
-              <a href="/contributors" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-                contributors page
-              </a>
-              .
-            </p>
-          </div>
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <h2 id="slopcheck-heading" class="display-lg text-stage-ink">
+            Verify codebases and tender claims before launch.
+          </h2>
+          <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-stage-muted">
+            SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
+            public GitHub repository, private local ZIP archive, or live web URL, or order an
+            A$79 incl. GST whole-repository report.
+          </p>
+          <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-stage-muted">
+            Part of{' '}
+            <a href="/assure" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+              Axion Assure
+            </a>
+            , alongside{' '}
+            <a href="/tender-check" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+              Australian tender and grant claim checks
+            </a>{' '}
+            and free open-source continuous integration tools that verify report citations and
+            flaky tests. Outside engineers also contribute to those tools under the same independent
+            review standard described below, listed on our{' '}
+            <a href="/contributors" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+              contributors page
+            </a>
+            .
+          </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <a
               href={slopcheck.url}
@@ -178,21 +186,30 @@ const faqJsonLd = {
           </div>
         </div>
 
-        <div data-motion="1" class="divide-y divide-stage-rule border border-stage-rule-strong bg-stage/70 text-stage-ink md:col-span-7">
-          {
-            slopCheckAreas.map((area, idx) => (
-              <div data-motion-row class="grid gap-2 p-6 sm:grid-cols-12 sm:items-start sm:gap-4 md:px-9 md:py-7">
-                <span class="index-condensed text-base text-stage-vermilion sm:col-span-1">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <div class="sm:col-span-11">
-                  <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
-                  <p class="mt-1.5 text-sm leading-relaxed text-stage-muted">{area.question}</p>
-                </div>
-              </div>
-            ))
-          }
+        <div class="lg:col-span-7">
+          <StudioSceneFrame
+            scene={studioScenes.assureStallard}
+            tone="assure"
+            aspectClass="aspect-[16/10]"
+            objectPosition="object-[50%_26%]"
+            sizes="(min-width: 1024px) 54vw, 100vw"
+            parallax
+          />
         </div>
+      </div>
+
+      <div data-motion="1" class="mt-12 grid gap-px border border-stage-rule-strong bg-stage-rule text-stage-ink sm:grid-cols-2 lg:grid-cols-4">
+        {
+          slopCheckAreas.map((area, idx) => (
+            <div data-motion-row class="flex flex-col gap-2 bg-stage/90 p-6">
+              <span class="index-condensed text-base text-stage-vermilion">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
+              <p class="mt-0.5 text-sm leading-relaxed text-stage-muted">{area.question}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -390,6 +407,18 @@ const faqJsonLd = {
       </div>
     </div>
   </section>
+
+  {/* Life at Axion studio band */}
+  <StudioBand
+    id="life-at-axion-heading"
+    heading="Life at Axion."
+    summary="Behind-the-scenes stories from our Melbourne engineering studio, built with the same cast and after-hours world that shape how we think about software."
+    scene={studioScenes.studioFeature}
+    primaryCta={{ label: 'Explore Life at Axion', href: '/life-at-axion' }}
+    secondaryCta={{ label: 'About the studio', href: '/about' }}
+    showCastStrip
+    tone="dark"
+  />
 
   {/* FAQ */}
   <section class="border-t border-obsidian" aria-labelledby="home-faq-heading">

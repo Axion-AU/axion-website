@@ -6,6 +6,10 @@ import PageHeader from '@/components/PageHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { archive } from '@/data/ventures';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import { studioLocations } from '@/data/life-at-axion';
+
+const infrastructureStudy = studioLocations.find((loc) => loc.id === 'infrastructure')!;
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const featuredArchive = archive.slice(0, 5);
@@ -60,6 +64,21 @@ const faqJsonLd = {
       and an editorial publishing system. Each case study covers the problem, the system designed and
       delivered, and the outcome.
     </p>
+    <figure slot="media" class="studio-frame border border-cobalt/45 bg-engineering-surface">
+      <div class="aspect-[572/316] w-full overflow-clip">
+        <StudioPicture
+          src={infrastructureStudy.src}
+          fallbackSrc={infrastructureStudy.fallbackSrc}
+          alt={infrastructureStudy.alt}
+          width={infrastructureStudy.width}
+          height={infrastructureStudy.height}
+          priority
+        />
+      </div>
+      <figcaption class="border-t border-cobalt/35 px-4 py-2.5 font-mono text-[11px] text-engineering-muted">
+        After-hours infrastructure study
+      </figcaption>
+    </figure>
   </PageHeader>
 
   <section class="container-page py-14 md:py-20">

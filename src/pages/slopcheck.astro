@@ -10,6 +10,8 @@ import slopcheckReportSummary from '@/assets/slopcheck-report-summary.png';
 import slopcheckReportTickets from '@/assets/slopcheck-report-tickets.png';
 import { site, slopcheck } from '@/data/site';
 import { slopCheckAreas, slopCheckTiers } from '@/data/services';
+import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import { studioScenes } from '@/data/life-at-axion';
 
 const situations = [
   {
@@ -159,6 +161,14 @@ const slopcheckJsonLd = [
         <IconArrow direction="up-right" class="arrow h-3.5 w-3.5" />
       </a>
     </div>
+    <StudioSceneFrame
+      slot="media"
+      scene={studioScenes.assureStallard}
+      tone="assure"
+      aspectClass="aspect-[3/2]"
+      sizes="(min-width: 1024px) 38vw, 100vw"
+      priority
+    />
   </PageHeader>
 
   {/* Who it serves */}

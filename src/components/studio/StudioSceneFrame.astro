@@ -1,0 +1,87 @@
+---
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import type { LightingTone, StudioScene } from '@/data/life-at-axion';
+
+interface Props {
+  scene: Pick<
+    StudioScene,
+    'src' | 'fallbackSrc' | 'srcsetWebp' | 'width' | 'height' | 'alt' | 'caption'
+  >;
+  tone?: LightingTone;
+  caption?: string;
+  aspectClass?: string;
+  sizes?: string;
+  priority?: boolean;
+  parallax?: boolean;
+  interactive?: boolean;
+  objectPosition?: string;
+  class?: string;
+}
+
+const {
+  scene,
+  tone = 'dark',
+  caption,
+  aspectClass = 'aspect-[3/2]',
+  sizes = '(min-width: 1024px) 42vw, (min-width: 768px) 46vw, 100vw',
+  priority = false,
+  parallax = false,
+  interactive = true,
+  objectPosition = 'object-center',
+  class: extraClass = '',
+} = Astro.props;
+
+const displayCaption = caption ?? scene.caption;
+
+const frameBorder = {
+  dark: 'border-stage-rule-strong bg-studio-frame',
+  engineering: 'border-cobalt/45 bg-engineering-surface',
+  assure: 'border-stage-vermilion/40 bg-assure-surface',
+  light: 'border-obsidian bg-studio-frame',
+}[tone];
+
+const captionBar = {
+  dark: 'border-stage-rule bg-stage/95 text-stage-muted',
+  engineering: 'border-cobalt/35 bg-engineering-surface text-engineering-muted',
+  assure: 'border-stage-vermilion/30 bg-assure-surface text-assure-muted',
+  light: 'border-obsidian bg-chalk-raised text-ink-soft',
+}[tone];
+---
+
+<figure
+  class:list={[
+    'studio-frame border',
+    frameBorder,
+    interactive ? 'studio-interactive-frame' : '',
+    parallax ? 'studio-parallax-wrap' : '',
+    extraClass,
+  ]}
+>
+  <div class:list={['relative w-full overflow-clip', aspectClass]}>
+    <div class:list={['h-full w-full', parallax ? 'studio-parallax-media' : '']}>
+      <StudioPicture
+        src={scene.src}
+        fallbackSrc={scene.fallbackSrc}
+        srcsetWebp={scene.srcsetWebp}
+        sizes={sizes}
+        alt={scene.alt}
+        width={scene.width}
+        height={scene.height}
+        priority={priority}
+        objectPosition={objectPosition}
+      />
+    </div>
+  </div>
+  {
+    displayCaption && (
+      <figcaption
+        class:list={[
+          'border-t px-4 py-2.5 font-mono text-[11px] leading-snug',
+          captionBar,
+        ]}
+      >
+        {displayCaption}
+      </figcaption>
+    )
+  }
+</figure>

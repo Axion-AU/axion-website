@@ -7,6 +7,10 @@ import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { currentWork, pastVentures } from '@/data/ventures';
 import { site } from '@/data/site';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import { studioLocations } from '@/data/life-at-axion';
+
+const workshopStudy = studioLocations.find((loc) => loc.id === 'workshop')!;
 
 const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
 const archivedVentures = pastVentures.filter(
@@ -55,6 +59,21 @@ const faqJsonLd = {
     <p slot="intro">
       Explore Fusion Transport Score, a live public transport tool, and our projects in development for financial planning, fitness and language learning.
     </p>
+    <figure slot="media" class="studio-frame border border-stage-rule-strong bg-studio-frame">
+      <div class="aspect-[572/316] w-full overflow-clip">
+        <StudioPicture
+          src={workshopStudy.src}
+          fallbackSrc={workshopStudy.fallbackSrc}
+          alt={workshopStudy.alt}
+          width={workshopStudy.width}
+          height={workshopStudy.height}
+          priority
+        />
+      </div>
+      <figcaption class="border-t border-stage-rule px-4 py-2.5 font-mono text-[11px] text-stage-muted">
+        After-hours workshop study
+      </figcaption>
+    </figure>
   </PageHeader>
 
   {/* Live in production first */}

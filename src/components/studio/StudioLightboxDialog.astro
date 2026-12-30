@@ -1,0 +1,73 @@
+<!-- Accessible native dialog lightbox using showModal() and built-in Escape handling. -->
+<dialog
+  id="studio-lightbox"
+  aria-labelledby="studio-lightbox-title"
+  class="m-auto max-h-[92dvh] w-[min(94vw,68rem)] overflow-y-auto rounded-[2px] border border-stage-rule-strong bg-stage p-0 text-stage-ink backdrop:bg-obsidian/85"
+>
+  <div class="flex items-start justify-between gap-4 border-b border-stage-rule px-5 py-4">
+    <div>
+      <h2 id="studio-lightbox-title" class="text-lg font-bold tracking-[-0.02em] text-stage-ink">
+        Studio reference
+      </h2>
+      <p id="studio-lightbox-caption" class="mt-1 text-sm text-stage-muted"></p>
+    </div>
+    <button
+      type="button"
+      data-lightbox-close
+      class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-stage-rule-strong bg-stage-surface px-4 font-mono text-[12px] font-semibold text-stage-ink transition-colors hover:border-stage-ink hover:bg-stage-elevated"
+      aria-label="Close reference sheet"
+    >
+      Close
+    </button>
+  </div>
+  <div class="bg-studio-frame p-4 sm:p-6">
+    <img
+      id="studio-lightbox-img"
+      src="/images/life-at-axion/sheets/character-contact-sheet.webp"
+      alt=""
+      class="mx-auto block max-h-[74dvh] w-auto max-w-full rounded-[2px] object-contain"
+    />
+  </div>
+</dialog>
+
+<script>
+  function setupStudioLightbox() {
+    const dialog = document.getElementById('studio-lightbox') as HTMLDialogElement | null;
+    if (!dialog || dialog.dataset.ready === 'true') return;
+    dialog.dataset.ready = 'true';
+
+    const titleEl = document.getElementById('studio-lightbox-title');
+    const captionEl = document.getElementById('studio-lightbox-caption');
+    const imgEl = document.getElementById('studio-lightbox-img') as HTMLImageElement | null;
+    const closeBtn = dialog.querySelector('[data-lightbox-close]');
+    let lastTrigger: HTMLElement | null = null;
+
+    document.addEventListener('click', (event) => {
+      const target = (event.target as Element | null)?.closest<HTMLElement>('[data-lightbox-open]');
+      if (!target) return;
+      const src = target.dataset.lightboxSrc;
+      const title = target.dataset.lightboxTitle ?? 'Studio reference';
+      const caption = target.dataset.lightboxCaption ?? '';
+      if (!src || !imgEl || !titleEl || !captionEl) return;
+
+      lastTrigger = target;
+      titleEl.textContent = title;
+      captionEl.textContent = caption;
+      imgEl.src = src;
+      imgEl.alt = title;
+      dialog.showModal();
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+  }
+
+  setupStudioLightbox();
+  document.addEventListener('astro:page-load', setupStudioLightbox);
+</script>
