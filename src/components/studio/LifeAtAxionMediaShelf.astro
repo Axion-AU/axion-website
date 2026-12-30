@@ -1,37 +1,36 @@
 ---
 import IconArrow from '@/components/IconArrow.astro';
 import StudioPicture from '@/components/studio/StudioPicture.astro';
-import type { StudioEpisode, StudioLocation, StudioStudySheet } from '@/data/life-at-axion';
+import type { StudioLocation, StudioStudySheet } from '@/data/life-at-axion';
 
 interface Props {
-  episodes: StudioEpisode[];
   locations: StudioLocation[];
   studySheets: StudioStudySheet[];
 }
 
-const { episodes, locations, studySheets } = Astro.props;
+const { locations, studySheets } = Astro.props;
 ---
 
 <section
-  id="environments"
-  class="border-b border-obsidian bg-chalk scroll-mt-24"
-  aria-labelledby="environments-heading"
+  id="universe"
+  class="border-b border-rule bg-chalk scroll-mt-24"
+  aria-labelledby="universe-heading"
 >
   <div class="container-page py-16 md:py-24">
     <div class="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
       <div class="md:col-span-6">
-        <h2 id="environments-heading" class="display-lg text-obsidian">
-          After-hours environments and production studies.
+        <h2 id="universe-heading" class="display-lg text-obsidian">
+          The Life at Axion universe
         </h2>
       </div>
       <div class="md:col-span-6">
-        <p class="body-copy max-w-[56ch]">
-          Every episode and website scene draws from the same Melbourne studio spaces, lighting studies and character turnaround sheets. Warm interior tungsten lamps meet cool midnight windows.
+        <p class="body-copy max-w-[54ch]">
+          A few of the recurring rooms where straightforward plans tend to get complicated. Future episodes also venture well beyond the office.
         </p>
       </div>
     </div>
 
-    {/* Panoramic three-plate studio space triptych */}
+    {/* Panoramic three-plate recurring settings triptych */}
     <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-3">
       {
         locations.map((loc) => (
@@ -43,7 +42,7 @@ const { episodes, locations, studySheets } = Astro.props;
               data-lightbox-title={loc.title}
               data-lightbox-caption={loc.description}
               class="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px]"
-              aria-label={`Inspect ${loc.title} location study`}
+              aria-label={`View ${loc.title} larger`}
             >
               <StudioPicture
                 src={loc.src}
@@ -56,7 +55,7 @@ const { episodes, locations, studySheets } = Astro.props;
               />
               <div
                 class="pointer-events-none absolute inset-0"
-                style="background: linear-gradient(to top, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.68) 42%, rgba(11, 13, 16, 0.08) 78%, transparent 100%);"
+                style="background: linear-gradient(to top, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.7) 44%, rgba(11, 13, 16, 0.1) 80%, transparent 100%);"
                 aria-hidden="true"
               />
               <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
@@ -67,7 +66,7 @@ const { episodes, locations, studySheets } = Astro.props;
                   </p>
                 </div>
                 <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold text-studio-lamp-soft transition-colors group-hover:text-stage-ink">
-                  <span>Inspect</span>
+                  <span>View</span>
                   <IconArrow direction="up-right" class="h-3.5 w-3.5" />
                 </span>
               </figcaption>
@@ -76,9 +75,28 @@ const { episodes, locations, studySheets } = Astro.props;
         ))
       }
     </div>
+  </div>
+</section>
 
-    {/* Darkroom-matted turnaround reference sheets */}
-    <div class="mt-8 grid gap-px border border-obsidian bg-obsidian md:grid-cols-2">
+{/* Optional secondary behind-the-scenes section */}
+<section
+  id="behind-the-scenes"
+  class="border-b border-obsidian bg-chalk-ash scroll-mt-24"
+  aria-labelledby="bts-heading"
+>
+  <div class="container-page py-12 md:py-16">
+    <div class="grid gap-4 md:grid-cols-12 md:items-end md:gap-10">
+      <div class="md:col-span-5">
+        <h2 id="bts-heading" class="display-md text-obsidian">Behind the scenes</h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="max-w-[56ch] text-sm leading-relaxed text-ink-mid">
+          A closer look at the characters, artwork and creative process behind Life at Axion.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-px border border-rule-strong bg-rule-strong md:grid-cols-2">
       {
         studySheets.map((sheet) => (
           <figure class="studio-interactive-frame flex h-full flex-col bg-stage text-stage-ink">
@@ -88,10 +106,10 @@ const { episodes, locations, studySheets } = Astro.props;
               data-lightbox-src={sheet.src}
               data-lightbox-title={sheet.title}
               data-lightbox-caption={sheet.description}
-              class="block w-full cursor-pointer p-4 text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px] sm:p-6"
-              aria-label={`View full ${sheet.title}`}
+              class="block w-full cursor-pointer p-4 text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px]"
+              aria-label={`Open ${sheet.title}`}
             >
-              <div class="aspect-[16/11] w-full overflow-clip bg-stage">
+              <div class="aspect-[16/10] w-full overflow-clip bg-stage">
                 <StudioPicture
                   src={sheet.src}
                   fallbackSrc={sheet.fallbackSrc}
@@ -102,119 +120,26 @@ const { episodes, locations, studySheets } = Astro.props;
                 />
               </div>
             </button>
-            <figcaption class="flex flex-1 flex-col justify-between gap-4 px-6 pb-6 pt-1">
+            <figcaption class="flex flex-1 items-end justify-between gap-4 px-5 pb-5 pt-1">
               <div>
-                <h3 class="text-xl font-bold tracking-[-0.02em] text-stage-ink">{sheet.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-stage-muted">{sheet.description}</p>
+                <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{sheet.title}</h3>
+                <p class="mt-1 max-w-[46ch] text-xs leading-relaxed text-stage-muted">{sheet.description}</p>
               </div>
-              <div>
-                <button
-                  type="button"
-                  data-lightbox-open
-                  data-lightbox-src={sheet.src}
-                  data-lightbox-title={sheet.title}
-                  data-lightbox-caption={sheet.description}
-                  class="link-arrow cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
-                >
-                  <span>Open reference sheet</span>
-                  <IconArrow class="arrow h-3.5 w-3.5" />
-                </button>
-              </div>
+              <button
+                type="button"
+                data-lightbox-open
+                data-lightbox-src={sheet.src}
+                data-lightbox-title={sheet.title}
+                data-lightbox-caption={sheet.description}
+                class="link-arrow shrink-0 cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
+              >
+                <span>Open</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </button>
             </figcaption>
           </figure>
         ))
       }
     </div>
-  </div>
-</section>
-
-<section
-  id="episodes"
-  class="surface-dark border-b border-stage-rule-strong bg-stage text-stage-ink scroll-mt-24"
-  aria-labelledby="episodes-heading"
->
-  <div class="container-page py-16 md:py-24">
-    <div class="flex flex-col justify-between gap-6 border-b border-stage-rule pb-6 md:flex-row md:items-end">
-      <div>
-        <h2 id="episodes-heading" class="display-lg text-stage-ink">Episodes and clips</h2>
-        <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-stage-muted">
-          Completed episodes, captions and transcripts publish here as each release finishes engineering and editorial review.
-        </p>
-      </div>
-      <a href="/newsletter" class="link-arrow shrink-0">
-        <span>Get release emails</span>
-        <IconArrow class="arrow h-3.5 w-3.5" />
-      </a>
-    </div>
-
-    {
-      episodes.length > 0 ? (
-        <div class="mt-10 grid gap-8 md:grid-cols-2">
-          {episodes.map((ep) => (
-            <article class="flex flex-col overflow-clip rounded-[2px] border border-stage-rule-strong bg-stage-surface">
-              {(ep.videoWebm || ep.videoMp4) ? (
-                <video
-                  controls
-                  width="1280"
-                  height="720"
-                  poster={ep.poster}
-                  preload="none"
-                  class="aspect-video w-full bg-stage"
-                >
-                  {ep.videoWebm && <source src={ep.videoWebm} type="video/webm" />}
-                  {ep.videoMp4 && <source src={ep.videoMp4} type="video/mp4" />}
-                  {ep.captionsVtt && (
-                    <track src={ep.captionsVtt} kind="captions" srclang="en-AU" label="English" />
-                  )}
-                </video>
-              ) : (
-                <img src={ep.poster} alt={ep.title} width="1280" height="720" loading="lazy" class="aspect-video w-full object-cover" />
-              )}
-              <div class="flex flex-1 flex-col p-6">
-                <p class="font-mono text-[11px] font-medium text-studio-lamp-soft tabular">
-                  Episode {ep.number} · {ep.duration} · {ep.publishedDate}
-                </p>
-                <h3 class="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-stage-ink">{ep.title}</h3>
-                <p class="mt-3 text-sm leading-relaxed text-stage-muted">{ep.summary}</p>
-                {ep.transcript && (
-                  <details class="mt-5 border-t border-stage-rule pt-4">
-                    <summary class="cursor-pointer font-mono text-[12px] font-semibold text-stage-ink hover:text-stage-cobalt">
-                      Read transcript
-                    </summary>
-                    <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-stage-muted">
-                      {ep.transcript}
-                    </p>
-                  </details>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="mt-10 grid gap-8 border border-stage-rule bg-stage-surface p-7 md:grid-cols-12 md:items-center md:p-10">
-          <div class="md:col-span-7">
-            <h3 class="display-md text-stage-ink">First episodes are in production.</h3>
-            <p class="mt-4 max-w-[58ch] text-base leading-relaxed text-stage-muted">
-              We publish episodes only once visual rendering, voice production and caption checks are complete. Temporary audio drafts and unfinished renders are kept private until release.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-4 md:col-span-5 md:justify-end">
-            <a
-              href="/newsletter"
-              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
-            >
-              <span>Join the mailing list</span>
-              <IconArrow />
-            </a>
-            <a
-              href="/writing"
-              class="inline-flex h-11 items-center rounded-[4px] border border-stage-rule-strong px-5 text-[14px] font-semibold text-stage-ink transition-colors hover:border-stage-cobalt hover:text-stage-cobalt"
-            >
-              Read engineering notes
-            </a>
-          </div>
-        </div>
-      )
-    }
   </div>
 </section>

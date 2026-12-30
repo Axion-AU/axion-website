@@ -7,7 +7,7 @@
   <div class="flex items-start justify-between gap-4 border-b border-stage-rule px-5 py-4">
     <div>
       <h2 id="studio-lightbox-title" class="text-lg font-bold tracking-[-0.02em] text-stage-ink">
-        Studio reference
+        Life at Axion
       </h2>
       <p id="studio-lightbox-caption" class="mt-1 text-sm text-stage-muted"></p>
     </div>
@@ -15,7 +15,7 @@
       type="button"
       data-lightbox-close
       class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-stage-rule-strong bg-stage-surface px-4 font-mono text-[12px] font-semibold text-stage-ink transition-colors hover:border-stage-ink hover:bg-stage-elevated"
-      aria-label="Close reference sheet"
+      aria-label="Close image viewer"
     >
       Close
     </button>
@@ -45,7 +45,7 @@
     const src = target.dataset.lightboxSrc;
     if (!dialog || !dialog.isConnected || !src || !imgEl || !titleEl || !captionEl) return;
 
-    const title = target.dataset.lightboxTitle ?? 'Studio reference';
+    const title = target.dataset.lightboxTitle ?? 'Life at Axion';
     const caption = target.dataset.lightboxCaption ?? '';
     lastTrigger = target;
     titleEl.textContent = title;

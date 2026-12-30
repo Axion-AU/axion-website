@@ -261,7 +261,7 @@ export const navSections: readonly NavSection[] = [
             label: 'Life at Axion',
             href: '/life-at-axion',
             description:
-              'The Night Shift cast, studio environments and behind-the-scenes production studies.',
+              'Our animated workplace comedy about building software with AI. One human, a team of robots and questionable working hours.',
           },
           {
             label: 'Careers',
