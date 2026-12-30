@@ -1,10 +1,30 @@
 ---
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+
+interface HeaderScene {
+  src: string;
+  fallbackSrc?: string;
+  srcsetWebp?: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 interface Props {
   eyebrow?: string;
   tone?: 'neutral' | 'dark' | 'engineering' | 'assure';
+  scene?: HeaderScene;
+  scenePosition?: string;
+  scenePriority?: boolean;
 }
 
-const { eyebrow, tone = 'neutral' } = Astro.props;
+const {
+  eyebrow,
+  tone = 'neutral',
+  scene,
+  scenePosition = 'object-center',
+  scenePriority = true,
+} = Astro.props;
 
 const headerClasses = {
   neutral: 'swiss-grid-bg border-b border-obsidian bg-chalk text-obsidian',
@@ -34,13 +54,81 @@ const introClass = {
   engineering: 'lede !text-engineering-muted [&_a:not(.link-arrow)]:text-stage-ink',
   assure: 'lede !text-assure-muted [&_a:not(.link-arrow)]:text-stage-ink',
 }[tone];
+const vignetteClass = {
+  neutral: 'studio-vignette-dark',
+  dark: 'studio-vignette-dark',
+  engineering: 'studio-vignette-engineering',
+  assure: 'studio-vignette-assure',
+}[tone];
+const mobileTopFadeClass = {
+  neutral: 'from-stage via-stage/40 to-transparent',
+  dark: 'from-stage via-stage/40 to-transparent',
+  engineering: 'from-engineering-surface via-engineering-surface/40 to-transparent',
+  assure: 'from-assure-surface via-assure-surface/40 to-transparent',
+}[tone];
 const hasMedia = Astro.slots.has('media');
 ---
 
-<header class={headerClasses}>
-  <div class="container-page pb-12 pt-12 md:pb-16 md:pt-16">
+<header class:list={[headerClasses, scene ? 'relative overflow-x-clip' : '']}>
+  {
+    scene && (
+      <div
+        class="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] overflow-hidden lg:block xl:w-[54%]"
+        aria-hidden="true"
+      >
+        <StudioPicture
+          src={scene.src}
+          fallbackSrc={scene.fallbackSrc}
+          srcsetWebp={scene.srcsetWebp}
+          sizes="(min-width: 1024px) 56vw, 1px"
+          alt=""
+          width={scene.width}
+          height={scene.height}
+          priority={scenePriority}
+          objectPosition={scenePosition}
+        />
+        <div class:list={['absolute inset-0', vignetteClass]} />
+        <div class="absolute right-8 top-8 h-5 w-5 border-r border-t border-stage-ink/20" />
+        <div class="absolute bottom-8 right-8 h-5 w-5 border-b border-r border-stage-ink/20" />
+      </div>
+    )
+  }
+
+  <div
+    class:list={[
+      'container-page',
+      scene
+        ? 'relative z-10 pb-10 pt-12 md:pb-14 md:pt-16 lg:pb-20 lg:pt-20'
+        : 'pb-12 pt-12 md:pb-16 md:pt-16',
+    ]}
+  >
     {
-      hasMedia ? (
+      scene ? (
+        <div class="max-w-2xl lg:max-w-[38rem] xl:max-w-[42rem]">
+          {
+            (eyebrow || Astro.slots.has('meta')) && (
+              <div
+                class:list={[
+                  'mb-4 flex flex-wrap items-center gap-3 border-b pb-3',
+                  metaBorderClass,
+                  tone !== 'neutral' ? '[&_.label-mono]:!text-current' : '',
+                  eyebrowClass,
+                ]}
+              >
+                {eyebrow && <span class:list={['label-mono', eyebrowClass]}>{eyebrow}</span>}
+                <slot name="meta" />
+              </div>
+            )
+          }
+          <h1 class:list={['display-xl', titleClass]}>
+            <slot name="title" />
+          </h1>
+          <div class:list={['mt-5 max-w-[56ch]', introClass]}>
+            <slot name="intro" />
+          </div>
+          <slot />
+        </div>
+      ) : hasMedia ? (
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div class="lg:col-span-7">
             {
@@ -106,4 +194,26 @@ const hasMedia = Astro.slots.has('media');
       )
     }
   </div>
+
+  {
+    scene && (
+      <div class="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9] lg:hidden">
+        <StudioPicture
+          src={scene.src}
+          fallbackSrc={scene.fallbackSrc}
+          srcsetWebp={scene.srcsetWebp}
+          sizes="(max-width: 1023px) 100vw, 1px"
+          alt={scene.alt}
+          width={scene.width}
+          height={scene.height}
+          priority={scenePriority}
+          objectPosition={scenePosition}
+        />
+        <div
+          class:list={['pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b', mobileTopFadeClass]}
+          aria-hidden="true"
+        />
+      </div>
+    )
+  }
 </header>

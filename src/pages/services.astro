@@ -7,7 +7,6 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { fdeQualities, fdeAreas, engagementSteps, commitments } from '@/data/services';
 import { site } from '@/data/site';
-import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
 import { studioScenes } from '@/data/life-at-axion';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -76,7 +75,11 @@ const faqSchema = {
   ]}
   jsonLd={[serviceJsonLd, faqSchema]}
 >
-  <PageHeader tone="engineering">
+  <PageHeader
+    tone="engineering"
+    scene={studioScenes.engineeringEthan}
+    scenePosition="object-[44%_22%]"
+  >
     <span slot="meta" class="label-mono">Engineering · Ongoing &amp; On-call</span>
     <span slot="title">On-call Software Engineering.</span>
     <p slot="intro">
@@ -94,14 +97,6 @@ const faqSchema = {
         Compare fixed-fee assessments
       </a>
     </div>
-    <StudioSceneFrame
-      slot="media"
-      scene={studioScenes.engineeringEthan}
-      tone="engineering"
-      aspectClass="aspect-[3/2]"
-      sizes="(min-width: 1024px) 38vw, 100vw"
-      priority
-    />
   </PageHeader>
 
   {/* Continuity, Flexibility, Practical expertise */}

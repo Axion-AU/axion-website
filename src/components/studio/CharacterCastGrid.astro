@@ -15,9 +15,9 @@ const { characters, variant = 'full', showDesks = false, showReferenceCard = fal
 
 {
   variant === 'full' ? (
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-px border border-stage-rule bg-stage-rule sm:grid-cols-2 lg:grid-cols-4">
       {characters.map((member) => (
-        <article class="studio-interactive-frame flex h-full flex-col overflow-clip rounded-[2px] border border-stage-rule-strong bg-stage-surface text-stage-ink">
+        <article class="studio-interactive-frame flex h-full flex-col bg-stage text-stage-ink">
           <div class="relative aspect-[237/270] w-full overflow-clip bg-studio-frame">
             <StudioPicture
               src={member.portraitSrc}
@@ -27,9 +27,11 @@ const { characters, variant = 'full', showDesks = false, showReferenceCard = fal
               height={member.portraitHeight}
               objectPosition="object-top"
             />
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex items-center justify-between gap-3 border-b border-stage-rule pb-3">
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-stage via-stage/85 to-transparent"
+              aria-hidden="true"
+            />
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-6 pb-3">
               <h3 class="text-xl font-bold tracking-[-0.02em] text-stage-ink">{member.name}</h3>
               <span
                 class="h-2.5 w-2.5 shrink-0 rounded-[1px]"
@@ -37,33 +39,33 @@ const { characters, variant = 'full', showDesks = false, showReferenceCard = fal
                 aria-hidden="true"
               />
             </div>
-            <p class="mt-2.5 font-mono text-[11px] font-medium text-studio-lamp-soft">
+          </div>
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-1">
+            <p class="font-mono text-[11px] font-medium text-studio-lamp-soft">
               {member.role}
             </p>
             <p class="mt-3 text-sm leading-relaxed text-stage-muted">{member.bio}</p>
             {showDesks && (
               <div class="mt-auto pt-5">
-                <figure class="overflow-clip rounded-[2px] border border-stage-rule bg-stage">
-                  <div class="aspect-[572/316] w-full overflow-clip">
-                    <StudioPicture
-                      src={member.deskSrc}
-                      fallbackSrc={member.deskFallbackSrc}
-                      alt={member.deskAlt}
-                      width={member.deskWidth}
-                      height={member.deskHeight}
-                    />
-                  </div>
-                  <figcaption class="px-3 py-2 font-mono text-[10px] text-stage-muted">
-                    After-hours desk study
-                  </figcaption>
-                </figure>
+                <button
+                  type="button"
+                  data-lightbox-open
+                  data-lightbox-src={member.deskSrc}
+                  data-lightbox-title={`${member.name} workstation`}
+                  data-lightbox-caption={member.deskAlt}
+                  class="link-arrow cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
+                  aria-label={`Inspect ${member.name}'s after-hours workstation study`}
+                >
+                  <span>Workstation study</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </button>
               </div>
             )}
           </div>
         </article>
       ))}
       {showReferenceCard && (
-        <aside class="studio-stage-lighting flex h-full flex-col justify-between rounded-[2px] border border-studio-lamp/40 bg-stage p-6 text-stage-ink">
+        <aside class="studio-stage-lighting flex h-full flex-col justify-between bg-stage p-6 text-stage-ink">
           <div>
             <p class="font-mono text-[11px] font-semibold text-studio-lamp-soft">
               Reference archive
@@ -93,10 +95,10 @@ const { characters, variant = 'full', showDesks = false, showReferenceCard = fal
       )}
     </div>
   ) : (
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+    <ul class="grid grid-cols-2 gap-px border border-stage-rule bg-stage-rule sm:grid-cols-4 lg:grid-cols-7">
       {characters.map((member) => (
-        <li class="studio-interactive-frame overflow-clip rounded-[2px] border border-stage-rule bg-stage-surface">
-          <div class="aspect-[237/270] w-full overflow-clip bg-studio-frame">
+        <li class="studio-interactive-frame flex flex-col bg-stage">
+          <div class="relative aspect-[237/270] w-full overflow-clip bg-studio-frame">
             <StudioPicture
               src={member.portraitSrc}
               fallbackSrc={member.portraitFallbackSrc}
@@ -105,8 +107,12 @@ const { characters, variant = 'full', showDesks = false, showReferenceCard = fal
               height={member.portraitHeight}
               objectPosition="object-top"
             />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-stage via-stage/75 to-transparent"
+              aria-hidden="true"
+            />
           </div>
-          <div class="border-t border-stage-rule px-3 py-2.5">
+          <div class="px-3 pb-3 pt-1">
             <p class="text-sm font-bold leading-tight text-stage-ink">{member.name}</p>
             <p class="mt-0.5 truncate font-mono text-[10px] text-stage-muted">{member.role}</p>
           </div>

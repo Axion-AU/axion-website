@@ -3,13 +3,11 @@ export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
-import StudioPicture from '@/components/studio/StudioPicture.astro';
-import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import CastLineupStage from '@/components/studio/CastLineupStage.astro';
 import CharacterCastGrid from '@/components/studio/CharacterCastGrid.astro';
 import LifeAtAxionMediaShelf from '@/components/studio/LifeAtAxionMediaShelf.astro';
 import StudioLightboxDialog from '@/components/studio/StudioLightboxDialog.astro';
 import {
-  castLineup,
   getPublishedEpisodes,
   studioCharacters,
   studioLocations,
@@ -50,7 +48,11 @@ const jsonLd = {
   ]}
   jsonLd={jsonLd}
 >
-  <PageHeader tone="dark">
+  <PageHeader
+    tone="dark"
+    scene={studioScenes.studioFeature}
+    scenePosition="object-[72%_32%]"
+  >
     <span slot="meta" class="label-mono">Melbourne studio · After hours</span>
     <span slot="title">Life at Axion.</span>
     <p slot="intro">
@@ -71,45 +73,24 @@ const jsonLd = {
         Studio environments
       </a>
     </div>
-    <StudioSceneFrame
-      slot="media"
-      scene={studioScenes.studioFeature}
-      tone="dark"
-      aspectClass="aspect-[16/9]"
-      sizes="(min-width: 1024px) 40vw, 100vw"
-      priority
-    />
   </PageHeader>
 
   {/* Ensemble lineup overview */}
-  <section class="surface-dark studio-stage-lighting border-b border-stage-rule-strong bg-stage text-stage-ink" aria-labelledby="ensemble-heading">
-    <div class="container-page py-12 md:py-16">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <h2 id="ensemble-heading" class="display-md text-stage-ink">One studio universe</h2>
-          <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-stage-muted">
-            Seven recurring perspectives reflecting the disciplines required to take software from a rough brief to reliable production operation.
-          </p>
-        </div>
-        <a href="#episodes" class="link-arrow shrink-0">
-          <span>Release status</span>
-          <IconArrow class="arrow h-3.5 w-3.5" />
-        </a>
+  <section class="surface-dark bg-stage pt-12 text-stage-ink md:pt-16" aria-labelledby="ensemble-heading">
+    <div class="container-page flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-end">
+      <div>
+        <h2 id="ensemble-heading" class="display-md text-stage-ink">One studio universe</h2>
+        <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-stage-muted">
+          Seven recurring perspectives reflecting the disciplines required to take software from a rough brief to reliable production operation.
+        </p>
       </div>
-
-      <figure class="studio-frame mt-8 border border-stage-rule-strong bg-stage-surface">
-        <StudioPicture
-          src={castLineup.src}
-          fallbackSrc={castLineup.fallbackSrc}
-          srcsetWebp={castLineup.srcsetWebp}
-          sizes="(min-width: 1440px) 1344px, 100vw"
-          alt={castLineup.alt}
-          width={castLineup.width}
-          height={castLineup.height}
-          imgClass="block h-auto w-full object-cover"
-        />
-      </figure>
+      <a href="#episodes" class="link-arrow shrink-0">
+        <span>Release status</span>
+        <IconArrow class="arrow h-3.5 w-3.5" />
+      </a>
     </div>
+
+    <CastLineupStage class="mt-2" />
   </section>
 
   {/* Seven-character cast grid */}

@@ -31,54 +31,64 @@ const { episodes, locations, studySheets } = Astro.props;
       </div>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {/* Panoramic three-plate studio space triptych */}
+    <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-3">
       {
         locations.map((loc) => (
-          <figure class="studio-interactive-frame flex h-full flex-col overflow-clip rounded-[2px] border border-obsidian bg-chalk-raised">
+          <figure class="studio-interactive-frame relative bg-stage text-stage-ink">
             <button
               type="button"
               data-lightbox-open
               data-lightbox-src={loc.src}
               data-lightbox-title={loc.title}
               data-lightbox-caption={loc.description}
-              class="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-[-2px]"
+              class="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px]"
               aria-label={`Inspect ${loc.title} location study`}
             >
-              <div class="aspect-[572/316] w-full overflow-clip bg-studio-frame">
-                <StudioPicture
-                  src={loc.src}
-                  fallbackSrc={loc.fallbackSrc}
-                  alt={loc.alt}
-                  width={loc.width}
-                  height={loc.height}
-                />
-              </div>
+              <StudioPicture
+                src={loc.src}
+                fallbackSrc={loc.fallbackSrc}
+                srcsetWebp={loc.srcsetWebp}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                alt={loc.alt}
+                width={loc.width}
+                height={loc.height}
+              />
+              <div
+                class="pointer-events-none absolute inset-0"
+                style="background: linear-gradient(to top, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.68) 42%, rgba(11, 13, 16, 0.08) 78%, transparent 100%);"
+                aria-hidden="true"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
+                <div>
+                  <h3 class="text-xl font-bold tracking-[-0.02em] text-stage-ink">{loc.title}</h3>
+                  <p class="mt-1.5 max-w-[36ch] text-xs leading-relaxed text-stage-ink/85 sm:text-sm">
+                    {loc.description}
+                  </p>
+                </div>
+                <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold text-studio-lamp-soft transition-colors group-hover:text-stage-ink">
+                  <span>Inspect</span>
+                  <IconArrow direction="up-right" class="h-3.5 w-3.5" />
+                </span>
+              </figcaption>
             </button>
-            <figcaption class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{loc.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-mid">{loc.description}</p>
-              </div>
-              <span class="mt-4 font-mono text-[11px] font-semibold text-cobalt-deep">
-                Location study
-              </span>
-            </figcaption>
           </figure>
         ))
       }
     </div>
 
-    <div class="mt-12 grid gap-6 border-t border-obsidian pt-12 md:grid-cols-2">
+    {/* Darkroom-matted turnaround reference sheets */}
+    <div class="mt-8 grid gap-px border border-obsidian bg-obsidian md:grid-cols-2">
       {
         studySheets.map((sheet) => (
-          <figure class="studio-interactive-frame flex h-full flex-col overflow-clip rounded-[2px] border border-obsidian bg-stage-surface text-stage-ink">
+          <figure class="studio-interactive-frame flex h-full flex-col bg-stage text-stage-ink">
             <button
               type="button"
               data-lightbox-open
               data-lightbox-src={sheet.src}
               data-lightbox-title={sheet.title}
               data-lightbox-caption={sheet.description}
-              class="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-2px]"
+              class="block w-full cursor-pointer p-4 text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px] sm:p-6"
               aria-label={`View full ${sheet.title}`}
             >
               <div class="aspect-[16/11] w-full overflow-clip bg-stage">
@@ -92,22 +102,24 @@ const { episodes, locations, studySheets } = Astro.props;
                 />
               </div>
             </button>
-            <figcaption class="flex flex-1 flex-col justify-between gap-4 border-t border-stage-rule p-6">
+            <figcaption class="flex flex-1 flex-col justify-between gap-4 px-6 pb-6 pt-1">
               <div>
                 <h3 class="text-xl font-bold tracking-[-0.02em] text-stage-ink">{sheet.title}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-stage-muted">{sheet.description}</p>
               </div>
-              <button
-                type="button"
-                data-lightbox-open
-                data-lightbox-src={sheet.src}
-                data-lightbox-title={sheet.title}
-                data-lightbox-caption={sheet.description}
-                class="link-arrow w-fit cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
-              >
-                <span>Open reference sheet</span>
-                <IconArrow class="arrow h-3.5 w-3.5" />
-              </button>
+              <div>
+                <button
+                  type="button"
+                  data-lightbox-open
+                  data-lightbox-src={sheet.src}
+                  data-lightbox-title={sheet.title}
+                  data-lightbox-caption={sheet.description}
+                  class="link-arrow cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
+                >
+                  <span>Open reference sheet</span>
+                  <IconArrow class="arrow h-3.5 w-3.5" />
+                </button>
+              </div>
             </figcaption>
           </figure>
         ))

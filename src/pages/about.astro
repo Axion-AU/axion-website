@@ -5,8 +5,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { principles, site } from '@/data/site';
-import StudioPicture from '@/components/studio/StudioPicture.astro';
-import { castLineup } from '@/data/life-at-axion';
+import CastLineupStage from '@/components/studio/CastLineupStage.astro';
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -181,22 +180,7 @@ const faqJsonLd = {
           </a>
         </div>
       </div>
-      <a
-        href="/life-at-axion"
-        class="studio-interactive-frame mt-8 block overflow-clip rounded-[2px] border border-stage-rule-strong bg-stage-surface"
-        aria-label="Explore Life at Axion"
-      >
-        <StudioPicture
-          src={castLineup.src}
-          fallbackSrc={castLineup.fallbackSrc}
-          srcsetWebp={castLineup.srcsetWebp}
-          sizes="(min-width: 1440px) 1344px, 100vw"
-          alt={castLineup.alt}
-          width={castLineup.width}
-          height={castLineup.height}
-          imgClass="block h-auto w-full object-cover"
-        />
-      </a>
+      <CastLineupStage href="/life-at-axion" ariaLabel="Explore Life at Axion" class="mt-6" />
     </div>
   </section>
 

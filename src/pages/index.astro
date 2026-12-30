@@ -13,7 +13,7 @@ import { fdeAreas, slopCheckAreas } from '@/data/services';
 import { site, slopcheck } from '@/data/site';
 import { currentWork, pastVentures } from '@/data/ventures';
 import LatestWritingCards from '@/components/writing/LatestWritingCards.astro';
-import StudioSceneFrame from '@/components/studio/StudioSceneFrame.astro';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
 import StudioBand from '@/components/studio/StudioBand.astro';
 import { studioScenes } from '@/data/life-at-axion';
 
@@ -66,70 +66,121 @@ const faqJsonLd = {
 
   <ExperienceStrip />
 
-  {/* 2. On-call Software Engineering (Cobalt / Engineering Tint) */}
-  <section class="border-b border-obsidian bg-engineering-tint" aria-labelledby="fde-heading">
-    <div class="container-page py-16 md:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
-          <p class="label-mono text-cobalt-deep">Engineering</p>
-          <h2 id="fde-heading" class="display-lg mt-3 text-obsidian">
-            Senior engineering embedded with your team.
-          </h2>
-          <p class="body-copy mt-5 max-w-[46ch]">
-            Bring a senior engineer into your team as needed to plan, build or maintain software.
-            We learn how your business operates and help decide what is worth building.
-          </p>
-          <p class="mt-4 max-w-[46ch] text-sm leading-relaxed text-ink-mid">
-            Support scales up or down without full-time hiring overhead, from{' '}
-            <a href="/prototype-rescue" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
-              five-day AI prototype rescue sprints
-            </a>{' '}
-            and{' '}
-            <a href="/slc" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
-              product scope reviews that identify the core workflow to finish first
-            </a>{' '}
-            to{' '}
-            <a href="/assess" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
-              fixed-fee technical assessments
-            </a>
-            .
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-6">
-            <a
-              href="/services"
-              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt-deep"
-            >
-              <span>See engineering services</span>
-              <IconArrow />
-            </a>
-            <a href="/contact?topic=fde" class="link-arrow">
-              <span>Discuss a partnership</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <StudioSceneFrame
-            scene={studioScenes.engineeringEthan}
-            tone="engineering"
-            aspectClass="aspect-[16/10]"
-            objectPosition="object-[50%_22%]"
-            sizes="(min-width: 1024px) 54vw, 100vw"
-            parallax
+  {/* 2. On-call Software Engineering (Light-to-Deep-Cobalt Full-Bleed Architectural Sweep) */}
+  <section
+    class="studio-eng-band-bg relative overflow-x-clip border-b border-obsidian bg-engineering-tint"
+    aria-labelledby="fde-heading"
+  >
+    {/* Desktop full-height Ethan backdrop anchored across the centre bridge */}
+    <div
+      class="studio-parallax-wrap pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      aria-hidden="true"
+    >
+      <div class="studio-parallax-media absolute inset-y-0 left-[25%] w-[52%] xl:left-[27%] xl:w-[48%]">
+        <div class="studio-mask-x h-full w-full">
+          <StudioPicture
+            src={studioScenes.engineeringEthan.src}
+            fallbackSrc={studioScenes.engineeringEthan.fallbackSrc}
+            srcsetWebp={studioScenes.engineeringEthan.srcsetWebp}
+            sizes="(min-width: 1024px) 52vw, 1px"
+            alt=""
+            width={studioScenes.engineeringEthan.width}
+            height={studioScenes.engineeringEthan.height}
+            objectPosition="object-[46%_22%]"
           />
         </div>
       </div>
+      {/* Left pale-cobalt contrast guard */}
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, #e6ecff 0%, #e6ecff 33%, rgba(230, 236, 255, 0.88) 38%, transparent 48%);"
+      />
+      {/* Right deep-cobalt contrast guard */}
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, transparent 56%, rgba(15, 31, 77, 0.86) 65%, #0f1f4d 72%, #0f1f4d 100%);"
+      />
+    </div>
 
-      <ol data-motion="1" class="mt-12 grid gap-8 border-t border-obsidian pt-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="relative z-10 lg:container-page lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+      <div class="px-5 pb-10 pt-14 sm:px-8 lg:col-span-4 lg:p-0">
+        <p class="label-mono text-cobalt-deep">Engineering</p>
+        <h2 id="fde-heading" class="display-lg mt-3 text-obsidian">
+          Senior engineering embedded with your team.
+        </h2>
+        <p class="body-copy mt-5 max-w-[44ch]">
+          Bring a senior engineer into your team as needed to plan, build or maintain software.
+          We learn how your business operates and help decide what is worth building.
+        </p>
+        <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-mid">
+          Support scales up or down without full-time hiring overhead, from{' '}
+          <a href="/prototype-rescue" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+            five-day AI prototype rescue sprints
+          </a>{' '}
+          and{' '}
+          <a href="/slc" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+            product scope reviews that identify the core workflow to finish first
+          </a>{' '}
+          to{' '}
+          <a href="/assess" class="text-obsidian underline decoration-cobalt underline-offset-4 hover:text-cobalt">
+            fixed-fee technical assessments
+          </a>
+          .
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <a
+            href="/services"
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-cobalt px-5 text-[14px] font-semibold text-chalk-raised transition-colors hover:bg-cobalt-deep"
+          >
+            <span>See engineering services</span>
+            <IconArrow />
+          </a>
+          <a href="/contact?topic=fde" class="link-arrow">
+            <span>Discuss a partnership</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      {/* Mobile & Tablet full-bleed Ethan vertical bridge from tint to deep navy */}
+      <div class="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8] lg:hidden">
+        <StudioPicture
+          src={studioScenes.engineeringEthan.src}
+          fallbackSrc={studioScenes.engineeringEthan.fallbackSrc}
+          srcsetWebp={studioScenes.engineeringEthan.srcsetWebp}
+          sizes="(max-width: 1023px) 100vw, 1px"
+          alt={studioScenes.engineeringEthan.alt}
+          width={studioScenes.engineeringEthan.width}
+          height={studioScenes.engineeringEthan.height}
+          objectPosition="object-[46%_20%]"
+        />
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-engineering-tint to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-engineering-surface to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Desktop open window revealing Ethan unobstructed */}
+      <div class="hidden lg:col-span-4 lg:block" aria-hidden="true" />
+
+      <ol
+        data-motion="1"
+        class="surface-dark grid gap-6 bg-engineering-surface px-5 py-12 text-stage-ink sm:grid-cols-2 sm:px-8 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-stage-cobalt/25 lg:bg-transparent lg:p-0 lg:pl-4 xl:pl-8"
+      >
         {
           fdeAreas.map((area, idx) => (
-            <li data-motion-row class="flex flex-col gap-3">
-              <span class="index-condensed inline-flex h-7 w-7 items-center justify-center bg-cobalt text-sm text-chalk-raised">
+            <li data-motion-row class="flex items-start gap-4 lg:py-4 lg:first:pt-0 lg:last:pb-0">
+              <span class="index-condensed inline-flex h-7 w-7 shrink-0 items-center justify-center bg-cobalt text-sm text-chalk-raised">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian">{area.title}</h3>
-              <p class="text-sm leading-relaxed text-ink-mid">{area.summary}</p>
+              <div>
+                <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-engineering-muted">{area.summary}</p>
+              </div>
             </li>
           ))
         }
@@ -137,79 +188,136 @@ const faqJsonLd = {
     </div>
   </section>
 
-  {/* 3. Axion Assure & SlopCheck (Dark Stage + Orange + Assure Surface) */}
-  <section class="assure-gradient surface-dark border-b border-stage-rule-strong bg-obsidian text-stage-ink" aria-labelledby="slopcheck-heading">
-    <div class="container-page py-16 md:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
-          <h2 id="slopcheck-heading" class="display-lg text-stage-ink">
-            Verify codebases and tender claims before launch.
-          </h2>
-          <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-stage-muted">
-            SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
-            public GitHub repository, private local ZIP archive, or live web URL, or order an
-            A$79 incl. GST whole-repository report.
-          </p>
-          <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-stage-muted">
-            Part of{' '}
-            <a href="/assure" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-              Axion Assure
-            </a>
-            , alongside{' '}
-            <a href="/tender-check" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-              Australian tender and grant claim checks
-            </a>{' '}
-            and free open-source continuous integration tools that verify report citations and
-            flaky tests. Outside engineers also contribute to those tools under the same independent
-            review standard described below, listed on our{' '}
-            <a href="/contributors" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
-              contributors page
-            </a>
-            .
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-6">
-            <a
-              href={slopcheck.url}
-              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-chalk-ash"
-            >
-              <span>Run free assessment</span>
-              <IconArrow direction="up-right" />
-            </a>
-            <a href="/slopcheck" class="link-arrow">
-              <span>How SlopCheck works</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-            <a href="/assure" class="link-arrow">
-              <span>See Axion Assure</span>
-              <IconArrow class="arrow h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <StudioSceneFrame
-            scene={studioScenes.assureStallard}
-            tone="assure"
-            aspectClass="aspect-[16/10]"
-            objectPosition="object-[50%_26%]"
-            sizes="(min-width: 1024px) 54vw, 100vw"
-            parallax
+  {/* 3. Axion Assure & SlopCheck (Full-Bleed Obsidian Darkroom with Gaze-Directed Verification Panel) */}
+  <section
+    class="surface-dark surface-assure relative overflow-x-clip border-b border-stage-rule-strong bg-stage text-stage-ink"
+    aria-labelledby="slopcheck-heading"
+  >
+    {/* Desktop full-height Stallard darkroom backdrop */}
+    <div
+      class="studio-parallax-wrap pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(ellipse 42% 65% at 72% 48%, rgba(255, 90, 51, 0.1), transparent 72%);"
+      />
+      <div class="studio-parallax-media absolute inset-y-0 left-[24%] w-[64%]">
+        <div class="studio-mask-x h-full w-full">
+          <StudioPicture
+            src={studioScenes.assureStallard.src}
+            fallbackSrc={studioScenes.assureStallard.fallbackSrc}
+            srcsetWebp={studioScenes.assureStallard.srcsetWebp}
+            sizes="(min-width: 1024px) 64vw, 1px"
+            alt=""
+            width={studioScenes.assureStallard.width}
+            height={studioScenes.assureStallard.height}
+            objectPosition="object-[42%_26%]"
           />
         </div>
       </div>
+      {/* Left obsidian scrim guarding commercial copy */}
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, #0b0d10 0%, #0b0d10 34%, rgba(11, 13, 16, 0.9) 40%, transparent 49%);"
+      />
+      {/* Right warm-dark vignette anchoring the verification panel */}
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, transparent 60%, rgba(11, 13, 16, 0.72) 72%, rgba(11, 13, 16, 0.92) 88%, #0b0d10 100%);"
+      />
+    </div>
 
-      <div data-motion="1" class="mt-12 grid gap-px border border-stage-rule-strong bg-stage-rule text-stage-ink sm:grid-cols-2 lg:grid-cols-4">
-        {
-          slopCheckAreas.map((area, idx) => (
-            <div data-motion-row class="flex flex-col gap-2 bg-stage/90 p-6">
-              <span class="index-condensed text-base text-stage-vermilion">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
-              <p class="mt-0.5 text-sm leading-relaxed text-stage-muted">{area.question}</p>
-            </div>
-          ))
-        }
+    <div class="relative z-10 lg:container-page lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+      <div class="px-5 pb-10 pt-14 sm:px-8 lg:col-span-4 lg:p-0">
+        <h2 id="slopcheck-heading" class="display-lg text-stage-ink">
+          Verify codebases and tender claims before launch.
+        </h2>
+        <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-stage-muted">
+          SlopCheck is our self-service software audit tool. Run a free in-browser scan on a
+          public GitHub repository, private local ZIP archive, or live web URL, or order an
+          A$79 incl. GST whole-repository report.
+        </p>
+        <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-stage-muted">
+          Part of{' '}
+          <a href="/assure" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+            Axion Assure
+          </a>
+          , alongside{' '}
+          <a href="/tender-check" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+            Australian tender and grant claim checks
+          </a>{' '}
+          and free open-source continuous integration tools that verify report citations and
+          flaky tests. Outside engineers also contribute to those tools under the same independent
+          review standard described below, listed on our{' '}
+          <a href="/contributors" class="font-semibold text-stage-ink underline decoration-stage-rule-strong underline-offset-4 hover:text-stage-cobalt">
+            contributors page
+          </a>
+          .
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a
+            href={slopcheck.url}
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-chalk-raised px-5 text-[14px] font-semibold text-obsidian transition-colors hover:bg-chalk-ash"
+          >
+            <span>Run free assessment</span>
+            <IconArrow direction="up-right" />
+          </a>
+          <a href="/slopcheck" class="link-arrow">
+            <span>How SlopCheck works</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+          <a href="/assure" class="link-arrow">
+            <span>See Axion Assure</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      {/* Mobile & Tablet full-bleed Stallard bridge */}
+      <div class="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8] lg:hidden">
+        <StudioPicture
+          src={studioScenes.assureStallard.src}
+          fallbackSrc={studioScenes.assureStallard.fallbackSrc}
+          srcsetWebp={studioScenes.assureStallard.srcsetWebp}
+          sizes="(max-width: 1023px) 100vw, 1px"
+          alt={studioScenes.assureStallard.alt}
+          width={studioScenes.assureStallard.width}
+          height={studioScenes.assureStallard.height}
+          objectPosition="object-[46%_26%]"
+        />
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-stage to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-stage to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Desktop open window revealing Stallard and magnifying glass unobstructed */}
+      <div class="hidden lg:col-span-4 lg:block" aria-hidden="true" />
+
+      <div class="px-5 pb-14 pt-6 sm:px-8 lg:col-span-4 lg:p-0">
+        <div
+          data-motion="1"
+          class="divide-y divide-stage-rule border border-stage-vermilion/35 border-t-2 border-t-stage-vermilion bg-stage/86 backdrop-blur-md"
+        >
+          {
+            slopCheckAreas.map((area, idx) => (
+              <div data-motion-row class="flex items-start gap-4 px-5 py-4">
+                <span class="index-condensed pt-0.5 text-base text-stage-vermilion">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">{area.title}</h3>
+                  <p class="mt-0.5 text-sm leading-relaxed text-stage-muted">{area.question}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

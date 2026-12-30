@@ -300,6 +300,107 @@
     );
   }
 
+  /* Tone-matched directional scrims for edge-to-edge PageHeader backdrops */
+  .studio-vignette-engineering {
+    background:
+      linear-gradient(
+        90deg,
+        #0f1f4d 0%,
+        rgba(15, 31, 77, 0.96) 14%,
+        rgba(15, 31, 77, 0.72) 32%,
+        rgba(15, 31, 77, 0.2) 58%,
+        rgba(15, 31, 77, 0.28) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(15, 31, 77, 0.65) 0%,
+        transparent 18%,
+        transparent 82%,
+        rgba(15, 31, 77, 0.72) 100%
+      );
+  }
+
+  .studio-vignette-assure {
+    background:
+      linear-gradient(
+        90deg,
+        #2b130d 0%,
+        rgba(43, 19, 13, 0.96) 14%,
+        rgba(43, 19, 13, 0.74) 32%,
+        rgba(43, 19, 13, 0.22) 58%,
+        rgba(43, 19, 13, 0.28) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(43, 19, 13, 0.62) 0%,
+        transparent 18%,
+        transparent 82%,
+        rgba(43, 19, 13, 0.74) 100%
+      );
+  }
+
+  .studio-vignette-dark {
+    background:
+      linear-gradient(
+        90deg,
+        #0b0d10 0%,
+        rgba(11, 13, 16, 0.96) 14%,
+        rgba(11, 13, 16, 0.72) 32%,
+        rgba(11, 13, 16, 0.18) 58%,
+        rgba(11, 13, 16, 0.26) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.6) 0%,
+        transparent 18%,
+        transparent 82%,
+        rgba(11, 13, 16, 0.7) 100%
+      );
+  }
+
+  /* Horizontal alpha feathering for multi-zone full-bleed character bands */
+  .studio-mask-x {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 18%,
+      #000 80%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 18%,
+      #000 80%,
+      transparent 100%
+    );
+  }
+
+  /* Perimeter dissolve calibrated to melt cast-lineup studio edges into obsidian */
+  .studio-mask-cast {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Homepage Engineering band light-to-deep-cobalt architectural split */
+  @media (min-width: 64rem) {
+    .studio-eng-band-bg {
+      background: linear-gradient(
+        90deg,
+        #e6ecff 0%,
+        #e6ecff 44%,
+        #0f1f4d 58%,
+        #0f1f4d 100%
+      );
+    }
+  }
+
   .surface-dark .link-arrow {
     color: var(--color-stage-ink);
   }

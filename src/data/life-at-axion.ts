@@ -37,6 +37,7 @@ export interface StudioLocation {
   description: string;
   src: string;
   fallbackSrc: string;
+  srcsetWebp?: string;
   width: number;
   height: number;
   alt: string;
@@ -82,7 +83,12 @@ export const castLineup = {
 } as const;
 
 export const studioScenes: Record<
-  'heroNightShift' | 'engineeringEthan' | 'assureStallard' | 'studioFeature',
+  | 'heroNightShift'
+  | 'engineeringEthan'
+  | 'assureStallard'
+  | 'studioFeature'
+  | 'infrastructureHeader'
+  | 'workshopHeader',
   StudioScene
 > = {
   heroNightShift: {
@@ -134,6 +140,30 @@ export const studioScenes: Record<
     height: 756,
     alt: 'Ethan and Stallard in discussion at the dark Axion studio desk, framed by a cinema camera silhouette in the foreground.',
     caption: 'Life at Axion: behind-the-scenes stories from our Melbourne studio.',
+    lightingTone: 'dark',
+    assetOrigin: 'night-shift-scene',
+  },
+  infrastructureHeader: {
+    id: 'infrastructure-header',
+    src: '/images/life-at-axion/locations/infrastructure-1344w.webp',
+    fallbackSrc: '/images/life-at-axion/locations/infrastructure-1200w.jpg',
+    srcsetWebp:
+      '/images/life-at-axion/locations/infrastructure-640w.webp 640w, /images/life-at-axion/locations/infrastructure-960w.webp 960w, /images/life-at-axion/locations/infrastructure-1344w.webp 1344w',
+    width: 1344,
+    height: 756,
+    alt: 'Rows of dark server racks lit with subtle cyan and amber status lights in the after-hours studio.',
+    lightingTone: 'engineering',
+    assetOrigin: 'night-shift-scene',
+  },
+  workshopHeader: {
+    id: 'workshop-header',
+    src: '/images/life-at-axion/locations/workshop-1344w.webp',
+    fallbackSrc: '/images/life-at-axion/locations/workshop-1200w.jpg',
+    srcsetWebp:
+      '/images/life-at-axion/locations/workshop-640w.webp 640w, /images/life-at-axion/locations/workshop-960w.webp 960w, /images/life-at-axion/locations/workshop-1344w.webp 1344w',
+    width: 1344,
+    height: 756,
+    alt: 'The Axion Workshop desk illuminated by warm globe lamps against dark night windows.',
     lightingTone: 'dark',
     assetOrigin: 'night-shift-scene',
   },
@@ -268,8 +298,8 @@ export const studioLocations: StudioLocation[] = [
     description: 'The main desk where product scope, code reviews and studio prototypes take shape after hours.',
     src: '/images/life-at-axion/locations/workshop.webp',
     fallbackSrc: '/images/life-at-axion/locations/workshop.jpg',
-    width: 572,
-    height: 316,
+    width: 960,
+    height: 600,
     alt: 'The Axion Workshop desk illuminated by warm globe lamps against dark night windows.',
     group: 'space',
   },
@@ -279,8 +309,8 @@ export const studioLocations: StudioLocation[] = [
     description: 'Server racks and reliability checks representing deployment discipline, monitoring and continuous integration.',
     src: '/images/life-at-axion/locations/infrastructure.webp',
     fallbackSrc: '/images/life-at-axion/locations/infrastructure.jpg',
-    width: 572,
-    height: 316,
+    width: 960,
+    height: 600,
     alt: 'Rows of dark server racks lit with subtle cyan and amber status lights in the after-hours studio.',
     group: 'space',
   },

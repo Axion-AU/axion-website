@@ -178,29 +178,31 @@ export default function AxionHeroStage() {
             </a>
           </div>
         </div>
+      </div>
 
-        {/* Mobile & Tablet intentional framed Night Shift visual (tight 16:10 crop, zero text over characters) */}
-        <figure className="studio-frame mt-8 border border-stage-rule-strong lg:hidden">
-          <div className="aspect-[16/10] w-full overflow-clip">
-            <picture className="block h-full w-full">
-              <source
-                type="image/webp"
-                srcSet="/images/life-at-axion/scenes/hero-night-shift-mobile-640w.webp 640w, /images/life-at-axion/scenes/hero-night-shift-mobile-960w.webp 960w"
-                sizes="(max-width: 1023px) 100vw, 1px"
-              />
-              <img
-                src="/images/life-at-axion/scenes/hero-night-shift-mobile-960w.jpg"
-                alt={heroScene.alt}
-                width={960}
-                height={600}
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="block h-full w-full object-cover object-center"
-              />
-            </picture>
-          </div>
-        </figure>
+      {/* Mobile & Tablet full-bleed Night Shift visual melted into the obsidian stage */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[21/10] lg:hidden">
+        <picture className="block h-full w-full">
+          <source
+            type="image/webp"
+            srcSet="/images/life-at-axion/scenes/hero-night-shift-mobile-640w.webp 640w, /images/life-at-axion/scenes/hero-night-shift-mobile-960w.webp 960w"
+            sizes="(max-width: 1023px) 100vw, 1px"
+          />
+          <img
+            src="/images/life-at-axion/scenes/hero-night-shift-mobile-960w.jpg"
+            alt={heroScene.alt}
+            width={960}
+            height={600}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            className="block h-full w-full object-cover object-center"
+          />
+        </picture>
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-stage via-stage/35 to-transparent"
+          aria-hidden="true"
+        />
       </div>
 
       {/* Two Customer Journeys */}
