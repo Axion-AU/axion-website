@@ -10,6 +10,7 @@ import slopcheckReportSummary from '@/assets/slopcheck-report-summary.png';
 import slopcheckReportTickets from '@/assets/slopcheck-report-tickets.png';
 import { site, slopcheck } from '@/data/site';
 import { slopCheckAreas, slopCheckTiers } from '@/data/services';
+import { studioScenes } from '@/data/life-at-axion';
 
 const situations = [
   {
@@ -130,7 +131,11 @@ const slopcheckJsonLd = [
   ]}
   jsonLd={slopcheckJsonLd}
 >
-  <PageHeader tone="assure">
+  <PageHeader
+    tone="assure"
+    scene={studioScenes.assureStallard}
+    scenePosition="object-[42%_26%]"
+  >
     <span slot="meta" class="label-mono">Axion Assure · Self-service code &amp; web audit</span>
     <span slot="title">Find code and website issues before launch.</span>
     <p slot="intro">

@@ -7,6 +7,7 @@ import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { currentWork, pastVentures } from '@/data/ventures';
 import { site } from '@/data/site';
+import { studioScenes } from '@/data/life-at-axion';
 
 const liveVenture = pastVentures.find((v) => v.slug === 'tie')!;
 const archivedVentures = pastVentures.filter(
@@ -49,7 +50,11 @@ const faqJsonLd = {
   breadcrumbs={[{ name: 'Ventures', href: '/ventures' }]}
   jsonLd={[portfolioJsonLd, faqJsonLd]}
 >
-  <PageHeader tone="dark">
+  <PageHeader
+    tone="dark"
+    scene={studioScenes.workshopHeader}
+    scenePosition="object-[58%_42%]"
+  >
     <span slot="meta" class="label-mono">Ventures · Studio portfolio</span>
     <span slot="title">Independent software ventures and civic technology.</span>
     <p slot="intro">

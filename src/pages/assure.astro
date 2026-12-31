@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
+import { studioScenes } from '@/data/life-at-axion';
 
 const faqEntries = [
   {
@@ -158,7 +159,11 @@ const products = [
   ]}
   jsonLd={jsonLd}
 >
-  <PageHeader tone="assure">
+  <PageHeader
+    tone="assure"
+    scene={studioScenes.assureStallard}
+    scenePosition="object-[42%_26%]"
+  >
     <span slot="title">Verify code, documents, and release gates before launch.</span>
     <p slot="intro">
       Axion Assure brings our automated verification tools and senior-engineer reviews together:

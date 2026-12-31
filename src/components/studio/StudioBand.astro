@@ -1,0 +1,149 @@
+---
+import IconArrow from '@/components/IconArrow.astro';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import CastLineupStage from '@/components/studio/CastLineupStage.astro';
+import type { StudioScene } from '@/data/life-at-axion';
+
+interface Props {
+  id: string;
+  heading: string;
+  tagline?: string;
+  summary: string;
+  scene: StudioScene;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  showCastStrip?: boolean;
+  tone?: 'dark' | 'engineering' | 'assure';
+}
+
+const {
+  id,
+  heading,
+  tagline,
+  summary,
+  scene,
+  primaryCta,
+  secondaryCta,
+  showCastStrip = false,
+  tone = 'dark',
+} = Astro.props;
+
+const bandClass = {
+  dark: 'surface-dark border-b border-stage-rule-strong bg-stage text-stage-ink',
+  engineering:
+    'surface-dark border-b border-stage-rule-strong bg-engineering-surface text-stage-ink',
+  assure: 'surface-dark surface-assure border-b border-stage-rule-strong bg-assure-surface text-stage-ink',
+}[tone];
+
+const desktopVignette = {
+  dark: 'studio-vignette-left',
+  engineering: 'studio-vignette-engineering',
+  assure: 'studio-vignette-assure',
+}[tone];
+
+const mobileTopFade = {
+  dark: 'from-stage via-stage/35 to-transparent',
+  engineering: 'from-engineering-surface via-engineering-surface/35 to-transparent',
+  assure: 'from-assure-surface via-assure-surface/35 to-transparent',
+}[tone];
+---
+
+<section class={bandClass} aria-labelledby={id}>
+  <div class="relative overflow-x-clip border-b border-stage-rule">
+    {/* Desktop full-bleed studio stage */}
+    <div
+      class="studio-parallax-wrap pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      aria-hidden="true"
+    >
+      <div class="studio-parallax-media absolute inset-0 h-full w-full">
+        <StudioPicture
+          src={scene.src}
+          fallbackSrc={scene.fallbackSrc}
+          srcsetWebp={scene.srcsetWebp}
+          sizes="(min-width: 1024px) 100vw, 1px"
+          alt=""
+          width={scene.width}
+          height={scene.height}
+          objectPosition="object-[76%_35%]"
+        />
+      </div>
+      <div class:list={['absolute inset-0', desktopVignette]} />
+      <div
+        class="studio-lamp-breathe absolute right-[6%] top-[-12%] h-[58%] w-[32%] rounded-full"
+        style="background: radial-gradient(circle, rgba(245, 185, 99, 0.16) 0%, rgba(245, 185, 99, 0.03) 55%, transparent 72%);"
+      />
+      <div class="absolute right-8 top-8 h-5 w-5 border-r border-t border-stage-ink/20" />
+      <div class="absolute bottom-8 right-8 h-5 w-5 border-b border-r border-studio-lamp/35" />
+    </div>
+
+    <div class="container-page relative z-10 flex items-center pb-10 pt-16 md:pt-20 lg:min-h-[34rem] lg:py-24">
+      <div class="max-w-[34rem]">
+        <h2 id={id} class="display-lg text-stage-ink">{heading}</h2>
+        {tagline && (
+          <p class="mt-3 text-lg font-bold tracking-[-0.02em] text-stage-ink/95">{tagline}</p>
+        )}
+        <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-stage-ink/85">{summary}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <a
+            href={primaryCta.href}
+            class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+          >
+            <span>{primaryCta.label}</span>
+            <IconArrow />
+          </a>
+          {
+            secondaryCta && (
+              <a href={secondaryCta.href} class="link-arrow">
+                <span>{secondaryCta.label}</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {/* Mobile & Tablet full-bleed scene */}
+    <div class="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[21/10] lg:hidden">
+      <StudioPicture
+        src={scene.src}
+        fallbackSrc={scene.fallbackSrc}
+        srcsetWebp={scene.srcsetWebp}
+        sizes="(max-width: 1023px) 100vw, 1px"
+        alt={scene.alt}
+        width={scene.width}
+        height={scene.height}
+        objectPosition="object-[68%_32%]"
+      />
+      <div
+        class:list={['pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b', mobileTopFade]}
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+
+  {
+    showCastStrip && (
+      <div class="bg-stage pt-10 md:pt-12">
+        <div class="container-page flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
+          <div>
+            <h3 class="text-base font-bold tracking-[-0.015em] text-stage-ink">
+              Meet the cast
+            </h3>
+            <p class="mt-1 text-sm text-stage-muted">
+              Ethan, Stallard and the rest of the team.
+            </p>
+          </div>
+          <a href="/life-at-axion#cast" class="link-arrow shrink-0">
+            <span>Meet everyone</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+        <CastLineupStage
+          href="/life-at-axion#cast"
+          ariaLabel="Meet the Life at Axion cast"
+        />
+      </div>
+    )
+  }
+</section>

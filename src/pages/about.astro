@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { principles, site } from '@/data/site';
+import CastLineupStage from '@/components/studio/CastLineupStage.astro';
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -160,6 +161,26 @@ const faqJsonLd = {
           Ethan Cornwill · Founder, {site.legalName} · ABN {site.abn}
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="surface-dark border-t border-stage-rule-strong bg-stage text-stage-ink" aria-labelledby="studio-cast-heading">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-6">
+          <h2 id="studio-cast-heading" class="display-md text-stage-ink">Life at Axion</h2>
+          <p class="mt-4 max-w-[54ch] text-base leading-relaxed text-stage-muted">
+            Alongside client delivery and software verification, we make Life at Axion, an animated workplace comedy inspired by real events at the studio. Not necessarily accurate depictions of them.
+          </p>
+        </div>
+        <div class="md:col-span-6 md:flex md:justify-end">
+          <a href="/life-at-axion" class="link-arrow">
+            <span>Explore the show</span>
+            <IconArrow class="arrow h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+      <CastLineupStage href="/life-at-axion" ariaLabel="Explore Life at Axion" class="mt-6" />
     </div>
   </section>
 

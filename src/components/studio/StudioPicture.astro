@@ -1,0 +1,46 @@
+---
+interface Props {
+  src: string;
+  fallbackSrc?: string;
+  srcsetWebp?: string;
+  sizes?: string;
+  alt: string;
+  width: number;
+  height: number;
+  priority?: boolean;
+  class?: string;
+  imgClass?: string;
+  objectPosition?: string;
+}
+
+const {
+  src,
+  fallbackSrc,
+  srcsetWebp,
+  sizes = '100vw',
+  alt,
+  width,
+  height,
+  priority = false,
+  class: pictureClass = 'block h-full w-full',
+  imgClass = 'block h-full w-full object-cover',
+  objectPosition = 'object-center',
+} = Astro.props;
+
+const webpSrcset = srcsetWebp || src;
+const imgSrc = fallbackSrc || src;
+---
+
+<picture class={pictureClass}>
+  <source type="image/webp" srcset={webpSrcset} sizes={srcsetWebp ? sizes : undefined} />
+  <img
+    src={imgSrc}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding={priority ? 'sync' : 'async'}
+    class:list={[imgClass, objectPosition]}
+  />
+</picture>

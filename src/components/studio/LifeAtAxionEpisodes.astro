@@ -1,0 +1,138 @@
+---
+import IconArrow from '@/components/IconArrow.astro';
+import CastLineupStage from '@/components/studio/CastLineupStage.astro';
+import type { StudioEpisode } from '@/data/life-at-axion';
+
+interface Props {
+  episodes: StudioEpisode[];
+}
+
+const { episodes } = Astro.props;
+---
+
+<section
+  id="episodes"
+  class="surface-dark bg-stage pt-16 text-stage-ink scroll-mt-24 md:pt-20"
+  aria-labelledby="episodes-heading"
+>
+  <div class="container-page">
+    {
+      episodes.length > 0 ? (
+        <>
+          <div class="flex flex-col justify-between gap-6 border-b border-stage-rule pb-6 md:flex-row md:items-end">
+            <div>
+              <h2 id="episodes-heading" class="display-lg text-stage-ink">Episodes and clips</h2>
+              <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-stage-muted">
+                Stories from the wonderfully unpredictable world of building software with AI.
+              </p>
+            </div>
+            <a href="/newsletter" class="link-arrow shrink-0">
+              <span>Get release updates</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-8 md:grid-cols-2">
+            {episodes.map((ep) => (
+              <article class="flex flex-col overflow-clip border border-stage-rule-strong bg-stage-surface">
+                {ep.videoWebm || ep.videoMp4 ? (
+                  <video
+                    controls
+                    width="1280"
+                    height="720"
+                    poster={ep.poster}
+                    preload="none"
+                    class="aspect-video w-full bg-stage"
+                  >
+                    {ep.videoWebm && <source src={ep.videoWebm} type="video/webm" />}
+                    {ep.videoMp4 && <source src={ep.videoMp4} type="video/mp4" />}
+                    {ep.captionsVtt && (
+                      <track src={ep.captionsVtt} kind="captions" srclang="en-AU" label="English" />
+                    )}
+                  </video>
+                ) : (
+                  <img
+                    src={ep.poster}
+                    alt={ep.title}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    class="aspect-video w-full object-cover"
+                  />
+                )}
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="font-mono text-[11px] font-medium text-studio-lamp-soft tabular">
+                    {ep.format === 'trailer'
+                      ? 'Trailer'
+                      : ep.format === 'clip'
+                        ? 'Clip'
+                        : `Episode ${ep.number}`}{' '}
+                    · {ep.duration} · {ep.publishedDate}
+                  </p>
+                  <h3 class="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-stage-ink">
+                    {ep.title}
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-stage-muted">{ep.summary}</p>
+                  {ep.quote && (
+                    <blockquote class="mt-4 border-l-2 border-stage-vermilion pl-4 text-sm italic text-stage-ink/90">
+                      “{ep.quote}”
+                    </blockquote>
+                  )}
+                  {ep.relatedLinks && ep.relatedLinks.length > 0 && (
+                    <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-stage-rule pt-4">
+                      {ep.relatedLinks.map((link) => (
+                        <a href={link.href} class="link-arrow">
+                          <span>{link.label}</span>
+                          <IconArrow class="arrow h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  {ep.transcript && (
+                    <details class="mt-5 border-t border-stage-rule pt-4">
+                      <summary class="cursor-pointer font-mono text-[12px] font-semibold text-stage-ink hover:text-stage-cobalt">
+                        Read transcript
+                      </summary>
+                      <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-stage-muted">
+                        {ep.transcript}
+                      </p>
+                    </details>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <h2 id="episodes-heading" class="display-lg text-stage-ink">
+              Season One. Coming soon.
+            </h2>
+            <p class="mt-4 max-w-[46ch] text-lg font-semibold leading-snug tracking-[-0.015em] text-stage-ink/90">
+              Good intentions. Questionable interpretations. Surprisingly complicated solutions to remarkably simple problems.
+            </p>
+            <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-stage-muted">
+              Follow Life at Axion for stories from the wonderfully unpredictable world of building software with AI.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 md:col-span-5 md:justify-end">
+            <a
+              href="/newsletter"
+              class="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
+            >
+              <span>Get release updates</span>
+              <IconArrow />
+            </a>
+            <a href="#cast" class="link-arrow">
+              <span>Meet the cast</span>
+              <IconArrow class="arrow h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <CastLineupStage class="mt-10 md:mt-12" />
+</section>

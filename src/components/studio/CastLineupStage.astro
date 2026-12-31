@@ -1,0 +1,70 @@
+---
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import { castLineup } from '@/data/life-at-axion';
+
+interface Props {
+  href?: string;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const { href, ariaLabel = 'Explore the Life at Axion cast', class: extraClass = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative overflow-x-clip border-b border-stage-rule bg-stage',
+    extraClass,
+  ]}
+>
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(ellipse 75% 88% at 50% 62%, rgba(56, 42, 60, 0.4) 0%, rgba(11, 13, 16, 0) 76%);"
+    aria-hidden="true"
+  />
+  {
+    href ? (
+      <a
+        href={href}
+        aria-label={ariaLabel}
+        class="studio-interactive-frame relative block w-full focus-visible:outline-offset-[-4px]"
+      >
+        <div class="studio-mask-cast relative mx-auto max-w-[78rem]">
+          <StudioPicture
+            src={castLineup.src}
+            fallbackSrc={castLineup.fallbackSrc}
+            srcsetWebp={castLineup.srcsetWebp}
+            sizes="(min-width: 1280px) 1248px, 100vw"
+            alt={castLineup.alt}
+            width={castLineup.width}
+            height={castLineup.height}
+            imgClass="block h-auto w-full object-cover"
+          />
+        </div>
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-stage via-stage/55 to-transparent"
+          aria-hidden="true"
+        />
+      </a>
+    ) : (
+      <div class="relative w-full">
+        <div class="studio-mask-cast relative mx-auto max-w-[78rem]">
+          <StudioPicture
+            src={castLineup.src}
+            fallbackSrc={castLineup.fallbackSrc}
+            srcsetWebp={castLineup.srcsetWebp}
+            sizes="(min-width: 1280px) 1248px, 100vw"
+            alt={castLineup.alt}
+            width={castLineup.width}
+            height={castLineup.height}
+            imgClass="block h-auto w-full object-cover"
+          />
+        </div>
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-stage via-stage/55 to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+    )
+  }
+</div>

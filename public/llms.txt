@@ -26,6 +26,7 @@
 
 ## Company, Writing & Research
 - [About Axion](https://axionventures.com.au/about): Studio background, operating principles, and accountability.
+- [Life at Axion](https://axionventures.com.au/life-at-axion): Animated workplace comedy from Axion Ventures inspired by building software with AI. Introduces the cast, recurring settings and upcoming Season One releases (dramatised entertainment, not a documentary of studio operations).
 - [Engineering Writing](https://axionventures.com.au/writing): Evidence-backed technical guides and benchmarks. RSS feed: https://axionventures.com.au/rss.xml
 - [Axion Research](https://axionventures.com.au/research): Empirical studies with downloadable CSV/JSON datasets and reproducible scripts, including the 200-repository agent-instruction census, MergeGate CI study, and Victorian transport scores.
 - [Careers](https://axionventures.com.au/careers): Working culture, honest hiring status (currently no salaried vacancies), specialist contracting, formal student placements, venture collaboration, and expressions of interest.
