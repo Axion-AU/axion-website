@@ -99,7 +99,7 @@ const hasMedia = Astro.slots.has('media');
       'container-page',
       scene
         ? 'relative z-10 pb-10 pt-12 md:pb-14 md:pt-16 lg:pb-20 lg:pt-20'
-        : 'pb-12 pt-12 md:pb-16 md:pt-16',
+        : 'py-12 md:py-16',
     ]}
   >
     {
@@ -160,7 +160,7 @@ const hasMedia = Astro.slots.has('media');
         </div>
       ) : (
         <>
-          <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
+          <div class="grid gap-6 md:grid-cols-12 md:items-start md:gap-12">
             <div class="md:col-span-7">
               <h1 class:list={['display-xl', titleClass]}>
                 <slot name="title" />
