@@ -9,6 +9,7 @@ export default function AxionHeroStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const mediaLayerRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<HeroMode>('equilibrium');
+  const [isAutonomous, setIsAutonomous] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -17,7 +18,6 @@ export default function AxionHeroStage() {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-    if (motionQuery.matches || !pointerQuery.matches) return;
 
     let rafId = 0;
     let targetX = 0;
@@ -31,7 +31,7 @@ export default function AxionHeroStage() {
     }
 
     function onMove(event: PointerEvent) {
-      if (motionQuery.matches) return;
+      if (motionQuery.matches || !pointerQuery.matches) return;
       const rect = section!.getBoundingClientRect();
       const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
       const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
@@ -46,33 +46,137 @@ export default function AxionHeroStage() {
       if (!rafId) rafId = window.requestAnimationFrame(applyShift);
     }
 
-    function onMotionChange() {
-      if (motionQuery.matches && mediaLayer) {
-        mediaLayer.style.transform = '';
+    // Autonomous mobile/touch choreography: gentle transitions without extra controls.
+    const sequence: ReadonlyArray<{ mode: HeroMode; ms: number }> = [
+      { mode: 'equilibrium', ms: 2600 },
+      { mode: 'fde', ms: 3800 },
+      { mode: 'equilibrium', ms: 1200 },
+      { mode: 'slopcheck', ms: 3800 },
+    ];
+    let stepIndex = 0;
+    let timerId = 0;
+    let isInView = true;
+    let hasFocus = false;
+
+    function stopCycle(reset = false) {
+      if (timerId) {
+        window.clearTimeout(timerId);
+        timerId = 0;
+      }
+      if (reset) {
+        stepIndex = 0;
+        setMode('equilibrium');
       }
     }
 
+    function canRunAutonomous() {
+      return (
+        !motionQuery.matches &&
+        !pointerQuery.matches &&
+        isInView &&
+        !hasFocus &&
+        document.visibilityState !== 'hidden'
+      );
+    }
+
+    function runStep() {
+      if (!canRunAutonomous()) {
+        timerId = 0;
+        return;
+      }
+      const step = sequence[stepIndex];
+      if (!step) return;
+      setMode(step.mode);
+      stepIndex = (stepIndex + 1) % sequence.length;
+      timerId = window.setTimeout(runStep, step.ms);
+    }
+
+    function syncCycle() {
+      const autoEligible = !motionQuery.matches && !pointerQuery.matches;
+      setIsAutonomous(autoEligible);
+      if (motionQuery.matches) {
+        if (mediaLayer) mediaLayer.style.transform = '';
+        stopCycle(true);
+        return;
+      }
+      if (canRunAutonomous()) {
+        if (!timerId) runStep();
+      } else {
+        stopCycle(false);
+      }
+    }
+
+    function onFocusIn() {
+      hasFocus = true;
+      stopCycle(false);
+    }
+
+    function onFocusOut(event: FocusEvent) {
+      if (section && event.relatedTarget instanceof Node && section.contains(event.relatedTarget)) {
+        return;
+      }
+      hasFocus = false;
+      syncCycle();
+    }
+
+    function onVisibilityChange() {
+      syncCycle();
+    }
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              isInView = Boolean(entry && entry.isIntersecting);
+              syncCycle();
+            },
+            { threshold: 0.15 },
+          )
+        : null;
+
+    if (observer) observer.observe(section);
+
     section.addEventListener('pointermove', onMove, { passive: true });
     section.addEventListener('pointerleave', onLeave);
-    motionQuery.addEventListener('change', onMotionChange);
+    section.addEventListener('focusin', onFocusIn);
+    section.addEventListener('focusout', onFocusOut);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    motionQuery.addEventListener('change', syncCycle);
+    pointerQuery.addEventListener('change', syncCycle);
+
+    syncCycle();
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      stopCycle(false);
+      if (observer) observer.disconnect();
       section.removeEventListener('pointermove', onMove);
       section.removeEventListener('pointerleave', onLeave);
-      motionQuery.removeEventListener('change', onMotionChange);
+      section.removeEventListener('focusin', onFocusIn);
+      section.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', syncCycle);
+      pointerQuery.removeEventListener('change', syncCycle);
     };
   }, []);
 
   const line1Dimmed = mode === 'slopcheck';
   const line2Dimmed = mode === 'fde';
+  const dimmedClass = isAutonomous ? 'opacity-80' : 'opacity-45';
 
-  const modeAccentWash =
+  const modeWashStyle =
     mode === 'fde'
-      ? 'bg-cobalt/15'
+      ? {
+          background:
+            'linear-gradient(90deg, rgba(26, 75, 255, 0.22) 0%, rgba(26, 75, 255, 0.08) 45%, transparent 72%)',
+        }
       : mode === 'slopcheck'
-        ? 'bg-stage-vermilion/12'
-        : 'bg-transparent';
+        ? {
+            background:
+              'linear-gradient(270deg, rgba(255, 90, 51, 0.2) 0%, rgba(255, 90, 51, 0.07) 45%, transparent 72%)',
+          }
+        : undefined;
 
   return (
     <section
@@ -80,7 +184,7 @@ export default function AxionHeroStage() {
       className="studio-stage-lighting relative flex flex-col justify-between overflow-x-clip border-b border-stage-rule bg-stage text-stage-ink lg:min-h-[calc(100svh-4.5rem)]"
       aria-label="Axion Ventures commercial offerings"
     >
-      {/* Desktop full-bleed Night Shift studio composition behind left obsidian scrim */}
+      {/* Desktop full-bleed centered studio composition: Ethan left, Stallard right */}
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
         <div
           ref={mediaLayerRef}
@@ -100,45 +204,41 @@ export default function AxionHeroStage() {
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              className="block h-full w-full object-cover object-[78%_30%]"
+              className="block h-full w-full object-cover object-[center_42%]"
             />
           </picture>
         </div>
 
-        {/* Left text-protection scrim keeping hero copy at high contrast */}
-        <div className="studio-vignette-left absolute inset-0" />
+        {/* Center text-protection scrim keeping Ethan & Stallard clear on the flanks */}
+        <div className="studio-vignette-center absolute inset-0" />
 
-        {/* Subtle warm tungsten ambient lamp pulse on the right studio fixture */}
+        {/* Directional flank wash pairing Ethan (Engineering cobalt) & Stallard (Assure vermilion) */}
         <div
-          className="studio-lamp-breathe absolute right-[-4%] top-[-6%] h-[60%] w-[36%] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(245, 185, 99, 0.22) 0%, rgba(245, 185, 99, 0.04) 55%, transparent 72%)',
-          }}
+          className={`absolute inset-0 transition-opacity duration-300 ${
+            mode === 'equilibrium' ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={modeWashStyle}
         />
 
-        {/* Reactive architectural highlight when hovering/focusing customer journey gateways */}
-        <div className={`absolute inset-0 transition-colors duration-300 ${modeAccentWash}`} />
-
-        {/* Minimal corner datum hairlines connecting Night Shift imagery to Axion drafting grid */}
-        <div className="absolute right-8 top-8 h-6 w-6 border-r border-t border-stage-ink/25" />
-        <div className="absolute bottom-8 right-8 h-6 w-6 border-b border-r border-studio-lamp/40" />
+        {/* Minimal symmetric corner datum hairlines connecting studio imagery to Axion drafting grid */}
+        <div className="absolute left-8 top-8 h-6 w-6 border-l border-t border-stage-ink/20" />
+        <div className="absolute right-8 top-8 h-6 w-6 border-r border-t border-stage-ink/20" />
       </div>
 
       {/* Primary Hero Content */}
-      <div className="container-page relative z-10 flex flex-1 flex-col justify-center pb-10 pt-12 sm:pt-14 lg:pb-16 lg:pt-20">
-        <div className="max-w-2xl lg:max-w-[38rem] xl:max-w-[42rem]">
-          <h1 className="display-hero tracking-[-0.04em] text-stage-ink">
+      <div className="container-page relative z-10 flex flex-1 flex-col justify-center pb-10 pt-12 sm:pt-14 lg:justify-start lg:pb-24 lg:pt-[clamp(3.5rem,9vh,5.75rem)]">
+        <div className="max-w-2xl lg:mx-auto lg:max-w-[34rem] lg:text-center xl:max-w-[38rem]">
+          <h1 className="display-hero text-stage-ink lg:!text-[clamp(2.85rem,4.7vw,4.5rem)]">
             <span
-              className={`block transition-opacity duration-200 ${
-                line1Dimmed ? 'opacity-45' : 'opacity-100'
+              className={`block transition-opacity duration-500 ${
+                line1Dimmed ? dimmedClass : 'opacity-100'
               }`}
             >
               Build it right<span className={mode === 'fde' ? 'text-stage-cobalt' : ''}>.</span>
             </span>
             <span
-              className={`block transition-opacity duration-200 ${
-                line2Dimmed ? 'opacity-45' : 'opacity-100'
+              className={`block transition-opacity duration-500 ${
+                line2Dimmed ? dimmedClass : 'opacity-100'
               }`}
             >
               Know if it is
@@ -146,11 +246,11 @@ export default function AxionHeroStage() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed text-stage-ink/85 md:text-[19px]">
+          <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed text-stage-ink/85 md:text-[19px] lg:mx-auto lg:max-w-[36ch]">
             Melbourne software engineering studio and independent code verification for founders and teams across Australia.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4 lg:justify-center">
             <a
               href="/contact"
               className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-stage-vermilion px-5 text-[14px] font-semibold text-stage transition-colors hover:bg-stage-ink"
@@ -190,7 +290,7 @@ export default function AxionHeroStage() {
           />
           <img
             src="/images/life-at-axion/scenes/hero-night-shift-mobile-960w.jpg"
-            alt={heroScene.alt}
+            alt="Ethan and Stallard reviewing software together at the Axion desk under warm lamp light, with city windows behind them."
             width={960}
             height={600}
             loading="eager"
@@ -213,7 +313,9 @@ export default function AxionHeroStage() {
           onMouseLeave={() => setMode('equilibrium')}
           onFocus={() => setMode('fde')}
           onBlur={() => setMode('equilibrium')}
-          className="group flex flex-col justify-between border-b border-stage-rule border-t-2 border-t-cobalt bg-engineering-surface/95 px-5 py-7 backdrop-blur-[2px] transition-colors hover:bg-engineering-surface-raised focus-visible:bg-engineering-surface-raised md:border-b-0 md:border-r md:px-8 md:py-8 lg:pl-[max(3rem,calc((100vw-90rem)/2+3rem))] lg:pr-10"
+          className={`group flex flex-col justify-between border-b border-stage-rule border-t-2 border-t-cobalt px-5 py-7 backdrop-blur-[2px] transition-colors duration-500 hover:bg-engineering-surface-raised focus-visible:bg-engineering-surface-raised md:border-b-0 md:border-r md:px-8 md:py-8 lg:pl-[max(3rem,calc((100vw-90rem)/2+3rem))] lg:pr-10 ${
+            mode === 'fde' ? 'bg-engineering-surface-raised' : 'bg-engineering-surface/95'
+          }`}
         >
           <div>
             <p className="flex items-center gap-2 font-mono text-[12px] text-stage-cobalt">
@@ -221,7 +323,11 @@ export default function AxionHeroStage() {
               <span>Engineering · Scoping, prototype rescue &amp; ongoing support</span>
             </p>
             <div className="mt-3 flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-cobalt sm:text-2xl">
+              <h2
+                className={`text-xl font-semibold tracking-[-0.02em] transition-colors duration-500 group-hover:text-stage-cobalt sm:text-2xl ${
+                  mode === 'fde' ? 'text-stage-cobalt' : 'text-stage-ink'
+                }`}
+              >
                 On-call Software Engineering
               </h2>
               <svg
@@ -251,7 +357,9 @@ export default function AxionHeroStage() {
           onMouseLeave={() => setMode('equilibrium')}
           onFocus={() => setMode('slopcheck')}
           onBlur={() => setMode('equilibrium')}
-          className="group flex flex-col justify-between border-t-2 border-t-stage-vermilion bg-assure-surface/95 px-5 py-7 backdrop-blur-[2px] transition-colors hover:bg-assure-surface-raised focus-visible:bg-assure-surface-raised md:px-8 md:py-8 lg:pl-10 lg:pr-[max(3rem,calc((100vw-90rem)/2+3rem))]"
+          className={`group flex flex-col justify-between border-t-2 border-t-stage-vermilion px-5 py-7 backdrop-blur-[2px] transition-colors duration-500 hover:bg-assure-surface-raised focus-visible:bg-assure-surface-raised md:px-8 md:py-8 lg:pl-10 lg:pr-[max(3rem,calc((100vw-90rem)/2+3rem))] ${
+            mode === 'slopcheck' ? 'bg-assure-surface-raised' : 'bg-assure-surface/95'
+          }`}
         >
           <div>
             <p className="flex items-center gap-2 font-mono text-[12px] text-stage-vermilion">
@@ -259,7 +367,11 @@ export default function AxionHeroStage() {
               <span>Verification · Code audits &amp; tender claim checks</span>
             </p>
             <div className="mt-3 flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-bold tracking-[-0.025em] text-stage-ink transition-colors group-hover:text-stage-vermilion sm:text-2xl">
+              <h2
+                className={`text-xl font-semibold tracking-[-0.02em] transition-colors duration-500 group-hover:text-stage-vermilion sm:text-2xl ${
+                  mode === 'slopcheck' ? 'text-stage-vermilion' : 'text-stage-ink'
+                }`}
+              >
                 Axion Assure &amp; SlopCheck
               </h2>
               <svg

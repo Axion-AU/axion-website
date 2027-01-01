@@ -31,7 +31,7 @@ const { characters, variant = 'full', showExpandingCard = false } = Astro.props;
               aria-hidden="true"
             />
             <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-6 pb-3">
-              <h3 class="text-xl font-bold tracking-[-0.02em] text-stage-ink">{member.name}</h3>
+              <h3 class="text-xl font-semibold text-stage-ink">{member.name}</h3>
               <span
                 class="h-2.5 w-2.5 shrink-0 rounded-[1px]"
                 style={`background-color: ${member.accentHex};`}
@@ -50,7 +50,7 @@ const { characters, variant = 'full', showExpandingCard = false } = Astro.props;
       {showExpandingCard && (
         <aside class="studio-stage-lighting flex h-full flex-col justify-between bg-stage p-6 text-stage-ink">
           <div>
-            <h3 class="text-2xl font-bold tracking-[-0.02em] text-stage-ink">
+            <h3 class="text-2xl font-semibold text-stage-ink">
               More characters on the way.
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-stage-muted">

@@ -104,13 +104,13 @@ export const studioScenes: Record<
 > = {
   heroNightShift: {
     id: 'hero-night-shift',
-    src: '/images/life-at-axion/scenes/hero-night-shift-1344w.webp',
-    fallbackSrc: '/images/life-at-axion/scenes/hero-night-shift-1200w.jpg',
+    src: '/images/life-at-axion/scenes/hero-centered-1344w.webp',
+    fallbackSrc: '/images/life-at-axion/scenes/hero-centered-1200w.jpg',
     srcsetWebp:
-      '/images/life-at-axion/scenes/hero-night-shift-640w.webp 640w, /images/life-at-axion/scenes/hero-night-shift-960w.webp 960w, /images/life-at-axion/scenes/hero-night-shift-1344w.webp 1344w',
+      '/images/life-at-axion/scenes/hero-centered-640w.webp 640w, /images/life-at-axion/scenes/hero-centered-960w.webp 960w, /images/life-at-axion/scenes/hero-centered-1344w.webp 1344w',
     width: 1344,
     height: 756,
-    alt: 'Ethan and Stallard reviewing software together at the Axion desk under warm lamp light, with city windows behind them.',
+    alt: 'Ethan on the left and Stallard on the right looking inward across the dark timber studio desk under warm lamp light.',
     caption: 'Ethan and Stallard at the Axion desk.',
     lightingTone: 'dark',
     assetOrigin: 'night-shift-scene',

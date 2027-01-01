@@ -63,14 +63,14 @@ const faqJsonLd = {
   jsonLd={[aboutJsonLd, faqJsonLd]}
 >
   <PageHeader tone="dark">
-    <span slot="title">Practical software engineering from Melbourne.</span>
+    <span slot="title">Practical software engineering from Melbourne</span>
     <p slot="intro">
       Axion Ventures is an independent software engineering studio and venture builder founded by
       Ethan Cornwill in Melbourne.
     </p>
   </PageHeader>
 
-  <section class="container-page py-14 md:py-20">
+  <section class="container-page py-16 md:py-20">
     <div class="grid gap-8 md:grid-cols-12">
       <div class="md:col-span-4">
         <h2 class="display-md text-obsidian">Purpose and commercial work</h2>
@@ -100,20 +100,20 @@ const faqJsonLd = {
   </section>
 
   <section class="border-y border-obsidian bg-chalk-ash">
-    <div class="container-page py-16 md:py-24">
-      <SectionHeader title="The principles we work by.">
+    <div class="container-page py-16 md:py-20">
+      <SectionHeader title="The principles we work by">
         <a href="/policies" class="link-arrow">
           <span>Read our public commitments</span>
           <IconArrow class="arrow h-3.5 w-3.5" />
         </a>
       </SectionHeader>
 
-      <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-2">
+      <div class="mt-10 grid gap-px border border-rule-strong bg-rule-strong md:grid-cols-2">
         {
           principles.map((principle) => (
-            <div class="bg-chalk-raised p-7 md:p-8">
-              <h3 class="flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] text-obsidian">
-                <span class="index-condensed inline-flex h-7 w-7 shrink-0 items-center justify-center bg-obsidian text-sm text-chalk-raised">
+            <div class="bg-chalk-raised p-6 md:p-8">
+              <h3 class="flex items-center gap-3 text-xl font-semibold text-obsidian">
+                <span class="index-condensed inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-obsidian text-sm text-chalk-raised">
                   {principle.number}
                 </span>
                 <span>{principle.title}</span>
@@ -126,7 +126,7 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <section id="experience" class="container-page scroll-mt-24 py-14 md:py-20">
+  <section id="experience" class="container-page scroll-mt-24 py-16 md:py-20">
     <div class="grid gap-8 md:grid-cols-12">
       <div class="md:col-span-4">
         <h2 class="display-md text-obsidian">Experience and accountability</h2>
@@ -164,6 +164,26 @@ const faqJsonLd = {
     </div>
   </section>
 
+  <section class="surface-dark border-y border-stage-rule-strong bg-stage-surface text-stage-ink">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <h2 class="display-md text-stage-ink">The name</h2>
+        </div>
+        <div class="md:col-span-7 md:col-start-6">
+          <p class="text-[clamp(1.45rem,2.8vw,2.15rem)] font-semibold leading-[1.16] tracking-[-0.02em] text-stage-ink">
+            An axion is a hypothetical particle in physics. The name also echoes both axis and
+            action.
+          </p>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-stage-muted">
+            That reflects how we work: grounded engineering underneath the surface so products and
+            teams stay dependable as they grow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="surface-dark border-t border-stage-rule-strong bg-stage text-stage-ink" aria-labelledby="studio-cast-heading">
     <div class="container-page py-14 md:py-20">
       <div class="grid gap-8 md:grid-cols-12 md:items-end">
@@ -180,40 +200,21 @@ const faqJsonLd = {
           </a>
         </div>
       </div>
-      <CastLineupStage href="/life-at-axion" ariaLabel="Explore Life at Axion" class="mt-6" />
     </div>
+    <CastLineupStage
+      href="/life-at-axion#cast"
+      ariaLabel="Meet the Life at Axion cast"
+    />
   </section>
 
-  <section class="surface-dark border-y border-stage-rule-strong bg-stage-surface text-stage-ink">
-    <div class="container-page py-16 md:py-20">
-      <div class="grid gap-8 md:grid-cols-12">
-        <div class="md:col-span-4">
-          <span class="font-mono text-[11px] font-semibold text-stage-cobalt">
-            The name
-          </span>
-        </div>
-        <div class="md:col-span-7 md:col-start-6">
-          <p class="text-[clamp(1.5rem,3vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-stage-ink">
-            An axion is a hypothetical particle in physics. The name also echoes both axis and
-            action.
-          </p>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-stage-muted">
-            That reflects how we work: grounded engineering underneath the surface so products and
-            teams stay dependable as they grow.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container-page py-14 md:py-20" aria-labelledby="about-faq-heading">
+  <section class="container-page py-16 md:py-20" aria-labelledby="about-faq-heading">
     <h2 id="about-faq-heading" class="display-md text-obsidian">Common questions</h2>
-    <div class="mt-5 border-t border-obsidian">
+    <div class="mt-6 border-t border-rule-strong">
       {
         faqEntries.map((entry) => (
           <details class="group border-b border-rule">
             <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+              <h3 class="text-lg font-semibold text-obsidian transition-colors group-hover:text-cobalt">
                 {entry.question}
               </h3>
               <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">
@@ -228,10 +229,10 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <section class="container-page border-t border-rule py-16 md:py-24">
+  <section class="container-page border-t border-rule py-16 md:py-20">
     <div class="grid gap-8 md:grid-cols-12 md:items-end">
       <div class="md:col-span-7">
-        <h2 class="display-lg text-obsidian">Start a conversation.</h2>
+        <h2 class="display-lg text-obsidian">Start a conversation</h2>
       </div>
       <div class="md:col-span-5">
         <p class="body-copy">
