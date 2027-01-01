@@ -893,8 +893,10 @@ function desktopIconBoxClasses(section: NavSection, isDark: boolean, active: boo
     // Initialize inert state on closed panels without blocking static SSR crawlability.
     setOpen(null);
     mobileNav?.addEventListener('toggle', syncScrollLock);
-    document.addEventListener('astro:before-swap', () => {
-      document.documentElement.style.overflow = '';
+    mobileNav?.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a[href]')) {
+        closeAll(false);
+      }
     });
 
     for (const trigger of triggers) {
@@ -967,6 +969,17 @@ function desktopIconBoxClasses(section: NavSection, isDark: boolean, active: boo
     document.addEventListener('click', (event) => {
       const header = document.querySelector<HTMLElement>('[data-site-header]');
       if (header && !header.contains(event.target as Node)) {
+        win.__axionHeaderControl?.closeAll(false);
+      }
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      document.documentElement.style.overflow = '';
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+    desktopMedia.addEventListener('change', (event) => {
+      if (event.matches) {
         win.__axionHeaderControl?.closeAll(false);
       }
     });
