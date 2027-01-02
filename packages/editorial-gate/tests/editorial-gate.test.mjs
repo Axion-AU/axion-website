@@ -102,6 +102,32 @@ test('Independent reviewer enforces cross-model family separation', () => {
   assert.equal(res.reviewerFamily, 'openai');
 });
 
+import { RUBRIC_DIMENSIONS, RUBRIC_VERSION } from '../src/reviewer/rubric.mjs';
+
+test('Customer-first clarity covers the four reader outcomes without changing the rubric schema', () => {
+  const clarity = RUBRIC_DIMENSIONS.find((dimension) => dimension.key === 'customer_first_clarity');
+  assert.ok(clarity, 'customer_first_clarity dimension must exist');
+  for (const outcome of [
+    /receives relevant information/i,
+    /locate necessary information/i,
+    /interpret it correctly/i,
+    /act on it/i,
+    /Zero-Context Test/i,
+    /opening viewport first then full page/i,
+    /product or business name is identifiable/i,
+    /category/i,
+    /intended customer is identifiable/i,
+    /concrete reason to care/i,
+    /author-only context/i,
+    /stylistic slop/i,
+    /semantic slop/i,
+  ]) {
+    assert.match(clarity.criteria, outcome);
+  }
+  assert.equal(RUBRIC_DIMENSIONS.length, 7);
+  assert.equal(RUBRIC_VERSION, '2.2.0');
+});
+
 test('Route content hash ignores dynamic copyright year bumps but changes on copy edits', () => {
   const base = extractBuiltHtml(
     '<html><head><title>About | Axion</title><meta name="description" content="About Axion Ventures in Melbourne."></head><body><main><h1>About Axion</h1><p>Engineering studio.</p></main><footer>© 2026 Axion Ventures</footer></body></html>',

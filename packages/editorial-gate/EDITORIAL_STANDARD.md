@@ -1,6 +1,6 @@
 # Axion Editorial Standard
 
-**Version:** `1.1.0`
+**Version:** `1.2.0`
 **Applies to:** `Axion-AU/axion-website`, all Axion Ventures web properties, and bespoke Australian small-business websites built by Axion.
 
 This document is the binding, version-controlled editorial standard enforced by `@axion-au/editorial-gate`. Every public-facing page, component, article, research report, FAQ, metadata field, structured data block, and `llms.txt` entry must comply.
@@ -9,7 +9,7 @@ This document is the binding, version-controlled editorial standard enforced by 
 
 ## 1. Audience & Voice
 
-1. **Write for prospective customers first.** State clearly what the product or service does, who it is for, what they receive, how long it takes, and what it costs. Do not bury commercial clarity under internal philosophy or defensive caveats.
+1. **Write for prospective customers first.** State clearly what the product or service does, who it is for, what they receive, how long it takes, and what it costs. Do not bury commercial clarity under internal philosophy or defensive caveats. Judge clarity against four reader outcomes: the reader receives relevant information, can locate necessary information, can interpret it correctly, and can act on it. Explain specialised terms where the reader needs them to interpret or act, and keep precise technical, legal or brand language where it is accurate and useful. Apply the Zero-Context Test to the rendered page alone, without relying on the brief, research pack, implementation history or author rationale. Read the opening viewport first, then the complete page, and check product identification, category clarity, functional clarity, audience clarity, value clarity and contextual dependency. Creative or aspirational headlines remain acceptable where surrounding content grounds them; do not turn this into a fixed headline formula. Distinguish stylistic slop (generic phrasing, repetition, embellishment, AI patterns) from semantic slop (missing context, ambiguous propositions, unexplained references, failure to communicate meaning); copy that passes stylistic checks but fails to communicate its purpose is not publication-ready.
 2. **Natural, confident Australian English.**
    - Use Australian spelling consistently: `organisation`, `prioritise`, `stabilise`, `optimise`, `customise`, `behaviour`, `colour`, `centre`, `artefact`, `enrolment`, `judgement`, `enquiry`, `authorisation`, `cancelled`, `licence` (noun) / `licensed` (adjective or verb), and `program` (Australian standard across all contexts, including software and training programs).
    - Never use `A$79 AUD` (double currency) or unprefixed `$` for Australian dollar amounts in commercial copy; always write `A$` (e.g., `A$490 ex GST`, `A$79 incl. GST`).

@@ -1,6 +1,6 @@
 {
   "name": "@axion-au/editorial-gate",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Reusable deterministic copy quality gate and cross-model rubric reviewer for Axion Ventures, studio ventures, and bespoke Australian small-business websites.",
