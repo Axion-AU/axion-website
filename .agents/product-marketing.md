@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v8
-**Last updated:** 2026-12-15
+**Document version:** v9
+**Last updated:** 2026-12-26
 
 > **Public vs internal editorial boundary (D15):** External Axion writing, guides and case studies are customer-facing publications, not internal engineering retrospectives. Do not expose internal QA failures, pipeline labels, commit hashes, or verification scripts; never conflate prospects or demonstrations with clients; never imply unmeasured customer losses; avoid artificial AI-versus-engineering splits; state reproducible evidence and scope limits precisely without attributing decisions to named individuals without evidence.
 
@@ -25,7 +25,9 @@
 
 **Product type:** Services + self-service software product (SlopCheck) + ventures.
 
-**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving the agreed quote documents, one or two short quotes for the same project); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access). Note: A$490 ex GST is Tender Check (tender and grant claim verification), a different offer, not Second Opinion. No new pricing without founder approval.
+**Business model:** Fixed-fee assessments and milestone-based engineering, in AUD. Published fees: SlopCheck Free A$0; full-tree report A$79 incl. GST; quote review A$390 ex GST (2 working days from receiving the agreed quote documents, one or two short quotes for the same project); second opinion A$690 ex GST (3 working days from access); platform discovery A$4,900 ex GST (2 weeks from access); local business website packages: Launch A$199 (professional single-page website); Business A$499 (up to five pages); Growth A$999 (custom multi-page website with integrations); managed hosting A$15 per month (hosting and basic maintenance). Note: A$490 ex GST is Tender Check (tender and grant claim verification), a different offer, not Second Opinion. No new pricing without founder approval.
+
+**Local business website packages (AX-216, approved by the General Manager 2026-12-26):** Launch A$199 for a professional single-page website; Business A$499 for up to five pages; Growth A$999 for a custom multi-page website with integrations; Managed hosting A$15 per month for hosting and basic maintenance. These four price points are the canonical offer for the AX-216 bespoke local business website sales experiment.
 
 ## Target Audience
 
@@ -153,6 +155,10 @@ Anticipated, not observed in sales. Validate with real enquiries.
 | Quote review | A$390 ex GST fixed-fee verdict on one or two short quotes for the same project, in 2 working days from receiving the agreed quote documents |
 | Second opinion | A$690 ex GST fixed-fee review of one technical decision, with a one-page recommendation within 3 working days of receiving access |
 | Platform discovery | A$4,900 ex GST fixed-fee two-week investigation ending in a costed, portable brief |
+| Launch (local business website) | A$199 fixed-fee professional single-page website |
+| Business (local business website) | A$499 fixed-fee website of up to five pages |
+| Growth (local business website) | A$999 fixed-fee custom multi-page website with integrations |
+| Managed hosting | A$15 per month for hosting and basic maintenance |
 | Keep / Improve / Remove / Defer | The four recommendations for every significant feature |
 
 ## Brand Voice
@@ -221,6 +227,7 @@ No marketing tests are recorded in the repo. Add rows only when a test reaches i
 ## Changelog
 
 *Newest first. One line per revision: what changed and why.*
+- v9 (2026-12-26), Registered the AX-216 local business website packages as the canonical offer approved by the General Manager on 2026-12-26: Launch A$199, Business A$499, Growth A$999 and Managed hosting A$15 per month. Added them to the Published fees line and the fee schedule glossary.
 - v8 (2026-12-15), Standing organisation wide rule: dash punctuation prohibited in all Axion authored content at eyebrow severity, with substitution treated as the same violation, automatic QA failure enforcement, proactive remediation of existing content, and stated permissions for compound hyphenation, mathematical notation, technical syntax and verbatim quotations. This file was remediated to pass the deterministic dash gate.
 - v6 (2026-12-11), Recorded analytics and advertising reality: Umami plus Google Analytics via GTM, opt-outs, and ads in SlopCheck. Updated the Paid Ads section to MISSING for unreported account details and set a read-only agent boundary. No positioning change.
 - v5 (2026-12-09), Recorded D13: Nexus, Forge and Zetto are current work on a shared adaptive coach; public copy names the foundation only. No invented detail.
