@@ -7,37 +7,38 @@ import { site } from '@/data/site';
 
 const title = 'Check AI-written report claims against your source files';
 const description =
-  'Check an AI-written report locally against the source files behind it. Find unmatched figures, quotations, dates and table totals with line-level findings and CI gates.';
+  'Check a report locally against the source files behind it. Find unmatched figures, quotations, dates, attribution and table totals with claim-level findings and CI gates.';
 const pageUrl = `${site.url}/bundlebound`;
 const repositoryUrl = 'https://github.com/Axion-AU/bundlebound';
-const releaseUrl = 'https://github.com/Axion-AU/bundlebound/releases/tag/v0.1.0';
+const releaseUrl = 'https://github.com/Axion-AU/bundlebound/releases/tag/v0.2.1';
+const hostedUrl = 'https://bundlebound.axionventures.com.au';
 const mandateUrl = 'https://github.com/Axion-AU/bundlebound/issues/20';
 
 const faqEntries = [
   {
     question: 'What does Bundlebound actually check in a report?',
     answer:
-      'The free release checks exact quotations, currency amounts, percentages, dates, relative links, table totals and simple embedded JSON blocks against local source files. A sentence with a numeric or date claim but no citation marker receives a warning. Anything it cannot check offline is labelled unchecked.',
+      'The v0.2.1 release checks claim-level numbers with currency, units, sign and magnitude, dates and reporting periods, verbatim quotations, attribution, table totals and derived calculations, relative links and JSON structure against local evidence. Each claim records its location, outcome and source excerpt. Claims outside those deterministic checks are labelled insufficient evidence or unchecked, never passed silently.',
   },
   {
     question: 'What does a failed finding look like?',
     answer:
-      'Each finding names the check, line number, claim and reason. For example, a currency error reports that A$4,900 does not appear in any supplied source, and a table error reports that a column sums to 4,200 rather than 4,300. Correct the draft and run the same command again to confirm the fix.',
+      'Each finding names the check, line number, claim, reason and a suggested fix. In the example below, Bundlebound reports that a claim states 1,520 statements while the supplied evidence states 1,250, that a quotation was modified, and that a Revenue column sums to 4,200 rather than 4,300. Correct the draft and run the same command again to confirm the fix.',
   },
   {
     question: 'Which version should I install today?',
     answer:
-      'Install the tagged v0.1.0 release from GitHub. The main branch also carries a development preview of a claim-level engine that is not yet a tagged release. A hosted assessment and prose verification are planned rather than available now.',
+      'You can install the tagged v0.2.1 CLI or GitHub Action from GitHub, or open the hosted page in a browser and upload a report with its evidence files. General prose and semantic checking is not offered yet, and hosted API or MCP access is planned rather than available.',
   },
   {
     question: 'Does any document or source leave my machine?',
     answer:
-      'No. The release runs offline using the Python standard library, and URL sources are recorded as citations only and never fetched. A future hosted assessment will require explicit consent before any document is sent to a server.',
+      'Local runs stay on your machine: the release uses the Python standard library offline, and cited URLs are never fetched. If you choose the hosted page, your uploads are handled in memory with a 60-minute ceiling, you can remove them from the result screen, and the service does not log them or pass them to an outside model.',
   },
   {
     question: 'How do I use Bundlebound in continuous integration?',
     answer:
-      'Reference Axion-AU/bundlebound@v0.1.0 in a GitHub Actions workflow with your report and local source paths. Exit code 0 passes, exit code 2 reports findings at or above your chosen threshold, and exit code 1 reports a configuration or execution error.',
+      'Use the GitHub Action with Axion-AU/bundlebound@v0.2.1 and point it at your report plus local sources or an evidence folder. A policy failure returns 2, missing required verification returns 3, and a configuration or execution problem returns 1; a successful check returns 0.',
   },
 ];
 
@@ -45,7 +46,7 @@ const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Bundlebound',
-  softwareVersion: '0.1.0',
+  softwareVersion: '0.2.1',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Cross-platform',
   description,
@@ -68,17 +69,16 @@ const faqSchema = {
   })),
 };
 
-const cliQuickStart = `git clone --branch v0.1.0 --depth 1 https://github.com/Axion-AU/bundlebound.git
-cd bundlebound
-python3 bundlebound.py --bundle examples/bundle.json`;
+const cliQuickStart = `git clone --branch v0.2.1 --depth 1 https://github.com/Axion-AU/bundlebound.git
+python3 -m pip install -e ./bundlebound
+python3 -m bundlebound --doc report.md --sources-dir evidence/`;
 
 const actionQuickStart = `- uses: actions/checkout@v4
 - name: Check report against source files
-  uses: Axion-AU/bundlebound@v0.1.0
+  uses: Axion-AU/bundlebound@v0.2.1
   with:
     doc: report.md
-    sources: |
-      sources/notes.md
+    sources-dir: evidence
     fail-on: error`;
 ---
 
@@ -98,15 +98,18 @@ const actionQuickStart = `- uses: actions/checkout@v4
       For analysts, researchers, consultants and engineering teams who write Markdown reports from source notes, data exports or statements. Bundlebound checks the report locally and points to the exact line, claim and reason when a figure, quotation, date or table total does not match those sources, so you can fix it before publishing or fail a CI build that contains it.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={releaseUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
-        <span>Get Bundlebound v0.1.0 on GitHub</span><IconArrow />
+      <a href={hostedUrl} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-obsidian">
+        <span>Try the free hosted assessment</span><IconArrow />
       </a>
-      <a href="#worked-example" class="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-obsidian px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk">
+      <a href={releaseUrl} class="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-obsidian px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-chalk">
+        Get Bundlebound v0.2.1 on GitHub
+      </a>
+      <a href="#worked-example" class="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-cobalt underline underline-offset-4">
         See a worked example
       </a>
     </div>
     <p class="mt-4 max-w-[66ch] text-xs leading-relaxed text-ink-soft">
-      The free v0.1.0 release checks exact values, quotations, dates, links and table arithmetic. Hosted assessment and prose verification are planned and not yet available.
+      The free v0.2.1 release and the free hosted assessment check claim-level values, quotations, dates, attribution, links and table arithmetic. General prose and paraphrase checks are not offered yet.
     </p>
   </PageHeader>
 
@@ -119,23 +122,23 @@ const actionQuickStart = `- uses: actions/checkout@v4
       <div class="mt-8 grid gap-px border border-obsidian bg-obsidian sm:grid-cols-2 lg:grid-cols-4">
         <article class="bg-chalk p-6">
           <p class="label-mono text-cobalt">01 · Bring two things</p>
-          <h3 class="mt-3 text-lg font-bold text-obsidian">A report and its sources</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Point it at a Markdown report and the local source files it was written from. For several documents, an optional JSON file lists the report, its sources and any values you have chosen to allow with a reason.</p>
+          <h3 class="mt-3 text-lg font-bold text-obsidian">A report and its evidence</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Point it at a Markdown report and a folder of local source files, or list individual sources. For several documents or policy gates, an optional JSON manifest adds coverage thresholds and exclusions with reasons.</p>
         </article>
         <article class="bg-chalk p-6">
           <p class="label-mono text-cobalt">02 · Check exact claims</p>
           <h3 class="mt-3 text-lg font-bold text-obsidian">Match what can be checked</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Quotations must appear verbatim. Currency amounts, percentages and dates must appear in a source. Table totals must add up. Relative links must resolve, and a link or marker such as [source](source.md) is encouraged in a sentence with a number or date.</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Quotations must appear verbatim. Currency amounts, units, percentages, dates and reporting periods must match a source. Table totals and derived calculations must add up. Relative links must resolve, and a link or marker such as [source](source.md) is encouraged in a sentence with a number or date.</p>
         </article>
         <article class="bg-chalk p-6">
           <p class="label-mono text-cobalt">03 · Read the finding</p>
-          <h3 class="mt-3 text-lg font-bold text-obsidian">Line, claim and reason</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Every finding names the failed check, the line number, the claim and why it failed. You get a specific correction to make, not a score, and you can rerun the same check to confirm the fix.</p>
+          <h3 class="mt-3 text-lg font-bold text-obsidian">Line, claim, evidence and fix</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Every finding names the failed check, the line number, the claim, the reason and a suggested fix. Contradictions show the source excerpt it was compared with, so you can correct the draft and rerun the same check.</p>
         </article>
         <article class="bg-chalk p-6">
           <p class="label-mono text-cobalt">04 · Gate the build</p>
           <h3 class="mt-3 text-lg font-bold text-obsidian">Stop a mismatch before publish</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Run the same checks as a GitHub Action. Exit code 0 passes, exit code 2 fails when findings meet your threshold, and exit code 1 reports a configuration or execution problem. Unchecked claims are labelled, never passed silently.</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-mid">Run the same checks as a GitHub Action. Exit code 0 passes, exit code 2 reports a policy failure, exit code 3 means required verification could not run, and exit code 1 reports a configuration or execution problem. Unresolved claims are labelled, never passed silently.</p>
         </article>
       </div>
     </div>
@@ -144,9 +147,9 @@ const actionQuickStart = `- uses: actions/checkout@v4
   <section id="worked-example" class="container-page py-12 md:py-20" aria-labelledby="worked-example-heading">
     <div class="max-w-3xl">
       <p class="label-mono text-orange-ink">Worked example · Synthetic pilot report</p>
-      <h2 id="worked-example-heading" class="display-md mt-3 text-obsidian">Three errors caught, then corrected.</h2>
+      <h2 id="worked-example-heading" class="display-md mt-3 text-obsidian">Errors caught, then corrected.</h2>
       <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-        This example is fictional and reproducible with the v0.1.0 release. A short pilot report was written from one source note. The first version changed a statement count, a revenue figure, a quotation and a table total. The command below shows what Bundlebound reports and what a corrected draft returns.
+        This example is fictional and reproducible with the v0.2.1 release. A short pilot report was written from one source note. The first version changed a statement count, a revenue figure, a quotation and a table total. The output below is abridged to the main findings; the command also reports citation-marker warnings where a table cell or sentence has no inline link.
       </p>
     </div>
 
@@ -167,7 +170,7 @@ The team said "manual review caught every exception before export".
       </div>
       <div class="border border-obsidian bg-chalk">
         <div class="border-b border-obsidian bg-obsidian px-4 py-3 text-chalk">
-          <h3 class="font-mono text-xs font-semibold">report.md · draft with four problems</h3>
+          <h3 class="font-mono text-xs font-semibold">report.md · draft with planted errors</h3>
         </div>
         <pre class="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{`# Pilot summary
 
@@ -186,26 +189,32 @@ Revenue was A$4,900 in the trial month, reported on 2026-11-03 [source](source.m
 
     <div class="mt-6 border border-obsidian bg-obsidian text-chalk">
       <div class="border-b border-chalk/20 px-4 py-3">
-        <h3 class="font-mono text-xs font-semibold">python3 bundlebound.py --doc report.md --source source.md</h3>
+        <h3 class="font-mono text-xs font-semibold">python3 -m bundlebound --doc report.md --source source.md</h3>
       </div>
-      <pre class="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-chalk"><code>{`3 errors · 1 warnings · 0 info · 0 allowlisted
+      <pre class="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-chalk"><code>{`Policy: FAIL · 5 errors · 8 warnings · exit 2
+Verification coverage: 92% (11/12 mechanically resolved)
 
-- error (currency_not_in_source, line 4): Currency A$4,900 does not appear in any supplied source. Claim: A$4,900
-- error (quote_not_in_source, line 6): Quoted text does not appear verbatim in any supplied source. Claim: manual review caught almost every exception before export
-- error (table_arithmetic, line 12): Column 'Revenue' sums to 4200, not 4300. Claim: Revenue total = 4300
-- warning (number_not_in_source, line 3): Number 1,520 does not appear in any supplied source. Claim: 1,520
-
-Exit code: 2`}</code></pre>
+- error contradicted_by_evidence @ line 3: Claim states '1520 statements', but the relevant supplied evidence (source.md) states '1250 statements'.
+  Claim: 'The pilot converted 1,520 statements and saved 18% of processing time source.'
+  Fix: Correct the figure to the evidence value or supply a source that states '1520 statements'.
+  Evidence [source.md]: '1,250 statements'
+- error contradicted_by_evidence @ line 3: Claim states 'AUD 4900', but the relevant supplied evidence (source.md) states 'AUD 4200'.
+  Evidence [source.md]: 'A$4,200'
+- error quote_modified @ line 6: Attributed quotation does not appear verbatim.
+  Fix: Reproduce the quotation verbatim or remove the quotation marks.
+- error table_arithmetic @ line 8: Column 'Revenue' sums to 4200, not 4300.
+  Fix: Correct the total to 4200 or fix the entries.
+- error table_cell_unsupported @ line 8 · row 12 · col 2: Table cell '4300' (Revenue) does not appear in any source as that value and is not a reproducible total.`}</code></pre>
     </div>
 
     <div class="mt-6 grid gap-4 border-l-2 border-orange pl-5 md:grid-cols-2">
       <div>
         <h3 class="font-bold text-obsidian">The corrected draft</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">Change 1,520 to 1,250, A$4,900 to A$4,200, restore the exact quotation, and correct the Revenue total to 4,200. The same command then reports 0 errors and 0 warnings, states no findings, and exits 0.</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">Change 1,520 to 1,250, A$4,900 to A$4,200, restore the exact quotation, and correct the Revenue total to 4,200. The same command then reports Policy: PASS, 0 errors, 8 citation-marker warnings, 100% mechanical coverage and exits 0. Citation warnings do not fail the default policy; errors do.</p>
       </div>
       <div>
         <h3 class="font-bold text-obsidian">What the example shows</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-mid">Bundlebound catches mismatches between a draft and the exact source values it was given. It does not judge whether the source itself is true, current or complete, and a passing value does not prove the sentence around it is supported.</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-mid">Bundlebound checks a draft against the exact evidence it was given. It does not judge whether the source itself is true, current or complete, and a supported claim can still be wrong if the source is wrong.</p>
       </div>
     </div>
   </section>
@@ -217,27 +226,28 @@ Exit code: 2`}</code></pre>
           <p class="label-mono text-orange-ink">Checks and limits</p>
           <h2 id="checks-and-limits" class="display-md mt-3 text-obsidian">Useful for exact checks. Not a truth oracle.</h2>
           <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-ink-mid">
-            Bundlebound compares a report with the sources you supply. It is designed to catch mechanical mismatches, not to decide whether a general prose claim is true.
+            Bundlebound compares a report with the evidence you supply. It is designed to catch mechanical mismatches, not to decide whether a general prose claim is true.
           </p>
         </div>
         <div class="grid gap-6 md:col-span-8 md:grid-cols-2">
           <div class="border border-obsidian bg-chalk p-6">
-            <h3 class="text-lg font-bold text-obsidian">What v0.1.0 checks</h3>
+            <h3 class="text-lg font-bold text-obsidian">What v0.2.1 checks</h3>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-mid">
-              <li>Block quotations appear verbatim in a source; inline quotations of 20 characters or more receive a warning.</li>
-              <li>Currency amounts, percentages and dates appear in a source; unmatched plain numbers receive a warning.</li>
-              <li>Table Total rows and columns add up.</li>
-              <li>Relative links resolve to files; external links are checked only against a supplied local status file and are never fetched.</li>
-              <li>Sentences with a percentage, currency amount or date but no citation link or marker receive a warning, and JSON code blocks can be checked against a simple schema you supply.</li>
+              <li>Claim-level numbers with currency, units, sign, magnitude and percentages; dates and reporting periods; verbatim quotations and attribution.</li>
+              <li>Table cells, totals and reproducible derived calculations; relative links to files and JSON structure.</li>
+              <li>Each claim records its location, outcome, evidence excerpt and source passage. A value appearing in an unrelated sentence is not treated as claim support.</li>
+              <li>Configurable policy gates for minimum coverage, contradictions, outcomes and finding severity, with exit codes 0, 1, 2 and 3.</li>
+              <li>Optional reviewable corrections for unambiguous deterministic errors, applied only with explicit opt-in and re-verified after editing.</li>
             </ul>
           </div>
           <div class="border border-obsidian bg-chalk p-6">
             <h3 class="text-lg font-bold text-obsidian">What it does not do yet</h3>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-mid">
-              <li>It matches values, not claims. A figure passes if it appears anywhere in a source, even an unrelated sentence, so it cannot confirm that the source supports the claim.</li>
-              <li>Derived figures such as growth rates or per-unit values are flagged unless you allowlist them with a reason; allowlisted items stay visible in the report.</li>
-              <li>No paraphrase, semantic or contextual checking, no external fact-checking and no live link checking. Claims outside those checks are reported as unchecked.</li>
-              <li>Prose verification is not a working feature. The free release does not judge whether general prose claims are paraphrased, implied or supported; those claims are labelled unchecked. A claim-level engine is in development on the main branch and hosted assessment is planned, not part of this release.</li>
+              <li>The demonstrated headline job is deterministic evidence checking only. Claims outside those checks may be reported as insufficient evidence or unchecked.</li>
+              <li>General prose and paraphrase checking is not offered yet. Claims outside the exact evidence checks may be reported as insufficient evidence or unchecked.</li>
+              <li>The checks are tested on a small set of open documents with seeded errors. That is not a guarantee of accuracy for every report; the <a class="text-cobalt underline underline-offset-4" href={releaseUrl}>v0.2.1 release notes</a> record the measured results and limits.</li>
+              <li>External links are not fetched, sources are not judged for credibility, and the result is not a truth oracle.</li>
+              <li>The free hosted assessment is live and runs the same deterministic checks on one uploaded document and evidence files. Hosted API and MCP access are planned and not yet available.</li>
             </ul>
           </div>
         </div>
@@ -251,9 +261,9 @@ Exit code: 2`}</code></pre>
         <p class="label-mono text-orange-ink">Run it locally or in CI</p>
         <h2 id="quick-start-heading" class="display-md mt-3 text-obsidian">Start with the release.</h2>
         <p class="mt-4 text-sm leading-relaxed text-ink-mid">
-          Clone the tagged v0.1.0 release and try the included example, then point the command at your own report and source files. The core uses Python’s standard library and needs no account, service or network access.
+          Clone the tagged v0.2.1 release and install the package, then point the command at your own report and evidence folder. Use --source for individual files or --sources-dir for a folder. The core uses Python’s standard library and needs no account, service or network access.
         </p>
-        <a href={repositoryUrl} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cobalt underline underline-offset-4">View the repository and example bundle <IconArrow /></a>
+        <a href={repositoryUrl} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cobalt underline underline-offset-4">View the repository and example bundles <IconArrow /></a>
       </div>
       <div class="space-y-6 md:col-span-8">
         <div>
@@ -265,7 +275,7 @@ Exit code: 2`}</code></pre>
         </div>
         <div>
           <div class="border border-b-0 border-obsidian bg-obsidian px-4 py-3 text-chalk">
-            <h3 class="font-mono text-xs font-semibold">GitHub Action · v0.1.0 release</h3>
+            <h3 class="font-mono text-xs font-semibold">GitHub Action · v0.2.1 release</h3>
           </div>
           <pre class="overflow-x-auto border border-obsidian bg-chalk p-5 font-mono text-xs leading-relaxed text-obsidian"><code>{actionQuickStart}</code></pre>
           <p class="mt-2 text-xs leading-relaxed text-ink-soft">The JSON report can contain source excerpts. Keep it inside your runner and review it before publishing it as a CI artefact.</p>
@@ -281,21 +291,28 @@ Exit code: 2`}</code></pre>
           <p class="label-mono text-[#b9c8ff]">Free today and planned next</p>
           <h2 id="planned-heading" class="display-md mt-3 text-chalk">Know what is available now.</h2>
           <p class="mt-4 text-sm leading-relaxed text-chalk/75">
-            The offline command line tool, GitHub Action and Python library are free under the MIT licence. A hosted assessment and deeper integrations are planned and are not available to buy or use yet.
+            The offline command line tool, GitHub Action and Python library are free under the MIT licence. The free hosted deterministic assessment is live at bundlebound.axionventures.com.au. A deeper hosted assessment, hosted API and MCP access are planned and not yet available.
           </p>
+          <a href={hostedUrl} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-chalk px-4 py-2 text-sm font-semibold text-obsidian hover:bg-cobalt hover:text-white">
+            Open the free hosted assessment <IconArrow />
+          </a>
         </div>
         <div class="space-y-5 md:col-span-7">
           <div class="border border-chalk/30 p-5">
-            <h3 class="font-bold text-chalk">Free today</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The v0.1.0 release runs on your machine or in your CI, checks exact values, quotations, dates, links and table totals, and needs no account or payment.</p>
+            <h3 class="font-bold text-chalk">Free today: local release and hosted assessment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The v0.2.1 release runs on your machine or in your CI and checks claim-level values, quotations, dates, attribution, links and table arithmetic with evidence excerpts. The free hosted assessment at bundlebound.axionventures.com.au accepts one report and up to 20 evidence files, reports each claim as supported, contradicted, conflicted or unresolved, and needs no account or payment.</p>
           </div>
           <div class="border border-chalk/30 p-5">
-            <h3 class="font-bold text-chalk">Planned hosted assessment</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A free hosted assessment and a deeper paid hosted assessment are planned, covering document and evidence upload, independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are also planned. No hosted Bundlebound service is on sale today.</p>
+            <h3 class="font-bold text-chalk">Hosted assessment limits</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">Uploads are limited to a 1 MiB document and 2 MiB of evidence in total (20 files, 1 MiB each). Files are processed by the service, kept in memory for at most 60 minutes, can be deleted from the result page, and are never logged or sent to an external model. It checks only the evidence you upload and is not a truth oracle. General prose and paraphrase checking is not offered yet.</p>
+          </div>
+          <div class="border border-chalk/30 p-5">
+            <h3 class="font-bold text-chalk">Planned hosted depth and API</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">A deeper hosted assessment is planned, covering independent source discovery, richer context, batch jobs, reviewable corrections and re-verification. Hosted API and MCP access are planned and not yet available.</p>
           </div>
           <div class="border border-chalk/30 p-5">
             <h3 class="font-bold text-chalk">Follow the work</h3>
-            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The <a class="text-chalk underline underline-offset-4" href={mandateUrl}>product mandate and delivery issues</a> are public on GitHub. The current release remains the installable v0.1.0 tag while the claim-level engine develops on the main branch.</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk/75">The <a class="text-chalk underline underline-offset-4" href={mandateUrl}>public roadmap and delivery issues</a> are on GitHub. This page pins v0.2.1, the current public release; newer development on the main branch is a preview until tagged.</p>
           </div>
         </div>
       </div>

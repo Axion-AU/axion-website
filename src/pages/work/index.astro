@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import Status from '@/components/Status.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { archive } from '@/data/ventures';
+import { studioScenes } from '@/data/life-at-axion';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const featuredArchive = archive.slice(0, 5);
@@ -52,7 +53,11 @@ const faqJsonLd = {
   ]}
   jsonLd={faqJsonLd}
 >
-  <PageHeader tone="engineering">
+  <PageHeader
+    tone="engineering"
+    scene={studioScenes.infrastructureHeader}
+    scenePosition="object-[58%_45%]"
+  >
     <span slot="meta" class="label-mono">Engineering · Production systems</span>
     <span slot="title">Software engineering case studies.</span>
     <p slot="intro">

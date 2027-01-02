@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import IconArrow from '@/components/IconArrow.astro';
 import { site } from '@/data/site';
+import { studioScenes } from '@/data/life-at-axion';
 
 const faqEntries = [
   {
@@ -158,8 +159,12 @@ const products = [
   ]}
   jsonLd={jsonLd}
 >
-  <PageHeader tone="assure">
-    <span slot="title">Verify code, documents, and release gates before launch.</span>
+  <PageHeader
+    tone="assure"
+    scene={studioScenes.assureStallard}
+    scenePosition="object-[42%_26%]"
+  >
+    <span slot="title">Verify code, documents, and release gates before launch</span>
     <p slot="intro">
       Axion Assure brings our automated verification tools and senior-engineer reviews together:
       check the code, check the documents, or check the claims, using free browser and
@@ -179,18 +184,18 @@ const products = [
   <section class="container-page py-12 md:py-16" aria-label="Axion Assure products">
     <div class="grid gap-6 md:grid-cols-2">
       {products.map((product) => (
-        <article class="flex flex-col justify-between border border-obsidian bg-chalk-raised">
+        <article class="flex flex-col justify-between rounded-[4px] border border-rule-strong bg-chalk-raised">
           <div>
-            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-obsidian bg-assure-tint px-7 py-5 md:px-9">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule-strong bg-assure-tint px-6 py-4 md:px-8">
               <h2 class="display-md text-obsidian">{product.name}</h2>
               <span class="font-mono text-[11px] font-semibold text-orange-ink tabular">{product.price}</span>
             </div>
-            <div class="p-7 md:p-9">
-              <p class="text-base font-bold tracking-[-0.015em] text-obsidian">{product.outcome}</p>
+            <div class="p-6 md:p-8">
+              <p class="text-base font-semibold text-obsidian">{product.outcome}</p>
               <p class="mt-2 max-w-[52ch] text-sm leading-relaxed text-ink-mid">{product.detail}</p>
             </div>
           </div>
-          <div class="border-t border-rule px-7 py-5 md:px-9">
+          <div class="border-t border-rule px-6 py-4 md:px-8">
             <a
               href={product.href}
               class="link-arrow inline-flex hover:text-orange-ink"
@@ -205,9 +210,9 @@ const products = [
 
     <div
       id="launch-readiness"
-      class="mt-8 grid scroll-mt-24 border border-obsidian md:grid-cols-12"
+      class="mt-8 grid scroll-mt-24 overflow-hidden rounded-[4px] border border-rule-strong md:grid-cols-12"
     >
-      <div class="surface-dark surface-assure flex flex-col justify-between bg-assure-surface p-7 text-stage-ink md:col-span-7 md:p-9">
+      <div class="surface-dark surface-assure flex flex-col justify-between bg-assure-surface p-6 text-stage-ink md:col-span-7 md:p-8">
         <div>
           <h2 class="display-md text-stage-ink">Launch-Readiness Pass</h2>
           <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-assure-muted">
@@ -225,10 +230,10 @@ const products = [
           One codebase + one document set · Senior-engineer reviewed
         </p>
       </div>
-      <div class="flex flex-col justify-between border-t border-obsidian bg-orange p-7 text-obsidian md:col-span-5 md:border-l md:border-t-0 md:p-9">
+      <div class="flex flex-col justify-between border-t border-rule-strong bg-orange p-6 text-obsidian md:col-span-5 md:border-l md:border-t-0 md:p-8">
         <div>
-          <p class="font-sans text-4xl font-extrabold tracking-[-0.03em] text-obsidian tabular md:text-5xl">
-            A$990 <span class="align-middle font-mono text-sm font-semibold">ex GST</span>
+          <p class="font-sans text-4xl font-semibold tracking-[-0.025em] text-obsidian tabular md:text-5xl">
+            A$990 <span class="align-middle font-mono text-sm font-medium">ex GST</span>
           </p>
         </div>
         <a
@@ -243,7 +248,7 @@ const products = [
   </section>
 
   {/* FAQ */}
-  <section class="container-page py-14 md:py-20" aria-labelledby="assure-faq-heading">
+  <section class="container-page py-16 md:py-20" aria-labelledby="assure-faq-heading">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-4">
         <h2 id="assure-faq-heading" class="display-md text-obsidian">Common verification questions</h2>
@@ -251,12 +256,12 @@ const products = [
           Choosing the right pass, open-source licensing, confidentiality, and GST treatment.
         </p>
       </div>
-      <div class="border-t border-obsidian md:col-span-7 md:col-start-6">
+      <div class="border-t border-rule-strong md:col-span-7 md:col-start-6">
         {
           faqEntries.map((entry) => (
             <details class="group border-b border-rule">
               <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                <h3 class="text-lg font-bold tracking-[-0.02em] text-obsidian transition-colors group-hover:text-cobalt">
+                <h3 class="text-lg font-semibold text-obsidian transition-colors group-hover:text-cobalt">
                   {entry.question}
                 </h3>
                 <span class="shrink-0 font-mono text-sm font-semibold text-orange-ink" aria-hidden="true">

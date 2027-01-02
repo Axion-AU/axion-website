@@ -1,0 +1,145 @@
+---
+import IconArrow from '@/components/IconArrow.astro';
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import type { StudioLocation, StudioStudySheet } from '@/data/life-at-axion';
+
+interface Props {
+  locations: StudioLocation[];
+  studySheets: StudioStudySheet[];
+}
+
+const { locations, studySheets } = Astro.props;
+---
+
+<section
+  id="universe"
+  class="border-b border-rule bg-chalk scroll-mt-24"
+  aria-labelledby="universe-heading"
+>
+  <div class="container-page py-16 md:py-24">
+    <div class="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
+      <div class="md:col-span-6">
+        <h2 id="universe-heading" class="display-lg text-obsidian">
+          The Life at Axion universe
+        </h2>
+      </div>
+      <div class="md:col-span-6">
+        <p class="body-copy max-w-[54ch]">
+          A few of the recurring rooms where straightforward plans tend to get complicated. Future episodes also venture well beyond the office.
+        </p>
+      </div>
+    </div>
+
+    {/* Panoramic three-plate recurring settings triptych */}
+    <div class="mt-10 grid gap-px border border-obsidian bg-obsidian md:grid-cols-3">
+      {
+        locations.map((loc) => (
+          <figure class="studio-interactive-frame relative bg-stage text-stage-ink">
+            <button
+              type="button"
+              data-lightbox-open
+              data-lightbox-src={loc.src}
+              data-lightbox-title={loc.title}
+              data-lightbox-caption={loc.description}
+              class="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px]"
+              aria-label={`View ${loc.title} larger`}
+            >
+              <StudioPicture
+                src={loc.src}
+                fallbackSrc={loc.fallbackSrc}
+                srcsetWebp={loc.srcsetWebp}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                alt={loc.alt}
+                width={loc.width}
+                height={loc.height}
+              />
+              <div
+                class="pointer-events-none absolute inset-0"
+                style="background: linear-gradient(to top, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.7) 44%, rgba(11, 13, 16, 0.1) 80%, transparent 100%);"
+                aria-hidden="true"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
+                <div>
+                  <h3 class="text-xl font-semibold text-stage-ink">{loc.title}</h3>
+                  <p class="mt-1.5 max-w-[36ch] text-xs leading-relaxed text-stage-ink/85 sm:text-sm">
+                    {loc.description}
+                  </p>
+                </div>
+                <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold text-studio-lamp-soft transition-colors group-hover:text-stage-ink">
+                  <span>View</span>
+                  <IconArrow direction="up-right" class="h-3.5 w-3.5" />
+                </span>
+              </figcaption>
+            </button>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{/* Optional secondary behind-the-scenes section */}
+<section
+  id="behind-the-scenes"
+  class="border-b border-obsidian bg-chalk-ash scroll-mt-24"
+  aria-labelledby="bts-heading"
+>
+  <div class="container-page py-12 md:py-16">
+    <div class="grid gap-4 md:grid-cols-12 md:items-end md:gap-10">
+      <div class="md:col-span-5">
+        <h2 id="bts-heading" class="display-md text-obsidian">Behind the scenes</h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="max-w-[56ch] text-sm leading-relaxed text-ink-mid">
+          A closer look at the characters, artwork and creative process behind Life at Axion.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-px border border-rule-strong bg-rule-strong md:grid-cols-2">
+      {
+        studySheets.map((sheet) => (
+          <figure class="studio-interactive-frame flex h-full flex-col bg-stage text-stage-ink">
+            <button
+              type="button"
+              data-lightbox-open
+              data-lightbox-src={sheet.src}
+              data-lightbox-title={sheet.title}
+              data-lightbox-caption={sheet.description}
+              class="block w-full cursor-pointer p-4 text-left focus-visible:outline-2 focus-visible:outline-stage-cobalt focus-visible:outline-offset-[-3px]"
+              aria-label={`Open ${sheet.title}`}
+            >
+              <div class="aspect-[16/10] w-full overflow-clip bg-stage">
+                <StudioPicture
+                  src={sheet.src}
+                  fallbackSrc={sheet.fallbackSrc}
+                  alt={sheet.alt}
+                  width={sheet.width}
+                  height={sheet.height}
+                  imgClass="block h-full w-full object-contain bg-stage"
+                />
+              </div>
+            </button>
+            <figcaption class="flex flex-1 items-end justify-between gap-4 px-5 pb-5 pt-1">
+              <div>
+                <h3 class="text-base font-semibold text-stage-ink">{sheet.title}</h3>
+                <p class="mt-1 max-w-[46ch] text-xs leading-relaxed text-stage-muted">{sheet.description}</p>
+              </div>
+              <button
+                type="button"
+                data-lightbox-open
+                data-lightbox-src={sheet.src}
+                data-lightbox-title={sheet.title}
+                data-lightbox-caption={sheet.description}
+                class="link-arrow shrink-0 cursor-pointer !text-stage-ink hover:!text-studio-lamp-soft"
+              >
+                <span>Open</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </button>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

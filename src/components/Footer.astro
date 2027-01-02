@@ -8,12 +8,12 @@ const year = new Date().getFullYear();
 
 function columnShell(section: NavSection) {
   if (section.accent === 'cobalt') {
-    return 'border-t-2 border-t-cobalt bg-engineering-surface p-6';
+    return 'border border-stage-cobalt/20 border-t-2 border-t-cobalt bg-engineering-surface/65 p-6';
   }
   if (section.accent === 'orange') {
-    return 'border-t-2 border-t-stage-vermilion bg-assure-surface p-6';
+    return 'border border-stage-vermilion/20 border-t-2 border-t-stage-vermilion bg-assure-surface/65 p-6';
   }
-  return 'border-t border-stage-rule pt-6';
+  return 'border-t border-stage-rule px-0 pt-6 lg:px-2';
 }
 
 function headingColor(accent: NavSection['accent']) {
@@ -31,11 +31,11 @@ function hoverColor(accent: NavSection['accent']) {
 
 <footer class="border-t border-stage-rule-strong bg-stage text-stage-ink">
   <div class="container-page">
-    <div class="grid gap-10 py-16 lg:grid-cols-12 lg:py-20">
+    <div class="grid gap-8 py-16 lg:grid-cols-12 lg:py-20">
       <div class="lg:col-span-4">
         <a href="/" class="inline-flex items-center gap-3" aria-label="Axion Ventures, home">
           <Logo dark class="h-8 w-8 text-stage-ink" />
-          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-stage-ink">
+          <span class="font-sans text-[15px] font-semibold tracking-[-0.01em] text-stage-ink">
             {site.legalName}
           </span>
         </a>
@@ -53,7 +53,7 @@ function hoverColor(accent: NavSection['accent']) {
             <IconArrow />
           </a>
         </div>
-        <div class="mt-6 flex flex-col gap-1.5 text-sm text-stage-muted">
+        <div class="mt-6 flex flex-col gap-2 text-sm text-stage-muted">
           <a
             href={`mailto:${site.email}`}
             class="w-fit break-all text-stage-ink/90 transition-colors hover:text-stage-cobalt"
@@ -61,15 +61,15 @@ function hoverColor(accent: NavSection['accent']) {
             {site.email}
           </a>
         </div>
-        <div class="mt-10 max-w-sm">
-          <h2 class="text-[15px] font-bold">Research and engineering notes by email</h2>
+        <div class="mt-8 max-w-sm">
+          <h2 class="text-[15px] font-semibold">Research and engineering notes by email</h2>
           <div class="mt-3">
             <NewsletterForm source="footer" variant="compact" />
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+      <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
         {
           navSections.map((section) => {
             const links = section.groups
@@ -80,13 +80,13 @@ function hoverColor(accent: NavSection['accent']) {
                 <a
                   href={section.href}
                   class:list={[
-                    'font-mono text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:underline',
+                    'font-mono text-xs font-medium tracking-[0.01em] transition-colors hover:underline',
                     headingColor(section.accent),
                   ]}
                 >
                   {section.label}
                 </a>
-                <nav class="mt-4 flex flex-col gap-2.5" aria-label={section.label}>
+                <nav class="mt-4 flex flex-col gap-2" aria-label={section.label}>
                   {links.map((item) => (
                     <a
                       href={item.href}
