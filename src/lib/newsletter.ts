@@ -24,7 +24,7 @@ export const INTERESTS = [
   {
     id: 'products',
     label: 'New tools and products',
-    description: 'Free browser utilities and new software releases from Axion.',
+    description: 'Free browser utilities, new software releases and Life at Axion episode updates.',
   },
 ] as const;
 

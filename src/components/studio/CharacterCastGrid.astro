@@ -1,0 +1,103 @@
+---
+import StudioPicture from '@/components/studio/StudioPicture.astro';
+import IconArrow from '@/components/IconArrow.astro';
+import type { StudioCharacter } from '@/data/life-at-axion';
+
+interface Props {
+  characters: StudioCharacter[];
+  variant?: 'full' | 'compact';
+  showExpandingCard?: boolean;
+}
+
+const { characters, variant = 'full', showExpandingCard = false } = Astro.props;
+---
+
+{
+  variant === 'full' ? (
+    <div class="grid gap-px border border-stage-rule bg-stage-rule sm:grid-cols-2 lg:grid-cols-4">
+      {characters.map((member) => (
+        <article class="studio-interactive-frame flex h-full flex-col bg-stage text-stage-ink">
+          <div class="relative aspect-[237/270] w-full overflow-clip bg-studio-frame">
+            <StudioPicture
+              src={member.portraitSrc}
+              fallbackSrc={member.portraitFallbackSrc}
+              alt={member.portraitAlt}
+              width={member.portraitWidth}
+              height={member.portraitHeight}
+              objectPosition="object-top"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-stage via-stage/85 to-transparent"
+              aria-hidden="true"
+            />
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-6 pb-3">
+              <h3 class="text-xl font-semibold text-stage-ink">{member.name}</h3>
+              <span
+                class="h-2.5 w-2.5 shrink-0 rounded-[1px]"
+                style={`background-color: ${member.accentHex};`}
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-1">
+            <p class="font-mono text-[11px] font-medium text-studio-lamp-soft">
+              {member.role}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-stage-muted">{member.bio}</p>
+          </div>
+        </article>
+      ))}
+      {showExpandingCard && (
+        <aside class="studio-stage-lighting flex h-full flex-col justify-between bg-stage p-6 text-stage-ink">
+          <div>
+            <h3 class="text-2xl font-semibold text-stage-ink">
+              More characters on the way.
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-stage-muted">
+              The cast isn't locked to a fixed headcount. New characters, recurring faces and fresh workplace misunderstandings will join as the series grows.
+            </p>
+          </div>
+          <div class="mt-8 space-y-4 border-t border-stage-rule pt-5">
+            <div>
+              <a href="/newsletter" class="link-arrow">
+                <span>Get release updates</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+            <div>
+              <a href="#behind-the-scenes" class="link-arrow">
+                <span>Behind the scenes</span>
+                <IconArrow class="arrow h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  ) : (
+    <ul class="grid grid-cols-2 gap-px border border-stage-rule bg-stage-rule sm:grid-cols-4 lg:grid-cols-7">
+      {characters.map((member) => (
+        <li class="studio-interactive-frame flex flex-col bg-stage">
+          <div class="relative aspect-[237/270] w-full overflow-clip bg-studio-frame">
+            <StudioPicture
+              src={member.portraitSrc}
+              fallbackSrc={member.portraitFallbackSrc}
+              alt={member.portraitAlt}
+              width={member.portraitWidth}
+              height={member.portraitHeight}
+              objectPosition="object-top"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-stage via-stage/75 to-transparent"
+              aria-hidden="true"
+            />
+          </div>
+          <div class="px-3 pb-3 pt-1">
+            <p class="text-sm font-bold leading-tight text-stage-ink">{member.name}</p>
+            <p class="mt-0.5 truncate font-mono text-[10px] text-stage-muted">{member.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,6 +1,7 @@
 ---
 import Logo from '@/components/Logo.astro';
 import IconArrow from '@/components/IconArrow.astro';
+import NavIcon, { type NavIconName } from '@/components/NavIcon.astro';
 import { navSections, site, type NavSection } from '@/data/site';
 
 interface Props {
@@ -31,40 +32,51 @@ function underlineColorClass(accent: NavSection['accent'], isDark: boolean) {
 function panelShellClasses(section: NavSection, isDark: boolean) {
   if (section.accent === 'cobalt') {
     return isDark
-      ? 'border-b-stage-rule-strong border-t-2 border-t-stage-cobalt bg-engineering-surface text-stage-ink'
-      : 'border-b-obsidian border-t-2 border-t-cobalt bg-engineering-tint text-obsidian';
+      ? 'border-b-stage-rule-strong border-t-2 border-t-stage-cobalt bg-stage-surface text-stage-ink shadow-[0_24px_48px_rgba(0,0,0,0.48)]'
+      : 'border-b-rule-strong border-t-2 border-t-cobalt bg-chalk-raised text-obsidian shadow-[0_20px_40px_rgba(17,19,21,0.10)]';
   }
   if (section.accent === 'orange') {
     return isDark
-      ? 'border-b-stage-rule-strong border-t-2 border-t-stage-vermilion bg-assure-surface text-stage-ink'
-      : 'border-b-obsidian border-t-2 border-t-orange bg-assure-tint text-obsidian';
+      ? 'border-b-stage-rule-strong border-t-2 border-t-stage-vermilion bg-stage-surface text-stage-ink shadow-[0_24px_48px_rgba(0,0,0,0.48)]'
+      : 'border-b-rule-strong border-t-2 border-t-orange bg-chalk-raised text-obsidian shadow-[0_20px_40px_rgba(17,19,21,0.10)]';
   }
   return isDark
-    ? 'border-b-stage-rule-strong border-t-2 border-t-stage-rule-strong bg-stage-surface text-stage-ink'
-    : 'border-b-obsidian border-t-2 border-t-obsidian bg-chalk-raised text-obsidian';
+    ? 'border-b-stage-rule-strong border-t-2 border-t-stage-rule-strong bg-stage-surface text-stage-ink shadow-[0_24px_48px_rgba(0,0,0,0.48)]'
+    : 'border-b-rule-strong border-t-2 border-t-rule-strong bg-chalk-raised text-obsidian shadow-[0_20px_40px_rgba(17,19,21,0.10)]';
 }
 
 function panelIntroClasses(section: NavSection, isDark: boolean) {
   if (section.accent === 'cobalt') {
     return {
-      plate: 'bg-cobalt text-chalk-raised',
-      eyebrow: 'text-chalk-raised',
-      summary: 'text-cobalt-ink-soft',
-      overview: '!text-chalk-raised hover:!text-cobalt-ink-soft',
+      plate: isDark
+        ? 'bg-engineering-surface/55 text-stage-ink md:border-r md:border-stage-cobalt/25'
+        : 'bg-engineering-tint/60 text-obsidian md:border-r md:border-cobalt/15',
+      dot: isDark ? 'bg-stage-cobalt' : 'bg-cobalt',
+      eyebrow: isDark ? 'text-stage-cobalt' : 'text-cobalt-deep',
+      summary: isDark ? 'text-engineering-muted' : 'text-ink-mid',
+      overview: isDark
+        ? '!text-stage-ink hover:!text-stage-cobalt'
+        : '!text-obsidian hover:!text-cobalt',
     };
   }
   if (section.accent === 'orange') {
     return {
-      plate: 'bg-orange text-obsidian',
-      eyebrow: 'text-obsidian',
-      summary: 'text-orange-ink-dark',
-      overview: '!text-obsidian hover:!text-orange-ink-dark',
+      plate: isDark
+        ? 'bg-assure-surface/55 text-stage-ink md:border-r md:border-stage-vermilion/25'
+        : 'bg-assure-tint/60 text-obsidian md:border-r md:border-orange-ink/15',
+      dot: isDark ? 'bg-stage-vermilion' : 'bg-orange',
+      eyebrow: isDark ? 'text-stage-vermilion' : 'text-orange-ink',
+      summary: isDark ? 'text-assure-muted' : 'text-ink-mid',
+      overview: isDark
+        ? '!text-stage-ink hover:!text-stage-vermilion'
+        : '!text-obsidian hover:!text-orange-ink',
     };
   }
   return {
     plate: isDark
-      ? 'text-stage-ink md:border-r md:border-stage-rule'
-      : 'text-obsidian md:border-r md:border-rule',
+      ? 'bg-stage/50 text-stage-ink md:border-r md:border-stage-rule'
+      : 'bg-chalk/80 text-obsidian md:border-r md:border-rule',
+    dot: isDark ? 'bg-stage-muted' : 'bg-ink-soft',
     eyebrow: isDark ? 'text-stage-muted' : 'text-ink-soft',
     summary: isDark ? 'text-stage-muted' : 'text-ink-mid',
     overview: isDark
@@ -77,23 +89,23 @@ function panelItemClasses(section: NavSection, isDark: boolean) {
   if (section.accent === 'cobalt') {
     return {
       groupBorder: isDark ? 'border-stage-cobalt/30 text-stage-cobalt' : 'border-cobalt/25 text-cobalt-deep',
-      divider: isDark ? 'md:border-stage-cobalt/25' : 'md:border-cobalt/20',
-      rowHover: isDark ? 'hover:bg-engineering-surface-raised' : 'hover:bg-chalk-raised',
+      divider: isDark ? 'md:border-stage-rule' : 'md:border-rule',
+      rowHover: isDark ? 'hover:bg-stage-elevated' : 'hover:bg-chalk',
       titleDefault: isDark ? 'text-stage-ink' : 'text-obsidian',
       titleActive: isDark ? 'text-stage-cobalt' : 'text-cobalt',
       titleHover: isDark ? 'group-hover:text-stage-cobalt' : 'group-hover:text-cobalt',
-      desc: isDark ? 'text-engineering-muted' : 'text-ink-mid',
+      desc: isDark ? 'text-stage-muted' : 'text-ink-soft',
     };
   }
   if (section.accent === 'orange') {
     return {
       groupBorder: isDark ? 'border-stage-vermilion/30 text-stage-vermilion' : 'border-orange-ink/25 text-orange-ink',
-      divider: isDark ? 'md:border-stage-vermilion/25' : 'md:border-orange-ink/20',
-      rowHover: isDark ? 'hover:bg-assure-surface-raised' : 'hover:bg-chalk-raised',
+      divider: isDark ? 'md:border-stage-rule' : 'md:border-rule',
+      rowHover: isDark ? 'hover:bg-stage-elevated' : 'hover:bg-chalk',
       titleDefault: isDark ? 'text-stage-ink' : 'text-obsidian',
       titleActive: isDark ? 'text-stage-vermilion' : 'text-orange-ink',
       titleHover: isDark ? 'group-hover:text-stage-vermilion' : 'group-hover:text-orange-ink',
-      desc: isDark ? 'text-assure-muted' : 'text-ink-mid',
+      desc: isDark ? 'text-stage-muted' : 'text-ink-soft',
     };
   }
   return {
@@ -107,14 +119,89 @@ function panelItemClasses(section: NavSection, isDark: boolean) {
   };
 }
 
-function mobileAccordionBg(section: NavSection, isDark: boolean) {
+function mobileAccentText(section: NavSection, isDark: boolean) {
+  if (section.accent === 'cobalt') return isDark ? 'text-stage-cobalt' : 'text-cobalt-deep';
+  if (section.accent === 'orange') return isDark ? 'text-stage-vermilion' : 'text-orange-ink';
+  return isDark ? 'text-stage-ink' : 'text-obsidian';
+}
+
+function sectionIcon(id: NavSection['id']): NavIconName {
+  const map: Record<NavSection['id'], NavIconName> = {
+    engineering: 'terminal',
+    assure: 'shield-check',
+    ventures: 'layers',
+    company: 'compass',
+  };
+  return map[id];
+}
+
+function itemIcon(href: string): NavIconName {
+  const map: Record<string, NavIconName> = {
+    '/services': 'terminal',
+    '/prototype-rescue': 'wrench',
+    '/slc': 'sliders',
+    '/assess': 'clipboard-check',
+    '/work': 'layers',
+    '/tools/repair-or-rebuild': 'git-fork',
+    '/slopcheck': 'scan-search',
+    '/tender-check': 'file-check',
+    '/mergegate': 'git-pull-request',
+    '/adm-check': 'scale',
+    '/bundlebound': 'link',
+    '/quarantine-check': 'clock',
+    '/assure#launch-readiness': 'shield-check',
+    '/ventures/tie': 'route',
+    '/ventures/nexus': 'wallet',
+    '/ventures/zetto': 'message-square',
+    '/ventures/forge': 'activity',
+    '/work/archive': 'archive',
+    '/about': 'compass',
+    '/life-at-axion': 'film',
+    '/careers': 'users',
+    '/contributors': 'git-merge',
+    '/writing': 'file-text',
+    '/tools': 'sliders',
+    '/policies': 'book-open',
+    '/contact': 'mail',
+  };
+  return map[href] ?? 'compass';
+}
+
+function desktopIconBoxClasses(section: NavSection, isDark: boolean, active: boolean) {
+  const base = isDark
+    ? 'border-stage-rule bg-stage/60'
+    : 'border-rule bg-chalk';
   if (section.accent === 'cobalt') {
-    return isDark ? 'bg-engineering-surface px-3' : 'bg-engineering-tint px-3';
+    return `${base} ${
+      active
+        ? isDark
+          ? 'text-stage-cobalt border-stage-cobalt/40'
+          : 'text-cobalt border-cobalt/35'
+        : isDark
+          ? 'text-stage-muted group-hover:text-stage-cobalt group-hover:border-stage-cobalt/35'
+          : 'text-ink-soft group-hover:text-cobalt group-hover:border-cobalt/30'
+    }`;
   }
   if (section.accent === 'orange') {
-    return isDark ? 'bg-assure-surface px-3' : 'bg-assure-tint px-3';
+    return `${base} ${
+      active
+        ? isDark
+          ? 'text-stage-vermilion border-stage-vermilion/40'
+          : 'text-orange-ink border-orange-ink/35'
+        : isDark
+          ? 'text-stage-muted group-hover:text-stage-vermilion group-hover:border-stage-vermilion/35'
+          : 'text-ink-soft group-hover:text-orange-ink group-hover:border-orange-ink/30'
+    }`;
   }
-  return 'px-1';
+  return `${base} ${
+    active
+      ? isDark
+        ? 'text-stage-cobalt border-stage-cobalt/35'
+        : 'text-cobalt border-cobalt/30'
+      : isDark
+        ? 'text-stage-muted group-hover:text-stage-ink group-hover:border-stage-rule-strong'
+        : 'text-ink-soft group-hover:text-obsidian group-hover:border-rule-strong'
+  }`;
 }
 ---
 
@@ -127,19 +214,19 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       : 'border-rule-strong bg-chalk/95 text-obsidian',
   ]}
 >
-  <div class="container-page flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+  <div class="container-page flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
     <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="Axion Ventures, home">
       <Logo
         dark={dark}
         class:list={[
-          'h-8 w-8 transition-transform duration-200 group-hover:scale-[1.04]',
+          'h-8 w-8 transition-opacity duration-150 group-hover:opacity-80',
           dark ? 'text-stage-ink' : 'text-obsidian',
         ]}
       />
-      <span class="flex flex-col leading-none">
+      <span class="flex flex-col leading-tight">
         <span
           class:list={[
-            'font-mono text-[12px] font-semibold uppercase tracking-[0.08em]',
+            'font-sans text-[14px] font-semibold tracking-[-0.01em]',
             dark ? 'text-stage-ink' : 'text-obsidian',
           ]}
         >
@@ -147,7 +234,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
         </span>
         <span
           class:list={[
-            'font-mono text-[11px] font-medium uppercase tracking-[0.08em]',
+            'font-mono text-[11px] font-normal tracking-[0.01em]',
             dark ? 'text-stage-muted' : 'text-ink-soft',
           ]}
         >
@@ -157,7 +244,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     </a>
 
     {/* Desktop Primary Navigation */}
-    <nav class="hidden items-center gap-1 md:flex lg:gap-2" aria-label="Primary">
+    <nav class="hidden items-center gap-1 lg:flex lg:gap-2" aria-label="Primary">
       {
         commercialSections.map((section) => {
           const active = isSectionActive(section.matchPrefixes);
@@ -246,7 +333,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       }
     </nav>
 
-    <div class="hidden shrink-0 items-center gap-2.5 md:flex">
+    <div class="hidden shrink-0 items-center gap-2 lg:flex">
       <button
         type="button"
         data-search-open="desktop_nav"
@@ -258,15 +345,15 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
             : 'border-rule-strong bg-chalk-raised text-obsidian hover:border-obsidian hover:bg-chalk-ash',
         ]}
       >
-        <svg viewBox="0 0 20 20" fill="none" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6" />
-          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        <svg viewBox="0 0 20 20" fill="none" class="h-4 w-4 shrink-0" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
         </svg>
         <span>Search</span>
         <kbd
           data-search-kbd
           class:list={[
-            'rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] leading-none',
+            'rounded-[2px] border px-1.5 py-0.5 font-mono text-[11px] leading-none',
             dark ? 'border-stage-rule text-stage-muted' : 'border-rule-strong text-ink-soft',
           ]}
         >
@@ -287,7 +374,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     </div>
 
     {/* Mobile Search & Expandable Navigation */}
-    <div class="flex items-center gap-2 md:hidden">
+    <div class="flex items-center gap-2 lg:hidden">
       <button
         type="button"
         data-search-open="mobile_nav"
@@ -300,14 +387,14 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
         ]}
       >
         <svg viewBox="0 0 20 20" fill="none" class="h-4 w-4" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6" />
-          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
         </svg>
       </button>
       <details id="mobile-nav" class="group relative">
       <summary
         class:list={[
-          'flex h-11 cursor-pointer list-none items-center gap-2.5 rounded-[4px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.02em] [&::-webkit-details-marker]:hidden',
+          'flex h-11 cursor-pointer list-none items-center gap-2 rounded-[4px] border px-3 font-mono text-[11px] font-semibold tracking-[0.02em] [&::-webkit-details-marker]:hidden',
           dark
             ? 'border-stage-rule-strong bg-stage-surface text-stage-ink'
             : 'border-rule-strong bg-chalk-raised text-obsidian',
@@ -339,49 +426,59 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
 
       <div
         class:list={[
-          'fixed inset-x-4 top-[4.5rem] z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-[4px] border p-4',
+          'fixed inset-x-0 top-16 z-50 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden border-t lg:hidden',
           dark
-            ? 'border-stage-rule-strong bg-stage-surface text-stage-ink'
-            : 'border-2 border-obsidian bg-chalk-raised text-obsidian',
+            ? 'border-stage-rule bg-stage text-stage-ink'
+            : 'border-rule-strong bg-chalk text-obsidian',
         ]}
       >
-        <nav class="flex flex-col gap-2" aria-label="Mobile">
+        <nav
+          class:list={[
+            'flex-1 overflow-y-auto overscroll-contain px-5 py-2',
+            dark ? 'divide-y divide-stage-rule' : 'divide-y divide-rule',
+          ]}
+          aria-label="Mobile"
+        >
           {
-            navSections.map((section, sectionIdx) => {
+            navSections.map((section) => {
               const sectionActive = isSectionActive(section.matchPrefixes);
-              const showDivider = sectionIdx === commercialSections.length;
               return (
                 <details
-                  open={section.tier === 'commercial' && sectionIdx === 0}
-                  class:list={[
-                    'group/acc rounded-[2px] border',
-                    dark ? 'border-stage-rule' : 'border-rule',
-                    mobileAccordionBg(section, dark),
-                    showDivider ? 'mt-2' : '',
-                  ]}
+                  name="mobile-nav-section"
+                  open={sectionActive}
+                  class="group/acc"
                 >
                   <summary
                     class:list={[
-                      'flex min-h-11 cursor-pointer list-none items-center justify-between py-2.5 text-[15px] [&::-webkit-details-marker]:hidden',
-                      section.tier === 'commercial' ? 'font-bold' : 'font-medium',
+                      'flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-[16px] font-semibold [&::-webkit-details-marker]:hidden',
                       sectionActive
-                        ? section.accent === 'orange'
-                          ? dark
-                            ? 'text-stage-vermilion'
-                            : 'text-orange-ink'
-                          : dark
-                            ? 'text-stage-cobalt'
-                            : 'text-cobalt'
+                        ? mobileAccentText(section, dark)
                         : dark
                           ? 'text-stage-ink'
                           : 'text-obsidian',
                     ]}
                   >
-                    <span>{section.label}</span>
+                    <span class="flex items-center gap-3">
+                      <NavIcon
+                        name={sectionIcon(section.id)}
+                        class:list={[
+                          'h-4 w-4 shrink-0',
+                          section.tier === 'commercial'
+                            ? mobileAccentText(section, dark)
+                            : dark
+                              ? 'text-stage-muted'
+                              : 'text-ink-soft',
+                        ]}
+                      />
+                      <span>{section.label}</span>
+                    </span>
                     <svg
                       viewBox="0 0 12 12"
                       fill="none"
-                      class="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-open/acc:rotate-180"
+                      class:list={[
+                        'h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-open/acc:rotate-180',
+                        dark ? 'text-stage-muted' : 'text-ink-soft',
+                      ]}
                       aria-hidden="true"
                     >
                       <path
@@ -392,68 +489,95 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
                       />
                     </svg>
                   </summary>
-                  <div class="pb-3.5 pt-1">
-                    <p
+
+                  <div class="pb-4 pt-1">
+                    <a
+                      href={section.href}
                       class:list={[
-                        'mb-3 text-xs leading-relaxed',
-                        section.accent === 'cobalt'
-                          ? dark
-                            ? 'text-engineering-muted'
-                            : 'text-ink-mid'
-                          : section.accent === 'orange'
-                            ? dark
-                              ? 'text-assure-muted'
-                              : 'text-ink-mid'
-                            : dark
-                              ? 'text-stage-muted'
-                              : 'text-ink-soft',
+                        'mb-2 flex min-h-11 items-center justify-between rounded-[4px] px-3 py-2 font-mono text-xs font-medium transition-colors',
+                        mobileAccentText(section, dark),
+                        dark ? 'bg-stage-surface hover:bg-stage-elevated' : 'bg-chalk-raised hover:bg-chalk-ash',
                       ]}
                     >
-                      {section.summary}
-                    </p>
-                    <ul class="space-y-1">
-                      {section.groups.flatMap((group) =>
-                        group.items.map((item) => {
-                          const active = isItemActive(item.href);
-                          return (
-                            <li>
-                              <a
-                                href={item.href}
-                                aria-current={active ? 'page' : undefined}
-                                {...(item.external
-                                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                                  : {})}
-                                class:list={[
-                                  'flex min-h-11 flex-col justify-center rounded-[2px] px-2.5 py-2 transition-colors',
-                                  active
-                                    ? dark
-                                      ? 'bg-stage text-stage-cobalt'
-                                      : 'bg-chalk-raised text-cobalt'
-                                    : dark
-                                      ? 'text-stage-ink hover:bg-stage/70'
-                                      : 'text-obsidian hover:bg-chalk-raised',
-                                ]}
-                              >
-                                <span class="flex items-center justify-between gap-2 text-[14px] font-semibold">
-                                  <span>{item.label}</span>
-                                  {item.external && (
-                                    <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
-                                  )}
-                                </span>
-                                <span
+                      <span>{section.overviewLabel}</span>
+                      <IconArrow class="h-3.5 w-3.5 shrink-0" />
+                    </a>
+
+                    {section.groups.map((group) => (
+                      <div>
+                        <p
+                          class:list={[
+                            'px-3 pb-1 pt-3 font-mono text-[11px] font-medium tracking-[0.01em]',
+                            dark ? 'text-stage-muted' : 'text-ink-soft',
+                          ]}
+                        >
+                          {group.heading}
+                        </p>
+                        <ul class="space-y-0.5">
+                          {group.items.map((item) => {
+                            const active = isItemActive(item.href);
+                            return (
+                              <li>
+                                <a
+                                  href={item.href}
+                                  aria-current={active ? 'page' : undefined}
+                                  {...(item.external
+                                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                                    : {})}
                                   class:list={[
-                                    'mt-0.5 text-xs leading-snug',
-                                    dark ? 'text-stage-muted' : 'text-ink-soft',
+                                    'flex min-h-11 items-start gap-3 rounded-[4px] px-3 py-2 transition-colors',
+                                    active
+                                      ? dark
+                                        ? 'bg-stage-elevated text-stage-ink'
+                                        : 'bg-chalk-raised text-obsidian'
+                                      : dark
+                                        ? 'text-stage-ink hover:bg-stage-surface'
+                                        : 'text-obsidian hover:bg-chalk-raised',
                                   ]}
                                 >
-                                  {item.description}
-                                </span>
-                              </a>
-                            </li>
-                          );
-                        })
-                      )}
-                    </ul>
+                                  <span
+                                    class:list={[
+                                      'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border',
+                                      dark
+                                        ? 'border-stage-rule bg-stage-surface'
+                                        : 'border-rule bg-chalk-raised',
+                                      active
+                                        ? mobileAccentText(section, dark)
+                                        : dark
+                                          ? 'text-stage-muted'
+                                          : 'text-ink-soft',
+                                    ]}
+                                  >
+                                    <NavIcon name={itemIcon(item.href)} class="h-3.5 w-3.5" />
+                                  </span>
+                                  <span class="min-w-0 flex-1">
+                                    <span
+                                      class:list={[
+                                        'flex items-center justify-between gap-2 text-[14px] font-medium',
+                                        active ? mobileAccentText(section, dark) : '',
+                                      ]}
+                                    >
+                                      <span>{item.label}</span>
+                                      {item.external && (
+                                        <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
+                                      )}
+                                    </span>
+                                    <span
+                                      class:list={[
+                                        'mt-0.5 line-clamp-1 text-xs leading-snug',
+                                        dark ? 'text-stage-muted' : 'text-ink-soft',
+                                      ]}
+                                    >
+                                      {item.description}
+                                    </span>
+                                  </span>
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 </details>
               );
@@ -461,31 +585,27 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
           }
         </nav>
 
-        <button
-          type="button"
-          data-search-open="mobile_nav"
+        <div
           class:list={[
-            'mt-4 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border px-4 font-mono text-xs font-semibold transition-colors',
+            'shrink-0 border-t px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]',
             dark
-              ? 'border-stage-rule-strong bg-stage text-stage-ink hover:border-stage-ink'
-              : 'border-obsidian bg-chalk text-obsidian hover:bg-chalk-ash',
+              ? 'border-stage-rule bg-stage-surface/95'
+              : 'border-rule bg-chalk-raised',
           ]}
         >
-          <span>Search site</span>
-        </button>
-
-        <a
-          href="/contact"
-          class:list={[
-            'mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] px-4 text-[14px] font-semibold transition-colors',
-            dark
-              ? 'bg-stage-vermilion text-stage hover:bg-stage-ink'
-              : 'bg-cobalt text-chalk-raised hover:bg-obsidian',
-          ]}
-        >
-          <span>Contact {site.name}</span>
-          <IconArrow />
-        </a>
+          <a
+            href="/contact"
+            class:list={[
+              'inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] px-4 text-[14px] font-semibold transition-colors',
+              dark
+                ? 'bg-stage-vermilion text-stage hover:bg-stage-ink'
+                : 'bg-cobalt text-chalk-raised hover:bg-obsidian',
+            ]}
+          >
+            <span>Contact {site.name}</span>
+            <IconArrow />
+          </a>
+        </div>
       </div>
     </details>
     </div>
@@ -497,8 +617,8 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     data-open="false"
     aria-hidden="true"
     class:list={[
-      'mega-backdrop fixed inset-x-0 bottom-0 top-16 z-40 hidden md:top-[4.5rem] md:block',
-      dark ? 'bg-stage/70' : 'bg-obsidian/30',
+      'mega-backdrop fixed inset-x-0 bottom-0 top-16 z-40 hidden lg:top-[4.5rem] lg:block',
+      dark ? 'bg-stage/75 backdrop-blur-[2px]' : 'bg-obsidian/35 backdrop-blur-[2px]',
     ]}
   />
 
@@ -516,7 +636,7 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
           role="region"
           aria-label={`${section.label} navigation`}
           class:list={[
-            'mega-panel absolute inset-x-0 top-full z-50 hidden border-b md:block',
+            'mega-panel absolute inset-x-0 top-full z-50 hidden border-b lg:block',
             panelShellClasses(section, dark),
           ]}
         >
@@ -524,30 +644,29 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
             <div class="grid md:grid-cols-12">
               <div
                 class:list={[
-                  'flex flex-col justify-between p-7 md:col-span-4 lg:p-8',
+                  'flex flex-col justify-start p-6 md:col-span-4 lg:p-8',
                   intro.plate,
                 ]}
               >
-                <div>
-                  <p
-                    class:list={[
-                      'font-mono text-[11px] font-semibold uppercase tracking-[0.06em]',
-                      intro.eyebrow,
-                    ]}
-                  >
-                    {section.label}
-                  </p>
-                  <p
-                    class:list={[
-                      'mt-3 max-w-[34ch] text-[15px] leading-relaxed',
-                      intro.summary,
-                    ]}
-                  >
-                    {section.summary}
-                  </p>
-                </div>
+                <p
+                  class:list={[
+                    'flex items-center gap-2 font-mono text-xs font-medium tracking-[0.01em]',
+                    intro.eyebrow,
+                  ]}
+                >
+                  <NavIcon name={sectionIcon(section.id)} class="h-4 w-4 shrink-0" />
+                  <span>{section.label}</span>
+                </p>
+                <p
+                  class:list={[
+                    'mt-3 max-w-[34ch] text-[14px] leading-relaxed',
+                    intro.summary,
+                  ]}
+                >
+                  {section.summary}
+                </p>
 
-                <div class="mt-8">
+                <div class="mt-6">
                   <a href={section.href} class:list={['link-arrow', intro.overview]}>
                     <span>{section.overviewLabel}</span>
                     <IconArrow class="arrow h-3.5 w-3.5" />
@@ -555,18 +674,18 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
                 </div>
               </div>
 
-              <div class="grid gap-8 py-7 md:col-span-8 md:grid-cols-12 md:pl-8 lg:py-8">
+              <div class="grid gap-8 py-6 md:col-span-8 md:grid-cols-12 md:pl-8 lg:py-8">
                 {primaryGroup && (
                   <div class="md:col-span-8">
                     <p
                       class:list={[
-                        'mb-3 border-b pb-2 font-mono text-[11px] font-semibold tracking-[0.02em]',
+                        'mb-3 border-b pb-2 font-mono text-[11px] font-medium tracking-[0.01em]',
                         itemColors.groupBorder,
                       ]}
                     >
                       {primaryGroup.heading}
                     </p>
-                    <ul class="grid gap-x-5 gap-y-2 sm:grid-cols-2">
+                    <ul class="grid gap-x-4 gap-y-1 sm:grid-cols-2">
                       {primaryGroup.items.map((item) => {
                         const active = isItemActive(item.href);
                         return (
@@ -578,29 +697,39 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
                                 ? { target: '_blank', rel: 'noopener noreferrer' }
                                 : {})}
                               class:list={[
-                                'group block min-h-11 rounded-[2px] px-2.5 py-2 transition-colors',
+                                'group flex min-h-11 items-start gap-3 rounded-[4px] px-3 py-2.5 transition-colors',
                                 itemColors.rowHover,
                               ]}
                             >
                               <span
                                 class:list={[
-                                  'flex items-center gap-1.5 text-[14px] font-semibold transition-colors',
-                                  active ? itemColors.titleActive : itemColors.titleDefault,
-                                  itemColors.titleHover,
+                                  'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border transition-colors',
+                                  desktopIconBoxClasses(section, dark, active),
                                 ]}
                               >
-                                <span>{item.label}</span>
-                                {item.external && (
-                                  <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
-                                )}
+                                <NavIcon name={itemIcon(item.href)} class="h-4 w-4" />
                               </span>
-                              <span
-                                class:list={[
-                                  'mt-1 block text-xs leading-relaxed',
-                                  itemColors.desc,
-                                ]}
-                              >
-                                {item.description}
+                              <span class="min-w-0 flex-1">
+                                <span
+                                  class:list={[
+                                    'flex items-center gap-1.5 text-[14px] font-semibold transition-colors',
+                                    active ? itemColors.titleActive : itemColors.titleDefault,
+                                    itemColors.titleHover,
+                                  ]}
+                                >
+                                  <span>{item.label}</span>
+                                  {item.external && (
+                                    <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
+                                  )}
+                                </span>
+                                <span
+                                  class:list={[
+                                    'mt-1 line-clamp-2 text-[13px] leading-snug',
+                                    itemColors.desc,
+                                  ]}
+                                >
+                                  {item.description}
+                                </span>
                               </span>
                             </a>
                           </li>
@@ -619,13 +748,13 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
                   >
                     <p
                       class:list={[
-                        'mb-3 border-b pb-2 font-mono text-[11px] font-semibold tracking-[0.02em]',
+                        'mb-3 border-b pb-2 font-mono text-[11px] font-medium tracking-[0.01em]',
                         itemColors.groupBorder,
                       ]}
                     >
                       {secondaryGroup.heading}
                     </p>
-                    <ul class="space-y-2">
+                    <ul class="space-y-1">
                       {secondaryGroup.items.map((item) => {
                         const active = isItemActive(item.href);
                         return (
@@ -637,29 +766,39 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
                                 ? { target: '_blank', rel: 'noopener noreferrer' }
                                 : {})}
                               class:list={[
-                                'group block min-h-11 rounded-[2px] px-2.5 py-2 transition-colors',
+                                'group flex min-h-11 items-start gap-3 rounded-[4px] px-3 py-2.5 transition-colors',
                                 itemColors.rowHover,
                               ]}
                             >
                               <span
                                 class:list={[
-                                  'flex items-center gap-1.5 text-[14px] font-semibold transition-colors',
-                                  active ? itemColors.titleActive : itemColors.titleDefault,
-                                  itemColors.titleHover,
+                                  'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border transition-colors',
+                                  desktopIconBoxClasses(section, dark, active),
                                 ]}
                               >
-                                <span>{item.label}</span>
-                                {item.external && (
-                                  <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
-                                )}
+                                <NavIcon name={itemIcon(item.href)} class="h-4 w-4" />
                               </span>
-                              <span
-                                class:list={[
-                                  'mt-1 block text-xs leading-relaxed',
-                                  itemColors.desc,
-                                ]}
-                              >
-                                {item.description}
+                              <span class="min-w-0 flex-1">
+                                <span
+                                  class:list={[
+                                    'flex items-center gap-1.5 text-[14px] font-semibold transition-colors',
+                                    active ? itemColors.titleActive : itemColors.titleDefault,
+                                    itemColors.titleHover,
+                                  ]}
+                                >
+                                  <span>{item.label}</span>
+                                  {item.external && (
+                                    <IconArrow direction="up-right" class="h-3 w-3 shrink-0" />
+                                  )}
+                                </span>
+                                <span
+                                  class:list={[
+                                    'mt-1 line-clamp-2 text-[13px] leading-snug',
+                                    itemColors.desc,
+                                  ]}
+                                >
+                                  {item.description}
+                                </span>
                               </span>
                             </a>
                           </li>
@@ -723,15 +862,22 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
       }
     }
 
+    function syncScrollLock() {
+      document.documentElement.style.overflow = mobileNav?.open ? 'hidden' : '';
+    }
+
     function closeAll(returnFocus = false) {
       const prevId = activeId;
       setOpen(null);
       if (mobileNav?.open) {
         mobileNav.open = false;
+        syncScrollLock();
         if (returnFocus) {
           mobileNav.querySelector<HTMLElement>('summary')?.focus();
           return;
         }
+      } else {
+        syncScrollLock();
       }
       if (returnFocus && prevId) {
         const trigger = triggers.find((t) => t.dataset.megaTrigger === prevId);
@@ -746,6 +892,12 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
 
     // Initialize inert state on closed panels without blocking static SSR crawlability.
     setOpen(null);
+    mobileNav?.addEventListener('toggle', syncScrollLock);
+    mobileNav?.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a[href]')) {
+        closeAll(false);
+      }
+    });
 
     for (const trigger of triggers) {
       const id = trigger.dataset.megaTrigger ?? null;
@@ -817,6 +969,17 @@ function mobileAccordionBg(section: NavSection, isDark: boolean) {
     document.addEventListener('click', (event) => {
       const header = document.querySelector<HTMLElement>('[data-site-header]');
       if (header && !header.contains(event.target as Node)) {
+        win.__axionHeaderControl?.closeAll(false);
+      }
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      document.documentElement.style.overflow = '';
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+    desktopMedia.addEventListener('change', (event) => {
+      if (event.matches) {
         win.__axionHeaderControl?.closeAll(false);
       }
     });

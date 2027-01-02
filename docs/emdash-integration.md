@@ -48,6 +48,30 @@ and check it becomes visible. Compare the complete inventory with sitemap and
 robots, test the publish/unpublish/restore/scheduled lifecycle, and profile the
 island and remaining public routes.
 
+### AX-15: read-only MCP fast path
+
+The editorial hypervisor polls `/_emdash/api/mcp` with `initialize`,
+`notifications/initialized` and read-only `content_list` calls. Each of those
+otherwise booted the EmDash runtime and registered all 78 MCP tools (with Zod
+schemas) per request, which alone measured about 3 ms of CPU in a local
+benchmark, before any authentication or D1 work.
+
+`src/lib/emdash-mcp-fast-path.ts` (wired from the existing
+`src/lib/emdash-middleware-gate.ts` alias for `emdash/middleware`) answers only
+those three calls directly from D1, with the same PAT hash lookup, role and
+scope checks, cursor semantics, `writing` item shape, byline hydration and
+response headers as EmDash 1.8.0. It uses 4 D1 statements for a published
+`content_list` page (auth, list, count, bylines) and does not construct an
+`McpServer`. Anything else — writes, other tools, `tools/list`, markdown or
+locale conversion, unsupported arguments, invalid/expired/disabled tokens,
+staged revisions needing EmDash's timezone-normalised datetime handling, or
+any D1 error — returns `null` and falls through to the unmodified EmDash
+middleware and route.
+
+Keep the fast-path response shape in sync with EmDash upgrades: the protocol
+version, initialize result, CSP and item/cursor shape come from EmDash 1.8.0.
+Verify against the real endpoint with a PAT after upgrading `emdash`.
+
 ### Next, materialise the public editorial pages at publication
 
 The homepage split immediately isolates the key customer-facing document without
