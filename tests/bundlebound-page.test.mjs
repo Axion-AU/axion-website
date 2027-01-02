@@ -10,18 +10,25 @@ const requiredValueEvidence = [
   'Find the figures, quotations and totals that do not match your sources.',
   'write Markdown reports from source notes',
   'line, claim and reason',
-  'v0.1.0',
-  'https://github.com/Axion-AU/bundlebound/releases/tag/v0.1.0',
+  'v0.2.1',
+  'https://github.com/Axion-AU/bundlebound/releases/tag/v0.2.1',
   'id="worked-example"',
-  'currency_not_in_source',
-  'quote_not_in_source',
+  'contradicted_by_evidence',
+  'quote_modified',
   'table_arithmetic',
-  'Hosted assessment and prose verification are planned',
+  'Policy: PASS',
+  '--sources-dir',
+  'https://bundlebound.axionventures.com.au',
+  'Try the free hosted assessment',
+  'free hosted assessment',
+  'General prose and paraphrase checks are not offered yet',
+  'Hosted API and MCP access are planned and not yet available',
   'href="/slopcheck"',
   'href="/assure"',
 ];
 const forbiddenUnreleasedClaims = [
   'v0.3',
+  'v0.1.0',
   '0/176',
   '0/124',
   '0.571',
@@ -29,12 +36,26 @@ const forbiddenUnreleasedClaims = [
   'benchmark/results/',
   'docs/ENGINEERING_REPORT.md',
   '@main',
+  'not publicly deployed',
+  'hosted assessment is planned and not yet available',
+  'research-only',
+  'research only',
+  'value gate',
+  'value-gate',
+  'SciFact',
+  'pre-registered',
+  'abstain',
+  'stop rule',
+  'failed research',
+  'not on sale',
+  'product mandate',
+  'precision thresholds',
   'A$490',
   'A$990',
   'A$49',
 ];
 
-test('Bundlebound page leads with user value and the shipped v0.1.0 release', async () => {
+test('Bundlebound page leads with user value and the shipped v0.2.1 release', async () => {
   const source = await readFile(sourcePath, 'utf8');
   assert.match(source, new RegExp(`const title = '${expectedTitle}';`));
   for (const evidence of requiredValueEvidence) {
